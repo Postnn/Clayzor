@@ -60,6 +60,7 @@ builder.Services.AddMudExtensions(cfg => cfg.WithDefaultDialogOptions(d => d.Dra
 <script src="_content/Clayzor/js/clayGridExcel.js"></script>
 <script src="_content/Clayzor/js/clayFormWindow.js"></script>
 <script src="_content/Clayzor/js/clayDraftStore.js"></script>
+<script src="_content/Clayzor/js/clayDensity.js"></script>
 ```
 
 - `appsettings.Development.json` is gitignored — use it for local connection strings
