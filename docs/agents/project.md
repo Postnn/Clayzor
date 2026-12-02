@@ -54,12 +54,12 @@ builder.Services.AddMudExtensions(cfg => cfg.WithDefaultDialogOptions(d => d.Dra
 
 `App.razor` must also include Clayzor RCL JS scripts:
 ```html
-<script src="_content/Clayzor.Lib.Web.Controls/js/clayColumnSettings.js"></script>
-<script src="_content/Clayzor.Lib.Web.Controls/js/clayGridColumnDrag.js"></script>
-<script src="_content/Clayzor.Lib.Web.Controls/js/clayGridPrint.js"></script>
-<script src="_content/Clayzor.Lib.Web.Controls/js/clayGridExcel.js"></script>
-<script src="_content/Clayzor.Lib.Web.Controls/js/clayFormWindow.js"></script>
-<script src="_content/Clayzor.Lib.Web.Controls/js/clayDraftStore.js"></script>
+<script src="_content/Clayzor/js/clayColumnSettings.js"></script>
+<script src="_content/Clayzor/js/clayGridColumnDrag.js"></script>
+<script src="_content/Clayzor/js/clayGridPrint.js"></script>
+<script src="_content/Clayzor/js/clayGridExcel.js"></script>
+<script src="_content/Clayzor/js/clayFormWindow.js"></script>
+<script src="_content/Clayzor/js/clayDraftStore.js"></script>
 ```
 
 - `appsettings.Development.json` is gitignored — use it for local connection strings
