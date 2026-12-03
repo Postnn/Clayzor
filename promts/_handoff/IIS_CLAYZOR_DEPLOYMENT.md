@@ -132,6 +132,14 @@ ClayFormActions централизованно задает порядок Те�
 
 Меню темы/плотности компактны; галка центрирована через flex на mud-menu-item-text и нормализацию line-height SVG. Повторная визуальная и computed-проверка пройдена (centerDelta≈0.008).
 
-Создан проверенный `C:\WWWROOT_CLAYZOR\Clayzor.Inventory.Beta.zip` (2581 файл, 53.63 МБ), SHA-256 `D0BC85328C7957F12E9CA7C66484A60B715BDDD3515C17E9B87B3CC037B19DE8`. Логи и DataProtectionKeys исключены, обязательные файлы присутствуют. Временный staging и снимок удалены.
+Создан проверенный `C:\WWWROOT_CLAYZOR\Clayzor.Inventory.Beta.zip` (2581 файл, 53.63 МБ), SHA-256 `41AE26A0E6DB255810185E526D0903D40A4F8086EBEA7D288201EE39649A2657`. Логи и DataProtectionKeys исключены, обязательные файлы присутствуют. Временный staging и снимок удалены.
 
 Текущий Inventory на 5020: PID 145592, задача `bash-0kdksbd9`. Отложенный план синхронизации окон записан в `promts/INVENTORY_PREFERENCE_SYNC.md`. Подробности — разделы 20–21 основной инструкции.
+
+## Обновление: SQL-ошибка и Compact ClayTree
+
+EquipmentForm alert теперь показывает фактическое SqlException.Message. Compact-дерево получило строку 22 px, иконки 18 px, уровни 7 px. Фильтр TerritorialEntitySearch вынесен первым в общую панель перед Add/Refresh через ShowFilterToolbar=false и публичные OpenFilterDialogAsync/ClearFilterAsync/HasActiveFilter.
+
+Проверки: целевые 3/3; полный набор 2131/5/1 с прежними artifacts-path ошибками. Browser подтвердил размеры и открытие фильтра. Дополнительно исправлены fixtures ClayDensityState и ожидание Snackbar недоступной справки.
+
+Текущий процесс 5020: PID 16840, задача `bash-p58dzyd1`. Подробности — раздел 22 основной инструкции.
