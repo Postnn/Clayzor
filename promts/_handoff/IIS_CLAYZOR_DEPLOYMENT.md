@@ -143,3 +143,57 @@ EquipmentForm alert теперь показывает фактическое Sql
 Проверки: целевые 3/3; полный набор 2131/5/1 с прежними artifacts-path ошибками. Browser подтвердил размеры и открытие фильтра. Дополнительно исправлены fixtures ClayDensityState и ожидание Snackbar недоступной справки.
 
 Текущий процесс 5020: PID 16840, задача `bash-p58dzyd1`. Подробности — раздел 22 основной инструкции.
+
+## Обновление: Compact гридов/форм и полный SQL-формат
+
+Исправлены все последние замечания: SQL-текст EquipmentForm сохраняется во всех обработанных загрузках/записях и передаётся в ClayErrorBar; ReportOperationFailure сохраняет SQL/connection/params при wrapper. Корневой AGENTS.md требует единый формат с Exception.ToString() в Debug и Release.
+
+Compact: ячейки 6 px, service 4 px, действия 18/16 px, toolbar 32/24 px, три вида диалогов фильтра получили общий clay-filter-dialog, radio 22/16 px, единый form gap 4 px. Comfortable проверен отдельно. Внешний фильтр дерева получил ActiveFilterCount/FilterTooltip, бейдж и очистку; иконки панели 18/16 px. EquipmentIns footer удалён.
+
+Проверки: профиль 255/255; полный набор 2139 passed, 0 failed, 1 skipped. Solution build в build/validation-artifacts — 0 ошибок; обычные Debug DLL блокировались запущенными MedicalTests/Users. Chrome подтвердил computed-размеры, оба режима, диалоги, реальный фильтр дерева и ширину 375 без горизонтального переполнения.
+
+Текущий Release 5020: PID 84404, задача bash-t6hauavw. Beta ZIP обновлён: 2579 файлов, 53.62 МБ, SHA-256 D94D8A4A46C8773C2B6386A94B057A78F3E8156576E08EE55CC57DE861A0AA8F. Логи/keys исключены. Подробности — раздел 23 основной инструкции. Изменения пока не коммитились. SQL persistence ClayDensity на Beta всё ещё требует проверки.
+
+## Обновление: исправление замечаний 1/4/6/7/8/11/12/13
+
+SQL: ReportOperationFailure удалён из EquipmentForm, исходные ClayErrorService/ClayErrorBar не изменяются; DbManager сохраняет полный состав. Новый тест реального пути проверяет message/query/params/connection/exception. AGENTS запрещает перезапись SQL-контекста.
+
+Tel: пустые ParallelCalls/GroupMembers не создают грид/рамку; gap Compact 4 px. Пустые footer создания скрываются централизованным CSS; Compact 2×8 px. Бейдж дерева 14/9 px (учтён transition 0,3 s), заголовки форм/диалогов 12/18 px. Тема/плотность читаются в App.razor до Routes; исходный HTML modern:light без classic:light, Chrome Modern.
+
+Проверки: профиль 166/166; полный 2139/0/1; solution isolated build 0 ошибок. Release PID 90020, задача bash-a92ypvob. ZIP 2579 файлов, 53.62 МБ, SHA-256 473076ED293A84D2BE954DD99172DE543738090479507C553FD96D840445BAB4. Распакованный Inventory 159.43 МБ: runtimes 66.61, wwwroot 33.23; ZIP не вырос. Подробности — раздел 24 инструкции. Не коммитировано. ClayDensity SQL persistence на Beta остаётся проверить.
+
+## Обновление: локальный IIS OutOfProcess
+
+Исходный и опубликованный web.config переведены на OutOfProcess. Пул Clay_Inventory перезапущен, отдельный dotnet-процесс запущен, localhost:9080 HTTP 200. Test-InventoryIIS.ps1 получил HostingModel=OutOfProcess по умолчанию; итог OK=55/WARN=0/FAIL=0.
+
+Beta сообщает 502.5 при пустом stdout. Точная причина не подтверждена; локальный OutOfProcess работает. В инструкции раздел 25 содержит команду чтения событий IIS AspNetCore Module из Application. Не повышать startupTimeLimit без события. Следующее действие — получить ANCM event Beta. Для win-x64 рекомендована будущая публикация `-r win-x64 --self-contained false`; пока не применялась.
+
+## Обновление: окончательное исправление мигания темы
+
+Подтверждён пробел прежней проверки: prerender Modern, но interactive circuit начинал Classic. Реализованы PersistentComponentState в Inventory App и RestorePersisted в Theme/DensityState; Host повторно не читает хранилище. Тесты подтверждают отсутствие повторного Load.
+
+CDP screencast локального IIS зафиксировал 54 кадра: Modern сохраняется до/во время/после загрузки, Classic отсутствует. Полный набор 2141/0/1. IIS OutOfProcess диагностика 55/0/0. Release 5020 PID 15372, задача bash-m98w0chv. ZIP обновлён: 53.62 МБ, SHA-256 522B77441C2F53A4C60BA2061583E4CEE59C62432F59AAE26F257FED85D59C1F. Подробности — раздел 26. Не коммитировано.
+
+## Обновление: индикатор загрузки больше не меняет тему
+
+Persistence перенесён из App в ClayThemeHost внутри Routes; App загружает prerender, Host синхронно восстанавливает interactive. Ctrl+F5 на IIS проверен screencast 29 кадров: Modern зелёный сразу, включая рамку индикатора, Classic/orange отсутствует. Полный набор 2141/0/1, IIS 55/0/0. Release 5020 PID 76796, задача bash-be2jib2i. ZIP 53.62 МБ, SHA-256 40BABC8B84EE9F0BE2A9FA6185BA87418D9BA7FAD1C50C64E995D66497BFE247. Подробности — раздел 27. Не коммитировано.
+
+## Обновление: централизованный индикатор загрузки ClayForm
+
+Реализован общий `ClayFormBusyScope` в `ClayEntityForm`: дочерние ClayGrid/ClayTreeView получают его через CascadingValue и регистрируют блокирующие операции арендами со счётчиком. Один overlay остаётся до завершения последней операции; повторный Dispose аренды безопасен; дочерние операции до 120 мс не показывают индикатор. Первичная загрузка/сохранение EquipmentForm переведены на `Loading`/`LoadingText`, локальный MudOverlay удалён. Вне формы грид/дерево сохраняют локальный overlay; раскрытие и догрузка узла дерева не блокируют форму. Разные формы имеют независимые scope.
+
+Добавлены 6 тестов параллельных/коротких операций, повторного Dispose, независимости и единого overlay. Два существующих теста адаптированы: reflection дерева получил `localOnly`, форма с MudOverlay освобождается через `await using`. Полный набор: **2147 passed, 0 failed, 1 skipped**. Обычная сборка с project references была заблокирована DLL запущенного Kesco.App.Web.Users (PID 65604); процесс не останавливался, применён штатный `-p:BuildProjectReferences=false`.
+
+Release опубликован в `C:\WWWROOT_CLAYZOR\Inventory`. IIS OutOfProcess: **OK=55, WARN=0, FAIL=0**. Chrome на IIS: EquipmentForm, dynamic grid и дерево имеют максимум один видимый busy overlay; две одновременно открытые EquipmentForm независимы; ширина 375 px — `scrollWidth=innerWidth=375`, у формы 4 грида. Временный диагностический скрипт удалён.
+
+Дополнительный Release на 5020: PID **37856**, задача `bash-j18ybb9r`. Beta ZIP обновлён: **2579 файлов, 53,62 МБ (56 227 856 байт)**, SHA-256 `95EF2A8FB22AA49E15866287F372772A7CB9BD19B177DF88212B54D0C0D44EF7`; logs/DataProtectionKeys исключены. Подробности — раздел 28 `C:\WWWROOT_CLAYZOR\DEPLOYMENT.md`. Изменения не коммитились. Beta 502.5 и SQL persistence ClayDensity остаются отдельными неподтверждёнными вопросами.
+
+## Фиксация накопленных изменений
+
+Перед коммитом выполнен `git fetch --prune`: чужих удалённых коммитов во всех репозиториях нет. Документация этапов включена в коммит суперпроекта. Сабмодули закоммичены и отправлены в их `origin/main`:
+
+- `Clayzor.Lib.Web.Controls` — `96f4c89` «Уточнить Compact, тему и общий индикатор формы»;
+- `Kesco.App.Web.Inventory` — `7875af5` «Исправить SQL-ошибки, тему и индикатор Inventory»;
+- `Clayzor.Lib.Web.Controls.Tests` — `a30f846` «Проверить Compact, тему и индикатор формы».
+
+Посторонние неотслеживаемые файлы в `build/` и `promts/` в коммит не включались. Суперпроект фиксирует эти три ссылки на сабмодули и документацию; отдельный merge не требуется, поскольку работа велась непосредственно в `main` без расхождения с удалённой веткой.
