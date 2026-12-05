@@ -209,3 +209,64 @@ Release опубликован в `C:\WWWROOT_CLAYZOR\Inventory`. IIS OutOfProce
 ## Фиксация прозрачной загрузки и ToolbarVisible
 
 Удалённые ветки перед коммитом синхронны, чужих изменений нет. Опубликованы коммиты: Controls `78d935e`, Inventory `e537dd5`, Tests `47acef4`. Первый push Inventory завершился SSL-handshake ошибкой, повторная отправка успешна. Суперпроект фиксирует эти ссылки и документацию; отдельный merge не требуется, работа велась в `main`.
+
+## Обновление: локальный IIS и Beta артефакт win-x64
+
+Git завершён: Controls `78d935e`, Inventory `e537dd5`, Tests `47acef4`, суперпроект `46663aa`; все отправлены в `origin/main`. Отдельный merge не требовался.
+
+Выполнена чистая framework-dependent публикация `dotnet publish -c Release -r win-x64 --self-contained false`. Первый запуск с `--no-restore` не выполнен из-за отсутствия `net10.0/win-x64` в project.assets.json; обычный restore SDK создал RID-цель, версии зависимостей не менялись. Публикация собрана в отдельный staging и синхронизирована с `C:\WWWROOT_CLAYZOR\Inventory` с сохранением logs/DataProtectionKeys. Старые Linux/macOS runtime удалены из развёртывания. Staging удалён.
+
+Локальный IIS OutOfProcess: **OK=55, WARN=0, FAIL=0**. EquipmentForm открывается, один отложенный overlay подтверждён. Release win-x64 на 5020: PID **119040**, задача `bash-18b2vrtv`. Распакованное приложение: **100,27 МБ**, runtime-каталоги только `win` и `win-x64`.
+
+`C:\WWWROOT_CLAYZOR\Clayzor.Inventory.Beta.zip` пересобран: **2490 записей, 33,52 МБ (35 143 222 байта)**, SHA-256 `4E53D8106DD3080D0008003A51C1704D6538F74F7E4249448C4BF469531C2515`. Проверка ZIP: обязательные DLL/EXE/runtimeconfig/web.config присутствуют, чужие runtime=0, logs/DataProtectionKeys=0. Подробности — раздел 30 основной инструкции. Эта документация появилась после коммита `46663aa` и пока не коммитилась.
+
+## Обновление: полный SQL-формат и загрузка всех форм
+
+По реальному скриншоту EquipmentForm подтверждена подмена формата: `_loadError` выводил только `SqlException.Message` в локальном MudAlert. Причина отсутствия общей панели найдена в DALC: непараметризованный `RunAsync(action)` маршрутизировал только connectivity, а `EquipmentFormService.GetFormDataAsync` использует `QueryMultipleAsync` внутри этого пути.
+
+Добавлена `DbManager.RunAsync(sql, parameters, action)`: после освобождения gate любая SQL-ошибка batch передаётся в ISqlErrorHandler с SQL, параметрами, строкой подключения и Exception. Подключены EquipmentFormService и оба batch PhoneFormService. В EquipmentForm локальный текстовый alert удалён; сохранена отдельная кнопка Retry, ошибка выводится только общим ClayErrorBar. Утверждённая разметка ClayErrorBar не менялась.
+
+Тесты `ClayErrorOperationDetailsTests` покрывают прямой batch и полный состав. EquipmentForm-тесты проверяют общий ClayErrorBar и отсутствие дублирующего текста в форме. Целевые DALC/ошибки: 25/25; EquipmentForm SQL: 3/3.
+
+Индикатор применён ко **всем 15** самостоятельным формам Inventory с ClayEntityForm, а не только EquipmentForm. Пять собственных MudOverlay (EquipmentIns, ModelEquipmentForm, Net, Tel, PhoneTemplateForm) удалены; локальные MudProgressLinear форм заменены общим отложенным прозрачным overlay. Chrome подтвердил общий индикатор ModelEquipmentForm; быстрые EquipmentIns/PingHost без вспышки. Сборка Inventory успешна.
+
+Финальный полный набор: **2149 passed, 1 failed, 1 skipped**. Единственный `BusinessDayRollover_RefreshesOverdueAndSimBlockWithoutReload` падает на прежнем таймере (`sim-block-warning` не исчезает); он не относится к изменённым путям и не ослаблялся.
+
+IIS win-x64 обновлён. Beta ZIP: **2490 записей, 33,51 МБ (35 141 323 байта)**, SHA-256 `65808A21F5F809F612F3622DE32E60780A3A478089793A3054790F8403C4BAAC`; foreign runtime/logs/keys=0, обязательные файлы присутствуют. Release 5020: PID **25144**, задача `bash-c37t1ao7`. Подробности — раздел 31 основной инструкции. Эти изменения и документация пока не коммитились.
+
+## Обновление: черновик на Production loopback
+
+По скриншоту EquipmentForm подтверждена ошибка открытия защищённого черновика. В логе JS `fetchRamKey` получал отказ. Причина: JS разрешал HTTP на localhost, а `DraftKeyEndpoint.HasAllowedTransport` разрешал такой вызов только в Development. Production 5020 возвращал 403 до выдачи ключа.
+
+Серверный контракт приведён к JS: HTTPS либо HTTP с фактического loopback независимо от окружения; не-loopback HTTP по-прежнему 403. Origin, marker, authenticated employee и остальные проверки не ослаблены. Тесты `DraftKeyEndpointTests` обновлены: Production loopback=200, Production remote=403. Профиль ключа: 22/22.
+
+После win-x64 публикации браузерная проверка EquipmentForm id=5 на **5020 и 9080**: `POST api/drafts/key` → **200**, ключ 32 байта, предупреждений черновика и сообщения о дочернем редакторе нет. Текущий Release 5020: PID **74496**, задача `bash-cb4fa4hc`.
+
+Полный набор: **2150 passed, 1 failed, 1 skipped**; остаётся только ранее отмеченный `BusinessDayRollover` на таймере, новых ошибок нет. Beta ZIP обновлён: 2490 записей, **33,51 МБ (35 141 356 байт)**, SHA-256 `122174A7539ECCEF1F60E79A4F52A3AB5C8BF72FF2531FC88D41F012D1D6BD14`; foreign runtime/logs/keys=0. Подробности — раздел 32 основной инструкции. Изменения не коммитились.
+
+## Обновление: ClayDraft:Enabled в web.config
+
+Реализован глобальный переключатель черновика без БД: `ClayDraftSettings` в Web.Settings и `BindClayDraftSettings()` читают `ClayDraft:Enabled` именно из appSettings web.config через ConfigurationManager, с fallback в IConfiguration. По умолчанию `true`. В Inventory web.config добавлен ключ `true`.
+
+При `false` ClayDraftService создаёт локальные пустые регистрации `disabled:*` и не вызывает JS. Save/ApplyRaw возвращают нулевые/пустые результаты; readiness Complete, health Healthy, command gates проходят; editor close не содержит raw; recovery candidates пусты. Discard/Close/Release/Dispose не обращаются к IndexedDB, поэтому старые черновики не удаляются. Прикладные 13 потребителей не изменялись.
+
+Первая браузерная проверка выявила, что AddXmlFile сам не раскладывает appSettings в `ClayDraft:Enabled`; исправлено через ReadAppSettingFromWebConfig. После повторной публикации на **5020 и 9080**:
+- `true`: EquipmentForm редактируется без alert, запрос ключа 1;
+- `false`: EquipmentForm редактируется без alert, запрос ключа 0.
+Финальное deployed/source значение возвращено `true`.
+
+Новые тесты `ClayDraftDisabledTests`: 3/3, включая Strict JS с нулём вызовов и отсутствие удаления старого хранилища. Полный набор: **2153 passed, 1 failed, 1 skipped**; только ранее известный BusinessDayRollover.
+
+IIS/Release win-x64 обновлены, Release 5020 PID **20980**, задача `bash-d80q330v`. Beta ZIP: 2490 записей, **33,51 МБ (35 142 208 байт)**, SHA-256 `BF9C8CC5872447E58B107D605D3EF644DE78A55C09AB3094018605687CA82C73`; foreign runtime/logs/keys=0. Подробности — раздел 33 основной инструкции. Изменения не коммитились.
+
+## Фиксация SQL batch, общего индикатора и отключаемого черновика
+
+Документация обновлена: FORM/DR-01, карта конфигурации, Controls/DALC/Web.Settings AGENTS, `docs/equipment-form.md`, разделы 31–33 основной IIS-инструкции. Чужих удалённых коммитов нет. Все сабмодули отправлены в `origin/main`:
+
+- DALC — `c779676` (SQL batch с контекстом);
+- Web.Settings — `797aa54` (`ClayDraft:Enabled`);
+- Controls — `684a9f7` (no-op режим черновика);
+- Inventory — `c111bc9` (15 форм, SQL batch, loopback key, web.config и документация);
+- Tests — `a5824ce` (SQL batch, key transport, disabled draft).
+
+Суперпроект фиксирует ссылки и общую документацию. Отдельный merge не требуется: работа велась непосредственно в `main` без расхождения. Полный набор перед фиксацией: 2153 passed, 1 failed, 1 skipped; единственный сбой — отдельно задокументированный BusinessDayRollover. Beta ZIP win-x64 SHA-256 `BF9C8CC5872447E58B107D605D3EF644DE78A55C09AB3094018605687CA82C73`.

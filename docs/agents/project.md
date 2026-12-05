@@ -40,6 +40,8 @@ Clayzor.App.Web.MedicalTests ← all of the above (web app entry point)
 
 Оба `appsettings.json` и `web.config` участвуют в конфигурации; `web.config` — основной источник для `connectionStrings` и `appSettings`. Локальные переопределения — в `appsettings.Development.json` (gitignored).
 
+`ClayDraft:Enabled` в `appSettings` web.config глобально включает/отключает клиентский черновик. `BindClayDraftSettings()` читает ключ через `ConfigurationManager`; по умолчанию `true`. При `false` общий сервис не вызывает JS/IndexedDB/HTTP-ключ, возвращает здоровые пустые no-op регистрации и не удаляет старые черновики. После изменения требуется перезапуск приложения.
+
 `Program.cs` registers MudBlazor and MudBlazor.Extensions:
 ```csharp
 builder.Services.AddMudServices();
