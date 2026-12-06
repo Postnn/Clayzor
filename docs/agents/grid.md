@@ -12,7 +12,8 @@
   Панель скрыта по умолчанию (`_trayExpanded = false`) и открывается кнопкой `AccountTree` в тулбаре.
   Кнопка группировки появляется автоматически при наличии хотя бы одного `ClayColumnDef` с `Groupable="true"`.
   Кнопки тулбара (настройка колонок, группировка, фильтрация, добавить, выбрать, групповые операции, документация) используют `ClayButton` с CSS-классами `toolbar-columns-btn` /
-  `grouping-toggle-btn` / `filter-toggle-btn` / `toolbar-add-btn` / `toolbar-select-btn` / `toolbar-batch-btn` / `toolbar-help-btn` и тултипами — не `MudButton Variant.Filled`
+  `grouping-toggle-btn` / `filter-toggle-btn` / `toolbar-add-btn` / `toolbar-select-btn` / `toolbar-batch-btn` / `toolbar-help-btn` и тултипами — не `MudButton Variant.Filled`.
+  Корневой `clay-grid` является общей областью CSS плотности. В Compact кнопки toolbar, заголовков и треев используют `--clay-grid-action-size` (18 px), `--clay-grid-action-icon-size` (16 px) и `--clay-grid-action-padding`; у пагинации сохраняется контейнер 24 px, иконка — 16 px. Comfortable не переопределяется.
 - **Per-level expand/collapse**: `IClayGridDataLoader.IsLevelFullyExpanded(int depth)` / `ToggleLevelExpandedAsync(int depth)` — массовое управление группами. Дерево групп кешируется в `ClayGridPageBase._groupTreeRoots`. `IsLevelFullyExpanded` проверяет, что все FullKey данной глубины присутствуют в `ExpandedGroups`. `ToggleLevelExpandedAsync` при разворачивании каскадно добавляет в `ExpandedGroups` ключи уровней 0..depth, при сворачивании — удаляет ключи только depth. Взаимодействие с индивидуальным `ToggleGroup`: ручное сворачивание одной группы делает `IsLevelFullyExpanded = false`.
 - **Column registration**: метаданные колонок регистрируются через `<ClayColumnDef SqlName="..." DisplayName="..." Groupable="true" Filterable="true" />`
   внутри `<ColumnDefs>`, а не через параметры `ShowGroupingTray`/`AvailableGroupColumns`/`AvailableFilterColumns`.
