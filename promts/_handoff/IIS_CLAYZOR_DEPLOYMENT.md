@@ -333,3 +333,33 @@ Release 5020 продолжает работать: PID **20980**, задача 
 - Tests — **`d7a65ff`**, проверки форматирования.
 
 Суперпроект фиксирует ссылки, `docs/agents/project.md` и handoff. Отдельный merge не требуется, работа велась непосредственно в `main`. Посторонние неотслеживаемые файлы не включались.
+
+
+## Beta ZIP после раздельных SQL Server
+
+Выполнена чистая Release win-x64 публикация после суперпроекта `502cd3d`. `C:\WWWROOT_CLAYZOR\Clayzor.Inventory.Beta.zip` пересобран: **2490 записей, 33,52 МБ (35 143 444 байта)**, SHA-256 **`D281475FF91F05CEED0D5A075277EC354631C5557708BA1B0289A71581714451`**. Обязательные файлы присутствуют, logs/DataProtectionKeys=0, не-Windows runtime=0, конфигурация DS_user/OTR-AGENT подтверждена. Staging удалён.
+
+Перед Beta обязательно выполнить раздел 38 основной инструкции: фактические строки DS_resource/DS_person/DS_doc и linked server на SQL Server DS_user. Изменение handoff после коммита `502cd3d` пока не коммитилось. Release 5020 продолжает работать в задаче `bash-ddd837ke`.
+
+
+## Откат vwRouters и базовая панель EquipmentForm
+
+По уточнению пользователя временное удаление BGP/RouterID откачено полностью: SQLQueries, RouterColumns, EquipmentRouterInfo и тесты вернулись к состоянию `ccfd6a5`; профиль EquipmentRouterReadOnlyTests 2/2, diff Entities и Tests по этим файлам чист.
+
+Отдельно исправлена первая загрузка EquipmentForm. До правки Chrome: toolbar=0, кнопок=0, пустой лист; Tel: toolbar=1, кнопок=7. Удалены EquipmentForm ToolbarVisible и дополнительный @if вокруг ClayToolbar. Теперь с первого кадра 8 кнопок, контент загружается позже, overlay отложенный. Добавлен InitialLoad_ShowsBaseToolbarBeforeModel. Два Retry-теста ограничены `.clay-entity-form-content button` из-за одноимённой toolbar-команды.
+
+Проверки: целевые 16/16, Retry+initial 3/3, полный набор **2160 passed, 0 failed, 1 skipped, всего 2161**. Release 5020 задача `bash-gvwg100p`, PID **38328**; IIS обновлён. Beta ZIP: 2490 записей, **33,52 МБ (35 143 295 байт)**, SHA-256 **`742295E7E285E523689432040D8CBA4205AEC1C3EDDA71E4ABE6484D086B0EBE`**; обязательные файлы есть, logs/keys=0, не-Windows runtime=0. Подробности — раздел 41 основной инструкции. Изменения не коммитировались.
+
+
+## Централизованная пустая первичная загрузка форм
+
+Промежуточное восстановление видимой базовой панели EquipmentForm отменено как неверно понятое требование. Итоговое правило находится в `ClayEntityForm`: до первого завершения Loading не рендерятся toolbar, ChildContent и Footer; остаётся общий отложенный overlay. После готовности области появляются один раз и не скрываются при сохранении. Локального ToolbarVisible в EquipmentForm нет. Duty и EquipmentIns начинают Loading=true; Duty LoadAsync больше не блокируется собственным начальным _loading.
+
+Chrome: EquipmentForm 0 кнопок/пустой контент → 8; Tel 0/пусто → 9; Duty заголовок скрыт до готовности → 5 кнопок. Скриншоты проверены. Профильные 163/163, затронутые Tel 3/3, полный набор **2161 passed, 0 failed, 1 skipped, всего 2162**.
+
+Release 5020: задача `bash-iknozu3b`, PID **153748**; IIS обновлён. Beta ZIP: 2490 записей, **33,52 МБ (35 143 444 байта)**, SHA-256 **`C1784E31C3C78F281DBC6D25CECF81995BE1C88E6DA00D05D74C81D9E8FC991F`**; обязательные файлы есть, logs/keys=0, не-Windows runtime=0. Подробности — раздел 42 основной инструкции. Изменения Controls, Inventory, Tests и общей документации не коммитировались. Временные скрипты и staging удалены; `git diff --check` во всех затронутых репозиториях чист.
+
+
+## Фиксация единой первичной загрузки форм
+
+Чужих удалённых коммитов нет. В `origin/main` отправлены Controls **`3c92367`**, Inventory **`b0cf4aa`**, Tests **`c591ef0`**. Суперпроект фиксирует ссылки, `docs/agents/forms.md` и handoff. Работа велась непосредственно в `main`, отдельный merge не требуется. Посторонние неотслеживаемые файлы не включались.
