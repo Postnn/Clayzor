@@ -42,6 +42,12 @@ Clayzor.App.Web.MedicalTests ← all of the above (web app entry point)
 
 `ClayDraft:Enabled` в `appSettings` web.config глобально включает/отключает клиентский черновик. `BindClayDraftSettings()` читает ключ через `ConfigurationManager`; по умолчанию `true`. При `false` общий сервис не вызывает JS/IndexedDB/HTTP-ключ, возвращает здоровые пустые no-op регистрации и не удаляет старые черновики. После изменения требуется перезапуск приложения.
 
+### Inventory: раздельные SQL Server
+
+Inventory использует `DS_user` для `Инвентаризация`, `DS_resource` и `DS_person` для `Справочники`, `DS_doc` для `Документы`. Это независимые строки подключения: на стенде базы справочников и документов могут находиться на другом SQL Server и использовать SQL-аутентификацию, тогда как `DS_user` сохраняет Windows Integrated Auth.
+
+Распределённые batch, выполняемые через `DS_user`, обозначают серверы как `{0}.[Справочники]` и `{1}.[Документы]`. Перед выполнением вызывается `DbManager.FormatDistributedQuery`. `Program.cs` заполняет источники из `Data Source` строк `DS_resource` и `DS_doc` через `SqlConnectionStringBuilder`; квадратные скобки и escaping выполняются централизованно. На SQL Server, обслуживающем `DS_user`, связанный сервер должен называться точно так же, как соответствующий `Data Source`. Запросы, уже выполняемые через `DS_person`/`DS_doc` на целевом сервере, не используют linked server и не проходят это форматирование.
+
 `Program.cs` registers MudBlazor and MudBlazor.Extensions:
 ```csharp
 builder.Services.AddMudServices();
