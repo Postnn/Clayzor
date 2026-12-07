@@ -14,7 +14,7 @@
 | F02 | Duty/duty_form | Duty/DutyPage + Duty/DutyEditor | Интегрировано с обновлением ссылок этого пакета. [Результат и проверки](F02_DUTY_RESULT.md) |
 | F03 | Equipment/AdditionalService_form | Equipment/Details/EquipmentSimServiceDialog | Интегрировано с обновлением ссылок этого пакета. [Результат и проверки](F03_SIM_SERVICE_RESULT.md) |
 | F04 | Equipment/Equipment_form | Equipment/EquipmentForm | Интегрировано с обновлением ссылок этого пакета. [Построчная карта](F04_NTF_MATRIX.md) и [результат](F04_EQUIPMENT_RESULT.md). D01–D06 проверены в контексте оборудования |
-| F05 | Equipment/Computer_form | Equipment/Details/EquipmentComputerDialog | Очередь |
+| F05 | Equipment/Computer_form | Equipment/Details/EquipmentComputerDialog | Интегрировано с обновлением ссылок этого пакета. [Карта](F05_NTF_MATRIX.md) и [результат](F05_COMPUTER_RESULT.md) |
 | F06 | Equipment/EquipmentBuxMove_form | Equipment/Details/EquipmentAccountingDialog | Очередь |
 | F07 | Equipment/EquipmentLogin_form | Equipment/Details/EquipmentAccountDialog | Очередь |
 | F08 | Equipment/InstallSoft | Equipment/Details/EquipmentSoftwareDialog | Очередь |
