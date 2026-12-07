@@ -1,0 +1,85 @@
+diff --git a/Inventory/EquipmentSimCard.cs b/Inventory/EquipmentSimCard.cs
+index 8a79978..9bf4190 100644
+--- a/Inventory/EquipmentSimCard.cs
++++ b/Inventory/EquipmentSimCard.cs
+@@ -120,25 +120,31 @@ public sealed class EquipmentSimCard
+     public EquipmentSimSecrets Secrets { get; set; } = new();
+ 
+     /// <summary>Проверяет обязательные поля и форматы номера и кодов.</summary>
+-    public string? Validate()
++    public string? Validate() => ValidateAll().FirstOrDefault();
++
++    /// <summary>Собирает ошибки SIM для одновременного показа на форме.</summary>
++    public IReadOnlyList<string> ValidateAll()
+     {
+-        if (string.IsNullOrWhiteSpace(PhoneNumber) || !Regex.IsMatch(PhoneNumber, "^[0-9]+$"))
+-            return "Номер телефона должен содержать только цифры.";
+-        if (PhoneNumber.Length > 50)
+-            return "Номер телефона не может быть длиннее 50 цифр.";
+-        if (ContractId is null)
+-            return "Выберите договор связи.";
++        var errors = new List<string>();
++        if (string.IsNullOrWhiteSpace(PhoneNumber) || PhoneNumber == "0")
++            errors.Add("Необходимо указать номер телефона!");
++        else if (!Regex.IsMatch(PhoneNumber, "^[0-9]+$"))
++            errors.Add("Номер телефона должен содержать только цифры.");
++        else if (PhoneNumber.Length > 50)
++            errors.Add("Номер телефона не может быть длиннее 50 цифр.");
++        if (ContractId is null or <= 0)
++            errors.Add("Выберите договор связи.");
+         if (ActivatedAtUtc == default)
+-            return "Укажите дату и время активации.";
++            errors.Add("Укажите дату и время активации.");
+         if (!ValidCode(Secrets.Pin, 4, 4))
+-            return "PIN должен содержать ровно 4 цифры.";
++            errors.Add("PIN должен содержать ровно 4 цифры.");
+         if (!ValidCode(Secrets.Pin2, 4, 8))
+-            return "PIN2 должен содержать от 4 до 8 цифр.";
++            errors.Add("PIN2 должен содержать от 4 до 8 цифр.");
+         if (!ValidCode(Secrets.Puk, 8, 8))
+-            return "PUK должен содержать ровно 8 цифр.";
++            errors.Add("PUK должен содержать ровно 8 цифр.");
+         if (!ValidCode(Secrets.Puk2, 8, 8))
+-            return "PUK2 должен содержать ровно 8 цифр.";
+-        return null;
++            errors.Add("PUK2 должен содержать ровно 8 цифр.");
++        return errors;
+     }
+ 
+     /// <summary>Непрозрачная версия полного исходного снимка после отдельного защищённого чтения.</summary>
+diff --git a/SQLQueries.cs b/SQLQueries.cs
+index befe86b..40dc5a3 100644
+--- a/SQLQueries.cs
++++ b/SQLQueries.cs
+@@ -2001,6 +2001,9 @@ ORDER BY T0.Компания DESC, T0.Лицо";
+ )
+ SELECT CASE
+     WHEN D.КодДокумента IS NULL THEN -1 -- договор не найден
++    WHEN D.КодЛицаЗаказчика IS NULL THEN -2 -- договор без заказчика
++    WHEN Subject.ТипЛица IS NULL THEN -3 -- лицо ПДн недоступно
++    WHEN Subject.ТипЛица = 1 AND @PersonId <> D.КодЛицаЗаказчика THEN -4 -- юрлицо не является заказчиком
+     WHEN @PersonId = D.КодЛицаЗаказчика
+          AND COALESCE((SELECT P.ТипЛица FROM {0}.[Справочники].dbo.vwЛица P WHERE P.КодЛица = D.КодЛицаЗаказчика), 1) = 2 THEN 1 -- физлицо-заказчик
+     WHEN @PersonId = D.КодЛицаЗаказчика AND EXISTS (
+@@ -2010,6 +2013,7 @@ SELECT CASE
+           AND EXISTS (SELECT 1 FROM АктивныеТарифы U WHERE U.НомерТелефона = S.НомерТелефона)
+           AND EXISTS (SELECT 1 FROM vwОборудование E
+                       WHERE E.КодОборудования = S.КодОборудования AND E.Списано IS NULL)) THEN 1 -- заказчик с техническим тарифом
++    WHEN Subject.ТипЛица = 1 THEN -5 -- у юрлица-заказчика нет технического тарифа
+     WHEN EXISTS (
+         SELECT 1 FROM vwДолжности P
+         INNER JOIN Сотрудники E ON P.КодСотрудника = E.КодСотрудника
+@@ -2017,7 +2021,12 @@ SELECT CASE
+     ELSE 0 -- соответствие не подтверждено
+ END AS Eligibility
+ FROM (SELECT @ContractId AS КодДокумента) Requested
+-LEFT JOIN ДоговорыСвязи D ON D.КодДокумента = Requested.КодДокумента";
++LEFT JOIN ДоговорыСвязи D ON D.КодДокумента = Requested.КодДокумента
++OUTER APPLY (
++    SELECT P.ТипЛица
++    FROM {0}.[Справочники].dbo.vwЛица P
++    WHERE P.КодЛица = @PersonId
++) Subject";
+ 
+     /// <summary>Лицо ПДн по идентификатору. Параметр: Id.</summary>
+     public const string SELECT_ЛицоПерсональныхДанныхПоИдентификатору = @"
