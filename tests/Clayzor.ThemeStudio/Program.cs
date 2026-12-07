@@ -6,6 +6,8 @@ using Clayzor.Lib.Web.Settings;
 using Clayzor.ThemeStudio.Components;
 using MudBlazor.Services;
 
+ClayCorporateCulture.Apply();
+
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddRazorComponents().AddInteractiveServerComponents();
 builder.Services.AddMudServices();

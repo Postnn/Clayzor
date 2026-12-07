@@ -1,4 +1,7 @@
+using Clayzor.Lib.Web.Settings;
 using Microsoft.Extensions.FileProviders;
+
+ClayCorporateCulture.Apply();
 
 var builder = WebApplication.CreateBuilder(args);
 var stylesPath = builder.Configuration["Styles:PhysicalPath"] ?? @"C:\CLAYZOR-KIMI\Styles";

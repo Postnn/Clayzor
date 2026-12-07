@@ -5,4 +5,7 @@
     <Nullable>enable</Nullable>
     <RootNamespace>Clayzor.App.Web.Styles</RootNamespace>
   </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Clayzor.Lib.Web.Settings\Clayzor.Lib.Web.Settings.csproj" />
+  </ItemGroup>
 </Project>

@@ -434,3 +434,17 @@ Release 5020: задача **`bash-ei5qkq71`**, запуск PID 12952, факт
 ## Фиксация URI web.config и суперкомпактной плотности
 
 Перед коммитом выполнен `git fetch --prune` в суперпроекте и четырёх сабмодулях: чужих удалённых изменений нет. В `origin/main` отправлены Web.Settings **`8ac5677`**, Controls **`dca8ace`**, Inventory **`d4edb9c`**, Tests **`f8c4667`**. Суперпроект фиксирует новые ссылки, `docs/agents/project.md` и handoff. Работа велась непосредственно в `main`, отдельный merge не требуется. Отчёты/патчи внешнего агента и посторонние неотслеживаемые файлы не включались.
+
+
+## Корпоративная культура по отчёту пункта 15
+
+Применены все семь патчей `15_CORPORATE_CULTURE`: Web.Settings (ClayCorporateCulture + config + copy), Controls (формы/dynamic cells/print), Inventory/Users/MedicalTests Apply, Styles и ThemeStudio через суперпроект, новые тесты. Исходный/staging/deployed `Clayzor.Culture.config` совпадают по SHA-256. Схема БД и технические SQL/JSON/URL/UTC правила не менялись.
+
+Проверки: новые тесты 2/2; полный набор **2174 passed, 0 failed, 1 skipped, всего 2175**. Решение и ThemeStudio собраны с 0 ошибок в отдельных output-каталогах, поскольку запущенные Styles/Users/MedicalTests блокировали обычный Debug. Временные output-каталоги удалены после первоначального NETSDK1152 при publish; чистый Release успешен. Chrome на 5020 и IIS: EquipmentForm id=9, dynamic grid и штатный HTML print без ошибок; print JS перехвачен, системный print/desktop Excel не запускались.
+
+Release 5020: задача **`bash-wxue0ptm`**, запуск PID 90052, фактический exe PID **24276**. IIS запущен. Документация обновлена в Web.Settings AGENTS, project/forms/grid и разделе 53. Beta ZIP: **2491 запись, 33,83 МБ (35 472 554 байта)**, SHA-256 **`4DE70E71B6DB1F488F78DE84C973F82368D42EB63102ED83D4153AD9E332654D`**; обязательные файлы и culture config есть, logs/keys=0, не-Windows runtime=0. Следующее Beta-действие: сверка оставшихся специализированных форматтеров и настольный Excel. Изменения пока не коммитировались.
+
+
+## Фиксация корпоративной культуры
+
+Перед коммитом выполнен `git fetch --prune` в суперпроекте и шести сабмодулях: чужих удалённых изменений нет. В `origin/main` отправлены Web.Settings **`fc71df2`**, Controls **`3158af0`**, Inventory **`dadb69f`**, Users **`d50744b`**, MedicalTests **`a0673cc`**, Tests **`5c6882d`**. Суперпроект фиксирует ссылки, Styles, ThemeStudio, общие правила и handoff. Работа велась непосредственно в `main`, отдельный merge не требуется. Отчёт/патчи внешнего агента и посторонние файлы не включались.

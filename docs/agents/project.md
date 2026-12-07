@@ -41,6 +41,8 @@ Clayzor.App.Web.MedicalTests ← all of the above (web app entry point)
 
 Оба `appsettings.json` и `web.config` участвуют в конфигурации; `web.config` — основной источник для `connectionStrings` и `appSettings`. Локальные переопределения — в `appsettings.Development.json` (gitignored).
 
+Общий `src/Clayzor.Lib.Web.Settings/Clayzor.Culture.config` задаёт корпоративные числа, проценты, валюту и даты. Inventory, Users, MedicalTests, Styles и ThemeStudio вызывают `ClayCorporateCulture.Apply()` при старте. Файл обязан попадать в output/publish каждого приложения. Это настройка отображения, а не технических форматов SQL, JSON, URL или разборов фильтров.
+
 `ClayDraft:Enabled` в `appSettings` web.config глобально включает/отключает клиентский черновик. `BindClayDraftSettings()` читает ключ через `ConfigurationManager`; по умолчанию `true`. При `false` общий сервис не вызывает JS/IndexedDB/HTTP-ключ, возвращает здоровые пустые no-op регистрации и не удаляет старые черновики. После изменения требуется перезапуск приложения.
 
 ### Inventory: раздельные SQL Server
