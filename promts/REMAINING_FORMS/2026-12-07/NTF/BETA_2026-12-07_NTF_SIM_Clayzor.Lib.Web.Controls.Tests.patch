@@ -1,0 +1,66 @@
+diff --git a/EquipmentSimDialogTests.cs b/EquipmentSimDialogTests.cs
+index 7acd6ef..955fc0b 100644
+--- a/EquipmentSimDialogTests.cs
++++ b/EquipmentSimDialogTests.cs
+@@ -115,6 +115,25 @@ public sealed class EquipmentSimDialogTests
+         Assert.Equal(9, dialog.Instance.PersonalDataPersonId);
+     }
+ 
++    /// <summary>При отсутствии лица у сотрудника показывается причина и сохраняется прежний выбор.</summary>
++    [Fact]
++    public async Task FillPersonalDataWithoutEmployeePersonShowsReason()
++    {
++        var connection = new ScriptedConnection(new Queue<ScriptEntry>([
++            Script.Scalar(1), EquipmentSimConcurrencyTests.SnapshotRow(EquipmentSimConcurrencyTests.Source(9)),
++            Script.Scalar(1), new ScriptEntry(),
++        ]));
++        await using var context = CreateContext(connection);
++        var provider = context.Render<MudDialogProvider>();
++        await ShowExistingAsync(context, 9, currentEmployeeId: 4);
++        var dialog = provider.FindComponent<EquipmentSimDialog>();
++        dialog.WaitForAssertion(() => Assert.Contains("1234", dialog.Markup));
++        await dialog.FindAll("button").Single(button => button.TextContent.Trim() == "Заполнить").ClickAsync();
++
++        Assert.Contains("для него не указано лицо", dialog.Markup);
++        Assert.Equal(9, dialog.Instance.PersonalDataPersonId);
++    }
++
+     /// <summary>Ошибка advisory отличается от отрицательного результата и сохраняет лицо.</summary>
+     [Fact]
+     public async Task AdvisoryReadFailure_IsDistinctAndPreservesSelection()
+@@ -198,7 +217,7 @@ public sealed class EquipmentSimDialogTests
+         return context;
+     }
+ 
+-    private static async Task<IDialogReference> ShowExistingAsync(BunitContext context, int? personalDataPersonId = null) =>
++    private static async Task<IDialogReference> ShowExistingAsync(BunitContext context, int? personalDataPersonId = null, int? currentEmployeeId = null) =>
+         await context.Services.GetRequiredService<IDialogService>().ShowAsync<EquipmentSimDialog>(
+             "SIM", new DialogParameters<EquipmentSimDialog>
+             {
+@@ -210,6 +229,7 @@ public sealed class EquipmentSimDialogTests
+                 { dialog => dialog.ActivatedTime, new TimeSpan(8, 30, 0) },
+                 { dialog => dialog.ContractId, 10 },
+                 { dialog => dialog.PersonalDataPersonId, personalDataPersonId },
++                { dialog => dialog.CurrentEmployeeId, currentEmployeeId },
+             });
+ 
+     private static DbManager CreateDb(params ScriptEntry[] entries) =>
+diff --git a/EquipmentSimPersistenceTests.cs b/EquipmentSimPersistenceTests.cs
+index 9e2d045..aa6ae3c 100644
+--- a/EquipmentSimPersistenceTests.cs
++++ b/EquipmentSimPersistenceTests.cs
+@@ -21,6 +21,14 @@ public sealed class EquipmentSimPersistenceTests
+         Assert.Equal("PUK2 должен содержать ровно 8 цифр.", sim.Validate());
+         sim.Secrets.Puk2 = "12345678";
+         Assert.Null(sim.Validate());
++        sim.ContractId = 0;
++        Assert.Equal("Выберите договор связи.", sim.Validate());
++        sim.ContractId = 10;
++        foreach (var missingNumber in new[] { "", "0" })
++        {
++            sim.PhoneNumber = missingNumber;
++            Assert.Equal("Необходимо указать номер телефона!", sim.Validate());
++        }
+         sim.PhoneNumber = "+7900";
+         Assert.Equal("Номер телефона должен содержать только цифры.", sim.Validate());
+     }

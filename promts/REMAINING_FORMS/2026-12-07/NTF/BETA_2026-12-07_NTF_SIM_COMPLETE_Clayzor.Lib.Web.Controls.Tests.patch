@@ -1,0 +1,118 @@
+diff --git a/Eq10DomainPhaseCalendarTests.cs b/Eq10DomainPhaseCalendarTests.cs
+index 3652b8d..5513a3b 100644
+--- a/Eq10DomainPhaseCalendarTests.cs
++++ b/Eq10DomainPhaseCalendarTests.cs
+@@ -165,6 +165,24 @@ public sealed class Eq10DomainPhaseCalendarTests
+         Assert.Contains("DATEADD(day, 1, @BusinessToday)", connection.CommandLog[0]);
+     }
+ 
++    /// <summary>SQL-причины соответствия SIM отображаются отдельно.</summary>
++    [Theory]
++    [InlineData(-1, "Договор связи не найден")]
++    [InlineData(-2, "не указан заказчик")]
++    [InlineData(-3, "не найдено или недоступно")]
++    [InlineData(-4, "не является заказчиком")]
++    [InlineData(-5, "без активного технического тарифа")]
++    [InlineData(0, "нет должности у заказчика")]
++    public async Task PersonalDataAdvisory_ExplainsEachRejection(int status, string message)
++    {
++        var connection = Connection(Script.Scalar(status));
++        var result = await Service(connection).GetPersonalDataAdvisoryAsync(7, 10, 99, "_TCS",
++            new DateTime(2026, 12, 7));
++
++        Assert.False(result.IsEligible);
++        Assert.Contains(message, result.Message);
++    }
++
+     /// <summary>Post-commit Task ждёт deferred refresh и различает Committed/RefreshFailed.</summary>
+     [Fact]
+     public async Task CompleteCommitted_DeferredRefresh_DoesNotCompleteEarlyOrRepeatWrite()
+diff --git a/EquipmentFormSimCancelTests.cs b/EquipmentFormSimCancelTests.cs
+index 8130ee5..728a3bf 100644
+--- a/EquipmentFormSimCancelTests.cs
++++ b/EquipmentFormSimCancelTests.cs
+@@ -72,8 +72,11 @@ public sealed partial class EquipmentFormTests
+     }
+ 
+     /// <summary>Отмена сразу после успешной загрузки SIM не создаёт ложный пользовательский черновик.</summary>
+-    [Fact]
+-    public async Task SimCancelWithoutEdits_ClosesWithoutUnsavedPrompt()
++    [Theory]
++    [InlineData("Отмена", false)]
++    [InlineData("OK", false)]
++    [InlineData("OK", true)]
++    public async Task SimWithoutEdits_ClosesWithoutWriting(string action, bool changedPin)
+     {
+         var fixture = CreateFixture(sim: true);
+         await using var context = fixture.Context;
+@@ -107,10 +110,13 @@ public sealed partial class EquipmentFormTests
+             .GetValue(editor.Instance);
+         Assert.Equal(openingState, editor.Instance.EditorContext!.CaptureDraftState());
+ 
+-        await editor.InvokeAsync(() => editor.FindAll("button").Single(button => button.TextContent.Trim() == "Отмена").ClickAsync());
++        if (changedPin)
++            await editor.InvokeAsync(() => editor.Find("input[value='1234']").InputAsync("4567"));
++        await editor.InvokeAsync(() => editor.FindAll("button").Single(button => button.TextContent.Trim() == action).ClickAsync());
++        Assert.Equal(changedPin ? 1 : 0, fixture.Service.SimWriteCalls);
+ 
+         Assert.Empty(dialogs.FindComponents<ClayEditorCancelDialog>());
+-        Assert.True((await reference.Result.WaitAsync(TimeSpan.FromSeconds(3))).Canceled);
++        Assert.Equal(!changedPin, (await reference.Result.WaitAsync(TimeSpan.FromSeconds(3))).Canceled);
+         await opening.WaitAsync(TimeSpan.FromSeconds(3));
+     }
+ 
+diff --git a/EquipmentSimDialogTests.cs b/EquipmentSimDialogTests.cs
+index 7acd6ef..35ef0c4 100644
+--- a/EquipmentSimDialogTests.cs
++++ b/EquipmentSimDialogTests.cs
+@@ -115,6 +115,31 @@ public sealed class EquipmentSimDialogTests
+         Assert.Equal(9, dialog.Instance.PersonalDataPersonId);
+     }
+ 
++    /// <summary>Автозаполнение различает отсутствие оборудования, ответственного и лица сотрудника.</summary>
++    [Theory]
++    [InlineData(false, null, "Не удалось получить доступ к оборудованию")]
++    [InlineData(true, null, "никому не выдано")]
++    [InlineData(true, 4, "для него не указано лицо")]
++    public async Task FillPersonalDataShowsReasonAndKeepsSelection(bool hasEquipment, int? employeeId, string message)
++    {
++        var entries = new Queue<ScriptEntry>([
++            Script.Scalar(1), EquipmentSimConcurrencyTests.SnapshotRow(EquipmentSimConcurrencyTests.Source(9)),
++            Script.Scalar(1),
++            hasEquipment ? Script.Rows(Script.Row(("КодОборудования", 7), ("КодСотрудника", employeeId))) : Script.Rows(),
++        ]);
++        if (employeeId is not null) entries.Enqueue(new ScriptEntry());
++        var connection = new ScriptedConnection(entries);
++        await using var context = CreateContext(connection);
++        var provider = context.Render<MudDialogProvider>();
++        await ShowExistingAsync(context, 9);
++        var dialog = provider.FindComponent<EquipmentSimDialog>();
++        dialog.WaitForAssertion(() => Assert.Contains("1234", dialog.Markup));
++        await dialog.FindAll("button").Single(button => button.TextContent.Trim() == "Заполнить").ClickAsync();
++
++        Assert.Contains(message, dialog.Markup);
++        Assert.Equal(9, dialog.Instance.PersonalDataPersonId);
++    }
++
+     /// <summary>Ошибка advisory отличается от отрицательного результата и сохраняет лицо.</summary>
+     [Fact]
+     public async Task AdvisoryReadFailure_IsDistinctAndPreservesSelection()
+diff --git a/EquipmentSimPersistenceTests.cs b/EquipmentSimPersistenceTests.cs
+index 9e2d045..aa6ae3c 100644
+--- a/EquipmentSimPersistenceTests.cs
++++ b/EquipmentSimPersistenceTests.cs
+@@ -21,6 +21,14 @@ public sealed class EquipmentSimPersistenceTests
+         Assert.Equal("PUK2 должен содержать ровно 8 цифр.", sim.Validate());
+         sim.Secrets.Puk2 = "12345678";
+         Assert.Null(sim.Validate());
++        sim.ContractId = 0;
++        Assert.Equal("Выберите договор связи.", sim.Validate());
++        sim.ContractId = 10;
++        foreach (var missingNumber in new[] { "", "0" })
++        {
++            sim.PhoneNumber = missingNumber;
++            Assert.Equal("Необходимо указать номер телефона!", sim.Validate());
++        }
+         sim.PhoneNumber = "+7900";
+         Assert.Equal("Номер телефона должен содержать только цифры.", sim.Validate());
+     }

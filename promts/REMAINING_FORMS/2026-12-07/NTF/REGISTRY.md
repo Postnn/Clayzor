@@ -1,0 +1,66 @@
+# Inventory — реестр построчной сверки NTF
+
+Основа — 35 страниц ASPX из `Kesco.App.Web.V4.Inventory/Inventory` (legacy `12a6efa`). Точки входа Clayzor зафиксированы по локальному суперпроекту `0b39f40`, Inventory `dadb69f`. Пути Razor ниже относительно `src/Kesco.App.Web.Inventory/Components/Pages`, расширение `.razor` опущено. Наличие аналога не означает совпадения поведения. Порядок работы и журнал — в [оркестраторе](ORCHESTRATOR.md).
+
+**Статусы:** «Очередь» — есть точка входа; «Пакет» — есть отчёт и тесты, но интеграция не подтверждена; «Частично» — осталось проверить указанную ветку; «Интегрировано» — подтверждены проверка формы, commit, push и merge. Без отдельного подтверждения статус NTF не распространяется на все проверки записи или все варианты UI.
+
+Всего 45 позиций. Формы F01–F35 занимают позиции 01–35, дополнительные строки диалогов D01–D10 — позиции 36–45. Номер отражает место строки в реестре, а не процент или порядок фактического завершения.
+
+## Legacy → Clayzor
+
+| ID | Legacy ASPX | Точка сверки Clayzor | Статус / фокус |
+|---|---|---|---|
+| F01 | Equipment/SIM_form | Equipment/Details/EquipmentSimDialog | Интегрировано с обновлением ссылок этого пакета. [Результат и проверки](F01_SIM_RESULT.md) |
+| F02 | Duty/duty_form | Duty/DutyPage + Duty/DutyEditor | Пакет Duty, 76/76. Проверить состояние main и сценарии страницы/редактора |
+| F03 | Equipment/AdditionalService_form | Equipment/Details/EquipmentSimServiceDialog | Частично. Проверить каталожный тип с автоподстановкой названия; плановые даты не записываются legacy SQL |
+| F04 | Equipment/Equipment_form | Equipment/EquipmentForm | Очередь. Раздельно типы оборудования, новый/копия/существующий объект, внешние действия и D01–D06 |
+| F05 | Equipment/Computer_form | Equipment/Details/EquipmentComputerDialog | Очередь |
+| F06 | Equipment/EquipmentBuxMove_form | Equipment/Details/EquipmentAccountingDialog | Очередь |
+| F07 | Equipment/EquipmentLogin_form | Equipment/Details/EquipmentAccountDialog | Очередь |
+| F08 | Equipment/InstallSoft | Equipment/Details/EquipmentSoftwareDialog | Очередь |
+| F09 | Equipment/LinkUps | Equipment/Details/EquipmentUpsLinkDialog + EquipmentUpsDialog + EquipmentUpsTestDialog | Очередь. Связь, сервер и тест — три отдельных сценария |
+| F10 | Equipment/LocationEquipment_form | Equipment/Details/EquipmentLocationDialog | Очередь |
+| F11 | Equipment/ResponsibleEquipment_form | Equipment/Details/EquipmentResponsibleDialog | Очередь |
+| F12 | Equipment/Soft_form | Equipment/Details/EquipmentLicenseDialog | Очередь |
+| F13 | Equipment/EquipmentIns | Equipment/EquipmentIns | Очередь |
+| F14 | Equipment/ModelEquipmentForm | Equipment/ModelEquipmentForm | Очередь |
+| F15 | Equipment/PhoneTemplateForm | Equipment/PhoneTemplateForm | Очередь. Включить клиентские сообщения |
+| F16 | Equipment/PhonePoolAtribute_form | Equipment/PhonePoolAttribute/PhonePoolAttributeForm | Очередь |
+| F17 | Equipment/SlBl_form | Equipment/SlBlRoute → Equipment/SlBlForm | Очередь. Включить клиентские сообщения и подтверждения |
+| F18 | Equipment/SIM_FMTN | Equipment/SimFmtnForm | Очередь |
+| F19 | Equipment/PingHost | Equipment/PingHost/PingHostPage | Очередь. Диагностика, сохранение неприменимо |
+| F20 | Inv/LocationFact | Inv/LocationFact | Очередь. Страница и встроенный MudDialog |
+| F21 | Telefon/Tel | Telefon/Tel | Очередь. АТС и частичные отказы, включая D07 |
+| F22 | Telefon/NumPool | Telefon/NumPool + Telefon/NumPoolUseSection | Очередь |
+| F23 | Telefon/BeelineParams | Telefon/Beeline/BeelineParamsForm | Очередь |
+| F24 | Net/Net | Net/Net | Очередь |
+| F25 | TerritorialEntity/TerritorialEntity_form | TerritorialEntity/TerritorialEntityForm + TerritorialEntityCardBase | Очередь |
+| F26 | TerritorialEntity/PhoneCodeEntity_form | TerritorialEntity/PhoneCodeEntityForm + TerritorialEntityCardBase | Очередь |
+| F27 | TerritorialEntity/TerritorialEntity_search | TerritorialEntity/TerritorialEntitySearch | Очередь. Поиск/выбор, сохранение неприменимо |
+| F28 | TypeEquipment/TypeEquipmentMenu | Equipment/TypeEquipmentMenu | Очередь. Меню и переходы, сохранение неприменимо |
+| F29 | Maintenance | Maintenance/MaintenancePage | Очередь. Проверить обработчики действий, не считать только чтением по имени страницы |
+| F30 | Reports/Modifications | Reports/Modifications | Очередь. Отчёт и грид, сохранение неприменимо |
+| F31 | Default/Finder | Default/Finder | Очередь. Поиск, выбор и возврат результата вызывающей форме |
+| F32 | Default/FinderTel | Default/FinderTel | Очередь. Поиск номера и возврат вызывающему окну |
+| F33 | default | Home + оболочка и меню Inventory | Очередь. Загрузка, доступ и переключение разделов |
+| F34 | Default/Grid | Home → ClayGrid | Очередь. Функциональный аналог, не самостоятельный маршрут; пустой результат, ошибка, фильтры, поля вывода |
+| F35 | Default/Print | ClayGrid → генерация печати | Очередь. Функциональный аналог; текущая страница / всё / выбранное, отмена и ошибки |
+
+## Диалоги без собственной строки ASPX
+
+Окна, уже однозначно привязанные к ASPX, проверяются в строках F. Ниже — дополнительные сценарии. Общий диалог проверять в вызывающих контекстах, даже если его компонент уже сверялся.
+
+| ID | Диалог / семейство | Владелец и что проверить | Статус |
+|---|---|---|---|
+| D01 | Equipment/Details/EquipmentPhoneDialog | F04. Срок возврата телефона, значения и отмена | Очередь |
+| D02 | Equipment/Details/EquipmentNetworkNameHistoryDialog | F04. Просмотр истории, пустой результат и ошибка | Очередь |
+| D03 | ConfirmDialog и подтверждения без отдельного Razor | Вызывающие формы, в частности оборудование, Net, территория, SlBl. Текст, ответы, побочные эффекты | Очередь |
+| D04 | ClayEditorCancelDialog | Вызывающие редакторы. Развести отмену формы и управление черновиком, сверить действующие правила и достижимость | Очередь |
+| D05 | ClaySelect и внешние справочники | Все вызывающие формы. Быстрый ввод, выбор, пустой результат, отказ загрузки, retry, отмена | Очередь |
+| D06 | ClayErrorBar и просмотр деталей ошибки | Все вызывающие формы. Текст, место, детализация SQL по проектным правилам, отсутствие дубля | Очередь |
+| D07 | Telefon/PhoneParallelCallDialog | F21. Где открывается, поля, подтверждение/отмена, применение результата | Очередь |
+| D08 | TerritorialEntity/DraftConflictDialog | F25–F26. Подтвердить достижимость; не восстанавливать управление черновиками ради паритета | Очередь |
+| D09 | ClayGrid: колонки, фильтры, выбор колонок для печати/Excel | F30, F34, F35 и другие использующие гриды. Применение, отмена, пустой выбор, ошибки и формат вывода | Очередь |
+| D10 | Окна переходов, встроенные редакторы и меню действий | При сверке каждого владельца проследить вызовы через helper/JS и условные рендеры; найденные отдельно значимые сценарии добавить сюда | Очередь |
+
+Тестовые маршруты `/tree-test`, `/menu-test`, `/select-test` не входят в реестр. Для окон без отдельной legacy-страницы проверять inline-разметку, вызывающий обработчик и его JavaScript. Соответствие конкретному ASPX не предполагать без источника.
