@@ -15,7 +15,7 @@
 | F03 | Equipment/AdditionalService_form | Equipment/Details/EquipmentSimServiceDialog | Интегрировано с обновлением ссылок этого пакета. [Результат и проверки](F03_SIM_SERVICE_RESULT.md) |
 | F04 | Equipment/Equipment_form | Equipment/EquipmentForm | Интегрировано с обновлением ссылок этого пакета. [Построчная карта](F04_NTF_MATRIX.md) и [результат](F04_EQUIPMENT_RESULT.md). D01–D06 проверены в контексте оборудования |
 | F05 | Equipment/Computer_form | Equipment/Details/EquipmentComputerDialog | Интегрировано с обновлением ссылок этого пакета. [Карта](F05_NTF_MATRIX.md) и [результат](F05_COMPUTER_RESULT.md) |
-| F06 | Equipment/EquipmentBuxMove_form | Equipment/Details/EquipmentAccountingDialog | Очередь |
+| F06 | Equipment/EquipmentBuxMove_form | Equipment/Details/EquipmentAccountingDialog | Интегрировано с обновлением ссылок этого пакета. [Карта](F06_NTF_MATRIX.md) и [результат](F06_ACCOUNTING_RESULT.md) |
 | F07 | Equipment/EquipmentLogin_form | Equipment/Details/EquipmentAccountDialog | Очередь |
 | F08 | Equipment/InstallSoft | Equipment/Details/EquipmentSoftwareDialog | Очередь |
 | F09 | Equipment/LinkUps | Equipment/Details/EquipmentUpsLinkDialog + EquipmentUpsDialog + EquipmentUpsTestDialog | Очередь. Связь, сервер и тест — три отдельных сценария |
