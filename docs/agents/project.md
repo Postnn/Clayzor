@@ -37,6 +37,7 @@ Clayzor.App.Web.MedicalTests ← all of the above (web app entry point)
 3. Читает строку подключения с этим именем из `web.config` через `System.Configuration.ConfigurationManager.OpenMappedExeConfiguration().ConnectionStrings`
 4. `URI_help_clayGrid` читается из `web.config` через `ConfigurationManager.AppSettings` (ключ `URI_help_clayGrid`)
 5. `DictionaryConnectionString` — аналогично п.3 с именем `"DictionaryConnection"`
+6. Inventory дополнительно вызывает `AddWebConfigUriSettings` с `web.config` от `ContentRootPath`: все `URI_*` из `appSettings` становятся корневыми ключами `IConfiguration`; ручное перечисление URI в `Program.cs` и дублирование в `appsettings.json` не требуются
 
 Оба `appsettings.json` и `web.config` участвуют в конфигурации; `web.config` — основной источник для `connectionStrings` и `appSettings`. Локальные переопределения — в `appsettings.Development.json` (gitignored).
 
