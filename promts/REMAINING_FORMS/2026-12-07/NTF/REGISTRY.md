@@ -37,7 +37,7 @@
 | F25 | TerritorialEntity/TerritorialEntity_form | TerritorialEntity/TerritorialEntityForm + TerritorialEntityCardBase | Интегрировано с обновлением ссылок этого пакета. [Карта](F25_NTF_MATRIX.md) и [результат](F25_TERRITORIAL_ENTITY_RESULT.md) [PR #28](https://github.com/Postnn/Clayzor/pull/28) |
 | F26 | TerritorialEntity/PhoneCodeEntity_form | TerritorialEntity/PhoneCodeEntityForm + TerritorialEntityCardBase | Интегрировано с обновлением ссылок этого пакета. [Карта](F26_NTF_MATRIX.md) и [результат](F26_PHONE_CODE_ENTITY_RESULT.md) [PR #29](https://github.com/Postnn/Clayzor/pull/29) |
 | F27 | TerritorialEntity/TerritorialEntity_search | TerritorialEntity/TerritorialEntitySearch | Интегрировано с обновлением ссылок этого пакета. [Карта](F27_NTF_MATRIX.md) и [результат](F27_TERRITORIAL_SEARCH_RESULT.md) [PR #30](https://github.com/Postnn/Clayzor/pull/30) |
-| F28 | TypeEquipment/TypeEquipmentMenu | Equipment/TypeEquipmentMenu | Очередь. Меню и переходы, сохранение неприменимо |
+| F28 | TypeEquipment/TypeEquipmentMenu | Equipment/TypeEquipmentMenu | Интегрировано с обновлением ссылок этого пакета. [Карта](F28_NTF_MATRIX.md) и [результат](F28_TYPE_EQUIPMENT_MENU_RESULT.md) [PR #31](https://github.com/Postnn/Clayzor/pull/31) |
 | F29 | Maintenance | Maintenance/MaintenancePage | Очередь. Проверить обработчики действий, не считать только чтением по имени страницы |
 | F30 | Reports/Modifications | Reports/Modifications | Очередь. Отчёт и грид, сохранение неприменимо |
 | F31 | Default/Finder | Default/Finder | Очередь. Поиск, выбор и возврат результата вызывающей форме |
