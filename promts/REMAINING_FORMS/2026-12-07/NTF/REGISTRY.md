@@ -31,7 +31,7 @@
 | F19 | Equipment/PingHost | Equipment/PingHost/PingHostPage | Интегрировано с обновлением ссылок этого пакета. [Карта](F19_NTF_MATRIX.md) и [результат](F19_PING_HOST_RESULT.md) [PR #22](https://github.com/Postnn/Clayzor/pull/22) |
 | F20 | Inv/LocationFact | Inv/LocationFact | Интегрировано с обновлением ссылок этого пакета. [Карта](F20_NTF_MATRIX.md) и [результат](F20_LOCATION_FACT_RESULT.md) [PR #23](https://github.com/Postnn/Clayzor/pull/23) |
 | F21 | Telefon/Tel | Telefon/Tel | Интегрировано с обновлением ссылок этого пакета. [Карта](F21_NTF_MATRIX.md) и [результат](F21_TEL_RESULT.md) [PR #24](https://github.com/Postnn/Clayzor/pull/24). D07 отдельно |
-| F22 | Telefon/NumPool | Telefon/NumPool + Telefon/NumPoolUseSection | Интегрировано с обновлением ссылок этого пакета. [Карта](F22_NTF_MATRIX.md) и [результат](F22_NUM_POOL_RESULT.md) [MERGE_F22] |
+| F22 | Telefon/NumPool | Telefon/NumPool + Telefon/NumPoolUseSection | Интегрировано с обновлением ссылок этого пакета. [Карта](F22_NTF_MATRIX.md) и [результат](F22_NUM_POOL_RESULT.md) [PR #25](https://github.com/Postnn/Clayzor/pull/25) |
 | F23 | Telefon/BeelineParams | Telefon/Beeline/BeelineParamsForm | Очередь |
 | F24 | Net/Net | Net/Net | Очередь |
 | F25 | TerritorialEntity/TerritorialEntity_form | TerritorialEntity/TerritorialEntityForm + TerritorialEntityCardBase | Очередь |
