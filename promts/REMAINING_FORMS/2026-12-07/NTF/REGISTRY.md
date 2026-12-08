@@ -34,7 +34,7 @@
 | F22 | Telefon/NumPool | Telefon/NumPool + Telefon/NumPoolUseSection | Интегрировано с обновлением ссылок этого пакета. [Карта](F22_NTF_MATRIX.md) и [результат](F22_NUM_POOL_RESULT.md) [PR #25](https://github.com/Postnn/Clayzor/pull/25) |
 | F23 | Telefon/BeelineParams | Telefon/Beeline/BeelineParamsForm | Интегрировано с обновлением ссылок этого пакета. [Карта](F23_NTF_MATRIX.md) и [результат](F23_BEELINE_PARAMS_RESULT.md) [PR #26](https://github.com/Postnn/Clayzor/pull/26) |
 | F24 | Net/Net | Net/Net | Интегрировано с обновлением ссылок этого пакета. [Карта](F24_NTF_MATRIX.md) и [результат](F24_NET_RESULT.md) [PR #27](https://github.com/Postnn/Clayzor/pull/27) |
-| F25 | TerritorialEntity/TerritorialEntity_form | TerritorialEntity/TerritorialEntityForm + TerritorialEntityCardBase | Очередь |
+| F25 | TerritorialEntity/TerritorialEntity_form | TerritorialEntity/TerritorialEntityForm + TerritorialEntityCardBase | Интегрировано с обновлением ссылок этого пакета. [Карта](F25_NTF_MATRIX.md) и [результат](F25_TERRITORIAL_ENTITY_RESULT.md) [PR #28](https://github.com/Postnn/Clayzor/pull/28) |
 | F26 | TerritorialEntity/PhoneCodeEntity_form | TerritorialEntity/PhoneCodeEntityForm + TerritorialEntityCardBase | Очередь |
 | F27 | TerritorialEntity/TerritorialEntity_search | TerritorialEntity/TerritorialEntitySearch | Очередь. Поиск/выбор, сохранение неприменимо |
 | F28 | TypeEquipment/TypeEquipmentMenu | Equipment/TypeEquipmentMenu | Очередь. Меню и переходы, сохранение неприменимо |
@@ -61,6 +61,6 @@
 | D07 | Telefon/PhoneParallelCallDialog | F21. Где открывается, поля, подтверждение/отмена, применение результата | Очередь |
 | D08 | TerritorialEntity/DraftConflictDialog | F25–F26. Подтвердить достижимость; не восстанавливать управление черновиками ради паритета | Очередь |
 | D09 | ClayGrid: колонки, фильтры, выбор колонок для печати/Excel | F30, F34, F35 и другие использующие гриды. Применение, отмена, пустой выбор, ошибки и формат вывода | Очередь |
-| D10 | Окна переходов, встроенные редакторы и меню действий | При сверке каждого владельца проследить вызовы через helper/JS и условные рендеры; найденные отдельно значимые сценарии добавить сюда | Очередь |
+| D10 | Окна переходов, встроенные редакторы и меню действий | Проследить вызовы через helper/JS и условные рендеры. F25: окно «Выполнить экспорт в 1С» с iframe и «Закрыть» против отдельного окна Clayzor, проверить без запуска реального экспорта. | Очередь |
 
 Тестовые маршруты `/tree-test`, `/menu-test`, `/select-test` не входят в реестр. Для окон без отдельной legacy-страницы проверять inline-разметку, вызывающий обработчик и его JavaScript. Соответствие конкретному ASPX не предполагать без источника.
