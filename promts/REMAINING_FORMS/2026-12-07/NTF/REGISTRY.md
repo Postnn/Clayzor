@@ -22,7 +22,7 @@
 | F10 | Equipment/LocationEquipment_form | Equipment/Details/EquipmentLocationDialog | Интегрировано с обновлением ссылок этого пакета. [Карта](F10_NTF_MATRIX.md) и [результат](F10_EQUIPMENT_LOCATION_RESULT.md) |
 | F11 | Equipment/ResponsibleEquipment_form | Equipment/Details/EquipmentResponsibleDialog | Интегрировано с обновлением ссылок этого пакета. [Карта](F11_NTF_MATRIX.md) и [результат](F11_RESPONSIBLE_RESULT.md) |
 | F12 | Equipment/Soft_form | Equipment/Details/EquipmentLicenseDialog | Интегрировано с обновлением ссылок этого пакета. [Карта](F12_NTF_MATRIX.md) и [результат](F12_LICENSE_RESULT.md) |
-| F13 | Equipment/EquipmentIns | Equipment/EquipmentIns | Очередь |
+| F13 | Equipment/EquipmentIns | Equipment/EquipmentIns | Интегрировано с обновлением ссылок этого пакета. [Карта](F13_NTF_MATRIX.md) и [результат](F13_CREATION_RESULT.md) |
 | F14 | Equipment/ModelEquipmentForm | Equipment/ModelEquipmentForm | Очередь |
 | F15 | Equipment/PhoneTemplateForm | Equipment/PhoneTemplateForm | Очередь. Включить клиентские сообщения |
 | F16 | Equipment/PhonePoolAtribute_form | Equipment/PhonePoolAttribute/PhonePoolAttributeForm | Очередь |
