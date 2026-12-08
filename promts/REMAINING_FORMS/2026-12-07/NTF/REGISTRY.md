@@ -39,7 +39,7 @@
 | F27 | TerritorialEntity/TerritorialEntity_search | TerritorialEntity/TerritorialEntitySearch | Интегрировано с обновлением ссылок этого пакета. [Карта](F27_NTF_MATRIX.md) и [результат](F27_TERRITORIAL_SEARCH_RESULT.md) [PR #30](https://github.com/Postnn/Clayzor/pull/30) |
 | F28 | TypeEquipment/TypeEquipmentMenu | Equipment/TypeEquipmentMenu | Интегрировано с обновлением ссылок этого пакета. [Карта](F28_NTF_MATRIX.md) и [результат](F28_TYPE_EQUIPMENT_MENU_RESULT.md) [PR #31](https://github.com/Postnn/Clayzor/pull/31) |
 | F29 | Maintenance | Maintenance/MaintenancePage | Интегрировано с обновлением ссылок этого пакета. [Карта](F29_NTF_MATRIX.md) и [результат](F29_MAINTENANCE_RESULT.md) [PR #32](https://github.com/Postnn/Clayzor/pull/32) |
-| F30 | Reports/Modifications | Reports/Modifications | Интегрировано с обновлением ссылок этого пакета. [Карта](F30_NTF_MATRIX.md) и [результат](F30_MODIFICATIONS_RESULT.md) [MERGE] |
+| F30 | Reports/Modifications | Reports/Modifications | Интегрировано с обновлением ссылок этого пакета. [Карта](F30_NTF_MATRIX.md) и [результат](F30_MODIFICATIONS_RESULT.md) [PR #33](https://github.com/Postnn/Clayzor/pull/33) |
 | F31 | Default/Finder | Default/Finder | Очередь. Поиск, выбор и возврат результата вызывающей форме |
 | F32 | Default/FinderTel | Default/FinderTel | Очередь. Поиск номера и возврат вызывающему окну |
 | F33 | default | Home + оболочка и меню Inventory | Очередь. Загрузка, доступ и переключение разделов |
