@@ -25,7 +25,7 @@
 | F13 | Equipment/EquipmentIns | Equipment/EquipmentIns | Интегрировано с обновлением ссылок этого пакета. [Карта](F13_NTF_MATRIX.md) и [результат](F13_CREATION_RESULT.md) |
 | F14 | Equipment/ModelEquipmentForm | Equipment/ModelEquipmentForm | Интегрировано с обновлением ссылок этого пакета. [Карта](F14_NTF_MATRIX.md) и [результат](F14_MODEL_RESULT.md) |
 | F15 | Equipment/PhoneTemplateForm | Equipment/PhoneTemplateForm | Интегрировано с обновлением ссылок этого пакета. [Карта](F15_NTF_MATRIX.md) и [результат](F15_PHONE_TEMPLATE_RESULT.md) |
-| F16 | Equipment/PhonePoolAtribute_form | Equipment/PhonePoolAttribute/PhonePoolAttributeForm | Очередь |
+| F16 | Equipment/PhonePoolAtribute_form | Equipment/PhonePoolAttribute/PhonePoolAttributeForm | Интегрировано с обновлением ссылок этого пакета. [Карта](F16_NTF_MATRIX.md) и [результат](F16_PHONE_POOL_ATTRIBUTE_RESULT.md) |
 | F17 | Equipment/SlBl_form | Equipment/SlBlRoute → Equipment/SlBlForm | Очередь. Включить клиентские сообщения и подтверждения |
 | F18 | Equipment/SIM_FMTN | Equipment/SimFmtnForm | Очередь |
 | F19 | Equipment/PingHost | Equipment/PingHost/PingHostPage | Очередь. Диагностика, сохранение неприменимо |
