@@ -35,7 +35,7 @@
 | F23 | Telefon/BeelineParams | Telefon/Beeline/BeelineParamsForm | Интегрировано с обновлением ссылок этого пакета. [Карта](F23_NTF_MATRIX.md) и [результат](F23_BEELINE_PARAMS_RESULT.md) [PR #26](https://github.com/Postnn/Clayzor/pull/26) |
 | F24 | Net/Net | Net/Net | Интегрировано с обновлением ссылок этого пакета. [Карта](F24_NTF_MATRIX.md) и [результат](F24_NET_RESULT.md) [PR #27](https://github.com/Postnn/Clayzor/pull/27) |
 | F25 | TerritorialEntity/TerritorialEntity_form | TerritorialEntity/TerritorialEntityForm + TerritorialEntityCardBase | Интегрировано с обновлением ссылок этого пакета. [Карта](F25_NTF_MATRIX.md) и [результат](F25_TERRITORIAL_ENTITY_RESULT.md) [PR #28](https://github.com/Postnn/Clayzor/pull/28) |
-| F26 | TerritorialEntity/PhoneCodeEntity_form | TerritorialEntity/PhoneCodeEntityForm + TerritorialEntityCardBase | Очередь |
+| F26 | TerritorialEntity/PhoneCodeEntity_form | TerritorialEntity/PhoneCodeEntityForm + TerritorialEntityCardBase | Интегрировано с обновлением ссылок этого пакета. [Карта](F26_NTF_MATRIX.md) и [результат](F26_PHONE_CODE_ENTITY_RESULT.md) [MERGE] |
 | F27 | TerritorialEntity/TerritorialEntity_search | TerritorialEntity/TerritorialEntitySearch | Очередь. Поиск/выбор, сохранение неприменимо |
 | F28 | TypeEquipment/TypeEquipmentMenu | Equipment/TypeEquipmentMenu | Очередь. Меню и переходы, сохранение неприменимо |
 | F29 | Maintenance | Maintenance/MaintenancePage | Очередь. Проверить обработчики действий, не считать только чтением по имени страницы |
