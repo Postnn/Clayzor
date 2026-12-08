@@ -28,7 +28,7 @@
 | F16 | Equipment/PhonePoolAtribute_form | Equipment/PhonePoolAttribute/PhonePoolAttributeForm | Интегрировано с обновлением ссылок этого пакета. [Карта](F16_NTF_MATRIX.md) и [результат](F16_PHONE_POOL_ATTRIBUTE_RESULT.md) |
 | F17 | Equipment/SlBl_form | Equipment/SlBlRoute → Equipment/SlBlForm | Интегрировано с обновлением ссылок этого пакета. [Карта](F17_NTF_MATRIX.md) и [результат](F17_SLBL_RESULT.md) |
 | F18 | Equipment/SIM_FMTN | Equipment/SimFmtnForm | Интегрировано с обновлением ссылок этого пакета. [Карта](F18_NTF_MATRIX.md) и [результат](F18_FMTN_RESULT.md) |
-| F19 | Equipment/PingHost | Equipment/PingHost/PingHostPage | Очередь. Диагностика, сохранение неприменимо |
+| F19 | Equipment/PingHost | Equipment/PingHost/PingHostPage | Интегрировано с обновлением ссылок этого пакета. [Карта](F19_NTF_MATRIX.md) и [результат](F19_PING_HOST_RESULT.md) [MERGE_F19] |
 | F20 | Inv/LocationFact | Inv/LocationFact | Очередь. Страница и встроенный MudDialog |
 | F21 | Telefon/Tel | Telefon/Tel | Очередь. АТС и частичные отказы, включая D07 |
 | F22 | Telefon/NumPool | Telefon/NumPool + Telefon/NumPoolUseSection | Очередь |
