@@ -30,7 +30,7 @@
 | F18 | Equipment/SIM_FMTN | Equipment/SimFmtnForm | Интегрировано с обновлением ссылок этого пакета. [Карта](F18_NTF_MATRIX.md) и [результат](F18_FMTN_RESULT.md) |
 | F19 | Equipment/PingHost | Equipment/PingHost/PingHostPage | Интегрировано с обновлением ссылок этого пакета. [Карта](F19_NTF_MATRIX.md) и [результат](F19_PING_HOST_RESULT.md) [PR #22](https://github.com/Postnn/Clayzor/pull/22) |
 | F20 | Inv/LocationFact | Inv/LocationFact | Интегрировано с обновлением ссылок этого пакета. [Карта](F20_NTF_MATRIX.md) и [результат](F20_LOCATION_FACT_RESULT.md) [PR #23](https://github.com/Postnn/Clayzor/pull/23) |
-| F21 | Telefon/Tel | Telefon/Tel | Очередь. АТС и частичные отказы, включая D07 |
+| F21 | Telefon/Tel | Telefon/Tel | Интегрировано с обновлением ссылок этого пакета. [Карта](F21_NTF_MATRIX.md) и [результат](F21_TEL_RESULT.md) [MERGE_F21]. D07 отдельно |
 | F22 | Telefon/NumPool | Telefon/NumPool + Telefon/NumPoolUseSection | Очередь |
 | F23 | Telefon/BeelineParams | Telefon/Beeline/BeelineParamsForm | Очередь |
 | F24 | Net/Net | Net/Net | Очередь |
