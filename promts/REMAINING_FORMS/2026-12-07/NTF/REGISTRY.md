@@ -20,7 +20,7 @@
 | F08 | Equipment/InstallSoft | Equipment/Details/EquipmentSoftwareDialog | Интегрировано с обновлением ссылок этого пакета. [Карта](F08_NTF_MATRIX.md) и [результат](F08_SOFTWARE_RESULT.md) |
 | F09 | Equipment/LinkUps | Equipment/Details/EquipmentUpsLinkDialog + EquipmentUpsDialog + EquipmentUpsTestDialog | Интегрировано с обновлением ссылок этого пакета. [Карта](F09_NTF_MATRIX.md) и [результат](F09_UPS_RESULT.md) |
 | F10 | Equipment/LocationEquipment_form | Equipment/Details/EquipmentLocationDialog | Интегрировано с обновлением ссылок этого пакета. [Карта](F10_NTF_MATRIX.md) и [результат](F10_EQUIPMENT_LOCATION_RESULT.md) |
-| F11 | Equipment/ResponsibleEquipment_form | Equipment/Details/EquipmentResponsibleDialog | Очередь |
+| F11 | Equipment/ResponsibleEquipment_form | Equipment/Details/EquipmentResponsibleDialog | Интегрировано с обновлением ссылок этого пакета. [Карта](F11_NTF_MATRIX.md) и [результат](F11_RESPONSIBLE_RESULT.md) |
 | F12 | Equipment/Soft_form | Equipment/Details/EquipmentLicenseDialog | Очередь |
 | F13 | Equipment/EquipmentIns | Equipment/EquipmentIns | Очередь |
 | F14 | Equipment/ModelEquipmentForm | Equipment/ModelEquipmentForm | Очередь |
