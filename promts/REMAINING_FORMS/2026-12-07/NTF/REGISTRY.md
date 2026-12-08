@@ -53,7 +53,7 @@
 | ID | Диалог / семейство | Владелец и что проверить | Статус |
 |---|---|---|---|
 | D01 | Equipment/Details/EquipmentPhoneDialog | F04. Срок возврата телефона, значения и отмена | Завершено. [Карта](D01_NTF_MATRIX.md), [результат](D01_PHONE_RETURN_RESULT.md), [PR #39](https://github.com/Postnn/Clayzor/pull/39) |
-| D02 | Equipment/Details/EquipmentNetworkNameHistoryDialog | F04. Просмотр истории, пустой результат и ошибка | Очередь |
+| D02 | Equipment/Details/EquipmentNetworkNameHistoryDialog | F04. Просмотр истории, пустой результат и ошибка | Завершено. [Карта](D02_NTF_MATRIX.md), [результат](D02_NETWORK_HISTORY_RESULT.md), [PR #40](https://github.com/Postnn/Clayzor/pull/40) |
 | D03 | ConfirmDialog и подтверждения без отдельного Razor | Вызывающие формы, в частности оборудование, Net, территория, SlBl. Текст, ответы, побочные эффекты | Очередь |
 | D04 | ClayEditorCancelDialog | Вызывающие редакторы. Развести отмену формы и управление черновиком, сверить действующие правила и достижимость | Очередь |
 | D05 | ClaySelect и внешние справочники | Все вызывающие формы. Быстрый ввод, выбор, пустой результат, отказ загрузки, retry, отмена | Очередь |
