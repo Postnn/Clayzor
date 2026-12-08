@@ -42,7 +42,7 @@
 | F30 | Reports/Modifications | Reports/Modifications | Интегрировано с обновлением ссылок этого пакета. [Карта](F30_NTF_MATRIX.md) и [результат](F30_MODIFICATIONS_RESULT.md) [PR #33](https://github.com/Postnn/Clayzor/pull/33) |
 | F31 | Default/Finder | Default/Finder | Интегрировано с обновлением ссылок этого пакета. [Карта](F31_NTF_MATRIX.md) и [результат](F31_FINDER_RESULT.md) [PR #34](https://github.com/Postnn/Clayzor/pull/34) |
 | F32 | Default/FinderTel | Default/FinderTel | Интегрировано с обновлением ссылок этого пакета. [Карта](F32_NTF_MATRIX.md) и [результат](F32_FINDER_TEL_RESULT.md) [PR #35](https://github.com/Postnn/Clayzor/pull/35) |
-| F33 | default | Home + оболочка и меню Inventory | Завершено. [Карта](F33_NTF_MATRIX.md), [результат](F33_HOME_RESULT.md), [MERGE] |
+| F33 | default | Home + оболочка и меню Inventory | Завершено. [Карта](F33_NTF_MATRIX.md), [результат](F33_HOME_RESULT.md), [PR #36](https://github.com/Postnn/Clayzor/pull/36) |
 | F34 | Default/Grid | Home → ClayGrid | Очередь. Функциональный аналог, не самостоятельный маршрут; пустой результат, ошибка, фильтры, поля вывода |
 | F35 | Default/Print | ClayGrid → генерация печати | Очередь. Функциональный аналог; текущая страница / всё / выбранное, отмена и ошибки |
 
