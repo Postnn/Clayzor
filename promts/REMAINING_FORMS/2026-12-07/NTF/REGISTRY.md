@@ -33,7 +33,7 @@
 | F21 | Telefon/Tel | Telefon/Tel | Интегрировано с обновлением ссылок этого пакета. [Карта](F21_NTF_MATRIX.md) и [результат](F21_TEL_RESULT.md) [PR #24](https://github.com/Postnn/Clayzor/pull/24). D07 отдельно |
 | F22 | Telefon/NumPool | Telefon/NumPool + Telefon/NumPoolUseSection | Интегрировано с обновлением ссылок этого пакета. [Карта](F22_NTF_MATRIX.md) и [результат](F22_NUM_POOL_RESULT.md) [PR #25](https://github.com/Postnn/Clayzor/pull/25) |
 | F23 | Telefon/BeelineParams | Telefon/Beeline/BeelineParamsForm | Интегрировано с обновлением ссылок этого пакета. [Карта](F23_NTF_MATRIX.md) и [результат](F23_BEELINE_PARAMS_RESULT.md) [PR #26](https://github.com/Postnn/Clayzor/pull/26) |
-| F24 | Net/Net | Net/Net | Очередь |
+| F24 | Net/Net | Net/Net | Интегрировано с обновлением ссылок этого пакета. [Карта](F24_NTF_MATRIX.md) и [результат](F24_NET_RESULT.md) [MERGE_F24] |
 | F25 | TerritorialEntity/TerritorialEntity_form | TerritorialEntity/TerritorialEntityForm + TerritorialEntityCardBase | Очередь |
 | F26 | TerritorialEntity/PhoneCodeEntity_form | TerritorialEntity/PhoneCodeEntityForm + TerritorialEntityCardBase | Очередь |
 | F27 | TerritorialEntity/TerritorialEntity_search | TerritorialEntity/TerritorialEntitySearch | Очередь. Поиск/выбор, сохранение неприменимо |
