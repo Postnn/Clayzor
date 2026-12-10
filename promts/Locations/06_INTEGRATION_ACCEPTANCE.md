@@ -21,7 +21,7 @@
 - printers/persons permission fallback;
 - создание/переименование/закрытие/открытие;
 - CRUD/MOVE розетки и return;
-- Ctrl+F5, reconnect, отмена/черновик, справка/темы/плотности;
+- Ctrl+F5, reconnect, отмена при отключённом черновике, справка/темы/плотности;
 - desktop и 320–480 px, отсутствие множественных overlay и stale updates.
 
 ## Публикация
