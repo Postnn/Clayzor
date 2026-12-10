@@ -25,3 +25,9 @@
 [submodule "src/Kesco.App.Web.Users"]
 	path = src/Kesco.App.Web.Users
 	url = https://github.com/Postnn/Kesco.App.Web.Users.git
+[submodule "src/Clayzor.Lib.Web.Menu.Queries"]
+	path = src/Clayzor.Lib.Web.Menu.Queries
+	url = https://github.com/Postnn/Clayzor.Lib.Web.Menu.Queries.git
+[submodule "src/Kesco.App.Web.Locations"]
+	path = src/Kesco.App.Web.Locations
+	url = https://github.com/Postnn/Kesco.App.Web.Locations.git

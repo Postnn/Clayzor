@@ -27,6 +27,9 @@ Clayzor.Lib.Entities       ← DALC + Dapper (column mapping)
 Clayzor.Lib.Web.Settings   ← config bindings (no DB dep)
 Clayzor.Lib.Web.Controls ← Entities + Web.Settings + MudBlazor (Razor Class Library)
 Clayzor.App.Web.MedicalTests ← all of the above (web app entry point)
+Clayzor.Lib.Web.Menu.Queries ← Entities + Web.Settings + Controls (общее меню Inventory/Locations)
+Kesco.App.Web.Inventory ← Controls + DBSelect + Menu.Queries
+Kesco.App.Web.Locations ← Controls + DBSelect + Menu.Queries (dev URL http://localhost:5021)
 ```
 
 ## Configuration — connection string priority
@@ -87,6 +90,8 @@ builder.Services.AddMudExtensions(cfg => cfg.WithDefaultDialogOptions(d => d.Dra
 | Воркфлоу добавления новой сущности | [src/Clayzor.Lib.Entities/docs/adding-new-entity.md](../../src/Clayzor.Lib.Entities/docs/adding-new-entity.md) |
 | Роль сборки настроек/конфигурации | **[src/Clayzor.Lib.Web.Settings/AGENTS.md](../../src/Clayzor.Lib.Web.Settings/AGENTS.md)** |
 | Правила форм и Services Inventory | **[src/Kesco.App.Web.Inventory/AGENTS.md](../../src/Kesco.App.Web.Inventory/AGENTS.md)** |
+| Правила Locations и порт 5021 | **[src/Kesco.App.Web.Locations/AGENTS.md](../../src/Kesco.App.Web.Locations/AGENTS.md)** |
+| Общее меню Inventory/Locations и справка по URL | **[src/Clayzor.Lib.Web.Menu.Queries/AGENTS.md](../../src/Clayzor.Lib.Web.Menu.Queries/AGENTS.md)** |
 | Shared-компоненты (ClayGrid, ClayComboBox, ClayEditForm, ...), интерфейсы, сервисы, серверная группировка, фильтрация, фильтр-трей, сериализация, локализация | **[src/Clayzor.Lib.Web.Controls/AGENTS.md](../../src/Clayzor.Lib.Web.Controls/AGENTS.md)** |
 | Документация ClayGrid | [src/Clayzor.Lib.Web.Controls/docs/clay-grid.md](../../src/Clayzor.Lib.Web.Controls/docs/clay-grid.md) |
 | Документация ClayComboBox | [src/Clayzor.Lib.Web.Controls/docs/clay-combo-box.md](../../src/Clayzor.Lib.Web.Controls/docs/clay-combo-box.md) |
