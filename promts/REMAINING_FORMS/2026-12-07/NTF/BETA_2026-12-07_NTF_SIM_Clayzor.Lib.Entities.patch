@@ -1,0 +1,20 @@
+diff --git a/Inventory/EquipmentSimCard.cs b/Inventory/EquipmentSimCard.cs
+index 8a79978..a503fc2 100644
+--- a/Inventory/EquipmentSimCard.cs
++++ b/Inventory/EquipmentSimCard.cs
+@@ -122,11 +122,13 @@ public sealed class EquipmentSimCard
+     /// <summary>Проверяет обязательные поля и форматы номера и кодов.</summary>
+     public string? Validate()
+     {
+-        if (string.IsNullOrWhiteSpace(PhoneNumber) || !Regex.IsMatch(PhoneNumber, "^[0-9]+$"))
++        if (string.IsNullOrWhiteSpace(PhoneNumber) || PhoneNumber == "0")
++            return "Необходимо указать номер телефона!";
++        if (!Regex.IsMatch(PhoneNumber, "^[0-9]+$"))
+             return "Номер телефона должен содержать только цифры.";
+         if (PhoneNumber.Length > 50)
+             return "Номер телефона не может быть длиннее 50 цифр.";
+-        if (ContractId is null)
++        if (ContractId is null or <= 0)
+             return "Выберите договор связи.";
+         if (ActivatedAtUtc == default)
+             return "Укажите дату и время активации.";

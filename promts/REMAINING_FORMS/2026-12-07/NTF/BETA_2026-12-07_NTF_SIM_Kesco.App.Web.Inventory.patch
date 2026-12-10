@@ -1,0 +1,24 @@
+diff --git a/Components/Pages/Equipment/Details/EquipmentSimDialog.razor b/Components/Pages/Equipment/Details/EquipmentSimDialog.razor
+index 2b5c3c4..3ae0325 100644
+--- a/Components/Pages/Equipment/Details/EquipmentSimDialog.razor
++++ b/Components/Pages/Equipment/Details/EquipmentSimDialog.razor
+@@ -422,10 +422,17 @@
+         var contractId = ContractId;
+         try
+         {
+-            var personId = await Service.GetEmployeePersonIdAsync(CurrentEmployeeId.Value);
++            var employeeId = CurrentEmployeeId.Value;
++            var personId = await Service.GetEmployeePersonIdAsync(employeeId);
+             if (!IsEditorCurrent() || version != _personVersion || selectionRevision != _personSelectionRevision ||
+-                equipmentId != EquipmentId || contractId != ContractId || personId is null)
++                equipmentId != EquipmentId || contractId != ContractId || CurrentEmployeeId != employeeId)
+                 return;
++            if (personId is null or <= 0)
++            {
++                _error = $"Сотрудник #{employeeId} недоступен или для него не указано лицо. Текущий выбор не изменён.";
++                return;
++            }
++            _error = null;
+             PersonalDataPersonId = personId;
+             _resolvedPersonalDataPersonId = personId;
+         }
