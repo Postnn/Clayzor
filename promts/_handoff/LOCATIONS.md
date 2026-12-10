@@ -7,7 +7,7 @@
 ## Реализовано
 
 - `src/Kesco.App.Web.Locations`: .NET 10 Blazor Server, Negotiate, MudBlazor, общие темы/плотности/ошибки/черновики, Windows impersonation, DS_user, OutOfProcess web.config, маршруты `/Locations/Search` и `.aspx`.
-- Search по образцу `TerritorialEntitySearch`: внешний QuickSearch/Filter/Clear/Refresh toolbar, summary, серверный полный COUNT и до 100 совпадений, пометки, один путь и selected в `InvLocTreeState`, id/idloc и socket resolution, пиктограммы Office/WorkPlace/Employees.
+- Search по образцу `TerritorialEntitySearch`: внешний QuickSearch/Filter/Clear/Refresh toolbar, summary, серверный полный COUNT и до 100 совпадений, пометки, один путь и selected в `InvLocTreeState`, id/idloc и socket resolution. Пиктограммы Office/WorkPlace/Employees используют локальные legacy-файлы `wwwroot/styles`; размеры зависят от общей плотности.
 - Правая панель: Location header/Changed, read-only характеристики и территория, ближайший принтер, пять ClayGrid (розетки, сеть, сотрудники, оборудование, лица). Сеть скрыта при пустом результате. Серверная сортировка/пагинация ROW_NUMBER с whitelist; размеры 100/60/100/50/100.
 - `Clayzor.Lib.Entities/Locations` и region Locations Search в `SQLQueries.cs`: модели, state JSON, дерево и связанные запросы. Схема БД не менялась.
 - L03: `LocationWriteData` реализует создание/переименование с snapshot и уникальностью, close/open, WorkPlace, Office и территорию через транзакции и legacy views. Права не дублируются в приложении — их применяют SQL-триггеры.
@@ -24,7 +24,7 @@
 ## Проверки
 
 - `dotnet build Clayzor.sln --no-restore --nologo -clp:ErrorsOnly` после интеграции origin/main — успешно, 0 ошибок (157 warnings, включая ранее существующие NuGet/analyzers).
-- Полный `dotnet test Clayzor.Lib.Web.Controls.Tests.csproj` после L04 — **2571 passed, 0 failed, 1 skipped, всего 2572**, 54 s.
+- Полный `dotnet test Clayzor.Lib.Web.Controls.Tests.csproj` после замены иконок дерева — **2571 passed, 0 failed, 1 skipped, всего 2572**, 58 s. Полная сборка решения после этой правки — 0 ошибок.
 - До зелёного прогона исправлены: дубликат `/` в справке, `;` внутри page source, Dapper record mapping, конфликт query id с tree filter, квалификация `Сотрудники.DefaultPrinter`; fixture EquipmentIns изолирован от нового реального URI.
 - Browser Chrome с Windows auth:
   - `?id=4`: 6 корневых узлов, 4 видимых grid (сеть пуста и скрыта), корректный Location/Changed, нет общего сбоя загрузки.
@@ -34,6 +34,7 @@
   - SocketForm и мобильный layout 390×844 проверены. Изменение розетки отклонено SQL-триггером с сохранением ввода и полным SQL-errorbar. Успешная запись не подтверждена из-за прав.
   - Return показывает кнопки выбора неподключённой розетки; отсутствие реального ожидающего opener корректно обрабатывается сообщением, без ложного успеха.
   - `fn_БлижайшийПринтер` после исправления пользователем вызывается без ошибок и возвращает пусто при отсутствии принтера; Search не показывает SQL-errorbar.
+  - Legacy-иконки дерева загружаются из локальных `styles` (`complete=true`, `naturalWidth>0`). В Chrome: Compact — 16 px при строке 22 px, Comfortable — 18 px при строке 32 px, ExtraCompact — 16 px при строке 22 px; `scrollHeight` строк равен видимой высоте, битых изображений и переполнения нет. Снимок проверен.
 - `git diff --check` во всех затронутых существующих модулях — без ошибок; только предупреждения LF→CRLF.
 
 ## Известные ограничения
@@ -46,7 +47,7 @@
 
 ## Запущенные приложения
 
-- Locations `http://localhost:5021/Locations/SocketForm?id=6&locationid=9011` — форма и мобильный layout проверены; слушающий PID **8488**, фоновая задача `bash-iceadc1p`.
+- Locations `http://localhost:5021/Locations/Search` — дерево с legacy-иконками и тремя плотностями проверено; слушающий PID **17312**, фоновая задача `bash-eunx0dc9`.
 - Inventory на 5020 отвечал 401 на anonymous curl (Windows auth работает); процесс не менялся.
 
 ## Git и следующий шаг
@@ -59,9 +60,9 @@
 - Inventory `f026163`;
 - Tests `7a20f9f`;
 - Menu.Queries `6243e46`;
-- Locations `f159692`;
+- Locations `75a5f83`;
 - суперпроект `4d7d3a0b69703123ba522d782f25afbfbf87fcee`.
 
 Оба новых проекта зарегистрированы в `.gitmodules` как сабмодули, ссылки зафиксированы в суперпроекте. При интеграции удалённого main сохранены новые исправления меню/тестов, обновлены DALC `786fed7` и DBSelect `d199f50`, разрешены конфликты CSS и modify/delete меню. Локальные отчёты, отсутствовавшие в origin, возвращены без перезаписи; прежняя локальная версия handoff сохранена как `promts/_handoff/INVENTORY_NTF.local.md`.
 
-Следующий шаг — L03 `promts/Locations/04_LOCATION_FORM.md`: characterization записывающих сценариев, затем LocationForm и команды Search. Не изменять БД и формат SQL-ошибок.
+Следующий шаг — L05 `promts/Locations/06_INTEGRATION_ACCEPTANCE.md`: интеграционная приёмка и оставшиеся picker-сценарии. Не изменять БД и формат SQL-ошибок.
