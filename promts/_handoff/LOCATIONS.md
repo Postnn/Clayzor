@@ -47,7 +47,7 @@
 
 ## Запущенные приложения
 
-- Locations `http://localhost:5021/Locations/Search` — дерево с legacy-иконками и тремя плотностями проверено; слушающий PID **17312**, фоновая задача `bash-eunx0dc9`.
+- Locations `http://localhost:5021/Locations/Search` — дерево с legacy-иконками и тремя плотностями проверено; слушающий PID **20216**, фоновая задача `bash-mm1j862v` без тайм-аута.
 - Inventory на 5020 отвечал 401 на anonymous curl (Windows auth работает); процесс не менялся.
 
 ## Git и следующий шаг
