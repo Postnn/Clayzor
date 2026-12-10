@@ -20,8 +20,8 @@
 
 ## Проверки
 
-- `dotnet build Clayzor.sln --no-restore --nologo -clp:ErrorsOnly` — успешно, 0 ошибок (51 warning, включая ранее существующие NuGet/analyzers).
-- Полный `dotnet test Clayzor.Lib.Web.Controls.Tests.csproj` — **2188 passed, 0 failed, 1 skipped, всего 2189**, 43 s.
+- `dotnet build Clayzor.sln --no-restore --nologo -clp:ErrorsOnly` после интеграции origin/main — успешно, 0 ошибок (157 warnings, включая ранее существующие NuGet/analyzers).
+- Полный `dotnet test Clayzor.Lib.Web.Controls.Tests.csproj` после интеграции — **2553 passed, 0 failed, 1 skipped, всего 2554**, 58 s.
 - До зелёного прогона исправлены: дубликат `/` в справке, `;` внутри page source, Dapper record mapping, конфликт query id с tree filter, квалификация `Сотрудники.DefaultPrinter`; fixture EquipmentIns изолирован от нового реального URI.
 - Browser Chrome с Windows auth:
   - `?id=4`: 6 корневых узлов, 4 видимых grid (сеть пуста и скрыта), корректный Location/Changed, нет общего сбоя загрузки.
@@ -39,11 +39,21 @@
 
 ## Запущенные приложения
 
-- Locations `http://localhost:5021/Locations/Search?id=4` — итоговый browser smoke пройден; слушающий PID **12964**, фоновая задача `bash-mciq620t`.
+- Locations `http://localhost:5021/Locations/Search?id=6&socket=1` — итоговый browser smoke на опубликованном main пройден; слушающий PID **15144**, фоновая задача `bash-lscdfqim`.
 - Inventory на 5020 отвечал 401 на anonymous curl (Windows auth работает); процесс не менялся.
 
 ## Git и следующий шаг
 
-Commit/push/merge не выполнялись — пользователь в этой задаче их не запрашивал. Новые проекты пока обычные untracked-каталоги суперпроекта, не оформлены как сабмодули; URL удалённых репозиториев не создавались.
+Выполнены commit → push → merge с подтверждением удалённого `main`:
 
-Перед продолжением проверить `git status`, прочитать AGENTS затрагиваемых модулей и начать L03 с characterization записывающих сценариев. Не изменять БД и формат SQL-ошибок.
+- Entities `96db6a7285e9880b07fd7c4e80804419c493f60c`;
+- Controls `45dbb5917e5a9ad0595f8c762aaf217266784d8e`;
+- Inventory `0212cdef8577d20359e5ecd8670bd30e502cf903`;
+- Tests `a6cb18ae539c8f4f8f0f81f4a56d7a0e7c942fcd`;
+- Menu.Queries `172f0b4cc14d7fb73f1f25abe57c4fe796da733b` (новый публичный репозиторий);
+- Locations `d3f9dfe20140bc27f7d8fb015d08ba2526d5d4a6` (новый публичный репозиторий);
+- суперпроект `7908a5b345b812e154fa10af0c791ac5be2bc46d`.
+
+Оба новых проекта зарегистрированы в `.gitmodules` как сабмодули, ссылки зафиксированы в суперпроекте. При интеграции удалённого main сохранены новые исправления меню/тестов, обновлены DALC `786fed7` и DBSelect `d199f50`, разрешены конфликты CSS и modify/delete меню. Локальные отчёты, отсутствовавшие в origin, возвращены без перезаписи; прежняя локальная версия handoff сохранена как `promts/_handoff/INVENTORY_NTF.local.md`.
+
+Следующий шаг — L03 `promts/Locations/04_LOCATION_FORM.md`: characterization записывающих сценариев, затем LocationForm и команды Search. Не изменять БД и формат SQL-ошибок.
