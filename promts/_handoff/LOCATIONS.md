@@ -26,7 +26,7 @@
 ## Проверки
 
 - `dotnet build Clayzor.sln --no-restore --nologo -clp:ErrorsOnly` после интеграции origin/main — успешно, 0 ошибок (157 warnings, включая ранее существующие NuGet/analyzers).
-- Полный `dotnet test Clayzor.Lib.Web.Controls.Tests.csproj` после L05 — **2583 passed, 0 failed, 1 skipped, всего 2584**, 54 s. Полная сборка решения после L05 — 0 ошибок.
+- Полный `dotnet test Clayzor.Lib.Web.Controls.Tests.csproj` после merge и обновления Controls — **2594 passed, 0 failed, 1 skipped, всего 2595**, 56 s. Полная сборка решения после merge — 0 ошибок.
 - До зелёного прогона исправлены: дубликат `/` в справке, `;` внутри page source, Dapper record mapping, конфликт query id с tree filter, квалификация `Сотрудники.DefaultPrinter`; fixture EquipmentIns изолирован от нового реального URI.
 - Browser Chrome с Windows auth:
   - `?id=4`: 6 корневых узлов, 4 видимых grid (сеть пуста и скрыта), корректный Location/Changed, нет общего сбоя загрузки.
@@ -53,7 +53,7 @@
 
 ## Запущенные приложения
 
-- Locations `http://localhost:5021/Locations/Search` — L05 browser regression пройден; слушающий PID **2360**, фоновая задача `bash-zuk5fepm` без тайм-аута.
+- Locations `http://localhost:5021/Locations/Search` — L05 browser regression пройден; слушающий PID **15852**, фоновая задача `bash-xtun1yu3` без тайм-аута.
 - IIS Locations `http://localhost:9080/loc/Locations/Search?id=55` — PathBase и пять списков проверены; приложение `/loc`, пул `Clay_Locations`, каталог `C:\WWWROOT_CLAYZOR\Locations`.
 - Inventory на 5020 отвечал 401 на anonymous curl (Windows auth работает); процесс не менялся.
 
@@ -72,4 +72,4 @@
 
 Оба новых проекта зарегистрированы в `.gitmodules` как сабмодули, ссылки зафиксированы в суперпроекте. При интеграции удалённого main сохранены новые исправления меню/тестов, обновлены DALC `786fed7` и DBSelect `d199f50`, разрешены конфликты CSS и modify/delete меню. Локальные отчёты, отсутствовавшие в origin, возвращены без перезаписи; прежняя локальная версия handoff сохранена как `promts/_handoff/INVENTORY_NTF.local.md`.
 
-L05 опубликован в модулях: Locations `6d07197`, Entities `d3f4af1`, Tests `70e252c`; удалённые main Entities/Tests слиты перед push. Суперпроект обновляется с интеграцией удалённого main. Следующий шаг — проверить успешные записи под учётной записью с SQL-правами и socket return после появления тестовой розетки; Beta archive создавать только по команде. Не изменять БД и формат SQL-ошибок.
+L05 опубликован в модулях: Locations `6d07197`, Entities `d3f4af1`, Tests `70e252c`; удалённые main Entities/Tests слиты перед push. Суперпроект: фиксация `5998ccd`, merge `eaa84b0`; Controls обновлён до `cf311da`, Menu.Queries `3c10318`, Inventory `64561d1`. Конфликт ссылки Tests разрешён коммитом `70e252c`, содержащим обе ветки. Следующий шаг — проверить успешные записи под учётной записью с SQL-правами и socket return после появления тестовой розетки; Beta archive создавать только по команде. Не изменять БД и формат SQL-ошибок.
