@@ -2,7 +2,7 @@
 
 ## Текущий этап
 
-Выполнены L00–L04 и локальная приёмка L05 из `promts/Locations/00_README.md`: анализ legacy, каркас, Search, LocationForm, SocketForm, picker return, исправления интеграции и Release на вложенном IIS. Матрица — `promts/Locations/06_INTEGRATION_ACCEPTANCE.md`. Успешные записи и socket return остаются ограниченными правами SQL и пустым `vwРозетки`; Beta archive не запрошен.
+Выполнены L00–L04 и локальная приёмка L05 из `promts/Locations/00_README.md`: анализ legacy, каркас, Search, LocationForm, SocketForm, picker return, интеграционные исправления, реальные CRUD/DnD/reconnect и Release на вложенном IIS. Матрица — `promts/Locations/06_INTEGRATION_ACCEPTANCE.md`. Beta archive не запрошен; Beta-only права/URI и socket return остаются вне подтверждённой локальной приёмки.
 
 ## Реализовано
 
@@ -20,13 +20,14 @@
 - По образцу legacy Menu.Inventory.V4 создана отдельная RCL `src/Clayzor.Lib.Web.Menu.Queries`. В неё перенесены `ClayInventoryMainMenu`, URL-композиция и `ClayInventoryFormHelp`; Controls от неё не зависит. Прикладная обёртка меню удалена, справка определяется автоматически по URL.
 - Inventory использует общий компонент напрямую; `URI_location_search=http://localhost:5021/Locations/Search` включает существующий пункт 1010. Проекты добавлены в `Clayzor.sln`.
 - L05: `id=0` открывает пустую корневую панель; generation/LocationId отбрасывают stale-ответы списков. Восстановлены ссылки сотрудников и принтеров; подключённое оборудование сети получает ссылки через один пакетный SQL-запрос без N+1. Добавлены `LocationNetworkConnections` и characterization-тесты маршрута/return/разбора подключений.
+- После L05 по замечаниям: badge фильтра 12 px во всех плотностях не перехватывает клик; меню узла показывает `Закрыть`/`Открыть` с Lock/LockOpen; legacy-иконки 10/12 px и `Notebook(.Grayed).GIF`. Добавление/редактирование розетки выполняется inline в статическом ClayGrid с Enter/Escape и возвратом фокуса; после успешного Add открывается следующая пустая строка. Кнопки inline компактные, секции не перекрываются. Статический paginator скрыт до 10 записей. `+` расположения использует выделенный узел, восстановленный через `FindById` после первичной загрузки/reload. DnD reorder/reparent работает через `LocationWriteData`; направление after учитывает следующего соседа/конец поддерева. Snapshot розетки обрабатывает NULL-примечание и суммарный affected rows триггера (>0). Перемещение рабочего места без розетки заранее отклоняется с понятным сообщением. Характеристики обновляют `Raw` текущего узла без reload.
 - Локальный IIS test instance: приложение `/loc` сайта `Clayzor`, пул `Clay_Locations`, каталог `C:\WWWROOT_CLAYZOR\Locations`; PathBase проверен в Chrome.
 - Документация: `promts/Locations/*`, корневой AGENTS, docs/agents/project.md, AGENTS Inventory/Locations/Menu.Queries/Tree, Inventory docs/inventory-menu.md.
 
 ## Проверки
 
 - `dotnet build Clayzor.sln --no-restore --nologo -clp:ErrorsOnly` после интеграции origin/main — успешно, 0 ошибок (157 warnings, включая ранее существующие NuGet/analyzers).
-- Полный `dotnet test Clayzor.Lib.Web.Controls.Tests.csproj` после merge и обновления Controls — **2594 passed, 0 failed, 1 skipped, всего 2595**, 56 s. Полная сборка решения после merge — 0 ошибок.
+- Полный `dotnet test Clayzor.Lib.Web.Controls.Tests.csproj` после записывающей приёмки — **2607 passed, 0 failed, 1 skipped, всего 2608**, 61 s. Полная сборка решения — 0 ошибок.
 - До зелёного прогона исправлены: дубликат `/` в справке, `;` внутри page source, Dapper record mapping, конфликт query id с tree filter, квалификация `Сотрудники.DefaultPrinter`; fixture EquipmentIns изолирован от нового реального URI.
 - Browser Chrome с Windows auth:
   - `?id=4`: 6 корневых узлов, 4 видимых grid (сеть пуста и скрыта), корректный Location/Changed, нет общего сбоя загрузки.
@@ -36,11 +37,15 @@
   - SocketForm и мобильный layout 390×844 проверены. Изменение розетки отклонено SQL-триггером с сохранением ввода и полным SQL-errorbar. Успешная запись не подтверждена из-за прав.
   - Return показывает кнопки выбора неподключённой розетки; отсутствие реального ожидающего opener корректно обрабатывается сообщением, без ложного успеха.
   - `fn_БлижайшийПринтер` после исправления пользователем вызывается без ошибок и возвращает пусто при отсутствии принтера; Search не показывает SQL-errorbar.
-  - Legacy-иконки дерева загружаются из локальных `styles` (`complete=true`, `naturalWidth>0`). В Chrome: Compact — 16 px при строке 22 px, Comfortable — 18 px при строке 32 px, ExtraCompact — 16 px при строке 22 px; `scrollHeight` строк равен видимой высоте, битых изображений и переполнения нет. Снимок проверен.
+  - Legacy-иконки дерева загружаются из локальных `styles` (`complete=true`, `naturalWidth>0`). В Chrome: Compact — 10 px при строке 22 px, Comfortable — 12 px при строке 32 px, ExtraCompact — 10 px при строке 22 px; `scrollHeight` строк равен видимой высоте, битых изображений и переполнения нет. Снимок проверен.
   - L05 Chrome: `id=0` показывает 34 узла без выбора и ошибок; чужой `returnOrigin` отклонён. `#55` содержит пять grid, 14 equipment links и 13 employee links. Меню 1010, Ctrl+F5, отключённый черновик и отсутствие множественных overlay проверены. Mobile 390×844: scrollWidth=390, снимок проверен. Тема `classic:light → classic:dark` применена, исходная восстановлена.
+  - Повторная проверка замечаний: `elementFromPoint` badge возвращает кнопку фильтра; меню открытого/закрытого узла — `Закрыть`/`Открыть`. Inline Add: фокус name → работает → примечание → Сохранить; Escape отменяет и возвращает на `+`. Пагинатор при 0 записей скрыт. DnD дошёл до подтверждения reparent; после исправления выполнен реальный reorder «Выкса» после «Гатчина» без ошибок, затем исходный порядок восстановлен (L=5 и L=7). `SetRawValue` покрыт тестом, успешная запись характеристики не проверена из-за SQL-прав.
+  - Ошибка reorder 4138 воспроизведена пользователем: `WITH (HOLDLOCK)` конфликтовал с locking hints `vwРасположения`. Hint удалён из `UPDATE_LocationOrder`. Тот же batch с Id=199, OldL=4901, NewL=4903 выполнен на SQL Server без 4138 и откачен; постоянных изменений нет. Добавлен regression `ReorderSql_DoesNotConflictWithViewLockHints`.
+  - Финальная браузерная приёмка: badge 12 px и hit-filter во всех трёх плотностях; inline grid заканчивается выше чекбоксов, Save/Cancel 18×18 в одной строке. Реальная розетка K1 создана, следующая пустая строка открылась автоматически, Escape завершил режим; редактирование Notes и Delete успешны, тестовая запись очищена. `LocationForm` открылся с `parentid=199` без сохранения. Reorder снизу: «Коломна» встала после «Выкса» и перед «Гатчина»; исходные L=5/7/861 восстановлены. Для invalid WorkPlace=1 без розеток в текущей БД строк нет, правило проверено unit-тестами.
+  - Дополнительная записывающая приёмка: reparent «Коломна» → «Выкса» успешно записал Parent=5001; исходная иерархия и L=5/7/861 восстановлены. Характеристики «Арзамас» дали немедленную смену `service.gif → Store.gif → service.gif` без reload и SQL-ошибок. LocationForm: создан id=9020 с `Path0=CLAY_L05_TMP.Арзамас`, `Path1=Арзамас/CLAY_L05_TMP`, затем выполнены rename/close/open; запись удалена через существующее view. Создание потребовало начального Path0/Path1 из-за уникального индекса и существующего пустого Path0 у «На починку»; триггер остаётся финальным пересчётом. Reconnect после контролируемой остановки/запуска подтверждён интерактивным выбором `#5001`; overlay отсутствует.
   - Picker end-to-end: из новой `SocketForm` открыт Search, выбран «Арзамас», окно закрыто, значение возвращено в «Переместить в». Повторено после исправлений L05.
   - IIS `/loc`: `document.baseURI=http://localhost:9080/loc/`, 34 узла, пять grid, CSS/иконки и меню с PathBase загружаются без ошибок.
-  - Release `win-x64` framework-dependent собран. SHA-256 DLL `DAD0376A2C43E1D7CD78B70C9CBF90754DC87075B819F92297527596C0F645B3`; локальная IIS-копия имеет тот же hash.
+  - Release `win-x64` framework-dependent обновлён после всех правок. SHA-256 DLL `62BF2B93913F5B9FFE4895A34FD7B4F859CB652225866C3401B3025C2D4CED57`; локальная IIS-копия имеет тот же hash. IIS `/loc`: base PathBase, 117 узлов при фильтре, четыре grid, Comfortable badge 12 px и inline JS проверены без ошибок.
 - `git diff --check` во всех затронутых существующих модулях — без ошибок; только предупреждения LF→CRLF.
 
 ## Известные ограничения
@@ -53,7 +58,7 @@
 
 ## Запущенные приложения
 
-- Locations `http://localhost:5021/Locations/Search` — L05 browser regression пройден; слушающий PID **15852**, фоновая задача `bash-xtun1yu3` без тайм-аута.
+- Locations `http://localhost:5021/Locations/Search` — вся локальная приёмка пройдена; слушающий PID **14996**, фоновая задача `bash-imp4hnw1` без тайм-аута.
 - IIS Locations `http://localhost:9080/loc/Locations/Search?id=55` — PathBase и пять списков проверены; приложение `/loc`, пул `Clay_Locations`, каталог `C:\WWWROOT_CLAYZOR\Locations`.
 - Inventory на 5020 отвечал 401 на anonymous curl (Windows auth работает); процесс не менялся.
 
@@ -72,4 +77,4 @@
 
 Оба новых проекта зарегистрированы в `.gitmodules` как сабмодули, ссылки зафиксированы в суперпроекте. При интеграции удалённого main сохранены новые исправления меню/тестов, обновлены DALC `786fed7` и DBSelect `d199f50`, разрешены конфликты CSS и modify/delete меню. Локальные отчёты, отсутствовавшие в origin, возвращены без перезаписи; прежняя локальная версия handoff сохранена как `promts/_handoff/INVENTORY_NTF.local.md`.
 
-L05 опубликован в модулях: Locations `6d07197`, Entities `d3f4af1`, Tests `70e252c`; удалённые main Entities/Tests слиты перед push. Суперпроект: фиксация `5998ccd`, merge `eaa84b0`; Controls обновлён до `cf311da`, Menu.Queries `3c10318`, Inventory `64561d1`. Конфликт ссылки Tests разрешён коммитом `70e252c`, содержащим обе ветки. Следующий шаг — проверить успешные записи под учётной записью с SQL-правами и socket return после появления тестовой розетки; Beta archive создавать только по команде. Не изменять БД и формат SQL-ошибок.
+Финальная серия исправлений опубликована: Locations `b934682`, Controls `1591f17`, Entities `feee8f9`, Tests `2d4ebe6`; Entities/Tests дополнительно слиты с удалёнными main. Release/IIS SHA-256 `62BF2B93913F5B9FFE4895A34FD7B4F859CB652225866C3401B3025C2D4CED57`. Следующий шаг — проверить успешные записи под учётной записью с SQL-правами и socket return после появления тестовой розетки; Beta archive создавать только по команде. Не изменять БД и формат SQL-ошибок.
