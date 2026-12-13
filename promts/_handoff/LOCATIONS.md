@@ -27,7 +27,7 @@
 ## Проверки
 
 - `dotnet build Clayzor.sln --no-restore --nologo -clp:ErrorsOnly` после интеграции origin/main — успешно, 0 ошибок (157 warnings, включая ранее существующие NuGet/analyzers).
-- Полный `dotnet test Clayzor.Lib.Web.Controls.Tests.csproj` после записывающей приёмки — **2607 passed, 0 failed, 1 skipped, всего 2608**, 61 s. Полная сборка решения — 0 ошибок.
+- Полный `dotnet test Clayzor.Lib.Web.Controls.Tests.csproj` после всех merge и обновления Inventory — **2615 passed, 0 failed, 1 skipped, всего 2616**, 56 s. Полная сборка решения — 0 ошибок.
 - До зелёного прогона исправлены: дубликат `/` в справке, `;` внутри page source, Dapper record mapping, конфликт query id с tree filter, квалификация `Сотрудники.DefaultPrinter`; fixture EquipmentIns изолирован от нового реального URI.
 - Browser Chrome с Windows auth:
   - `?id=4`: 6 корневых узлов, 4 видимых grid (сеть пуста и скрыта), корректный Location/Changed, нет общего сбоя загрузки.
@@ -58,7 +58,7 @@
 
 ## Запущенные приложения
 
-- Locations `http://localhost:5021/Locations/Search` — вся локальная приёмка пройдена; слушающий PID **14996**, фоновая задача `bash-imp4hnw1` без тайм-аута.
+- Locations `http://localhost:5021/Locations/Search` — вся локальная приёмка пройдена; слушающий PID **18384**, фоновая задача `bash-65zo7yvf` без тайм-аута.
 - IIS Locations `http://localhost:9080/loc/Locations/Search?id=55` — PathBase и пять списков проверены; приложение `/loc`, пул `Clay_Locations`, каталог `C:\WWWROOT_CLAYZOR\Locations`.
 - Inventory на 5020 отвечал 401 на anonymous curl (Windows auth работает); процесс не менялся.
 
@@ -77,4 +77,4 @@
 
 Оба новых проекта зарегистрированы в `.gitmodules` как сабмодули, ссылки зафиксированы в суперпроекте. При интеграции удалённого main сохранены новые исправления меню/тестов, обновлены DALC `786fed7` и DBSelect `d199f50`, разрешены конфликты CSS и modify/delete меню. Локальные отчёты, отсутствовавшие в origin, возвращены без перезаписи; прежняя локальная версия handoff сохранена как `promts/_handoff/INVENTORY_NTF.local.md`.
 
-Финальная серия исправлений опубликована: Locations `b934682`, Controls `1591f17`, Entities `feee8f9`, Tests `2d4ebe6`; Entities/Tests дополнительно слиты с удалёнными main. Release/IIS SHA-256 `62BF2B93913F5B9FFE4895A34FD7B4F859CB652225866C3401B3025C2D4CED57`. Следующий шаг — проверить успешные записи под учётной записью с SQL-правами и socket return после появления тестовой розетки; Beta archive создавать только по команде. Не изменять БД и формат SQL-ошибок.
+Финальная серия исправлений опубликована: Locations `b934682`, Controls `1591f17`, Entities `feee8f9`, Tests `2d4ebe6`; Entities/Tests дополнительно слиты с удалёнными main. Суперпроект: фиксация `1fc010e`, merge `feadcb0`, Inventory обновлён до `470ac42`. Release/IIS SHA-256 `62BF2B93913F5B9FFE4895A34FD7B4F859CB652225866C3401B3025C2D4CED57`. Следующий шаг — проверить успешные записи под учётной записью с SQL-правами и socket return после появления тестовой розетки; Beta archive создавать только по команде. Не изменять БД и формат SQL-ошибок.
