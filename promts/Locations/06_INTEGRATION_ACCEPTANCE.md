@@ -57,9 +57,10 @@
 ### Сборка и артефакт
 
 - `dotnet build Clayzor.sln -c Release` — 0 ошибок.
-- `dotnet test ... -c Release --filter 'FullyQualifiedName!~Browser'` — **2622 passed, 0 failed, 0 skipped**.
+- `dotnet test ... -c Release --filter 'FullyQualifiedName!~Browser'` — **2630 passed, 0 failed, 0 skipped**; после перехода к `CanSave` по образцу Inventory — 112 профильных Location-тестов.
 - Платформа: `AddClayDeployment`, `RequireConnection`, `UseClayStaticFiles`, общие `ClayAssetHead`/`ClayAssetScripts`, `ClayTreePanel`; в csproj задан `AspNetCoreHostingModel=OutOfProcess`.
-- Пакет `C:\ClayzorPackages\Locations-20261215-113409-060.zip` сформирован через `build/Publish-ClayRelease.ps1`; 140 файлов. SHA-256 архива `B5F3B669302A282D9A73D03624E8CC50D99D4AE5BE889B05BEDF9C8459443D12`, DLL `5BD877CF07E4249EB2E0DF2F49D0DCB0E4655DE648A66F41D9BFFF0A208AB6C1`.
+- Пакет `C:\ClayzorPackages\Locations-20261215-131222-074.zip` сформирован через `build/Publish-ClayRelease.ps1`; 140 файлов. SHA-256 архива `69807FEECA765CC7CBA3D94D2CF0C109FC7DD25A96512C5FF60FD96A53D3ED3D`, DLL `60CA31709CC699F2E1451776A114F77E42BED1D475B78CE9037A71EEDA660BF0`.
 - Общие зависимости: `Libraries-8BF46A2390D0F6756E23527719E074A971C9D6BD61F3F8F27EC4CF6D7BC7B147.zip`. В пакете OutOfProcess, forwardWindowsAuthToken, нет локальных URI/connection strings, DevelopmentConnections, keys/logs и дубля Clayzor static content.
-- Активный Styles `r03` совпадает с исходным `clay.css` по SHA-256; отдельный пакет Styles не потребовался. IIS не изменялся; установка только по команде владельца.
+- Активный Styles `r03` совпадает с исходным `clay.css` по SHA-256; отдельный пакет Styles не потребовался. Пакет установлен на IIS 9081 по команде владельца: 7 маршрутов HTTP 200, 48 ресурсов, SignalR для 3 приложений.
+- `SocketForm` получил «Применить» по контракту Inventory: `CanSave` активен только при изменениях; сохранение не закрывает форму, перечитывает исходный снимок и обновляет родителя. Проверено на 5021 и 9081, mobile 390 px — без переполнения.
 - Beta archive не создавался; Beta-only права, linked servers и Beta URI не проверялись.

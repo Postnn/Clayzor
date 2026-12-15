@@ -2,7 +2,7 @@
 
 ## Текущий этап
 
-Выполнены L00–L04 и локальная приёмка L05 из `promts/Locations/00_README.md`: анализ legacy, каркас, Search, LocationForm, SocketForm, picker return, интеграционные исправления, реальные CRUD/DnD/reconnect. Выполнены платформенный аудит, Release-приёмка и централизованный пакет Locations по архитектуре 15.12.2026. Матрица — `promts/Locations/06_INTEGRATION_ACCEPTANCE.md`. IIS не изменялся; Beta archive не запрошен, return розетки не имеет текущего вызывающего Clayzor.
+Выполнены L00–L04 и локальная приёмка L05 из `promts/Locations/00_README.md`: анализ legacy, каркас, Search, LocationForm, SocketForm, picker return, интеграционные исправления, реальные CRUD/DnD/reconnect. Выполнены платформенный аудит, Release-приёмка и централизованный пакет Locations по архитектуре 15.12.2026. Пакет установлен на IIS 9081 по команде владельца. Матрица — `promts/Locations/06_INTEGRATION_ACCEPTANCE.md`. Beta archive не запрошен, return розетки не имеет текущего вызывающего Clayzor.
 
 ## Реализовано
 
@@ -23,7 +23,7 @@
 - После L05 по замечаниям: badge фильтра 12 px во всех плотностях не перехватывает клик; меню узла показывает `Закрыть`/`Открыть` с Lock/LockOpen; legacy-иконки и `Notebook(.Grayed).GIF`. Добавление розетки выполняется inline в статическом ClayGrid с Enter/Escape и возвратом фокуса; `+` доступен при любом числе записей; после успешного Add открывается следующая пустая строка. Кнопки inline и действия сохранённой строки компактные, секции не перекрываются. Статический paginator скрыт до 10 записей. `+` расположения использует выделенный узел, восстановленный через `FindById` после первичной загрузки/reload. DnD reorder/reparent работает через `LocationWriteData`; направление after учитывает следующего соседа/конец поддерева. Snapshot розетки обрабатывает NULL-примечание и суммарный affected rows триггера (>0). Перемещение рабочего места без розетки заранее отклоняется с понятным сообщением. Характеристики обновляют `Raw` текущего узла без reload.
 - Inline-режим оставлен только для добавления розетки последней строкой; существующая запись открывается в отдельной `SocketForm` с перемещением. При смене узла пустой ввод отбрасывается, а несохранённый предлагает сохранить на прежнем узле, перейти без сохранения или продолжить редактирование. Предупреждения Locations закрываются пользователем.
 - `ClayChanged` вынесен из заголовка Search в закреплённый footer правой области; прокручивается только содержимое. После территории добавлен отступ 8 px. Грид лиц виден только при `ТипыОфисов.Офис` и наличии записей.
-- `SocketForm` использует общие поля с `ClayLabelPlacement.Left`; «Работает» и «Подключено» оформлены через `ClayField`, чекбокс выровнен с полем ввода. В return-режиме Search имеет явную кнопку «Выбрать» для текущего узла в дополнение к меню.
+- `SocketForm` использует общие поля с `ClayLabelPlacement.Left`; «Работает» и «Подключено» оформлены через `ClayField`, чекбокс выровнен с полем ввода. В return-режиме Search имеет явную кнопку «Выбрать» для текущего узла в дополнение к меню. Кнопка «Применить» работает по образцу Inventory через `CanSave`: доступна только при изменениях, сохраняет без закрытия, обновляет родителя и перечитывает исходный снимок; `IsModified` вручную не сбрасывается.
 - Search переведён с прикладных `MudGrid/MudItem/MudPaper` на общий `ClayTreePanel` из Controls, как Users. Разделитель поддерживает pointer и клавиатуру без локального JS/CSS. Иконки дерева: Comfortable 16 px/gap 4, Compact 14/gap 3, ExtraCompact 12/gap 2. Inline-ячейки с `ClayTextBox` получают общий `padding-top: var(--clay-form-row-gap)`.
 - Локальный IIS test instance: приложение `/loc` сайта `Clayzor`, пул `Clay_Locations`, каталог `C:\WWWROOT_CLAYZOR\Locations`; PathBase проверен в Chrome.
 - Документация: `promts/Locations/*`, корневой AGENTS, docs/agents/project.md, AGENTS Inventory/Locations/Menu.Queries/Tree, Inventory docs/inventory-menu.md.
@@ -31,7 +31,7 @@
 ## Проверки
 
 - `dotnet build Clayzor.sln --no-restore --nologo -clp:ErrorsOnly` после интеграции origin/main — успешно, 0 ошибок (157 warnings, включая ранее существующие NuGet/analyzers).
-- Полный `dotnet test Clayzor.Lib.Web.Controls.Tests.csproj` после всех merge и обновления Inventory — **2625 passed, 0 failed, 1 skipped, всего 2626**, 56 s. Полная сборка решения — 0 ошибок. Финальная Release-проверка по новой архитектуре: `dotnet build Clayzor.sln -c Release` — 0 ошибок; `dotnet test ... -c Release --filter 'FullyQualifiedName!~Browser'` — **2622 passed, 0 failed, 0 skipped**.
+- Полный `dotnet test Clayzor.Lib.Web.Controls.Tests.csproj` после всех merge и обновления Inventory — **2625 passed, 0 failed, 1 skipped, всего 2626**, 56 s. Полная сборка решения — 0 ошибок. Финальная Release-проверка по новой архитектуре: `dotnet build Clayzor.sln -c Release` — 0 ошибок; `dotnet test ... -c Release --filter 'FullyQualifiedName!~Browser'` — **2630 passed, 0 failed, 0 skipped**. После перехода «Применить» к `CanSave` — 112 профильных Location-тестов.
 - До зелёного прогона исправлены: дубликат `/` в справке, `;` внутри page source, Dapper record mapping, конфликт query id с tree filter, квалификация `Сотрудники.DefaultPrinter`; fixture EquipmentIns изолирован от нового реального URI.
 - Browser Chrome с Windows auth:
   - `?id=4`: 6 корневых узлов, 4 видимых grid (сеть пуста и скрыта), корректный Location/Changed, нет общего сбоя загрузки.
@@ -55,7 +55,8 @@
   - ClayTreePanel: `ArrowRight` увеличил панель 277,55 → 293,55 px, `Enter` восстановил размер; `aria-valuenow=27`. Mobile 390 px: separator скрыт, `scrollWidth=390`, footer совпадает с нижней границей. Снимок проверен. Inline Compact: `padding-top=4px`, добавление отменено без записи.
   - Получены fast-forward Controls `ea8e2d9`, Users `13f9d87`, Entities `7d79c4d`. После Entities сборка решения успешна, 0 ошибок; 41 профильный тест прошёл. Полный набор после Controls ранее: 2625 passed, 0 failed, 1 skipped.
   - Release Chrome: `clayTreePanel.js` HTTP 200, разделитель 277,29 → 293,29 px и сброс; REL_TMP создана последней строкой, следующая строка открылась, запись удалена. SocketForm имеет общие поля, X чекбокса/ввода совпадают, picker вернул «Выкса» без сохранения перемещения. Mobile 390 px: separator скрыт, `scrollWidth=390`, footer совпадает с нижней границей; снимок проверен.
-  - Пакет `C:\ClayzorPackages\Locations-20261215-113409-060.zip`: 140 файлов, SHA-256 `B5F3B669302A282D9A73D03624E8CC50D99D4AE5BE889B05BEDF9C8459443D12`; DLL `5BD877CF07E4249EB2E0DF2F49D0DCB0E4655DE648A66F41D9BFFF0A208AB6C1`. OutOfProcess/forwardWindowsAuthToken подтверждены, локальные URI/connections/keys/logs/duplicate Clay content отсутствуют. Styles r03 совпадает с исходным clay.css по SHA-256, отдельный пакет не нужен. IIS не изменялся.
+  - Пакет `C:\ClayzorPackages\Locations-20261215-131222-074.zip`: 140 файлов, SHA-256 `69807FEECA765CC7CBA3D94D2CF0C109FC7DD25A96512C5FF60FD96A53D3ED3D`; DLL `60CA31709CC699F2E1451776A114F77E42BED1D475B78CE9037A71EEDA660BF0`. OutOfProcess/forwardWindowsAuthToken подтверждены, локальные URI/connections/keys/logs/duplicate Clay content отсутствуют. Styles r03 совпадает с исходным clay.css по SHA-256, отдельный пакет не нужен.
+  - IIS 9081: пакет установлен по команде владельца; `Test-ClayIis.ps1` — 7 маршрутов HTTP 200, 48 ресурсов, SignalR для 3 приложений. «Применить» без изменений disabled, при вводе enabled, после сохранения снова disabled; форма остаётся открыта, исходное примечание восстановлено. Mobile SocketForm 390 px: `scrollWidth=390`.
   - Дополнительная записывающая приёмка: reparent «Коломна» → «Выкса» успешно записал Parent=5001; исходная иерархия и L=5/7/861 восстановлены. Характеристики «Арзамас» дали немедленную смену `service.gif → Store.gif → service.gif` без reload и SQL-ошибок. LocationForm: создан id=9020 с `Path0=CLAY_L05_TMP.Арзамас`, `Path1=Арзамас/CLAY_L05_TMP`, затем выполнены rename/close/open; запись удалена через существующее view. Создание потребовало начального Path0/Path1 из-за уникального индекса и существующего пустого Path0 у «На починку»; триггер остаётся финальным пересчётом. Reconnect после контролируемой остановки/запуска подтверждён интерактивным выбором `#5001`; overlay отсутствует.
   - Picker end-to-end: из новой `SocketForm` открыт Search, выбран «Арзамас», окно закрыто, значение возвращено в «Переместить в». Повторено после исправлений L05.
   - IIS `/loc`: `document.baseURI=http://localhost:9080/loc/`, 34 узла, пять grid, CSS/иконки и меню с PathBase загружаются без ошибок.
@@ -67,12 +68,12 @@
 - `fn_БлижайшийПринтер` исправлен пользователем и проверен: SQL-ошибки нет, при отсутствии принтера возвращается пустое значение.
 - Socket CRUD/MOVE/Delete и возврат расположения в реальный opener подтверждены. Возврат именно розетки не проверен: текущий Clayzor не содержит вызывающей формы для этого режима.
 - Реальные записи LocationForm, характеристик, CRUD/DnD розеток и reconnect подтверждены; тестовые записи удалены, исходные данные восстановлены. Legacy runtime side-by-side не воспроизводился.
-- Прежний IIS `/loc` проверялся ранее. Новый пакет не устанавливался; IIS 9081 и общий пул не изменялись. Beta archive не создавался; Beta URI, linked servers и Beta-only права не проверялись.
+- IIS 9081 и общий пул обновлены только для Locations; соседние приложения проверены `Test-ClayIis.ps1`. Beta archive не создавался; Beta URI, linked servers и Beta-only права не проверялись.
 
 ## Запущенные приложения
 
-- Locations `http://localhost:5021/Locations/Search?id=86` — Release-бинарники в Development с Static Web Assets, локальная приёмка пройдена; слушающий PID **17612**, фоновая задача `bash-a32idjj8` без тайм-аута. IIS не обновлялся.
-- IIS Locations `http://localhost:9080/loc/Locations/Search?id=55` — PathBase и пять списков проверены; приложение `/loc`, пул `Clay_Locations`, каталог `C:\WWWROOT_CLAYZOR\Locations`.
+- Locations `http://localhost:5021/Locations/Search?id=86` — Release-бинарники в Development с Static Web Assets; слушающий PID **8492**, фоновая задача `bash-o0f4tpkw` без тайм-аута.
+- IIS Locations `http://localhost:9081/Locations/Locations/Search?id=86` — установлен пакет `20261215-131222-074`; сайт `Clayzor`, пул `ClayzorPlatform`, `C:\WWWROOT_CLAYZOR\Platform\apps\Locations`. PathBase, ресурсы, CRUD и SocketForm с «Применить» проверены.
 - Inventory на 5020 отвечал 401 на anonymous curl (Windows auth работает); процесс не менялся.
 
 ## Git и следующий шаг
@@ -94,4 +95,4 @@
 
 Текущая серия опубликована: Locations `50920b7` + merge `dcbf5f6`, Controls `3b04c9f`. После merge получены все сабмодули Clayzor; дополнительные версии Entities `7d79c4d`, Inventory `f613295`, Users `032d0b9`, Tests `ff249b9`. Все 11 сабмодулей совпадают с `origin/main` и чистые. Итоговый полный набор — **2625 passed, 0 failed, 1 skipped**, сборка решения — 0 ошибок.
 
-Платформенный этап завершён и задокументирован: Locations `eaf5330` опубликован в `origin/main`. Следующее действие требует отдельного согласования владельца — `Install-ClayRelease.ps1` для пакета `Locations-20261215-113409-060.zip` и `Test-ClayIis.ps1` на 9081.
+Платформенный этап завершён и задокументирован: Locations `cc4a6ba` с «Применить» опубликован в `origin/main`. Пакет `20261215-131222-074` установлен на IIS 9081. Незакрытых изменений Locations по этому этапу нет; следующие проверки — Beta-only по команде владельца.
