@@ -3,9 +3,10 @@
 param(
     [Parameter(Mandatory)][ValidateSet('Inventory','Locations','Users','Styles')][string]$Name,
     [ValidatePattern('^[a-zA-Z0-9_-]{1,100}$')][string]$Version,
-    [Parameter(Mandatory)][string]$Output
+    [string]$Output = 'C:\ClayzorPackages'
 )
 $ErrorActionPreference = 'Stop'
+. "$PSScriptRoot/ClayLibraries.ps1"
 $root = Split-Path $PSScriptRoot
 $Output = [IO.Path]::GetFullPath($Output)
 [void][IO.Directory]::CreateDirectory($Output)
@@ -38,9 +39,25 @@ try {
         $xml.Save("$publish/web.config")
         Get-ChildItem $publish -Force -Exclude 'wwwroot','Clayzor.Culture.config','DataProtectionKeys','logs' |
             Copy-Item -Destination $payload -Recurse
-        [void][IO.Directory]::CreateDirectory("$payload/wwwroot/_content")
+        [void][IO.Directory]::CreateDirectory("$payload/wwwroot")
         Get-ChildItem "$publish/wwwroot" -Exclude '_content','styles' | Copy-Item -Destination "$payload/wwwroot" -Recurse
-        Get-ChildItem "$publish/wwwroot/_content" -Exclude 'Clayzor' | Copy-Item -Destination "$payload/wwwroot/_content" -Recurse
+        $libraries = Join-Path $stage 'libraries'
+        [void][IO.Directory]::CreateDirectory($libraries)
+        foreach ($folder in Get-ChildItem "$publish/wwwroot/_content" -Directory -Exclude 'Clayzor') {
+            [IO.Directory]::Move($folder.FullName, (Join-Path $libraries $folder.Name))
+        }
+        $hash = Get-ClayLibraryHash $libraries
+        [IO.File]::WriteAllText("$payload/ClayLibraries.sha256", $hash)
+        $bundle = Join-Path $Output "Libraries-$hash.zip"
+        if (!(Test-Path -LiteralPath $bundle)) {
+            $temp = "$bundle.tmp-$([guid]::NewGuid())"
+            try {
+                [IO.Compression.ZipFile]::CreateFromDirectory($libraries, $temp)
+                try { [IO.File]::Move($temp, $bundle) }
+                catch [IO.IOException] { if (!(Test-Path -LiteralPath $bundle)) { throw } }
+            } finally { [IO.File]::Delete($temp) }
+        }
+        Write-Output "Общие зависимости $bundle"
         Get-FileHash "$payload/$app.dll"
     }
     [IO.Compression.ZipFile]::CreateFromDirectory($payload, "$archive.tmp-$PID")
