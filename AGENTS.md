@@ -31,6 +31,14 @@ Clayzor — суперпроект с сабмодулями в `src/` и `tests
 
 Пользовательский текст и разметка Razor — на русском. Для полей формы стандартен `Variant.Outlined`. Для таблиц используй `ClayGrid`. Публичные и защищённые классы, методы, свойства и поля сопровождай XML-комментарием `/// <summary>`. В проекте нет конфигураций CI/CD и линтера.
 
+## Общая платформа Inventory, Locations и Users
+
+- Перед работой прочитай [руководство разработки и публикации](docs/Clayzor-Agents.md). В чистой копии синхронизируй суперпроект и закреплённые версии через `git submodule update --init --recursive`. Сохраняй локальные изменения других агентов.
+- Локальные адреса Users — `http://localhost:5022`, Styles — `http://localhost:5040/styles`. Проверяй занятость портов, заменяй только свои процессы.
+- В Program.cs используй AddClayDeployment и UseClayStaticFiles, в App.razor — единый ClayAssetPath для ClayAssetHead и ClayAssetScripts. Общие CSS и JS редактируй в Controls/wwwroot. Для новых динамических модулей обновляй карту импортов и Test-ClayIis.ps1.
+- Сайт Clayzor на 9081 использует общий пул ClayzorPlatform и OutOfProcess. В Platform находятся apps, configs, keys и www. Подключения и URI загружай через Web.Settings. Общие библиотеки публикуются в www/Styles/Clayzor/Libraries с проверкой SHA-256.
+- Сборка — `dotnet build Clayzor.sln -c Release`. Проверка без браузера — `dotnet test tests/Clayzor.Lib.Web.Controls.Tests -c Release --filter 'FullyQualifiedName!~Browser'`. Для IIS применяй build/Publish-ClayRelease.ps1, Install-ClayRelease.ps1 и Test-ClayIis.ps1 с активной меткой Styles. Публикацию на IIS согласовывай с владельцем, поскольку возможен перезапуск общего пула.
+
 ## Локальный запуск Inventory
 
 - Тестовый Inventory запускать на `http://localhost:5020`. Этот адрес используют URI из конфигурации, в том числе ссылки между формами.
