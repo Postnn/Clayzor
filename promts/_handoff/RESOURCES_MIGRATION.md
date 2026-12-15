@@ -1,0 +1,5 @@
+# Resources — каркас приложения
+Создан src/Kesco.App.Web.Resources, GitHub Postnn/Kesco.App.Web.Resources main e75f22100c72aabe889ba8369497c46e8061a931. Подключение в .gitmodules и Clayzor.sln. В проекте Program.cs, общий layout и ресурсы, маршруты / и /Error, Windows Negotiate, IIS OutOfProcess, пять ProjectReference как у Users.
+Основное подключение DS_resource (OTR-AGENT, Справочники) через Web.Settings и DbManager. Для персональных настроек используется DS_user. В разработке подключения читаются из Inventory/web.config, на платформе из CLAYZOR_CONFIG. Пароли в новый проект не копировались.
+Release в рабочей и изолированной копии с закреплёнными библиотеками собран без ошибок. На http://localhost:5023 запущен Release PID 16528. Главная и согласование SignalR HTTP 200, без авторизации 401. IIS не обновлялся. Схема БД неизменна.
+Следующий шаг — сверить задания Resources_Clayzor_Migration.zip с исходниками Kesco.App.Web.Resources/Resources перед переносом бизнес-форм. В этом этапе реализован только хост.
