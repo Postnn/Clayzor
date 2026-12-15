@@ -1,0 +1,6 @@
+<Project>
+  <!-- Единая версия серверной сборки и статических ресурсов для всех приложений Clayzor. -->
+  <ItemGroup>
+    <PackageReference Update="MudBlazor" Version="[9.16.0]" />
+  </ItemGroup>
+</Project>
