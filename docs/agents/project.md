@@ -32,21 +32,15 @@ Kesco.App.Web.Inventory ← Controls + DBSelect + Menu.Queries
 Kesco.App.Web.Locations ← Controls + DBSelect + Menu.Queries (dev URL http://localhost:5021)
 ```
 
-## Configuration — connection string priority
+## Inventory, Locations и Users — разработка и публикация
 
-`BindClaySettings()` in `Clayzor.Lib.Web.Settings/ClayAppSettings.cs`:
-1. Биндит секцию `ClayApp` из конфигурации (`appsettings.json` + `web.config`)
-2. Если `ConnectionString` пуста — читает имя из `ClayGrid:Dynamic:ConnectionStringName` (по умолчанию `"DefaultConnection"`)
-3. Читает строку подключения с этим именем из `web.config` через `System.Configuration.ConfigurationManager.OpenMappedExeConfiguration().ConnectionStrings`
-4. `URI_help_clayGrid` читается из `web.config` через `ConfigurationManager.AppSettings` (ключ `URI_help_clayGrid`)
-5. `DictionaryConnectionString` — аналогично п.3 с именем `"DictionaryConnection"`
-6. Inventory дополнительно вызывает `AddWebConfigUriSettings` с `web.config` от `ContentRootPath`: все `URI_*` из `appSettings` становятся корневыми ключами `IConfiguration`; ручное перечисление URI в `Program.cs` и дублирование в `appsettings.json` не требуются
+Сначала синхронизировать чистую рабочую копию суперпроекта и закреплённые версии сабмодулей. Полный порядок приведён в [руководстве для агентов](../Clayzor-Agents.md). Локальные порты Inventory 5020, Locations 5021, Users 5022, Styles 5040. Сайт IIS Clayzor использует 9081 и общий пул ClayzorPlatform в режиме OutOfProcess.
 
-Оба `appsettings.json` и `web.config` участвуют в конфигурации; `web.config` — основной источник для `connectionStrings` и `appSettings`. Локальные переопределения — в `appsettings.Development.json` (gitignored).
+В начале запуска вызвать ClayCorporateCulture.Apply(configDirectory), затем подключить AddClayDeployment и переменные окружения. На IIS CLAYZOR_CONFIG указывает на C:\WWWROOT_CLAYZOR\Platform\configs. Общие файлы Connections.config, URI.config, Settings.config и Clayzor.Culture.config обслуживают три приложения. Локальные исключения web.config перекрывают общие значения, переменные окружения имеют наивысший приоритет. При автономной разработке действуют appsettings.json, локальный web.config и Clay:DevelopmentConnections для дополнительных подключений. Файл appsettings.Development.json исключён из Git.
 
-Общий `src/Clayzor.Lib.Web.Settings/Clayzor.Culture.config` задаёт корпоративные числа, проценты, валюту и даты. Inventory, Users, MedicalTests, Styles и ThemeStudio вызывают `ClayCorporateCulture.Apply()` при старте. Файл обязан попадать в output/publish каждого приложения. Это настройка отображения, а не технических форматов SQL, JSON, URL или разборов фильтров.
+BindClaySettings использует имя ClayGrid:Dynamic:ConnectionStringName (в трёх приложениях DS_user, запасное имя библиотеки DefaultConnection). DictionaryConnection и URI_help_clayGrid читаются из общей конфигурации с поддержкой прежнего web.config. Для обязательного подключения использовать RequireConnection, для адресов — ключи URI_* через IConfiguration. Культура управляет отображением. Сохранять технические форматы SQL, JSON и URL.
 
-`ClayDraft:Enabled` в `appSettings` web.config глобально включает/отключает клиентский черновик. `BindClayDraftSettings()` читает ключ через `ConfigurationManager`; по умолчанию `true`. При `false` общий сервис не вызывает JS/IndexedDB/HTTP-ключ, возвращает здоровые пустые no-op регистрации и не удаляет старые черновики. После изменения требуется перезапуск приложения.
+BindClayDraftSettings читает ClayDraft:Enabled, по умолчанию true. При false сервис пропускает JS, IndexedDB и получение ключа, возвращает пустые регистрации и сохраняет старые черновики. После изменения параметра требуется перезапуск.
 
 ### Inventory: раздельные SQL Server
 
@@ -60,24 +54,10 @@ builder.Services.AddMudServices();
 builder.Services.AddMudExtensions(cfg => cfg.WithDefaultDialogOptions(d => d.DragMode = MudDialogDragMode.Simple));
 ```
 
-`App.razor` must include MudBlazor.Extensions CSS and JS:
-```html
-<link href="_content/MudBlazor.Extensions/mudBlazorExtensions.min.css" rel="stylesheet" />
-<script src="_content/MudBlazor.Extensions/js/mudBlazorExtensions.js"></script>
-```
+В трёх приложениях Program.cs вызывает UseClayStaticFiles(). В App.razor передать один экземпляр ClayAssetPath через параметр Assets в ClayAssetHead и ClayAssetScripts. Эти компоненты подключают MudBlazor, расширения и общие файлы Clayzor. Для новых динамических модулей обновить карту импортов и Test-ClayIis.ps1. В автономном режиме используется _content, на IIS общие ресурсы находятся под /Styles/Clayzor/, зависимости — под /Styles/Clayzor/Libraries/.
 
-`App.razor` must also include Clayzor RCL JS scripts:
-```html
-<script src="_content/Clayzor/js/clayColumnSettings.js"></script>
-<script src="_content/Clayzor/js/clayGridColumnDrag.js"></script>
-<script src="_content/Clayzor/js/clayGridPrint.js"></script>
-<script src="_content/Clayzor/js/clayGridExcel.js"></script>
-<script src="_content/Clayzor/js/clayFormWindow.js"></script>
-<script src="_content/Clayzor/js/clayDraftStore.js"></script>
-<script src="_content/Clayzor/js/clayDensity.js"></script>
-```
+Для IIS собирать пакет через build/Publish-ClayRelease.ps1. Установку через build/Install-ClayRelease.ps1 согласовать с владельцем, поскольку возможен перезапуск общего пула. Скрипту Test-ClayIis.ps1 передавать активную метку Styles из configs/styles.active.
 
-- `appsettings.Development.json` is gitignored — use it for local connection strings
 - `Program.cs` регистрирует `ClayErrorService` как Scoped и как `ISqlErrorHandler`, передаёт `ISqlErrorHandler` в конструктор `DbManager`
 
 ## Map / где что искать
