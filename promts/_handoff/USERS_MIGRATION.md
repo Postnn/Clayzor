@@ -127,3 +127,15 @@ EmployeeFieldsEditor использует ClayEntityForm, ClayToolbar, ClayChang
 Слиты Entities #29 ea7b507, Users #6 10ff3fe, Tests #62 613820d. Полный небраузерный прогон Release 2632/2632. Пакет C:\ClayzorPackages\Users-r06.zip, сумма в Users-r06.sha256. Предыдущий пакет Users-r05.zip доступен для отката. На IIS Clayzor в Platform\apps\Users проверены контрольные суммы Users, Entities, DBSelect, JS и CSS. Комплект Libraries совпал, активная метка Styles r03. При сборке были предупреждения NuGet о зависимостях.
 
 http://localhost:9081/Users/userExtFields.aspx?id=284 и /Users/userExtFields?id=2 вернули HTTP 200, без авторизации 401, id=0 даёт предупреждение. Пройдены 7 базовых маршрутов, 49 ресурсов и согласование SignalR. Модуль фокуса доступен через importmap на /Styles/Clayzor/js/clayEditorFocus.js?v=r03. Локальный Users 5022 также запущен. Интерактивная проверка владельцем. Процедуры статуса и разблокировки доступны в master как заглушки, реальная разблокировка и запись по ролям не выполнялись. Остаются внешние адреса досье, фотографий, отчёта и представление OU.
+
+## F01 · значки и UsersTreeState
+
+Search.razor подключает NodeTemplate и IClayTreeStateStore штатного ClayTreeView. House.gif для пустого/нулевого родителя и Users.gif для подразделений. В локальном web.config указан URI_styles на 9081, порт 5040 занят системной службой. Для vwНастройки переиспользованы EmployeeSearchData и формат core.open/selected из UserDataEndpoint. В ClayTreeState добавлен необязательный набор раскрытых ветвей, в ClayTreeView.Expansion.cs — восстановление нескольких ветвей. В этом файле уже была чужая правка условия дефолтного фильтра. В тестах менялся только UsersSearchTests.cs.
+
+Release Users успешен, 111/111 профильных тестов. При первом SQL-прогоне соединение было открыто до TransactionScope, пустое тестовое состояние удалено по точному совпадению. Повтор с независимым соединением внутри транзакции прошёл, после отката 0 строк UsersTreeState как до теста. Проверены HTTP 200 по обоим адресам поиска, return=2 и обоим GIF. PID 2524, сессия 75418, порт 5022. Проверка F5 пользователем. Локально без коммита и публикации на IIS.
+
+## F01 · публикация Users r07 и интеграция дерева
+
+Слиты Controls #21 43d184b, Users #7 cdc7aab и Tests #63 99b5991. В отдельной копии на ff5124c с этими изменениями пройдено 110/110 профильных тестов, включая восстановление нескольких ветвей и запись UsersTreeState. Ранее 111/111 в общей копии учитывали дополнительный локальный тест другого агента. Его изменения условия фильтра и ClayTreeStateTests.cs сохранены локально вне выпуска.
+
+Users r07 установлен на IIS Clayzor. Архив C:\ClayzorPackages\Users-r07.zip, SHA-256 D2B7EA165822668DEB37C473E907AB61E7A0D7F3F4494C592C59464B13F3CBA5. Сверены DLL Users, Controls и CSS. Проверены 7 маршрутов, 49 ресурсов, согласование SignalR, /Users/Search.aspx, /Users/search?clid=42, /Users/UserData.ashx?stateLoad=true&clid=0 и оба GIF. Стили r03, общий комплект библиотек совпал. Интерактивная проверка раскрытия и F5 остаётся за владельцем. Локальный Users 5022 продолжает работать.
