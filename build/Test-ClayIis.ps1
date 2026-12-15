@@ -13,7 +13,7 @@ $libraries = "$base/Styles/Clayzor/Libraries/"
 $libraryHash = $null
 $resources = [Collections.Generic.HashSet[string]]::new()
 foreach ($path in '/Users/search','/Users/search?return=1','/Users/search?return=2','/Inventory/',
-    '/Inventory/Default/FinderTel','/Locations/Locations/Search','/Locations/Locations/Search.aspx') {
+    '/Inventory/Default/FinderTel','/Locations/Search','/Locations/Search.aspx') {
     $app = $path.Split('/')[1]
     $response = Invoke-WebRequest "$base$path" @options
     $page = $response.Content

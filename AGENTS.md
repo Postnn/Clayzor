@@ -46,7 +46,7 @@ Clayzor — суперпроект с сабмодулями в `src/` и `tests
 
 ## Локальный запуск Locations
 
-- Тестовый Locations запускать на `http://localhost:5021`; основной маршрут — `/Locations/Search`, legacy alias — `/Locations/Search.aspx`.
+- Тестовый Locations запускать на `http://localhost:5021`; основной маршрут — `/Search`, совместимый alias — `/Locations/Search` и `/Locations/Search.aspx`.
 - Перед запуском проверять порт 5021 и не оставлять параллельные экземпляры Locations.
 - Общее меню Inventory/Locations находится в отдельной сборке `Clayzor.Lib.Web.Menu.Queries`, аналогично legacy Menu.Inventory.V4. Она зависит от Controls/Entities/Settings; Controls от неё не зависит.
 - Дерево Search строить по образцу `TerritorialEntitySearch`, затем добавлять свойства legacy Locations. Спецификация и промты — `promts/Locations/`.

@@ -11,7 +11,7 @@
 | Подсистема | Расположение |
 |---|---|
 | Inventory | /Inventory/ и /Inventory/Default/FinderTel |
-| Locations | /Locations/Locations/Search и /Locations/Locations/Search.aspx |
+| Locations | /Locations/Search и /Locations/Search.aspx; прежние пути с повторным Locations остаются alias для совместимости |
 | Users | /Users/search, /Users/user с параметрами карточки |
 | Общая статика | /Styles/Clayzor/css/ и /Styles/Clayzor/js/ и иконки Legacy от /Styles/ |
 | Настройки стенда | C:\WWWROOT_CLAYZOR\Platform\configs, указатель styles.active |

@@ -57,10 +57,26 @@
 ### Сборка и артефакт
 
 - `dotnet build Clayzor.sln -c Release` — 0 ошибок.
-- `dotnet test ... -c Release --filter 'FullyQualifiedName!~Browser'` — **2630 passed, 0 failed, 0 skipped**; после перехода к `CanSave` по образцу Inventory — 112 профильных Location-тестов.
+- `dotnet test ... -c Release --filter 'FullyQualifiedName!~Browser'` — **2673 passed, 0 failed, 0 skipped**, включая regression `DefaultFilter_DoesNotBlockSelectionRestore`. Полная компиляция тестового проекта в текущем дереве блокируется чужим незавершённым `UserRedirector`; проверка выполнена на собранной Release DLL.
 - Платформа: `AddClayDeployment`, `RequireConnection`, `UseClayStaticFiles`, общие `ClayAssetHead`/`ClayAssetScripts`, `ClayTreePanel`; в csproj задан `AspNetCoreHostingModel=OutOfProcess`.
-- Пакет `C:\ClayzorPackages\Locations-20261215-131222-074.zip` сформирован через `build/Publish-ClayRelease.ps1`; 140 файлов. SHA-256 архива `69807FEECA765CC7CBA3D94D2CF0C109FC7DD25A96512C5FF60FD96A53D3ED3D`, DLL `60CA31709CC699F2E1451776A114F77E42BED1D475B78CE9037A71EEDA660BF0`.
+- Пакет `C:\ClayzorPackages\Locations-20261215-202914-992.zip` сформирован через `build/Publish-ClayRelease.ps1`; 140 файлов. SHA-256 архива `BBC7C359CF271178D0737893D64E94C1DF4400CF0B7DC4DCF91E2CE97201278D`, DLL `E8181EEC37477F4C1637B8549D7E04661BA5E39ED8738BC503F99DFCB528B4A4`.
 - Общие зависимости: `Libraries-8BF46A2390D0F6756E23527719E074A971C9D6BD61F3F8F27EC4CF6D7BC7B147.zip`. В пакете OutOfProcess, forwardWindowsAuthToken, нет локальных URI/connection strings, DevelopmentConnections, keys/logs и дубля Clayzor static content.
-- Активный Styles `r03` совпадает с исходным `clay.css` по SHA-256; отдельный пакет Styles не потребовался. Пакет установлен на IIS 9081 по команде владельца: 7 маршрутов HTTP 200, 48 ресурсов, SignalR для 3 приложений.
+- Styles `20261215-203008-244` опубликован и установлен: SHA-256 `0EEF5ADAE79E973D87AB3EA149E61FEAC51BA143095496F819050033D683F390`. Пакеты установлены на IIS 9081 по команде владельца: 7 маршрутов HTTP 200, 49 ресурсов, SignalR для 3 приложений.
+- `InvLocTreeState`: штатный `Closed=false` больше не блокирует `RestoreStateAsync`. После открытия без `id` на 5021 и 9081 восстановлены `#251 Гатчина`, раскрытая ветка и navy-подсветка; пользовательский фильтр сохраняет приоритет над состоянием.
 - `SocketForm` получил «Применить» по контракту Inventory: `CanSave` активен только при изменениях; сохранение не закрывает форму, перечитывает исходный снимок и обновляет родителя. Проверено на 5021 и 9081, mobile 390 px — без переполнения.
 - Beta archive не создавался; Beta-only права, linked servers и Beta URI не проверялись.
+
+
+### Дополнение: сетевые фильтры и артефакт 20261215-210100-728
+
+- Локальная сеть: сервисная колонка не имеет заголовка; восемь колонок поддерживают фильтр по значению. В dev проверены список реальных значений, применение и снятие фильтра. Для сотрудников и оборудования используется тот же общий механизм; `IT` остаётся предустановленным и отображается через `ClayCheckbox`.
+- Профильные тесты — **44 passed**. Полный **2673 passed** относится к предшествующему no-build прогону; после последних сетевых правок выполнены профильные тесты и браузерная проверка.
+- Пакет `Locations-20261215-210100-728.zip`: SHA-256 `B7ADBF4CBB1ACB64480435385E19103A5136D3C9231F9BFD8371F9C81BA01595`, DLL `C3E26CE0F97668E1EA44DC71F1FFB4ABB8C0F63CFB1C9469FE8558ACAEB57536`, Libraries `F3A23D6741A2D32EF351960A39A88E7061163FE842B15486D00C02490AC45CC0`.
+- Установка IIS отложена штатной защитой общих зависимостей: текущие Inventory/Locations/Users имеют MudBlazor 9.15, новый пакет — 9.16. Файлы IIS не заменялись; необходимо согласованное обновление зависимых приложений и повторная проверка всех маршрутов.
+
+
+### Итоговая IIS-приёмка MudBlazor 9.16
+
+- Установлен пакет `Locations-20261215-212853-515.zip`, SHA-256 `808BA592ADE0857C8EA9BDB4A540F1BDDC47B9FCC13E21818BA65FC10FF4A859`; одновременно обновлены Inventory, Users и Styles до совместимого комплекта Libraries `F3A23D6741A2D32EF351960A39A88E7061163FE842B15486D00C02490AC45CC0`.
+- Release-сборка — 0 ошибок; полный небраузерный набор — **2708 passed**. `Test-ClayIis.ps1` — 7 маршрутов HTTP 200, 49 ресурсов, SignalR трёх приложений.
+- Chrome `http://localhost:9081/Locations/Search?id=55`: сервисная колонка сети без заголовка, 8 фильтров; фильтр «Примечания» реально сузил 6 строк до 5 и восстановил 6. Предустановленный `ИТ` оставляет 5 строк оборудования. Ошибок интерфейса и ClayErrorBar нет.
