@@ -74,3 +74,38 @@ Home.razor, SelectNode — при просмотре берём загружен
 ## Выпуск Resources 20261216-org-toolbar
 
 В main объединены Controls #27 (9aa526c), Resources #6 (c3d06ca), Controls.Tests #72 (4e5673b). После синхронизации Persons собран изолированный Release. Тест CSS искал Clayzor.sln вне репозитория, повторный запуск тех же сборок из bin проекта дал 167/167. Следующий шаг — публикация Resources на IIS и проверка /Resources/Search.aspx.
+
+## 16.12.2026 — первичная карточка, меню и синхронизация
+
+В Search.aspx.cs:699–768 сверено меню V3. Resources — Home.razor, ResourceNodeMenu, ResourceCard, ResourceForm, ResourceDelete, ResourceTree, App.razor, Program.cs и wwwroot (resourceCard.js, css/resources.css). Одна ClayEntityForm для правой области без ОК и /Resource.aspx с ОК. Отдельное окно вызывается из ClayMenu в NodeTemplate. Адресная обратная связь через ClayFormWindowService с повторным чтением по исходному ID. Изменённый текст справа при конфликте сохраняется до отмены. ClayTree не изменён.
+Entities — ResourceSearch.cs, ResourceCard.cs, SQLQueries.cs. Реализованы базовые имена, общая точность, наследование основной единицы, копирование и вызов удаления через DS_user. ResourcePageTests.cs — меню по правам, запись на подменах, конфликт, отрицательные случаи удаления. Последний сбой CardRenameUpdatesTree (признак модификации) устранён обновлением исходных значений до вызова родителя. Debug, 179 тестов Resources/ClayTree прошли. PID 20596 на localhost:5023. HTTP 200 Search.aspx?resID=184 без ОК, Resource.aspx?id=184 с ОК, parentId=184, copyID=186, поиск долл, неизвестный код без создания, resourceCard.js. Без Git и IIS.
+Следующее — проверить реальные окна в браузере и транзакции только на изолированной копии, включая триггеры представления, маршрут master.dbo.sp_Delete_Ресурс и замену ссылок. Не подтверждены полные C01–C09, остаются редакторы единиц, налоговых полей, родителя, типов и прочие вкладки, проверка дублей. Рабочие данные не менялись.
+
+## 16.12.2026 — вкладки карточки и замечания по интерфейсу
+
+Resources (ResourceCard, ResourceForm, ResourceTypes, ResourcePeople, ResourcePermissions, ResourceChoices, ResourceEmployees, Home, FilterOrgs, ResourceDelete, App, Program, resources.css), Entities (SQLQueries, ResourceCard, ResourceAccess, ResourceDetails, ResourceRights), Controls (clayTooltipViewport.js), AGENTS.md и тесты. Четыре вкладки существующего ресурса, основные поля и ОКЕИ, компактные вкладки, единая ширина трёх списков, адресный возврат, типы и точность лица сохраняются отдельно, права вместе с карточкой. Подсказки при обрезке и закрытие предупреждений без снятия ограничений.
+Release 185 тестов Resource/ClayTree, Node 3 проверки tooltip. Проверки HTTP и чтения DbManager без DML. №220 на стенде без типов и лиц, таблица связей типов пуста, №2 одна строка прав, №11813 ОКЕИ 168. PID 21860 localhost:5023. Без Chrome, IIS, Git и экспорта. URI_export_dir отсутствует в проверенном URI.config. Дальше — визуальная проверка, испытания транзакций на изолированной копии, доработка ExUnit (пока только просмотр и блокировка смены основной единицы при зависимостях), проверки дублей, массовых операций и ограничений родителя (при корнях поле пока заблокировано). Полный паритет C01–C12 не заявляется.
+
+## 16.12.2026 — отступы ClayField
+
+ResourceCard.razor и resources.css — убрана локальная ширина 20rem, штатная колонка 10rem, код ОКЕИ через ClayField. Controls/wwwroot/css/clay.css — единый отступ текста ClayDropDownList и полей, убран нижний margin MudBlazor в левых полях. В Edge до правки на минимальной плотности отступ слева 7/14px, интервалы 8.5/12px. После правки 7px и 2px, для остальных плотностей интервалы 4/6px. Проверены подсказка длинной подписи, область формы на 320, 360, 480 и 1370px. Debug 185 + 85 профильных тестов, PID 7368 на 5023. Без публикации.
+
+## 16.12.2026 — ширина по содержимому и видимые подсказки
+
+ResourceCard и resources.css — общая колонка по самой длинной подписи через CSS subgrid, переход над полями на узкой панели. В Edge проверены отдельная карточка и Search, ширины 320–1370, три плотности, ширина колонки 186–237px без обрезки. Release 185 профильных тестов, PID 9400 на 5023. Общие clayTooltipViewport.js и clay.css показывают видимый tooltip вместо генерируемого title. Проверены в Edge кнопка «…» и полное значение (216/292px), подпись узла на искусственно суженной строке и скрытие при уходе. 4 теста Node прошли. Без IIS/Git.
+
+## 16.12.2026 — вкладки и подвал
+
+Resources ResourceCard.razor и resources.css — компактные вкладки с заливкой активной вкладки и сохранением прокрутки, зазор ОКЕИ/точность. Общий ClayEntityForm и clay.css — подвал без MudPaper и рамки. 374 теста прошли. Проверено Edge на карточке 220, ширины 920/532/320, отступ на 532 равен 24px, на 320 перенос, border 0, переход к правам через стрелку. Debug 5023 PID 19828. Без Git и IIS.
+
+## 16.12.2026 — единый подвал и плотность быстрого поиска
+
+ClayEntityForm сам выводит ClayChanged для параметра Changed (ClayChangeInfo). Из 19 форм Inventory, Locations, Users, Resources убрана локальная разметка автора. Панели присутствия оставлены в Footer. В Resources интервал между ClaySelect и гридом типов и прав 8px, проверено Edge. Общий clay.css меняет только оформление лупы быстрого поиска ClayTree. Замеры в Edge 24/18/16px в полях 32/24/22px, ширина после ввода 220→220. В изолированной Release-сборке 2772 успешных проверки, один новый тест ошибочно ожидал UTC+3 вместо смоделированного UTC−3, исправлено ожидание, итоговый профильный прогон 161/161. Resources Release PID 19772 localhost:5023. Без публикации и Git.
+
+## 16.12.2026 — ExUnit
+
+После ручной очистки предыдущей версии Locations подтверждены отсутствие папки и HTTP 200 IIS. Resources ExUnit.razor, ResourceCard.razor, resources.css, Entities ResourceUnitChanges.cs, ResourceCard.cs, ResourceDetails.cs и SQLQueries.cs, тесты ResourcePageTests. Рабочая коллекция с независимыми ключами, подтверждение очистки при смене основной единицы, сверка снимка и разность через представление в транзакции. Проверено чтением через DbManager decimal(18,4) для количества и эквивалента, decimal(18,3) для массы. Стенд без строк дополнительных единиц. Исправлена гонка первого рендера в тестах. Release 194/194, Edge ресурс 207 добавление и удаление новой строки, возврат к чистому состоянию без сохранения. PID 11628 localhost:5023. Запись через представление, коэффициент, документы и конфликт параллельных изменений требуют изолированной копии. Следующий этап C04 — поиск дублей. Без Git и повторной публикации IIS.
+
+## Выпуск 20261216-card-224658
+
+Синхронизация с Persons aa9ba97. Проверены и объединены Clayzor.Lib.Entities 34972441, Clayzor.Lib.Web.Controls 2202f3ff, Kesco.App.Web.Inventory 37ec6e78, Kesco.App.Web.Locations 27344b9a, Kesco.App.Web.Resources 27b6f5b0, Kesco.App.Web.Users 06235564, Clayzor.Lib.Web.Controls.Tests 2c1a6238. Release в отдельном каталоге — 2837 тестов без Browser и 4 проверки Node прошли. Содержимое сабмодулей сверено с исходными коммитами сборки. Пакеты Inventory, Locations, Users, Resources и Styles. Persons вне публикации. Проверить IIS после установки. Следующая задача Resources — C04, проверка дублей. Запись в рабочую БД и реальный экспорт в 1С не выполнялись.
