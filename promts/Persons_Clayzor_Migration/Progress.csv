@@ -1,9 +1,9 @@
 ﻿Порядок;ID;Задание;Зависимости;Статус;Реализация;Тесты;Стенд;Решение или блокер
 1;P01;Границы миграции и эталонные данные;;IMPLEMENTED;evidence/P01_Baseline.md;Статическая сверка Users и ревизий;Persons 404; Users 401; Release заблокирован занятыми DLL;Нужны синтетические фикстуры и рабочий legacy для P01-A/C
 2;P02;Приложение Persons в составе Clayzor;P01;IMPLEMENTED;src/Kesco.App.Web.Persons; Clayzor.sln; build/*ClayRelease.ps1;Release merge 0 ошибок; 2745 тестов;IIS оба маршрута 200; P02-A PASS; P02-B ждёт два пользователя и reconnect
-3;P42;Какие общие скрипты реально работают в Persons;P01, P02;ACTIVE;;;;
-4;P03;Подключения, метаданные и контракты SQL;P01, P02;TODO;;;;
-5;P04;Права на лицо, раздел и операцию;P03;TODO;;;;
+3;P42;Какие общие скрипты реально работают в Persons;P01, P02;IMPLEMENTED;evidence/P42_Scripts.md;Статическая карта 7 действий и пяти страниц;Legacy-вход и Node отсутствуют;Нужны браузер legacy и JS01–10
+4;P03;Подключения, метаданные и контракты SQL;P01, P02;IMPLEMENTED;src/Clayzor.Lib.Entities/Persons; SQLQueries.cs; evidence/P03_Connections.md;5 тестов Persons; SELECT DS_person/DS_user;Нужны два пользователя; P03-B/C PASS
+5;P04;Права на лицо, раздел и операцию;P03;ACTIVE;;;;
 6;P05;Общие окна, маршруты и результат выбора;P02, P04, P42;TODO;;;;
 7;P06;Настройки, язык и состояние редакторов;P02, P04, P05;TODO;;;;
 8;P43;Общий выбор, клавиатура и отложенные ответы;P05, P06;TODO;;;;

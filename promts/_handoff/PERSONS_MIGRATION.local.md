@@ -1,10 +1,10 @@
 # Persons · миграция на Clayzor
 
-Состояние на 16.12.2026: P01 и P02 — IMPLEMENTED; следующий шаг P42 — ACTIVE. PASS не присвоен из-за стендовых проверок.
+Состояние на 16.12.2026: P01, P02, P42 и P03 — IMPLEMENTED; P02-A, P03-B и P03-C — PASS. Следующий шаг P04 — ACTIVE.
 
 ## Среда
 
-- Рабочее дерево: `C:\CLAYZOR-KIMI\Clayzor-Persons`, ветка `persons-migration`.
+- Рабочее дерево: `C:\CLAYZOR-KIMI\Clayzor-Persons`, текущая ветка `persons-release`; исходная feature-ветка `persons-migration` отправлена в GitHub.
 - Базовый SHA суперпроекта: `1ee21d650db50645f880815e1efc70482461ef49`.
 - Legacy Persons: `20eb6b4fe7a410a3ae3350967151f177886db2a7`.
 - Сабмодули инициализированы на закрепённых ревизиях и не изменялись.
@@ -49,3 +49,13 @@
 - P02-B: проверить двумя Windows-пользователями и reconnect.
 - P01: нужны синтетические ID сотрудника с лицом/без лица и рабочий legacy для версий скриптов. Python и Node.js отсутствуют, поэтому verify.py и replay.cjs не запускались.
 - Следующий шаг: P42 по `promts/Persons_Clayzor_Migration/tasks/P42.md`; прочитать `04_Client_Review.md`, зафиксировать подтверждённые кодом и неподтверждённые стендом обработчики. Затем P03.
+
+## Этап P42–P03 после публикации
+
+- P42 IMPLEMENTED: `evidence/P42_Scripts.md` содержит карты пяти legacy-страниц и семи действий. Legacy-вход и Node.js недоступны; неподтверждённые команды не включены, продуктовый код не менялся.
+- P03 IMPLEMENTED: `evidence/P03_Connections.md` фиксирует совпадение DS_person/DS_resource (OTR-AGENT, Справочники, Domain Users), сигнатуры 8 объектов SQL и правила трёх операций. Изменение конфигурации не потребовалось.
+- В Entities добавлены `Persons/PersonAccessLevel.cs`, `PersonAccessData.cs`, `PersonSaveIssue.cs`, `ColumnNames.cs`; в SQLQueries — SELECT_PersonAccessLevel; Dapper map зарегистрирован. Метод только читает уровень 0–4 и отклоняет пустой, SQL-ошибку, отмену и неизвестные значения, включая 256.
+- В Controls.Tests добавлен `PersonAccessDataTests`: 5 сценариев. Операции записи не реализованы и не вызывались.
+- Настройки подтверждены view и INSTEAD OF trigger: автор по SID, upsert, пустое значение удаляет параметр. Актуальность контакта BLOCKED из-за невидимого объекта и неизвестного автора. Завершение замещений BLOCKED из-за конфликта legacy UPDATE с текущим trigger. master.sp_Delete_Лицо не найден, удаление BLOCKED.
+- Финальная проверка этапа: `dotnet build Clayzor.sln -c Release --nologo -v:minimal` — 0 ошибок; `dotnet test ... -c Release --no-build --filter 'FullyQualifiedName!~Browser'` — 2750 passed, 0 failed, 0 skipped.
+- Коммиты и публикация этого этапа не выполнялись. Изменения находятся в суперпроекте и сабмодулях Entities и Controls.Tests. Следующий шаг: P04 по `tasks/P04.md`, матрица уровней/Verified и свежие серверные проверки при смене владельца.
