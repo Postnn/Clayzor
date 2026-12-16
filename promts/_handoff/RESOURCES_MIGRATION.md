@@ -50,3 +50,27 @@ Resources Home.razor теперь использует ClayTreeQuickSearch с в
 
 ## Выпуск Resources 20261216-searchfield
 Resources 7e5e9569, Tests 6dab77df. На итоговой версии с локальной настройкой ширины пройдены 67 профильных тестов, до правки CSS — 2746 тестов без Browser. Обновляется только пакет Resources. Проверка размера поля в браузере остаётся владельцу.
+
+## 16.12.2026 — команды панели ClayTree
+
+В Controls добавлены ClayTreeCommand.cs, ClayTreeCommands.razor и подключение в ClayTreeOptions.cs и ClayTreeView.razor. Пример в docs/clay-tree-view.md библиотеки. В Resources/Home.razor фильтр организаций перенесён с правой панели перед обновлением дерева. ResourcePageTests.cs проверяет открытие, отмену и orgList. Первоначальный тест не дождался загрузки узла, добавлены ожидание и контроль числа запросов. Debug, Resource и ClayTree — 166 тестов прошли. На localhost:5023/Search.aspx (PID 3420) HTTP 200, одна команда перед обновлением. Визуальная проверка ширины панели остаётся для приёмки. Git и IIS без изменений публикации.
+
+## 16.12.2026 — подсказка и окно организаций
+
+ClayTreeCommand.Tooltip и ClayTreeCommands поддерживают подробную подсказку при стабильном aria-label, обновлён clay-tree-view.md. Home.razor показывает применённые организации и И/ИЛИ либо режим неиспользуемых ресурсов в подсказке. Переключатель перенесён в FilterOrgs.razor. В resources.css зарезервировано место под список, ограниченный ClaySelect по высоте контейнера. ResourcePageTests проверяет названия, отсутствие переключателя справа и отклонение устаревшего выбора. Release Resources собран. Общая сборка тестов заблокирована DLL запущенного Users, с BuildProjectReferences=false прошли 166 тестов Resource и ClayTree. localhost:5023/Search.aspx PID 12420, HTTP 200 и CSS подтверждены. Проверить визуально высоту списка. Без коммита и IIS.
+
+## 16.12.2026 — размер и перемещение окна организаций
+
+Home.razor открывает FilterOrgs через ShowExAsync с DragMode.Simple. FilterOrgs.razor и resources.css ограничивают ширину до 480px и задают минимальную высоту содержимого min(40dvh, 210px). В AGENTS.md явно продублировано правило docs/agents/forms.md. Debug собран, 166 тестов Resource и ClayTree прошли. PID 9712, localhost:5023/Search.aspx HTTP 200, CSS обновлён. Проверить вручную перетаскивание и размеры при разных плотностях. Без публикации и коммита.
+
+## 16.12.2026 — очистка фильтра
+
+FilterOrgs.razor и resources.css — выравнивание строк по ClayCheckbox, очистка списка, поля и условий до подтверждения. ResourcePageTests проверяет очистку с отменой. Release, 166 тестов прошли. PID 9384, localhost:5023/Search.aspx HTTP 200 и CSS подтверждены. Визуальная приёмка остаётся. Git и IIS без публикации.
+
+## 16.12.2026 — просмотр узла вне совпадений
+
+Home.razor, SelectNode — при просмотре берём загруженный узел по коду, при возврате сохраняем проверку совпадения. ResourcePageTests воспроизвёл пустую панель для 186 после поиска «долл». После исправления проверены 184, 186 и 1, код ResourcePermissions, отсутствие дополнительных запросов и запрет возврата вне совпадений. Debug, 167 тестов прошли. PID 13360 localhost:5023/Search.aspx HTTP 200. Ручная проверка в браузере не выполнялась. Git и IIS без публикации.
+
+## Выпуск Resources 20261216-org-toolbar
+
+В main объединены Controls #27 (9aa526c), Resources #6 (c3d06ca), Controls.Tests #72 (4e5673b). После синхронизации Persons собран изолированный Release. Тест CSS искал Clayzor.sln вне репозитория, повторный запуск тех же сборок из bin проекта дал 167/167. Следующий шаг — публикация Resources на IIS и проверка /Resources/Search.aspx.
