@@ -1,6 +1,6 @@
 # Persons · миграция на Clayzor
 
-Состояние на 16.12.2026: P01, P02, P42, P03, P04 и P05 — IMPLEMENTED; P02-A, P03-B/C, P04-A/B/C и P05-A/B/C — PASS. Следующий шаг P06 — ACTIVE.
+Состояние на 16.12.2026: P01, P02, P42, P03, P04, P05, P06, P43 и P07 — IMPLEMENTED; P02-A, P03-B/C, P04-A/B/C, P05-A/B/C, P06-A/B/C, P43-A/B и P07-B/C — PASS. Следующий шаг P08 — ACTIVE.
 
 ## Среда
 
@@ -87,3 +87,25 @@
 - Controls.Tests main `4ee31196b5165238a984aee48d13f89145525cc1`, суперпроект main `a9d901a58c189c0805ef584e46a9f0db37d8c540`.
 - Установлен `Persons-20261216-183050-649.zip`, SHA-256 `F833676C7CE574816E243DEFB448406B9DCE9F49E9867348EC5A8B7A9E046A5A`. Release 0 ошибок и 2788 тестов; Test-ClayIis 60 ресурсов и SignalR пяти приложений; Start 302 на /Search.aspx?return=1; anonymous 401, Chrome без ошибок.
 - Прежний `Persons-20261216-151124-363.zip` удалён, текущий сохранён для отката. Следующий шаг P06.
+
+## Этап P06
+
+- В Entities добавлены PersonEditorPreferences, PersonSettingsData и PersonEditorSession. Настройки только через DS_user/vwНастройки: CLID, изменённые поля, отдельные J/N, PageSize, DateOld и Change. PersonWhereSearch не сохраняется.
+- Два окна одного CLID сохраняют разные параметры. Ошибка настройки останавливает следующие записи и отделяется от бизнес-команды. Close/Reread/Continue различаются; сбой чтения сохраняет ввод.
+- Язык ru/et/neutral нормализуется. Persons имеет scoped editor session, штатные presence и ClayDraft:Enabled=false; ключ и clayDraftStore отсутствуют. HelpId hlpIndex проверяется в P13.
+- `PersonSettingsTests` — 6 passed. Release 0 ошибок, общий набор 2794 passed. P06-A/B/C PASS, P06 IMPLEMENTED; реальные профили на первой готовой форме.
+- Протокол `evidence/P06_Settings.md`. Коммиты и IIS-публикация этапа не выполнялись. Следующий шаг P43.
+
+## Этап P43
+
+- В Persons добавлена `Services/PersonSelectionSession.cs`: подтверждённая пара ID/label, редактируемый текст, backup Esc, версии и отмена запросов. Общий ClaySelect/DBSelect не изменялся.
+- Enter не отправляет форму; Esc восстанавливает пару; текст без варианта не даёт ID. Дубли подписей требуют явный выбор. HasMore запрещает автовыбор. Ответ А после Б отклоняется.
+- `PersonSelectionSessionTests` — 6 passed для Person/Territory/Employee. Release 0 ошибок, общий набор 2800 passed. P43-A/B PASS, P43 IMPLEMENTED; реальные клавиатура и фокус на P08.
+- Протокол `evidence/P43_Selection.md`. Коммиты и IIS-публикация этапа не выполнялись. Следующий шаг P07.
+
+## Этап P07
+
+- В Entities добавлена `Persons/PersonSearchQuery.cs`: единые параметры sp_Лица_Поиск, маски, списки, внешние блокировки и строгие даты. PersonSelectTop не активируется.
+- AllBProject 0/1/null различаются; пустой включённый список = один пробел. Повторный поиск стабилен. ResetEditable сохраняет WhereSearchLocked/ProjectLocked. Ранние даты передаются как DateTime без тиков.
+- `PersonSearchQueryTests` — 9 passed. Release 0 ошибок, общий набор 2809 passed. P07-B/C PASS; P07-A IMPLEMENTED до сравнения реальной выдачи на P08.
+- Протокол `evidence/P07_Search.md`. Коммиты и IIS-публикация этапа не выполнялись. Следующий шаг P08.

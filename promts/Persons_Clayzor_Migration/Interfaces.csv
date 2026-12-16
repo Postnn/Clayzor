@@ -2,7 +2,7 @@
 P05;search.aspx и {controller}.aspx/{action}/{id};BasePath, вход без action, регистр, параметры, ошибка и отмена;Поиск Persons и последующие формы;PersonDialogEntry/Endpoint 16.12.2026;Search и Start тонкие; остальные alias в профильных заданиях;evidence/P05_Windows.md;IMPLEMENTED
 P05;Default.aspx/DialogResult;Получатель, control, одноразовый результат, JSON и разделитель 31;Две вкладки и секции досье;PersonDialogTests 16.12.2026;Адресный результат и U+001F;evidence/P05_Windows.md;IMPLEMENTED
 P11;URI_person_form;Входы Users по id, employeeid и hideoldver;;;;;TODO
-P07;sp_Лица_Поиск;CLID, маски, NULL и пробел, дата и лимиты;Владелец P07;Справочники sys.parameters 16.12.2026;23 параметра подтверждены; поведение фильтров проверяется далее;evidence/P03_Connections.md;IMPLEMENTED
+P07;sp_Лица_Поиск;CLID, маски, NULL и пробел, дата и лимиты;Владелец P07/P08;Справочники sys.parameters и PersonSearchQueryTests;Типизированный контракт подтверждён; реальная выдача на P08;evidence/P07_Search.md;IMPLEMENTED
 P04;fn_Лица_УровеньДоступа и fn_ТекущиеРоли;Контекст SQL, замещения, глобальная и локальная роль;Владелец P04;DS_person/DS_user SELECT и таблица Роли 16.12.2026;Уровень 0–4 и effective roles разделены; свежий PersonAccessGuard;evidence/P04_Access.md;IMPLEMENTED
 P12;sp_Лица_Досье_Context и ПунктыМенюЛиц;Реальные TabID, поля, порядок, пороги и типы секций;;;;;TODO
 P13;sp_Лица_Досье_$Меню;RolesAccess, URLParameters и доступные внешние команды;;;;;TODO
@@ -40,9 +40,9 @@ S15;srv.asmx · IsCountryInCustomUnion;public int IsCountryInCustomUnion(int idC
 S16;srv.asmx · Contact;public string Contact(string АдресИндекс, string АдресОбласть, string АдресГород, string Адрес, int КодСтраны);Внешний клиент не установлен; проверка S16;Legacy 20eb6b4;Сохранить вход до подтверждённой замены;evidence/P01_Baseline.md;BLOCKED
 P42;AppStyles.URI_Styles_Scripts и URI_styles_js;Фактические версии скриптов, внешний Kesco.js и генерируемые части;Пять legacy-страниц и потребители P05/P06/P09/P18/P28/P44;Исходники 20eb6b4; legacy-вход не найден;Только подтверждённые обработчики; без копий JS;evidence/P42_Scripts.md;IMPLEMENTED
 P05;Start, clientContext и sectionId;Модель владельца, возврат или обновление, поздний результат и отмена;Окна выбора и досье;PersonDialogCoordinator 16.12.2026;Start только Search; секция один раз;evidence/P05_Windows.md;IMPLEMENTED
-P06;vwНастройки;Ключ, CLID, частичное обновление, сохранение при закрытии;;;;;TODO
+P06;vwНастройки;Ключ, CLID, частичное обновление, сохранение при закрытии;Два окна и текущий SID сотрудника;НастройкиПараметры и trigger 16.12.2026;Только разрешённые изменения; ошибка настройки отделена;evidence/P06_Settings.md;IMPLEMENTED
 P13;URI_resource_form и URI_wiki_help;Переход по ID ресурса и справка текущего окна;;;;;TODO
-P43;ClaySelect и DBSelect;Ввод и подтверждение, GetItem, ограниченный расширенный поиск;;;;;TODO
+P43;ClaySelect и DBSelect;Ввод и подтверждение, GetItem, ограниченный расширенный поиск;Лицо, территория и сотрудник;PersonSelectionSessionTests 16.12.2026;Версии и отмена ответов; явный ID;evidence/P43_Selection.md;IMPLEMENTED
 P44;URI_phones и URI_contacts_caller;CID, CType, определение номера, доступность провайдера и один вызов;;;;;TODO
 P44;Email, Hyperlink, YahooIM и MSN;Действующие протоколы и отображение неподдерживаемых контактов;;;;;TODO
 P36;URI_user_form_simple и DossierEmployeeInfo;Состав данных, версии клиентов и доступ к полям;;;;;TODO

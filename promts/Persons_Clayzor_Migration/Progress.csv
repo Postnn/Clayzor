@@ -5,10 +5,10 @@
 4;P03;Подключения, метаданные и контракты SQL;P01, P02;IMPLEMENTED;src/Clayzor.Lib.Entities/Persons; SQLQueries.cs; evidence/P03_Connections.md;5 тестов Persons; SELECT DS_person/DS_user;Нужны два пользователя; P03-B/C PASS
 5;P04;Права на лицо, раздел и операцию;P03;IMPLEMENTED;src/Clayzor.Lib.Entities/Persons/PersonAccessPolicy.cs; PersonAccessGuard.cs;34 теста PersonAccess; Release 0 ошибок; общий прогон 2780;P04-A/B/C PASS; реальные профили на формах P05/P11
 6;P05;Общие окна, маршруты и результат выбора;P02, P04, P42;IMPLEMENTED;src/Kesco.App.Web.Persons/Services/PersonDialogEntry.cs; PersonDialogResult.cs; PersonDialogCoordinator.cs;5 тестов; Release 0 ошибок; общий набор 2788;P05-A/B/C PASS; браузер двух окон на P08/P11
-7;P06;Настройки, язык и состояние редакторов;P02, P04, P05;ACTIVE;;;;
-8;P43;Общий выбор, клавиатура и отложенные ответы;P05, P06;TODO;;;;
-9;P07;Поиск, ограничения вызова и маски фильтров;P03, P04, P06;TODO;;;;
-10;P08;Форма поиска и возврат из таблицы;P05, P07;TODO;;;;
+7;P06;Настройки, язык и состояние редакторов;P02, P04, P05;IMPLEMENTED;src/Clayzor.Lib.Entities/Persons/PersonEditorPreferences.cs; PersonSettingsData.cs; PersonEditorSession.cs;6 тестов; Release 0 ошибок; общий набор 2794;P06-A/B/C PASS; реальные профили на первой форме
+8;P43;Общий выбор, клавиатура и отложенные ответы;P05, P06;IMPLEMENTED;src/Kesco.App.Web.Persons/Services/PersonSelectionSession.cs;6 тестов;Release 0 ошибок; общий набор 2800;P43-A/B PASS; клавиатура и фокус на P08
+9;P07;Поиск, ограничения вызова и маски фильтров;P03, P04, P06;IMPLEMENTED;src/Clayzor.Lib.Entities/Persons/PersonSearchQuery.cs;9 тестов;Release 0 ошибок; общий набор 2809;P07-B/C PASS; P07-A ждёт выдачу P08
+10;P08;Форма поиска и возврат из таблицы;P05, P07;ACTIVE;;;;
 11;P09;Выбор лица и краткая информация;P04, P05, P07, P43;TODO;;;;
 12;P10;Справочники проекта, территории, сотрудника и ОПФ;P03, P04, P05, P43;TODO;;;;
 13;P11;Вход в досье по лицу или сотруднику;P04, P05, P06;TODO;;;;
