@@ -1,0 +1,51 @@
+@page "/"
+@page "/Search"
+@page "/Search.aspx"
+@using Clayzor.Lib.DALC
+@using Clayzor.Lib.Entities.Inventory
+@using Microsoft.Data.SqlClient
+@inject AuthenticationStateProvider Auth
+
+<ClaySearchPage Title="Справочник лиц">
+    @if (_loading)
+    {
+        <MudProgressLinear Indeterminate="true" />
+    }
+    else if (_message != null)
+    {
+        <MudAlert Severity="Severity.Warning">@_message</MudAlert>
+    }
+    else
+    {
+        <MudText>Поиск лиц пока не подключен.</MudText>
+    }
+</ClaySearchPage>
+
+@code {
+    [Inject(Key = "DS_user")] private DbManager UsersDb { get; set; } = null!;
+    private Employee? CurrentUser { get; set; }
+    private bool _loading = true;
+    private string? _message;
+
+    /// <inheritdoc />
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender) return;
+        try
+        {
+            var login = (await Auth.GetAuthenticationStateAsync()).User.Identity?.Name;
+            CurrentUser = await Employee.GetCurrentWithRolesAsync(UsersDb, login);
+            if (CurrentUser is not { Id: > 0 })
+                _message = "Не удалось подтвердить текущего сотрудника.";
+        }
+        catch (SqlException)
+        {
+            // ClayErrorBar
+        }
+        finally
+        {
+            _loading = false;
+            await InvokeAsync(StateHasChanged);
+        }
+    }
+}

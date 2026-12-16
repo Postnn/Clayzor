@@ -13,7 +13,8 @@ $libraries = "$base/Styles/Clayzor/Libraries/"
 $libraryHash = $null
 $resources = [Collections.Generic.HashSet[string]]::new()
 foreach ($path in '/Users/search','/Users/search?return=1','/Users/search?return=2','/Inventory/',
-    '/Inventory/Default/FinderTel','/Locations/Search','/Locations/Search.aspx','/Resources/Search','/Resources/Search.aspx') {
+    '/Inventory/Default/FinderTel','/Locations/Search','/Locations/Search.aspx','/Resources/Search','/Resources/Search.aspx',
+    '/Persons/Search','/Persons/Search.aspx') {
     $app = $path.Split('/')[1]
     $response = Invoke-WebRequest "$base$path" @options
     $page = $response.Content
@@ -47,7 +48,7 @@ foreach ($path in '/Users/search','/Users/search?return=1','/Users/search?return
     }
     Write-Output "$path HTTP $($response.StatusCode)"
 }
-foreach ($app in 'Users','Locations','Inventory','Resources') {
+foreach ($app in 'Users','Locations','Inventory','Resources','Persons') {
     $modules = Invoke-RestMethod "$base/$app/Kesco.App.Web.$app.modules.json" @options
     foreach ($module in $modules) {
         if (!$module.StartsWith('_content/')) { throw "Неожиданный путь модуля $module" }
@@ -71,4 +72,4 @@ foreach ($url in $resources) {
         throw "Проверьте MIME и содержимое $url"
     }
 }
-Write-Output "Styles $Version. Проверено ресурсов $($resources.Count), согласование SignalR для 4 приложений."
+Write-Output "Styles $Version. Проверено ресурсов $($resources.Count), согласование SignalR для 5 приложений."
