@@ -1,6 +1,6 @@
 # Persons · миграция на Clayzor
 
-Состояние на 16.12.2026: P01, P02, P42, P03 и P04 — IMPLEMENTED; P02-A, P03-B/C и P04-A/B/C — PASS. Следующий шаг P05 — ACTIVE.
+Состояние на 16.12.2026: P01, P02, P42, P03, P04 и P05 — IMPLEMENTED; P02-A, P03-B/C, P04-A/B/C и P05-A/B/C — PASS. Следующий шаг P06 — ACTIVE.
 
 ## Среда
 
@@ -73,3 +73,14 @@
 - Entities main `7be6da9947b1e270cdf9b0286ce497309d5f4294`, Controls.Tests main `6b50357d045ac70c1d17be304abfe50e521b8154`, суперпроект main `f84160ac14f183657d1576b4d5e101bc81cbf59d`.
 - Установлен `Persons-20261216-151124-363.zip`, SHA-256 `A1CF3C481256198FC6D5E19D77146BDB0AC0EEC0D372A605AC438A87F2293B6C`. После слияния Release 0 ошибок и 2783 теста. `Test-ClayIis` проверил 60 ресурсов и SignalR пяти приложений; anonymous 401, Chrome без ошибок.
 - Прежний `Persons-20261216-140856-112.zip` удалён, текущий сохранён для отката. Наполнение OTR-AGENT использовать для стендовых проверок P05/P11. Следующий шаг P05.
+
+## Обязательная архитектура досье P11–P12
+
+Владелец зафиксировал: досье получать одним вызовом SQL-процедуры, как в legacy. Отрисовка выполняется асинхронно по вкладкам: каркас и активная секция сначала, остальные независимо в фоне. Для банка с тысячами связанных лиц большие секции не блокируют открытие страницы и уже готовые данные. Запросы по строкам/вкладкам запрещены. Подробнее: `promts/Persons_Clayzor_Migration/evidence/Architecture.md`.
+
+## Этап P05
+
+- В Persons добавлены Services/PersonDialogEntry, PersonDialogResult, PersonDialogCoordinator и PersonDialogEndpoints; Program регистрирует coordinator и Start. Home валидирует параметры окна.
+- JSON value/label и legacy ID+U+001F+label разделены. Две вкладки с одинаковым control адресуются уникальными ключами. Секция привязана к owner/personId/sectionId и обновляется один раз. Пустой выбор, отмена, закрытый/поздний/внешний callback действий не вызывают.
+- Тесты `PersonDialogTests` — 5 passed. Release 0 ошибок, общий набор 2788 passed. P05-A/B/C PASS, P05 IMPLEMENTED; браузерная демонстрация реальных окон на P08/P11.
+- Протокол `evidence/P05_Windows.md`. Коммиты и IIS-публикация этапа не выполнялись. Следующий шаг P06.

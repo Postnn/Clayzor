@@ -4,7 +4,10 @@
 @using Clayzor.Lib.DALC
 @using Clayzor.Lib.Entities.Inventory
 @using Microsoft.Data.SqlClient
+@using Kesco.App.Web.Persons.Services
 @inject AuthenticationStateProvider Auth
+@inject NavigationManager Navigation
+@inject IConfiguration Config
 
 <ClaySearchPage Title="Справочник лиц">
     @if (_loading)
@@ -33,6 +36,7 @@
         if (!firstRender) return;
         try
         {
+            _ = PersonDialogEntry.Parse(new Uri(Navigation.Uri), Config);
             var login = (await Auth.GetAuthenticationStateAsync()).User.Identity?.Name;
             CurrentUser = await Employee.GetCurrentWithRolesAsync(UsersDb, login);
             if (CurrentUser is not { Id: > 0 })
@@ -41,6 +45,10 @@
         catch (SqlException)
         {
             // ClayErrorBar
+        }
+        catch (FormatException e)
+        {
+            _message = e.Message;
         }
         finally
         {
