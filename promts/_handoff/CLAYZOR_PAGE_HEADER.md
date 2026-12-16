@@ -22,3 +22,15 @@ ClaySearchPage подключена в Users, Resources, Locations, Inventory (�
 
 ## Дополнение к выпуску — поиск внутри панели сотрудников
 В Users поиск по ФИО и телефону вместе с флажком расположен в одной рамке с выдачей. Общий стиль clay-search-panel выравнивает верхнюю строку с поиском в дереве, отступ сверху 12 px. В шапке только название и действия. В тесте Resources сброс фильтра ожидает завершения предыдущего запроса. Прогон без Browser — 2723/2723. Проверка последней корректировки отступа по разметке и CSS, браузер не запускался.
+
+## Выпуск 20261216-search — единый заголовок вкладки
+В ClaySearchPage один Title задаёт заголовки окна и формы на всех шести страницах. Для Inventory без запроса используется «Инвентаризация». При hidetitle=1 название вкладки сохраняется. Общая сборка Release успешна. Пройдено 2725/2725 тестов без Browser, в том числе проверены оба режима HeadOutlet. Предыдущий комплект успешно установлен на локальном IIS, все четыре приложения в пуле ClayzorPlatform, 9 маршрутов и 55 ресурсов доступны, SignalR согласован. Финальный комплект устанавливается после слияния с проверкой заголовков.
+- src/Clayzor.Lib.Entities — 191bc674f863277e03e4eb9aaec689f83a65e8f3
+- src/Clayzor.Lib.Web.Controls — dd53603936933b0f3318cac82897e62ee3dc01bc
+- src/Clayzor.Lib.Web.DBSelect — 6bd25de3117b0712f73bf31f837019c8c366725e
+- src/Clayzor.Lib.Web.Menu.Queries — 618fc1ccd1dcc800accf7e4daf7180ae33dd7150
+- src/Kesco.App.Web.Inventory — 3fffdc92d40fcb5ad0afdcb45e1b424100a576f4
+- src/Kesco.App.Web.Locations — 73ba11dbd2e67f17fc164bba1bb93e98c6f904cb
+- src/Kesco.App.Web.Resources — 9a1e29fe59d2df1e00c37eddba16a946bd9b041d
+- src/Kesco.App.Web.Users — 5de3af4d2baa16f50a665e1312c4f33f568173e7
+- tests/Clayzor.Lib.Web.Controls.Tests — d3dc6e4e046ccac204b891ec4aeb439d3e170409
