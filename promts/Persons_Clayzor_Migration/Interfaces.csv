@@ -3,7 +3,7 @@ P05;search.aspx и {controller}.aspx/{action}/{id};BasePath, вход без act
 P05;Default.aspx/DialogResult;Получатель, control, одноразовый результат, JSON и разделитель 31;;;;;TODO
 P11;URI_person_form;Входы Users по id, employeeid и hideoldver;;;;;TODO
 P07;sp_Лица_Поиск;CLID, маски, NULL и пробел, дата и лимиты;Владелец P07;Справочники sys.parameters 16.12.2026;23 параметра подтверждены; поведение фильтров проверяется далее;evidence/P03_Connections.md;IMPLEMENTED
-P04;fn_Лица_УровеньДоступа и fn_ТекущиеРоли;Контекст SQL, замещения, глобальная и локальная роль;Владелец P04;DS_person/DS_user SELECT 16.12.2026;Типизированный уровень 0–4; роли только через Employee;evidence/P03_Connections.md;IMPLEMENTED
+P04;fn_Лица_УровеньДоступа и fn_ТекущиеРоли;Контекст SQL, замещения, глобальная и локальная роль;Владелец P04;DS_person/DS_user SELECT и таблица Роли 16.12.2026;Уровень 0–4 и effective roles разделены; свежий PersonAccessGuard;evidence/P04_Access.md;IMPLEMENTED
 P12;sp_Лица_Досье_Context и ПунктыМенюЛиц;Реальные TabID, поля, порядок, пороги и типы секций;;;;;TODO
 P13;sp_Лица_Досье_$Меню;RolesAccess, URLParameters и доступные внешние команды;;;;;TODO
 P16;DS_Buh и URI_Report;Сводка и отдельное право отчёта;;;;;TODO

@@ -1,6 +1,6 @@
 # Persons · миграция на Clayzor
 
-Состояние на 16.12.2026: P01, P02, P42 и P03 — IMPLEMENTED; P02-A, P03-B и P03-C — PASS. Следующий шаг P04 — ACTIVE.
+Состояние на 16.12.2026: P01, P02, P42, P03 и P04 — IMPLEMENTED; P02-A, P03-B/C и P04-A/B/C — PASS. Следующий шаг P05 — ACTIVE.
 
 ## Среда
 
@@ -62,3 +62,11 @@
 - Опубликован пакет `Persons-20261216-140856-112.zip`, SHA-256 `6F6CF979793856A225B5768CE1D3DE5345C167548CD4846B3B553D1033019653`. `Test-ClayIis` со Styles `20261216-return` проверил 60 ресурсов и SignalR пяти приложений; оба маршрута Persons 200, anonymous 401, Chrome base /Persons/, один h1 и ноль MudAlert.
 - Прежний `Persons-20261216-120840-595.zip` удалён; текущий сохранён в `C:\ClayzorPackages` для отката.
 - Следующий шаг: P04 по `tasks/P04.md`, матрица уровней/Verified и свежие серверные проверки при смене владельца.
+
+## Этап P04
+
+- Добавлены `Persons/PersonAccessPolicy.cs` и `PersonAccessGuard.cs`; `PersonAccessData` читает snapshot уровня и Verified. Роли 11/12 и 71–76 добавлены в DatabaseEnums по таблице Роли.
+- Матрица 5×2×2, global/person, контакт, проверка/удаление и проект разделены. Guard отменяет старое чтение, отклоняет поколение и повторно проверяет Employee, роли, уровень и Verified перед действием.
+- Тесты `PersonAccessPolicyTests` и `PersonAccessGuardTests`; фильтр PersonAccess — 34 passed. Release 0 ошибок, общий набор 2780 passed.
+- Один общий тест ClayGrid Date однократно упал на ожидании разметки, изолированно прошёл; повторный общий прогон прошёл. ClayGrid не менялся.
+- Протокол `evidence/P04_Access.md`; P04-A/B/C PASS, P04 IMPLEMENTED. Реальные профили и браузер проверяются на формах P05/P11. Коммиты и IIS-публикация этапа не выполнялись. Следующий шаг P05.

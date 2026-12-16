@@ -3,8 +3,8 @@
 2;P02;Приложение Persons в составе Clayzor;P01;IMPLEMENTED;src/Kesco.App.Web.Persons; Clayzor.sln; build/*ClayRelease.ps1;Release merge 0 ошибок; 2745 тестов;IIS оба маршрута 200; P02-A PASS; P02-B ждёт два пользователя и reconnect
 3;P42;Какие общие скрипты реально работают в Persons;P01, P02;IMPLEMENTED;evidence/P42_Scripts.md;Статическая карта 7 действий и пяти страниц;Legacy-вход и Node отсутствуют;Нужны браузер legacy и JS01–10
 4;P03;Подключения, метаданные и контракты SQL;P01, P02;IMPLEMENTED;src/Clayzor.Lib.Entities/Persons; SQLQueries.cs; evidence/P03_Connections.md;5 тестов Persons; SELECT DS_person/DS_user;Нужны два пользователя; P03-B/C PASS
-5;P04;Права на лицо, раздел и операцию;P03;ACTIVE;;;;
-6;P05;Общие окна, маршруты и результат выбора;P02, P04, P42;TODO;;;;
+5;P04;Права на лицо, раздел и операцию;P03;IMPLEMENTED;src/Clayzor.Lib.Entities/Persons/PersonAccessPolicy.cs; PersonAccessGuard.cs;34 теста PersonAccess; Release 0 ошибок; общий прогон 2780;P04-A/B/C PASS; реальные профили на формах P05/P11
+6;P05;Общие окна, маршруты и результат выбора;P02, P04, P42;ACTIVE;;;;
 7;P06;Настройки, язык и состояние редакторов;P02, P04, P05;TODO;;;;
 8;P43;Общий выбор, клавиатура и отложенные ответы;P05, P06;TODO;;;;
 9;P07;Поиск, ограничения вызова и маски фильтров;P03, P04, P06;TODO;;;;
