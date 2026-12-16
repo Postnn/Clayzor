@@ -29,3 +29,11 @@
 - Общий прогон после первого запуска имел один сбой ожидания разметки в `ClayDynamicGridReadNtfTests.DynamicConditionDialogUsesRegisteredColumnType(Date)`. Изолированный повтор всех 6 вариантов прошёл; повторный общий прогон — 2780 passed, 0 failed, 0 skipped. ClayGrid не изменялся.
 
 P04-A/B/C — PASS по реализованным автоматическим критериям. Реальные Windows-профили и браузер будут проверены на формах P05/P11; сейчас отдельного экрана досье для них нет. P04 — IMPLEMENTED.
+
+## Выпуск
+
+- Entities main `7be6da9947b1e270cdf9b0286ce497309d5f4294`, Controls.Tests main `6b50357d045ac70c1d17be304abfe50e521b8154`, суперпроект main `f84160ac14f183657d1576b4d5e101bc81cbf59d`.
+- После согласования обновлений платформы Release 0 ошибок, общий набор 2783 passed.
+- Установлен `Persons-20261216-151124-363.zip`, SHA-256 `A1CF3C481256198FC6D5E19D77146BDB0AC0EEC0D372A605AC438A87F2293B6C`.
+- `Test-ClayIis` успешно проверил 60 ресурсов и SignalR пяти приложений; anonymous 401, авторизованный Chrome — один h1 и ноль MudAlert.
+- Прежний пакет Persons удалён, текущий сохранён для отката. Наполнение OTR-AGENT доступно для последующих стендовых проверок.
