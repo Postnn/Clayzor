@@ -83,4 +83,7 @@
 - В Persons добавлены Services/PersonDialogEntry, PersonDialogResult, PersonDialogCoordinator и PersonDialogEndpoints; Program регистрирует coordinator и Start. Home валидирует параметры окна.
 - JSON value/label и legacy ID+U+001F+label разделены. Две вкладки с одинаковым control адресуются уникальными ключами. Секция привязана к owner/personId/sectionId и обновляется один раз. Пустой выбор, отмена, закрытый/поздний/внешний callback действий не вызывают.
 - Тесты `PersonDialogTests` — 5 passed. Release 0 ошибок, общий набор 2788 passed. P05-A/B/C PASS, P05 IMPLEMENTED; браузерная демонстрация реальных окон на P08/P11.
-- Протокол `evidence/P05_Windows.md`. Коммиты и IIS-публикация этапа не выполнялись. Следующий шаг P06.
+- Протокол `evidence/P05_Windows.md`.
+- Controls.Tests main `4ee31196b5165238a984aee48d13f89145525cc1`, суперпроект main `a9d901a58c189c0805ef584e46a9f0db37d8c540`.
+- Установлен `Persons-20261216-183050-649.zip`, SHA-256 `F833676C7CE574816E243DEFB448406B9DCE9F49E9867348EC5A8B7A9E046A5A`. Release 0 ошибок и 2788 тестов; Test-ClayIis 60 ресурсов и SignalR пяти приложений; Start 302 на /Search.aspx?return=1; anonymous 401, Chrome без ошибок.
+- Прежний `Persons-20261216-151124-363.zip` удалён, текущий сохранён для отката. Следующий шаг P06.
