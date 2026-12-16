@@ -34,3 +34,6 @@ ClaySearchPage подключена в Users, Resources, Locations, Inventory (�
 - src/Kesco.App.Web.Resources — 9a1e29fe59d2df1e00c37eddba16a946bd9b041d
 - src/Kesco.App.Web.Users — 5de3af4d2baa16f50a665e1312c4f33f568173e7
 - tests/Clayzor.Lib.Web.Controls.Tests — d3dc6e4e046ccac204b891ec4aeb439d3e170409
+
+## Выпуск 20261216-release
+Убрана установка фокуса на h1 в Inventory и Locations, в Users фокус сохранён только на поиске сотрудников. В Locations подпись «Расположения» не вызывает сброс, отдельная команда не добавлена. Расширена начальная ширина панели, ручной сплиттер сохранён. Логика общих компонентов деревьев и таблиц не менялась. Полный прогон без браузера Release 2725/2725. Пакеты для IIS размещаются в C:\ClayzorPackages. Визуальную проверку проводит владелец.
