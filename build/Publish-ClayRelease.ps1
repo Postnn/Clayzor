@@ -1,7 +1,7 @@
 #requires -Version 7.0
 [CmdletBinding()]
 param(
-    [Parameter(Mandatory)][ValidateSet('Inventory','Locations','Users','Resources','Styles')][string]$Name,
+    [Parameter(Mandatory)][ValidateSet('Inventory','Locations','Users','Resources','Persons','Styles')][string]$Name,
     [ValidatePattern('^[a-zA-Z0-9_-]{1,100}$')][string]$Version,
     [string]$Output = 'C:\ClayzorPackages'
 )

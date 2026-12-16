@@ -1,0 +1,11 @@
+JS01 normal 7
+JS02 duplicate 2
+JS03 RU ["Анна Ивановна","А. И."]
+JS04 LAT ["Anna Ivanovna","A. I.","Anna I."]
+JS05 middle []
+JS06 cache ["old",["S7"]]
+JS07 events ["SaveActualContact","refresh 7","close"]
+JS08 regular "2026-01-15"
+JS09 overflow "2026-02-15"
+JS10 invalid "2026-03-03"
+Совпало с поведением извлечённых фрагментов: 10 Известные дефекты воспроизведены. Это не критерий успеха Clayzor.

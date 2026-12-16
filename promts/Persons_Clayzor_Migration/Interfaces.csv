@@ -1,0 +1,50 @@
+﻿Задание;Точка входа или операция;Что установить;Потребитель и ответственный;Исходный стенд и версия;Целевое решение;Доказательство;Статус
+P05;search.aspx и {controller}.aspx/{action}/{id};BasePath, вход без action, регистр, параметры, ошибка и отмена;;;;;TODO
+P05;Default.aspx/DialogResult;Получатель, control, одноразовый результат, JSON и разделитель 31;;;;;TODO
+P11;URI_person_form;Входы Users по id, employeeid и hideoldver;;;;;TODO
+P07;sp_Лица_Поиск;CLID, маски, NULL и пробел, дата и лимиты;;;;;TODO
+P04;fn_Лица_УровеньДоступа и fn_ТекущиеРоли;Контекст SQL, замещения, глобальная и локальная роль;;;;;TODO
+P12;sp_Лица_Досье_Context и ПунктыМенюЛиц;Реальные TabID, поля, порядок, пороги и типы секций;;;;;TODO
+P13;sp_Лица_Досье_$Меню;RolesAccess, URLParameters и доступные внешние команды;;;;;TODO
+P16;DS_Buh и URI_Report;Сводка и отдельное право отчёта;;;;;TODO
+P17;Assets.aspx/Logo;id, phId, w, h, кэш и видимость;;;;;TODO
+P18;URI_store_person и SEARCHDISCONNECTED;Документы, реквизиты, возврат, поддерживаемый клиент;;;;;TODO
+P19;URI_theme_search;Список выбранных ID, ноль типов, уточнение нескольких каталогов;;;;;TODO
+P20;sp_Лица_InsDel_ТипыЛиц;Дельта, код действия, служебные назначения и транзакция;;;;;TODO
+P21;vwЛица_Сотрудники и URI_user_search;Массовый выбор, сохранение флага Личное, снятие себя;;;;;TODO
+P28;sp_Лица_InsUpd_КарточкиФизЛиц;0/1/2/3, Check, NewID, SaveIssue и границы транзакции;;;;;TODO
+P28;sp_Лица_InsUpd_КарточкиЮрЛиц;0/1/2/3, type, Check, дубль и неизменность скрытых реквизитов;;;;;TODO
+P26;URI_bank_search;bik и korschet, отмена и повтор;;;;;TODO
+P30;КонтактыАктуальность;Действительный автор, время и поведение повторной записи;;;;;TODO
+P32;sp_Лица_InsUpdDel_СвязиЛиц;Параметр 0/1/2, ориентация, код связи и связанные контакты;;;;;TODO
+P34;vwКонтакты и fn_Лица_ФормированиеКонтакта;Контакт лица или связи, SCOPE_IDENTITY, DocView;;;;;TODO
+P35;URI_area_search;Коды страны и города, CLID, недостаточная длина номера;;;;;TODO
+P37;URI_location_search и Users;Существующие действия рабочего места и замещений;;;;;TODO
+P38;Synchronize.aspx и SyncUser;Разделить доказанное сравнение и неподтверждённое исполнение;;;;;TODO
+P39;master.dbo.sp_Delete_Лицо;Только безопасный стенд, последствия для зависимостей, удаление и замещение;;;;;TODO
+S01;srv.asmx · Search;public string Search(string searchText, string searchParams);Внешний клиент не установлен; проверка S01;Legacy 20eb6b4;Сохранить вход до подтверждённой замены;evidence/P01_Baseline.md;BLOCKED
+S02;srv.asmx · SearchBIK;public int SearchBIK(out int id, string searchText, string searchParams);Внешний клиент не установлен; проверка S02;Legacy 20eb6b4;Сохранить вход до подтверждённой замены;evidence/P01_Baseline.md;BLOCKED
+S03;srv.asmx · SearchSWIFT;public int SearchSWIFT(out int id, string searchText, string searchParams);Внешний клиент не установлен; проверка S03;Legacy 20eb6b4;Сохранить вход до подтверждённой замены;evidence/P01_Baseline.md;BLOCKED
+S04;srv.asmx · GetCaption;public string GetCaption(int id);Внешний клиент не установлен; проверка S04;Legacy 20eb6b4;Сохранить вход до подтверждённой замены;evidence/P01_Baseline.md;BLOCKED
+S05;srv.asmx · GetPersonID;public string GetPersonID();Внешний клиент не установлен; проверка S05;Legacy 20eb6b4;Сохранить вход до подтверждённой замены;evidence/P01_Baseline.md;BLOCKED
+S06;srv.asmx · GetFullName;public string GetFullName(int id, string date);Внешний клиент не установлен; проверка S06;Legacy 20eb6b4;Сохранить вход до подтверждённой замены;evidence/P01_Baseline.md;BLOCKED
+S07;srv.asmx · GetType;public int GetType(int id);Внешний клиент не установлен; проверка S07;Legacy 20eb6b4;Сохранить вход до подтверждённой замены;evidence/P01_Baseline.md;BLOCKED
+S08;srv.asmx · GetInn;public string GetInn(int id);Внешний клиент не установлен; проверка S08;Legacy 20eb6b4;Сохранить вход до подтверждённой замены;evidence/P01_Baseline.md;BLOCKED
+S09;srv.asmx · GetInfo;public void GetInfo(int id, string date, out string fullName, out string inn, out string corAccount, out string bik, out string bProject, out string kpp, out string jAddress);Внешний клиент не установлен; проверка S09;Legacy 20eb6b4;Сохранить вход до подтверждённой замены;evidence/P01_Baseline.md;BLOCKED
+S10;srv.asmx · GetContactInfo;public void GetContactInfo(int id, out string workPhones, out string postAddress);Внешний клиент не установлен; проверка S10;Legacy 20eb6b4;Сохранить вход до подтверждённой замены;evidence/P01_Baseline.md;BLOCKED
+S11;srv.asmx · GetContactTypes;public string GetContactTypes();Внешний клиент не установлен; проверка S11;Legacy 20eb6b4;Сохранить вход до подтверждённой замены;evidence/P01_Baseline.md;BLOCKED
+S12;srv.asmx · RW_GetCaption;public string RW_GetCaption(int id);Внешний клиент не установлен; проверка S12;Legacy 20eb6b4;Сохранить вход до подтверждённой замены;evidence/P01_Baseline.md;BLOCKED
+S13;srv.asmx · RW_GetFormatCaption;public string RW_GetFormatCaption(int id);Внешний клиент не установлен; проверка S13;Legacy 20eb6b4;Сохранить вход до подтверждённой замены;evidence/P01_Baseline.md;BLOCKED
+S14;srv.asmx · RW_Search;public string RW_Search(string searchText, string searchParams);Внешний клиент не установлен; проверка S14;Legacy 20eb6b4;Сохранить вход до подтверждённой замены;evidence/P01_Baseline.md;BLOCKED
+S15;srv.asmx · IsCountryInCustomUnion;public int IsCountryInCustomUnion(int idCountry);Внешний клиент не установлен; проверка S15;Legacy 20eb6b4;Сохранить вход до подтверждённой замены;evidence/P01_Baseline.md;BLOCKED
+S16;srv.asmx · Contact;public string Contact(string АдресИндекс, string АдресОбласть, string АдресГород, string Адрес, int КодСтраны);Внешний клиент не установлен; проверка S16;Legacy 20eb6b4;Сохранить вход до подтверждённой замены;evidence/P01_Baseline.md;BLOCKED
+P42;AppStyles.URI_Styles_Scripts и URI_styles_js;Фактические версии скриптов, внешний Kesco.js и генерируемые части;;;;;TODO
+P05;Start, clientContext и sectionId;Модель владельца, возврат или обновление, поздний результат и отмена;;;;;TODO
+P06;vwНастройки;Ключ, CLID, частичное обновление, сохранение при закрытии;;;;;TODO
+P13;URI_resource_form и URI_wiki_help;Переход по ID ресурса и справка текущего окна;;;;;TODO
+P43;ClaySelect и DBSelect;Ввод и подтверждение, GetItem, ограниченный расширенный поиск;;;;;TODO
+P44;URI_phones и URI_contacts_caller;CID, CType, определение номера, доступность провайдера и один вызов;;;;;TODO
+P44;Email, Hyperlink, YahooIM и MSN;Действующие протоколы и отображение неподдерживаемых контактов;;;;;TODO
+P36;URI_user_form_simple и DossierEmployeeInfo;Состав данных, версии клиентов и доступ к полям;;;;;TODO
+P37;CheckCoworkersAndCommonEmployees и EmployeeWorkplace.Check;Запрет, подтверждение, отсутствие изменений и проверка прав;;;;;TODO
+P45;ЗамещенияСотрудников;Направление, дата окончания, сохранение строки, полномочия Users;;;;;TODO

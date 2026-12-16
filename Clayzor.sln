@@ -33,6 +33,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Clayzor.Lib.Web.Menu.Querie
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Kesco.App.Web.Resources", "src\Kesco.App.Web.Resources\Kesco.App.Web.Resources.csproj", "{45700A14-C5EA-4204-8552-2527B98D8B02}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Kesco.App.Web.Persons", "src\Kesco.App.Web.Persons\Kesco.App.Web.Persons.csproj", "{2ACD1E1C-8130-4677-AE94-9B56AE09FAD3}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -199,6 +201,18 @@ Global
 		{45700A14-C5EA-4204-8552-2527B98D8B02}.Release|x64.Build.0 = Release|Any CPU
 		{45700A14-C5EA-4204-8552-2527B98D8B02}.Release|x86.ActiveCfg = Release|Any CPU
 		{45700A14-C5EA-4204-8552-2527B98D8B02}.Release|x86.Build.0 = Release|Any CPU
+		{2ACD1E1C-8130-4677-AE94-9B56AE09FAD3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2ACD1E1C-8130-4677-AE94-9B56AE09FAD3}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2ACD1E1C-8130-4677-AE94-9B56AE09FAD3}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{2ACD1E1C-8130-4677-AE94-9B56AE09FAD3}.Debug|x64.Build.0 = Debug|Any CPU
+		{2ACD1E1C-8130-4677-AE94-9B56AE09FAD3}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{2ACD1E1C-8130-4677-AE94-9B56AE09FAD3}.Debug|x86.Build.0 = Debug|Any CPU
+		{2ACD1E1C-8130-4677-AE94-9B56AE09FAD3}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2ACD1E1C-8130-4677-AE94-9B56AE09FAD3}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2ACD1E1C-8130-4677-AE94-9B56AE09FAD3}.Release|x64.ActiveCfg = Release|Any CPU
+		{2ACD1E1C-8130-4677-AE94-9B56AE09FAD3}.Release|x64.Build.0 = Release|Any CPU
+		{2ACD1E1C-8130-4677-AE94-9B56AE09FAD3}.Release|x86.ActiveCfg = Release|Any CPU
+		{2ACD1E1C-8130-4677-AE94-9B56AE09FAD3}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -212,5 +226,6 @@ Global
 		{8849E1F4-EC10-4508-B746-5D71F8B81324} = {827E0CD3-B72D-47B6-A68D-7590B98EB39B}
 		{D0564904-AF6C-4197-8CD2-D4CC0F3072A4} = {827E0CD3-B72D-47B6-A68D-7590B98EB39B}
 		{45700A14-C5EA-4204-8552-2527B98D8B02} = {827E0CD3-B72D-47B6-A68D-7590B98EB39B}
+		{2ACD1E1C-8130-4677-AE94-9B56AE09FAD3} = {827E0CD3-B72D-47B6-A68D-7590B98EB39B}
 	EndGlobalSection
 EndGlobal
