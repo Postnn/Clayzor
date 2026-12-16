@@ -58,4 +58,7 @@
 - В Controls.Tests добавлен `PersonAccessDataTests`: 5 сценариев. Операции записи не реализованы и не вызывались.
 - Настройки подтверждены view и INSTEAD OF trigger: автор по SID, upsert, пустое значение удаляет параметр. Актуальность контакта BLOCKED из-за невидимого объекта и неизвестного автора. Завершение замещений BLOCKED из-за конфликта legacy UPDATE с текущим trigger. master.sp_Delete_Лицо не найден, удаление BLOCKED.
 - Финальная проверка этапа: `dotnet build Clayzor.sln -c Release --nologo -v:minimal` — 0 ошибок; `dotnet test ... -c Release --no-build --filter 'FullyQualifiedName!~Browser'` — 2750 passed, 0 failed, 0 skipped.
-- Коммиты и публикация этого этапа не выполнялись. Изменения находятся в суперпроекте и сабмодулях Entities и Controls.Tests. Следующий шаг: P04 по `tasks/P04.md`, матрица уровней/Verified и свежие серверные проверки при смене владельца.
+- Entities main: `255b02cdb2f63678ec43542f5f08b2cecae7b6e6`; Controls.Tests main: `9e67fa0cba0adac7b4243c531faef073b9968b5c`; суперпроект main после слияния: `ed7958af28598e6d71241e954a1c14720b1f1150`.
+- Опубликован пакет `Persons-20261216-140856-112.zip`, SHA-256 `6F6CF979793856A225B5768CE1D3DE5345C167548CD4846B3B553D1033019653`. `Test-ClayIis` со Styles `20261216-return` проверил 60 ресурсов и SignalR пяти приложений; оба маршрута Persons 200, anonymous 401, Chrome base /Persons/, один h1 и ноль MudAlert.
+- Прежний `Persons-20261216-120840-595.zip` удалён; текущий сохранён в `C:\ClayzorPackages` для отката.
+- Следующий шаг: P04 по `tasks/P04.md`, матрица уровней/Verified и свежие серверные проверки при смене владельца.
