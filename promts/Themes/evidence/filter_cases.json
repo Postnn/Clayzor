@@ -1,0 +1,717 @@
+{
+  "parents": {
+    "11": null,
+    "12": 11,
+    "13": 11,
+    "21": null
+  },
+  "pairs": [
+    [
+      7,
+      11
+    ],
+    [
+      7,
+      12
+    ],
+    [
+      7,
+      13
+    ],
+    [
+      9,
+      12
+    ],
+    [
+      9,
+      21
+    ]
+  ],
+  "rows_EmployeeCatalogTheme": {
+    "1": [
+      5,
+      7,
+      11
+    ],
+    "2": [
+      5,
+      7,
+      12
+    ],
+    "3": [
+      5,
+      null,
+      12
+    ],
+    "4": [
+      5,
+      7,
+      null
+    ],
+    "5": [
+      5,
+      9,
+      null
+    ],
+    "6": [
+      5,
+      null,
+      11
+    ],
+    "7": [
+      5,
+      9,
+      21
+    ],
+    "8": [
+      6,
+      9,
+      12
+    ],
+    "9": [
+      5,
+      null,
+      null
+    ],
+    "10": [
+      5,
+      7,
+      13
+    ]
+  },
+  "cases": [
+    {
+      "employee": null,
+      "catalog": null,
+      "theme": null,
+      "matchingRowIds": []
+    },
+    {
+      "employee": null,
+      "catalog": null,
+      "theme": 0,
+      "matchingRowIds": [
+        4,
+        5,
+        9
+      ]
+    },
+    {
+      "employee": null,
+      "catalog": null,
+      "theme": 11,
+      "matchingRowIds": [
+        1,
+        4,
+        5,
+        6,
+        9
+      ]
+    },
+    {
+      "employee": null,
+      "catalog": null,
+      "theme": 12,
+      "matchingRowIds": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        8,
+        9
+      ]
+    },
+    {
+      "employee": null,
+      "catalog": null,
+      "theme": 13,
+      "matchingRowIds": [
+        1,
+        4,
+        5,
+        6,
+        9,
+        10
+      ]
+    },
+    {
+      "employee": null,
+      "catalog": null,
+      "theme": 21,
+      "matchingRowIds": [
+        4,
+        5,
+        7,
+        9
+      ]
+    },
+    {
+      "employee": null,
+      "catalog": 0,
+      "theme": null,
+      "matchingRowIds": [
+        3,
+        6,
+        9
+      ]
+    },
+    {
+      "employee": null,
+      "catalog": 0,
+      "theme": 0,
+      "matchingRowIds": [
+        9
+      ]
+    },
+    {
+      "employee": null,
+      "catalog": 0,
+      "theme": 11,
+      "matchingRowIds": [
+        6,
+        9
+      ]
+    },
+    {
+      "employee": null,
+      "catalog": 0,
+      "theme": 12,
+      "matchingRowIds": [
+        3,
+        6,
+        9
+      ]
+    },
+    {
+      "employee": null,
+      "catalog": 0,
+      "theme": 13,
+      "matchingRowIds": [
+        6,
+        9
+      ]
+    },
+    {
+      "employee": null,
+      "catalog": 0,
+      "theme": 21,
+      "matchingRowIds": [
+        9
+      ]
+    },
+    {
+      "employee": null,
+      "catalog": 7,
+      "theme": null,
+      "matchingRowIds": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        10
+      ]
+    },
+    {
+      "employee": null,
+      "catalog": 7,
+      "theme": 0,
+      "matchingRowIds": [
+        4
+      ]
+    },
+    {
+      "employee": null,
+      "catalog": 7,
+      "theme": 11,
+      "matchingRowIds": [
+        1,
+        4,
+        6
+      ]
+    },
+    {
+      "employee": null,
+      "catalog": 7,
+      "theme": 12,
+      "matchingRowIds": [
+        1,
+        2,
+        3,
+        4,
+        6
+      ]
+    },
+    {
+      "employee": null,
+      "catalog": 7,
+      "theme": 13,
+      "matchingRowIds": [
+        1,
+        4,
+        6,
+        10
+      ]
+    },
+    {
+      "employee": null,
+      "catalog": 7,
+      "theme": 21,
+      "matchingRowIds": [
+        4
+      ]
+    },
+    {
+      "employee": null,
+      "catalog": 9,
+      "theme": null,
+      "matchingRowIds": [
+        3,
+        5,
+        7,
+        8
+      ]
+    },
+    {
+      "employee": null,
+      "catalog": 9,
+      "theme": 0,
+      "matchingRowIds": [
+        5
+      ]
+    },
+    {
+      "employee": null,
+      "catalog": 9,
+      "theme": 11,
+      "matchingRowIds": [
+        5
+      ]
+    },
+    {
+      "employee": null,
+      "catalog": 9,
+      "theme": 12,
+      "matchingRowIds": [
+        3,
+        5,
+        8
+      ]
+    },
+    {
+      "employee": null,
+      "catalog": 9,
+      "theme": 13,
+      "matchingRowIds": [
+        5
+      ]
+    },
+    {
+      "employee": null,
+      "catalog": 9,
+      "theme": 21,
+      "matchingRowIds": [
+        5,
+        7
+      ]
+    },
+    {
+      "employee": 5,
+      "catalog": null,
+      "theme": null,
+      "matchingRowIds": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        9,
+        10
+      ]
+    },
+    {
+      "employee": 5,
+      "catalog": null,
+      "theme": 0,
+      "matchingRowIds": [
+        4,
+        5,
+        9
+      ]
+    },
+    {
+      "employee": 5,
+      "catalog": null,
+      "theme": 11,
+      "matchingRowIds": [
+        1,
+        4,
+        5,
+        6,
+        9
+      ]
+    },
+    {
+      "employee": 5,
+      "catalog": null,
+      "theme": 12,
+      "matchingRowIds": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        9
+      ]
+    },
+    {
+      "employee": 5,
+      "catalog": null,
+      "theme": 13,
+      "matchingRowIds": [
+        1,
+        4,
+        5,
+        6,
+        9,
+        10
+      ]
+    },
+    {
+      "employee": 5,
+      "catalog": null,
+      "theme": 21,
+      "matchingRowIds": [
+        4,
+        5,
+        7,
+        9
+      ]
+    },
+    {
+      "employee": 5,
+      "catalog": 0,
+      "theme": null,
+      "matchingRowIds": [
+        3,
+        6,
+        9
+      ]
+    },
+    {
+      "employee": 5,
+      "catalog": 0,
+      "theme": 0,
+      "matchingRowIds": [
+        9
+      ]
+    },
+    {
+      "employee": 5,
+      "catalog": 0,
+      "theme": 11,
+      "matchingRowIds": [
+        6,
+        9
+      ]
+    },
+    {
+      "employee": 5,
+      "catalog": 0,
+      "theme": 12,
+      "matchingRowIds": [
+        3,
+        6,
+        9
+      ]
+    },
+    {
+      "employee": 5,
+      "catalog": 0,
+      "theme": 13,
+      "matchingRowIds": [
+        6,
+        9
+      ]
+    },
+    {
+      "employee": 5,
+      "catalog": 0,
+      "theme": 21,
+      "matchingRowIds": [
+        9
+      ]
+    },
+    {
+      "employee": 5,
+      "catalog": 7,
+      "theme": null,
+      "matchingRowIds": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        10
+      ]
+    },
+    {
+      "employee": 5,
+      "catalog": 7,
+      "theme": 0,
+      "matchingRowIds": [
+        4
+      ]
+    },
+    {
+      "employee": 5,
+      "catalog": 7,
+      "theme": 11,
+      "matchingRowIds": [
+        1,
+        4,
+        6
+      ]
+    },
+    {
+      "employee": 5,
+      "catalog": 7,
+      "theme": 12,
+      "matchingRowIds": [
+        1,
+        2,
+        3,
+        4,
+        6
+      ]
+    },
+    {
+      "employee": 5,
+      "catalog": 7,
+      "theme": 13,
+      "matchingRowIds": [
+        1,
+        4,
+        6,
+        10
+      ]
+    },
+    {
+      "employee": 5,
+      "catalog": 7,
+      "theme": 21,
+      "matchingRowIds": [
+        4
+      ]
+    },
+    {
+      "employee": 5,
+      "catalog": 9,
+      "theme": null,
+      "matchingRowIds": [
+        3,
+        5,
+        7
+      ]
+    },
+    {
+      "employee": 5,
+      "catalog": 9,
+      "theme": 0,
+      "matchingRowIds": [
+        5
+      ]
+    },
+    {
+      "employee": 5,
+      "catalog": 9,
+      "theme": 11,
+      "matchingRowIds": [
+        5
+      ]
+    },
+    {
+      "employee": 5,
+      "catalog": 9,
+      "theme": 12,
+      "matchingRowIds": [
+        3,
+        5
+      ]
+    },
+    {
+      "employee": 5,
+      "catalog": 9,
+      "theme": 13,
+      "matchingRowIds": [
+        5
+      ]
+    },
+    {
+      "employee": 5,
+      "catalog": 9,
+      "theme": 21,
+      "matchingRowIds": [
+        5,
+        7
+      ]
+    },
+    {
+      "employee": 6,
+      "catalog": null,
+      "theme": null,
+      "matchingRowIds": [
+        8
+      ]
+    },
+    {
+      "employee": 6,
+      "catalog": null,
+      "theme": 0,
+      "matchingRowIds": []
+    },
+    {
+      "employee": 6,
+      "catalog": null,
+      "theme": 11,
+      "matchingRowIds": []
+    },
+    {
+      "employee": 6,
+      "catalog": null,
+      "theme": 12,
+      "matchingRowIds": [
+        8
+      ]
+    },
+    {
+      "employee": 6,
+      "catalog": null,
+      "theme": 13,
+      "matchingRowIds": []
+    },
+    {
+      "employee": 6,
+      "catalog": null,
+      "theme": 21,
+      "matchingRowIds": []
+    },
+    {
+      "employee": 6,
+      "catalog": 0,
+      "theme": null,
+      "matchingRowIds": []
+    },
+    {
+      "employee": 6,
+      "catalog": 0,
+      "theme": 0,
+      "matchingRowIds": []
+    },
+    {
+      "employee": 6,
+      "catalog": 0,
+      "theme": 11,
+      "matchingRowIds": []
+    },
+    {
+      "employee": 6,
+      "catalog": 0,
+      "theme": 12,
+      "matchingRowIds": []
+    },
+    {
+      "employee": 6,
+      "catalog": 0,
+      "theme": 13,
+      "matchingRowIds": []
+    },
+    {
+      "employee": 6,
+      "catalog": 0,
+      "theme": 21,
+      "matchingRowIds": []
+    },
+    {
+      "employee": 6,
+      "catalog": 7,
+      "theme": null,
+      "matchingRowIds": []
+    },
+    {
+      "employee": 6,
+      "catalog": 7,
+      "theme": 0,
+      "matchingRowIds": []
+    },
+    {
+      "employee": 6,
+      "catalog": 7,
+      "theme": 11,
+      "matchingRowIds": []
+    },
+    {
+      "employee": 6,
+      "catalog": 7,
+      "theme": 12,
+      "matchingRowIds": []
+    },
+    {
+      "employee": 6,
+      "catalog": 7,
+      "theme": 13,
+      "matchingRowIds": []
+    },
+    {
+      "employee": 6,
+      "catalog": 7,
+      "theme": 21,
+      "matchingRowIds": []
+    },
+    {
+      "employee": 6,
+      "catalog": 9,
+      "theme": null,
+      "matchingRowIds": [
+        8
+      ]
+    },
+    {
+      "employee": 6,
+      "catalog": 9,
+      "theme": 0,
+      "matchingRowIds": []
+    },
+    {
+      "employee": 6,
+      "catalog": 9,
+      "theme": 11,
+      "matchingRowIds": []
+    },
+    {
+      "employee": 6,
+      "catalog": 9,
+      "theme": 12,
+      "matchingRowIds": [
+        8
+      ]
+    },
+    {
+      "employee": 6,
+      "catalog": 9,
+      "theme": 13,
+      "matchingRowIds": []
+    },
+    {
+      "employee": 6,
+      "catalog": 9,
+      "theme": 21,
+      "matchingRowIds": []
+    }
+  ]
+}

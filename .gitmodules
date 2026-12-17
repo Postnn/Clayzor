@@ -34,6 +34,9 @@
 [submodule "src/Kesco.App.Web.Resources"]
 	path = src/Kesco.App.Web.Resources
 	url = https://github.com/Postnn/Kesco.App.Web.Resources.git
+[submodule "src/Kesco.App.Web.Themes"]
+	path = src/Kesco.App.Web.Themes
+	url = https://github.com/Postnn/Kesco.App.Web.Themes.git
 [submodule "src/Kesco.App.Web.Persons"]
 	path = src/Kesco.App.Web.Persons
 	url = https://github.com/Postnn/Kesco.App.Web.Persons.git
