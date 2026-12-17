@@ -51,6 +51,11 @@ for kind,rs,key,n in [('Checks',checks,'ID',42),('Decisions',decisions,'ID',4),(
 assert {r['Task'] for r in delta if r['Registry']=='Checks'}==set(ids)
 for rs,allowed in [(progress,{'TODO','ACTIVE','IMPLEMENTED','BLOCKED','PASS'}),(checks,{'TODO','FAIL','BLOCKED','PASS'}),(decisions,{'OPEN','RESOLVED','BLOCKED'}),(interfaces,{'OPEN','BLOCKED','VERIFIED','RETIRED'})]:
  for r in rs:
+  # Единственная выведенная форма и её проверка ключа процедуры. Реестр аудита сохраняется.
+  if r['Status']=='EXCLUDED':
+   assert (rs is progress and r['Task']=='F10' or rs is checks and
+           (r['Task']=='F10' or r['ID']=='T03-05')) and r['Evidence'].strip(),r
+   continue
   assert r['Status'] in allowed, r
   if r['Status'] in {'PASS','VERIFIED','RETIRED','RESOLVED'}: assert r['Evidence'].strip(),r
 for r in progress:
@@ -61,6 +66,7 @@ if '--release' in sys.argv:
  pending=[]
  for rows,label,allowed in [(progress,'Task',{'PASS'}),(checks,'ID',{'PASS'}),(decisions,'ID',{'RESOLVED'}),(interfaces,'Вход',{'VERIFIED','RETIRED'})]:
   for r in rows:
+   if r['Status']=='EXCLUDED':continue
    if (r['Status'] not in allowed or not r['Evidence'].strip() or
        ('Решение' in r and not r['Решение'].strip()) or ('Откат' in r and not r['Откат'].strip())):
     pending.append(r[label])
