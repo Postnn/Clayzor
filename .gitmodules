@@ -40,3 +40,6 @@
 [submodule "src/Kesco.App.Web.Persons"]
 	path = src/Kesco.App.Web.Persons
 	url = https://github.com/Postnn/Kesco.App.Web.Persons.git
+[submodule "tools/Clayzor.Launcher"]
+	path = tools/Clayzor.Launcher
+	url = https://github.com/Postnn/Clayzor.Launcher.git
