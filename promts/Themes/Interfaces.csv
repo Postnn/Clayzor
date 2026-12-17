@@ -1,24 +1,24 @@
 Task;Вход;Параметры;Результат;Граница;Status;Evidence;Откат
-F01;search.aspx;return, selectedid, catID, editCat, themesrchmode, uid, add, clid, search;КодТемыЛица, обзор или событие редактора;URI_theme_search;OPEN;work/search.md — выбор ClaySelect, остальные клиенты остаются в legacy;
+F01;search.aspx;return, selectedid, catID, editCat, themesrchmode, uid, add, clid, search, returnFormat;КодТемыЛица, обзор или событие редактора;URI_theme_search;OPEN;work/issue.md;До приёмки сохранить прежний маршрут
 F01;Запрос нового типа;pID, pText;Отдельное окно и шаблон обращения;URI_UserMsg_form;OPEN;;
-F02;ListCatalogs.aspx;return;КодКаталога и подпись;Потребителя установить;OPEN;work/lists.md — ClaySelect проверен с тестовым получателем;
-F03;ListTypes.aspx;return, ids;КодТипаЛица и ТемаЛица;Сверить URI_types_search;OPEN;work/lists.md — ClaySelect проверен с тестовым получателем;
+F02;ListCatalogs.aspx;return, returnFormat;КодКаталога и подпись;Потребителя установить;OPEN;work/issue.md;До приёмки сохранить прежний маршрут
+F03;ListTypes.aspx;return, ids, returnFormat;КодТипаЛица и ТемаЛица;Сверить URI_types_search;OPEN;work/issue.md;До приёмки сохранить прежний маршрут
 F04;filter.aspx;th, cat;Строки назначения, команды, переходы;Клик по тексту search;OPEN;work/assignments.md;Оставить прежний адрес до приёмки
 F05;catalog.aspx;id;Состав каталога;URI_catalog_form;OPEN;;
 F06;theme.aspx;id;Каталоги темы;URI_theme_form;OPEN;;
-F07;add.aspx;catid, uid, thid;11 / false;Потребителя установить;OPEN;;
+F07;add.aspx;catid, uid, thid;11 / false;Потребителя установить;OPEN;work/issue.md;До приёмки сохранить прежний маршрут
 F08;addUser.aspx;typeId темы, uid, add;Набор каталогов по теме;filter;OPEN;;
 F09;ThemesByCatalog.aspx;catid, catname, uid, add;Набор тем по каталогу;filter;OPEN;;
 F10;UsersbyTheme.aspx;id, title, clid;Отчёт, изменение прямых назначений;Отдельный маршрут, проверить вызовы;RETIRED;work/search.md — UsersbyTheme исключена владельцем;Не подключать маршрут
 F10;Фото и карточка;id,w=120 / employeeid;Фото или открытие карточки;URI_user_photo, URI_person_form;RETIRED;work/search.md — UsersbyTheme исключена владельцем;Не подключать маршрут
 S01;SettingsHandler.ashx;clid, command, key, value, keys, values;Параметр или группа;Temp/settings, wsdirect проверить отдельно;OPEN;;
-S02;srv.asmx/GetCaption;int id темы;Строка или пустая строка;WSDL и клиент установить;OPEN;work/assignments.md;Оставить прежний адрес до приёмки
+S02;srv.asmx/GetCaption;int id темы;Строка или пустая строка;WSDL и клиент установить;OPEN;work/issue.md;Оставить прежний адрес до приёмки
 T04;Расширенный поиск сотрудника;return=1, clid, search и DSO;Сотрудник;URI_user_search;OPEN;work/lookups.md — Проверен callback на подмене, ждёт Q01;
 T05;V3 Select;return=1, clid, search;RetVal, DlgRez, ParentAction;V3.Controls.Select;OPEN;;
 Q01;Persons MVC;URI_theme_search_QS, selectedid, clientId, callbackUrl, clientId=0;value/label или [];Default/DialogResult и PersonThemeSelectController;OPEN;;
 Q01;V4;mvc=4, return, clid, control, callbackKey, callbackUrl;Подтвердить фактический путь для каждого контрола, см. D12;DBSPersonTheme, DBSPersonDossierThemes;OPEN;;
-Q01;ClaySelect;requestId, returnOrigin, returnAck, return;Скаляр или массив, отмена;claySelectAdvancedSearch;OPEN;;
-Q01;Persons Clayzor;Темы и доступные пары по текущему сотруднику;Уточнение каталога и запись владельцем досье;P19, P20;OPEN;;
+Q01;ClaySelect;requestId, returnOrigin, returnAck, return, returnFormat;Скаляр или массив, отмена;claySelectAdvancedSearch;OPEN;work/issue.md;До приёмки сохранить прежний маршрут
+Q01;Persons Clayzor;Темы и доступные пары по текущему сотруднику;Уточнение каталога и запись владельцем досье;P19, P20;OPEN;work/issue.md;До приёмки сохранить прежний маршрут
 Q01;MVC Dossier.EditTypes;clientId лица, selectedid тем, control у вызывающего;CheckPersonThemes и уточнение каталога;Dossier и владелец сохранения типов;OPEN;;
 Q01;V4 ProxyWindow;POST без callbackKey, признанный callbackUrl, value;closeDialogEx, selectEntity, команды cmd;Окно, сопоставленное менеджером;OPEN;;
 Q01;V4 ByIdPage;callbackKey, control, escaped, value, multiReturn;Одна корректная доставка или восстановление фокуса;KescoHub и поле страницы;OPEN;;
