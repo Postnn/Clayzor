@@ -1,0 +1,25 @@
+1 legacy details for wildcard "block"
+2 unresolved text "none"
+3 Esc restores without search ["Все",0]
+4 Enter on accepted text changes to Tab 9
+5 Enter on typed text ["V3EV_Control","x","TextChanged","12"]
+6 blur into own button 0
+7 empty blur ["V3EV_Control","x","TextChanged",""]
+8 local flag ["1",0]
+9 Enter on flag sends, no toggle ["1",["V3EV_Control","x","Changed"]]
+10 notifying flag ["0",["V3EV_Control","x","Changed"]]
+11 init without return and default "TypeError"
+12 ambiguous uncheck parent 2 [21]
+13 ambiguous uncheck parent 4 [21]
+14 proxy ignores non-arrays 0
+15 proxy empty sends clear only [["ctrl","C","cmd","clearSelectedItems"]]
+16 proxy multiple emits separate IDs [["ctrl","C","cmd","clearSelectedItems"],["ctrl","C","vn","12","tn","Один","next",1],["ctrl","C","vn","13","tn","Два","next",1]]
+17 different handler emits one JSON ["clearSelectedItems","[{\"value\":\"12\",\"label\":\"Один\"},{\"value\":\"13\",\"label\":\"Два\"}]"]
+18 reject scalar in multiple false
+19 wrong source ignored 0
+20 no ACK false
+21 timeout freezes value false
+22 discard old receipt [0,1]
+23 rejection keeps open [false,0]
+24 changed result only after rejection [true,1,2,"https://parent.invalid"]
+PASS 24 observations. Mocked V3, tree, V4, ClaySelect. No browser, DB or .NET.
