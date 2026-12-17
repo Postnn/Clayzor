@@ -183,3 +183,12 @@
 - Установлен `Persons-20261217-134735-542.zip`, SHA-256 `FEB699BDB2903732D609EF6F0BBDCB0F6573A4BD53DE8E208C6F84F99E41455C`. `Test-ClayIis` с активной Styles `20261217-themes-c04b953`: 67 ресурсов и SignalR шести приложений.
 - В IIS Users и Themes открываются с `returnFormat=items` и без t=1. Две темы выбраны и возвращены в Persons с полными названиями, окно закрыто, MudAlert=0. Сквозной возврат подтверждён.
 - Старые пакеты Persons удалены, сохранён только текущий. Полная сборка решения по-прежнему блокируется внешним отсутствием `ResourceCardEntry` для ResourceWindowTests; сборка Persons Release — 0 ошибок. Следующий этап P09.
+
+## SQL-пагинация и сортировка P08 — 17.12.2026
+
+- `PersonSearchData` вызывает sp_Лица_Поиск с `PersonSelectTop=NULL`. В том же SQL-пакете создаются временная таблица, `COUNT(*)` и `ROW_NUMBER`; в приложение попадает только запрошенная страница. Сортировка Nickname/INN имеет стабильный вторичный ID.
+- `PersonSearchSession` хранит TotalCount, PageNumber, PageSize, SortField и направление. `Home` передаёт их в ClayGrid через `OnQueryChanged`; явный поиск начинается с первой страницы. `FillAvailableHeight=true` и flex-стили заполняют всю правую область.
+- main: Entities `74c5230`, Controls `8ab278e`, Persons `0f26e6f`, Controls.Tests `8961781`; суперпроект после PR 96 `8bd6c23661d13b92c9b19d099c1ffdfc948cad51`.
+- Прямой DS_person: полный набор 2422 строки, первая страница 2 записи. IIS с сохранёнными фильтрами: 2062 строки, 41 страница по 50; переход на страницу 2 меняет данные. INN ASC сортирует NULL первыми, INN DESC начинается с заполненных значений; бейджи 1↑/1↓ подтверждены.
+- Грид при 1440 px занимает 995×687 px и достигает нижней границы рабочей области; при 375 px переполнения и MudAlert нет. `Test-ClayIis` со Styles `20261217-143505-244`: 67 ресурсов и SignalR шести приложений.
+- Установлен `Persons-20261217-143505-244.zip`, SHA-256 `090D20B13098D85A36A7F0BCC4467DB6B46EDFA4E30CF6EFCC36BAB4300E599C`. Прежний пакет Persons удалён, текущий сохранён. Полный тестовый проект временно блокируется внешними зависимостями Resources/Themes (`SoapCore`, `System.ServiceModel`); сборка Persons Release — 0 ошибок.
