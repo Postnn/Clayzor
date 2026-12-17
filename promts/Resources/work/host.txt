@@ -1,0 +1,30 @@
+http://localhost:5023/ anonymous 401
+ 200
+Search 200
+Search.aspx 200
+base=True title=True roots=6
+/_content/Clayzor/css/clay.css 200 122790
+/css/resources.css 200 77
+/_content/Clayzor/js/clayTree.js 200 7149
+web.config 404
+Config.aspx 404
+debug.aspx 404
+trace.axd 404
+api/drafts/key 404
+appsettings.json 404
+_blazor/negotiate?negotiateVersion=1 200
+http://localhost:9081/Resources/ anonymous 401
+ 200
+Search 200
+Search.aspx 200
+base=True title=True roots=6
+/Styles/Clayzor/css/clay.css 200 122790
+/Resources/css/resources.css 200 84
+/Styles/Clayzor/js/clayTree.js 200 7149
+web.config 404
+Config.aspx 404
+debug.aspx 404
+trace.axd 404
+api/drafts/key 404
+appsettings.json 404
+_blazor/negotiate?negotiateVersion=1 200

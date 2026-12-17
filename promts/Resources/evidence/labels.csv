@@ -1,0 +1,111 @@
+﻿Файл;Ключ;Значение
+ResOrgList_LabelList.resX;RESORGLIST_PERSONSRESOURCELIST_RU;Список лиц использующих ресурс
+ResOrgList_LabelList.resX;RESORGLIST_PERSONSRESOURCELIST_EN;List of persons using a resource
+ResOrgList_LabelList.resX;RESORGLIST_LINESONPAGE_RU;Строк на странице:
+ResOrgList_LabelList.resX;RESORGLIST_LINEONPAGE_EN;Lines on page:
+ResOrgList_LabelList.resX;RESORGLIST_FROM_RU;из
+ResOrgList_LabelList.resX;RESORGLIST_FROM_EN;from
+ResOrgList_LabelList.resX;RESORGLIST_PERSONNOTUSERESOURCE_RU;Данный ресурс не используется ни одним лицом
+ResOrgList_LabelList.resX;RESORGLIST_PERSONNOTUSERESOURCE_EN;The given resource is not used by any person
+ResUserList_LabelList.resX;RESUSERLIST_CANCEL_RU;Отменить
+ResUserList_LabelList.resX;RESUSERLIST_CANCEL_EN;Cancel
+ResUserList_LabelList.resX;RESUSERLIST_SAVE_EN;Save
+ResUserList_LabelList.resX;RESUSERLIST_SAVE_RU;Сохранить
+ResUserList_LabelList.resX;RESUSERLIST_ADDEMPLOYEE_RU;Добавить сотрудника:
+ResUserList_LabelList.resX;RESUSERLIST_ADDEMPLOYEE_EN;Add the employee:
+ResUserList_LabelList.resX;RESUSERLIST_EMPLOYEESHAVINGEDITINGRIGHTS_RU;Сотрудники, обладающие правами редактирования
+ResUserList_LabelList.resX;RESUSERLIST_EMPLOYEESHAVINGEDITINGRIGHTS_EN;The employees having rights of editing
+Resource_LabelList.resX;RESOURCE_LASTCHANGE_RU;Последнее изменение:
+Resource_LabelList.resX;RESOURCE_LASTCHANGE_EN;Last change:
+Resource_LabelList.resX;RESOURCE_ADDITIONMEASUREMENTSUNITS_RU;Дополнительные единицы измерения:
+Resource_LabelList.resX;RESOURCE_ADDITIONMEASUREMENTSUNITS_EN;Additional units of measurements:
+Resource_LabelList.resX;RESOURCE_ACCURACY_RU;Точность:
+Resource_LabelList.resX;RESOURCE_ACCURACY_EN;Accuracy:
+Resource_LabelList.resX;RESOURCE_CODEOKEI_RU;Код ОКЕИ:
+Resource_LabelList.resX;RESOURCE_CODEOKEI_EN;Code OKEI:
+Resource_LabelList.resX;RESOURCE_BASICMEASUREMENTUNIT_RU;Основная единица измерения:
+Resource_LabelList.resX;RESOURCE_BASICMEASUREMENTUNIT_EN;The basic unit of measurements:
+Resource_LabelList.resX;RESOURCE_CODEPODAKCHIZGOODS_RU;Вид подакцизного товара:
+Resource_LabelList.resX;RESOURCE_CODEPODAKCHIZGOODS_EN;Kind podaciznui goods:
+Resource_LabelList.resX;RESOURCE_SPECVAT_EN;Spec VAT:
+Resource_LabelList.resX;RESOURCE_SPECVAT_RU;Спец.НДС:
+Resource_LabelList.resX;RESOURCE_PARENTRESOURCE_EN;Parent resource:
+Resource_LabelList.resX;RESOURCE_PARENTRESOURCE_RU;Родительский ресурс:
+Resource_LabelList.resX;RESOURCE_INTERNATIONALNAME_EN;International name:
+Resource_LabelList.resX;RESOURCE_INTERNATIONALNAME_RU;Наименование международное:
+Resource_LabelList.resX;RESOURCE_RUSSIANNAME_EN;Russian name:
+Resource_LabelList.resX;RESOURCE_RUSSIANNAME_RU;Наименование русское:
+Resource_LabelList.resX;RESOURCE_DISPLAYPERSONLIST_EN;List of persons using a resource
+Resource_LabelList.resX;RESOURCE_DISPLAYPERSONLIST_RU;Список лиц использующих ресурс
+Resource_LabelList.resX;RESOURCE_EMPLOYEEHAVINGEDITINGRIGHTS_RU;Права на редактирование
+Resource_LabelList.resX;RESOURCE_EMPLOYEEHAVINGEDITINGRIGHTS_EN;Rights for editing
+Resource_LabelList.resX;RESOURCE_EXPORT_RU;Экспорт
+Resource_LabelList.resX;RESOURCE_EXPORT_EN;Export
+Resource_LabelList.resX;RESOURCE_REMOVE_RU;Удалить
+Resource_LabelList.resX;RESOURCE_REMOVE_EN;Remove
+Resource_LabelList.resX;RESOURCE_ADDCHILDRESOURCE_RU;Добавить дочерний ресурс
+Resource_LabelList.resX;RESOURCE_ADDCHILDRESOURCE_EN;Add an child resource
+Resource_LabelList.resX;RESOURCE_DISPLAYINRESOURCESDIRECTORY_RU;Отобразить в справочнике ресурсов
+Resource_LabelList.resX;RESOURCE_DISPLAYINRESOURCESDIRECTORY_EN;Display in the directory of resources
+Resource_LabelList.resX;RESOURCE_SAVE_RU;Сохранить
+Resource_LabelList.resX;RESOURCE_SAVE_EN;Save
+Resource_LabelList.resX;RESOURCE_COPY_RU;Копировать
+Resource_LabelList.resX;RESOURCE_COPY_EN;Copy
+Resource_LabelList.resX;RESOURCE_MAINPROPERTIES_EN;Resource data
+Resource_LabelList.resX;RESOURCE_MAINPROPERTIES_RU;Данные ресурса
+Resource_LabelList.resX;RESOURCE_NAME_CAPTION_RU;Наименование
+Resource_LabelList.resX;RESOURCE_NAME_CAPTION_EN;Name
+Resource_LabelList.resX;RESOURCE_SCALE_CAPTION_RU;Точность
+Resource_LabelList.resX;RESOURCE_SCALE_CAPTION_EN;Scale
+Resource_LabelList.resX;RESOURCE_NODATA_RU;Данный ресурс не используется ни одним лицом
+Resource_LabelList.resX;RESOURCE_NODATA_EN;The given resource is not used by any person
+Resource_LabelList.resX;RESOURCE_ADDEMPLOYEE_EN;Add the employee:
+Resource_LabelList.resX;RESOURCE_ADDEMPLOYEE_RU;Добавить сотрудника:
+Resource_LabelList.resX;RESOURCE_CANCEL_EN;Cancel
+Resource_LabelList.resX;RESOURCE_CANCEL_RU;Отменить
+Resource_LabelList.resX;RESOURCE_EMPLOYEESHAVINGEDITINGRIGHTS_EN;The employees having rights of editing
+Resource_LabelList.resX;RESOURCE_EMPLOYEESHAVINGEDITINGRIGHTS_RU;Сотрудники, обладающие правами редактирования
+Resource_LabelList.resX;RESOURCE_SAVE_EN;Save
+Resource_LabelList.resX;RESOURCE_SAVE_RU;Сохранить
+Resource_LabelList.resX;RESOURCE_TYPES_RU;Типы ресурса
+Resource_LabelList.resX;RESOURCE_TYPES_EN;Resource types
+Resource_LabelList.resX;RESOURCE_TYPE_CATEGORY_EN;Resource type category
+Resource_LabelList.resX;RESOURCE_TYPE_CATEGORY_RU;Категория типа ресурса
+Resource_LabelList.resX;RESOURCE_NODATA2_RU;Нет данных
+Resource_LabelList.resX;RESOURCE_NODATA2_EN;No data
+Resource_LabelList.resX;RESOURCE_DELETING_EN;Deleting
+Resource_LabelList.resX;RESOURCE_DELETING_RU;Удаление
+Resource_LabelList.resX;RESOURCE_ALREADY_EXISTS_RU;Данный тип ресурса уже добавлен
+Resource_LabelList.resX;RESOURCE_ALREADY_EXISTS_EN;This resource type already exists
+Resource_LabelList.resX;RESOURCE_APPEND_RU;Добавить
+Resource_LabelList.resX;RESOURCE_APPEND_EN;Append
+Resource_LabelList.resX;RESOURCE_DEL_CONFIRM_RU;Удалить запись ?
+Resource_LabelList.resX;RESOURCE_DEL_CONFIRM_EN;Delete record ?
+Resource_LabelList.resX;RESOURCE_ADD_TYPE_RU;Добавить тип ресурса
+Resource_LabelList.resX;RESOURCE_ADD_TYPE_EN;Add resource type
+Resource_LabelList.resX;RESOURCE_ADD_RIGHTS_ERROR_RU;Добавлять права можно только на сохранённые ресурсы
+Resource_LabelList.resX;RESOURCE_ADD_RIGHTS_ERROR_EN;Unable to add rights for unsaved resource
+Resource_LabelList.resX;RESOURCE_ADD_TYPES_ERROR_RU;Добавлять типы можно только на сохранённые ресурсы
+Resource_LabelList.resX;RESOURCE_ADD_TYPES_ERROR_EN;Unable to add types for unsaved resource
+Search_LabelList.resX;SEARCH_BEGIN_EN;begin with
+Search_LabelList.resX;SEARCH_SEARCH_EN;search
+Search_LabelList.resX;SEARCH_NAME_RU;наименование
+Search_LabelList.resX;SEARCH_BEGIN_RU;начинаются с
+Search_LabelList.resX;SEARCH_NAME_EN;name
+Search_LabelList.resX;SEARCH_AND_EN;And
+Search_LabelList.resX;SEARCH_CREATE_RU;создать ресурс
+Search_LabelList.resX;SEARCH_CREATE_EN;create a resource
+Search_LabelList.resX;SEARCH_PERSONS_EN;Persons
+Search_LabelList.resX;SEARCH_OR_EN;Or
+Search_LabelList.resX;SEARCH_RESOURCESEARCH_RU;Поиск ресурсов
+Search_LabelList.resX;SEARCH_RESOURCESEARCH_EN;Search of resources
+Search_LabelList.resX;SEARCH_AND_RU;И
+Search_LabelList.resX;SEARCH_OR_RU;Или
+Search_LabelList.resX;SEARCH_PERSONS_RU;Лица
+Search_LabelList.resX;SEARCH_CONTAIN_EN;contain
+Search_LabelList.resX;SEARCH_CONTAIN_RU;содержат
+Search_LabelList.resX;SEARCH_SEARCH_RU;искать
+Search_LabelList.resX;SEARCH_HELP_RU;Справка
+Search_LabelList.resX;SEARCH_HELP_EN;Help
+Search_LabelList.resX;SEARCH_REFRESH_RU;Обновить
+Search_LabelList.resX;SEARCH_REFRESH_EN;Refresh

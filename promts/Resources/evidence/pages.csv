@@ -1,0 +1,13 @@
+﻿Страница;Content;Compile .cs;Классификация;Задачи;Исходник
+AddResOrg.aspx;да;да;основной сценарий или диалог;B06;https://github.com/KescoDev/Kesco.App.Web.Resources/blob/b7a09b2d1152c56b537dc8fb36c83cdb8bea0f0c/Resources/AddResOrg.aspx
+AddResourceType.aspx;нет;нет;вне проекта, скрыто;C05;https://github.com/KescoDev/Kesco.App.Web.Resources/blob/b7a09b2d1152c56b537dc8fb36c83cdb8bea0f0c/Resources/AddResourceType.aspx
+AktsizGroup.aspx;да;да;не подтверждён вызов;C10;https://github.com/KescoDev/Kesco.App.Web.Resources/blob/b7a09b2d1152c56b537dc8fb36c83cdb8bea0f0c/Resources/AktsizGroup.aspx
+Delete.aspx;да;да;основной сценарий или диалог;C09;https://github.com/KescoDev/Kesco.App.Web.Resources/blob/b7a09b2d1152c56b537dc8fb36c83cdb8bea0f0c/Resources/Delete.aspx
+ExUnit.aspx;да;да;основной сценарий или диалог;C03;https://github.com/KescoDev/Kesco.App.Web.Resources/blob/b7a09b2d1152c56b537dc8fb36c83cdb8bea0f0c/Resources/ExUnit.aspx
+FilterOrgs.aspx;да;да;основной сценарий или диалог;B03;https://github.com/KescoDev/Kesco.App.Web.Resources/blob/b7a09b2d1152c56b537dc8fb36c83cdb8bea0f0c/Resources/FilterOrgs.aspx
+LocForm.aspx;да;да;база, не самостоятельный сценарий;A04;https://github.com/KescoDev/Kesco.App.Web.Resources/blob/b7a09b2d1152c56b537dc8fb36c83cdb8bea0f0c/Resources/LocForm.aspx
+ResOrgList.aspx;да;да;альтернативный URL;C06;https://github.com/KescoDev/Kesco.App.Web.Resources/blob/b7a09b2d1152c56b537dc8fb36c83cdb8bea0f0c/Resources/ResOrgList.aspx
+ResUserList.aspx;да;да;альтернативный URL;C07;https://github.com/KescoDev/Kesco.App.Web.Resources/blob/b7a09b2d1152c56b537dc8fb36c83cdb8bea0f0c/Resources/ResUserList.aspx
+Resource.aspx;да;да;основной сценарий или диалог;C01 C02 C03 C04 C05 C06 C07 C08 C09 D06;https://github.com/KescoDev/Kesco.App.Web.Resources/blob/b7a09b2d1152c56b537dc8fb36c83cdb8bea0f0c/Resources/Resource.aspx
+Search.aspx;да;да;основной сценарий или диалог;B02 B03 B04 B05;https://github.com/KescoDev/Kesco.App.Web.Resources/blob/b7a09b2d1152c56b537dc8fb36c83cdb8bea0f0c/Resources/Search.aspx
+ShowDublicateRes.aspx;да;да;основной сценарий или диалог;C04;https://github.com/KescoDev/Kesco.App.Web.Resources/blob/b7a09b2d1152c56b537dc8fb36c83cdb8bea0f0c/Resources/ShowDublicateRes.aspx

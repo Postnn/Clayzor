@@ -1,0 +1,6 @@
+resID=7 200 nodes=29 first=2,7,13253,13255,13258,13260,13289 sibling10=False denied=False
+resID=269 200 nodes=4 first=2,238,269,5198 sibling10=False denied=False
+resID=2147483647 200 nodes=0 first= sibling10=False denied=True
+resID=1 200 nodes=21 first=1,183,184,185,187,188,189 sibling10=False denied=False
+resID=7&ResourceRoot=1 200 nodes=0 first= sibling10=False denied=True
+resID=7&ResourceRoot=2 200 nodes=29 first=2,7,13253,13255,13258,13260,13289 sibling10=False denied=False

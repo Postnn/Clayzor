@@ -1,0 +1,21 @@
+{
+  "B03-1": {
+    "directAnd": [
+      120,
+      110
+    ]
+  },
+  "C09-3": {
+    "closed": true,
+    "oldRecordPresent": true
+  },
+  "D04-1": {
+    "count": 13,
+    "showAdvancedSearchRow": "false"
+  },
+  "D05-1": {
+    "inner": {
+      "$xml": "<CurrencyList><Currency ID=\"5\" Name=\"Тест\" Symbol=\"УЕ\"/></CurrencyList>"
+    }
+  }
+}
