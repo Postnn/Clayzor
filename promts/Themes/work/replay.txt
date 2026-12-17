@@ -1,0 +1,25 @@
+1 siblings 2 [12,13,21]
+2 parent 2 [21,11]
+3 child 2 [21,12]
+4 siblings 3 [12,13,21]
+5 parent 3 [12,13,21,11]
+6 child 3 [13,21,11]
+7 siblings 4 [12,13,21]
+8 parent 4 [21,11]
+9 child 4 [21,12]
+10 catalog root [0]
+11 leaf after root [13]
+12 collapse 12 in 120,13 (legacy defect) "0,13"
+13 single even with mvc ["12\u001fТекст",0]
+14 separate handler only "UsersbyTheme.aspx?clid=12&id=12&title=Текст"
+15 legacy empty ["-1\u001f",0]
+16 legacy multiple ["12\u001fT12\u001e13\u001fT13",0]
+17 mvc empty 1 [[],true]
+18 mvc 1 [[{"value":"12","label":"T12"}],true]
+19 mvc empty 4 [[],true]
+20 mvc 4 [[{"value":"12","label":"T12"}],true]
+21 regex caption (legacy defect) [12,12]
+22 initial ch despite rendered checks ""
+23 all enumerated "7;9"
+24 all incl future "0"
+PASS 24 observations. Mocked tree, DOM, transport. No IE, DB or Clayzor.

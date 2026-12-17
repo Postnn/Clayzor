@@ -2,7 +2,7 @@
 #requires -RunAsAdministrator
 [CmdletBinding()]
 param(
-    [Parameter(Mandatory)][ValidateSet('Inventory','Locations','Users','Resources','Persons','Styles')][string]$Name,
+    [Parameter(Mandatory)][ValidateSet('Inventory','Locations','Users','Resources','Persons','Themes','Styles')][string]$Name,
     [Parameter(Mandatory)][ValidatePattern('^[a-zA-Z0-9_-]{1,100}$')][string]$Version,
     [Parameter(Mandatory)][string]$Root,
     [string]$ConfigRoot = (Join-Path $Root 'configs'),
