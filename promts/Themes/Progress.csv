@@ -10,9 +10,9 @@ Order;Task;Название;Depends;Status;Evidence;Next
 9;F03;Типы в каталоге · ListTypes.aspx;T04,T05;IMPLEMENTED;work/lists.md;Проверить живых получателей и оставшиеся критерии
 10;S02;Подпись темы · srv.asmx/GetCaption;T03;IMPLEMENTED;work/assignments.md;Проверить живого клиента S02, два пользователя, D07 и пагинацию F04
 11;F04;Поиск назначений · filter.aspx;T04;IMPLEMENTED;work/assignments.md;Проверить живого клиента S02, два пользователя, D07 и пагинацию F04
-12;T06;Общая операция изменения состава каталога;T03,T04;TODO;;
-13;F05;Каталог → темы · catalog.aspx;F01,T06;TODO;;
-14;F06;Тема → каталоги · theme.aspx;T06;TODO;;
+12;T06;Общая операция изменения состава каталога;T03,T04;IMPLEMENTED;../_handoff/PersonTypes.md — состав каталогов;Проверить запись и конкуренцию на копии
+13;F05;Каталог → темы · catalog.aspx;F01,T06;IMPLEMENTED;../_handoff/PersonTypes.md — состав каталогов;Проверить запись и конкуренцию на копии
+14;F06;Тема → каталоги · theme.aspx;T06;IMPLEMENTED;../_handoff/PersonTypes.md — состав каталогов;Проверить запись и конкуренцию на копии
 15;T07;Единые команды прав и защита пересечений;T03,F04;IMPLEMENTED;work/grants.md;Проверить реальные триггеры и конкуренцию на копии, согласовать широкие права
 16;F07;Разовая выдача права · add.aspx;T07;TODO;;
 17;F08;Каталоги сотрудника по теме · addUser.aspx;T07;IMPLEMENTED;work/grants.md;Проверить реальные триггеры и конкуренцию на копии, согласовать широкие права
