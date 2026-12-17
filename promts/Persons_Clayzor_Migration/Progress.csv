@@ -7,8 +7,8 @@
 6;P05;Общие окна, маршруты и результат выбора;P02, P04, P42;IMPLEMENTED;src/Kesco.App.Web.Persons/Services/PersonDialogEntry.cs; PersonDialogResult.cs; PersonDialogCoordinator.cs;5 тестов; Release 0 ошибок; общий набор 2788;P05-A/B/C PASS; браузер двух окон на P08/P11
 7;P06;Настройки, язык и состояние редакторов;P02, P04, P05;IMPLEMENTED;src/Clayzor.Lib.Entities/Persons/PersonEditorPreferences.cs; PersonSettingsData.cs; PersonEditorSession.cs;6 тестов; Release 0 ошибок; общий набор 2794;P06-A/B/C PASS; реальные профили на первой форме
 8;P43;Общий выбор, клавиатура и отложенные ответы;P05, P06;IMPLEMENTED;src/Kesco.App.Web.Persons/Services/PersonSelectionSession.cs;6 тестов;Release 0 ошибок; общий набор 2800;P43-A/B PASS; клавиатура и фокус на P08
-9;P07;Поиск, ограничения вызова и маски фильтров;P03, P04, P06;IMPLEMENTED;src/Clayzor.Lib.Entities/Persons/PersonSearchQuery.cs;9 тестов;Release 0 ошибок; общий набор 2809;P07-B/C PASS; P07-A ждёт выдачу P08
-10;P08;Форма поиска и возврат из таблицы;P05, P07;ACTIVE;;;;
+9;P07;Поиск, ограничения вызова и маски фильтров;P03, P04, P06;IMPLEMENTED;src/Clayzor.Lib.Entities/Persons/PersonSearchQuery.cs;9 тестов; реальная сверка P08;Release 0 ошибок; общий набор 2809;P07-A/B/C PASS; первый и повторный набор совпали по SHA-256
+10;P08;Форма поиска и возврат из таблицы;P05, P07;IMPLEMENTED;src/Kesco.App.Web.Persons/Components/Pages/Home.razor; Components/PersonSearchFilters.razor; Services/PersonSearchSession.cs; DBSelect/Persons/PersonFilterLookupDataSource.cs; evidence/P08_SearchForm.md;12 тестов поиска и 8 настроек; Release 0 ошибок; общий набор 2823;Все дополнительные фильтры; реальные тип+страна 2 строки и повторный SHA-256; 1280/375 без переполнения;P08-A/B PASS; P08-C IMPLEMENTED до P24/P26; стендовый справочник тем пуст
 11;P09;Выбор лица и краткая информация;P04, P05, P07, P43;TODO;;;;
 12;P10;Справочники проекта, территории, сотрудника и ОПФ;P03, P04, P05, P43;TODO;;;;
 13;P11;Вход в досье по лицу или сотруднику;P04, P05, P06;TODO;;;;

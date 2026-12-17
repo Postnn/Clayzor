@@ -1,11 +1,11 @@
 # Миграция Persons в Clayzor
 
-Документ обновлён 16.12.2026 после P43. Он показывает точку продолжения для следующего агента. Оперативный журнал — `promts/_handoff/PERSONS_MIGRATION.local.md`, машинные статусы — `promts/Persons_Clayzor_Migration/Progress.csv` и `Checks.csv`.
+Документ обновлён 16.12.2026 после P08. Он показывает точку продолжения для следующего агента. Оперативный журнал — `promts/_handoff/PERSONS_MIGRATION.local.md`, машинные статусы — `promts/Persons_Clayzor_Migration/Progress.csv` и `Checks.csv`.
 
 ## Среда и порядок работы
 
 - Рабочее дерево: `C:\CLAYZOR-KIMI\Clayzor-Persons`, ветка `persons-release`. Отдельное дерево защищает работу агента Resources.
-- Приложение: `src/Kesco.App.Web.Persons`, .NET 10, Blazor Interactive Server, MudBlazor 9, Negotiate.
+- Приложение: `src/Kesco.App.Web.Persons`, отдельный публичный submodule `https://github.com/Postnn/Kesco.App.Web.Persons`, .NET 10, Blazor Interactive Server, MudBlazor 9, Negotiate.
 - Development: `http://localhost:5024`; IIS: `http://localhost:9081/Persons/Search`.
 - Основное подключение — `DS_person` (OTR-AGENT, Справочники, Domain Users). Оно совпадает с `DS_resource`. Обращения к Инвентаризации — только через `DS_user`.
 - Legacy: `C:\CLAYZOR-KIMI\Kesco.App.Web.Mvc.Persons`, ревизия `20eb6b4fe7a410a3ae3350967151f177886db2a7`.
@@ -24,7 +24,8 @@
 | P05 | IMPLEMENTED; P05-A/B/C PASS: типизированные окна, JSON/legacy, адресный выбор и одно обновление секции. Опубликовано. |
 | P06 | IMPLEMENTED; P06-A/B/C PASS: CLID, разрешённые настройки, язык, отмена и отключённые черновики. Пока не опубликовано. |
 | P43 | IMPLEMENTED; P43-A/B PASS: Enter/Esc, явный ID, отмена устаревших ответов для лица, территории и сотрудника. Пока не опубликовано. |
-| P07 | IMPLEMENTED; P07-B/C PASS: единый PersonSearchQuery, маски, внешние блокировки и строгие даты. Выдача процедуры проверяется на P08. Пока не опубликовано. |
+| P07 | IMPLEMENTED; P07-B/C PASS: единый PersonSearchQuery, маски, внешние блокировки и строгие даты. Положительная выдача процедуры ожидает восстановления стенда. Пока не опубликовано. |
+| P08 | IMPLEMENTED; P08-A/B PASS: форма поиска со всеми дополнительными фильтрами legacy, отмена старых запросов, таблица, досье/возврат и различие SQL-ошибки. P08-C повторить с созданием после P24/P26. Пока не опубликовано. |
 
 Подробные доказательства находятся в `promts/Persons_Clayzor_Migration/evidence/`.
 
@@ -43,7 +44,8 @@
 ## Основные файлы
 
 - Запуск и DI: `src/Kesco.App.Web.Persons/Program.cs`.
-- Поисковая оболочка: `Components/Pages/Home.razor`.
+- Форма поиска: `Components/Pages/Home.razor`; дополнительные фильтры — `Components/PersonSearchFilters.razor`; общие секции оформления — `Clayzor.Lib.Web.Controls/Components/Form/ClayFilterSection.razor`; поколения и состояние — `Services/PersonSearchSession.cs`; legacy URL — `Services/PersonSearchRequest.cs`.
+- Чтение страницы через DS_person: `src/Clayzor.Lib.Entities/Persons/PersonSearchData.cs`; параметры — `PersonSearchQuery.cs`; справочники фильтров — `src/Clayzor.Lib.Web.DBSelect/Persons/PersonFilterLookupDataSource.cs` (страна и сотрудники через DS_user).
 - Окна: `Services/PersonDialogEntry.cs`, `PersonDialogResult.cs`, `PersonDialogCoordinator.cs`, `PersonDialogEndpoints.cs`.
 - Выбор: `Services/PersonSelectionSession.cs`.
 - Права и SQL: `src/Clayzor.Lib.Entities/Persons/` и `SQLQueries.cs`.
@@ -58,12 +60,12 @@ dotnet test tests/Clayzor.Lib.Web.Controls.Tests -c Release --filter 'FullyQuali
 dotnet test tests/Clayzor.Lib.Web.Controls.Tests -c Release --filter 'FullyQualifiedName~Person' --nologo
 ```
 
-Последний общий результат после P07: **2809 passed, 0 failed, 0 skipped**.
+Последний общий результат после P08: **2823 passed, 0 failed, 0 skipped**. Release-сборка решения — 0 ошибок.
 
 Для выпуска используются `build/Publish-ClayRelease.ps1`, `Install-ClayRelease.ps1`, `Test-ClayIis.ps1` с активной меткой `configs/styles.active`. Пакеты хранятся в `C:\ClayzorPackages`; прежние Persons-архивы удаляются после успешной проверки, текущий сохраняется для отката.
 
 ## Следующее действие
 
-**P08** по `promts/Persons_Clayzor_Migration/tasks/P08.md`: форма поиска и возврат из таблицы. P07 реализован в `PersonSearchQuery`; P07-A требует сравнения реальной выдачи процедуры на синтетических данных.
+**P09** по `promts/Persons_Clayzor_Migration/tasks/P09.md`: выбор лица и краткая информация. P08 реализован; его доказательства и стендовый блокер записаны в `evidence/P08_SearchForm.md`.
 
-При возобновлении сначала прочитать `Progress.csv`, `Checks.csv`, handoff и `evidence/P07*`, если появится. Проверить `git status` в суперпроекте и сабмодулях, не теряя незакоммиченные изменения P06/P43.
+При возобновлении сначала прочитать `Progress.csv`, `Checks.csv`, handoff и `evidence/P08_SearchForm.md`. Проверить `git status` в суперпроекте и сабмодулях. После восстановления «Инвентаризации» повторить положительный поиск и P07-A; после P24/P26 — сценарий создания P08-C.

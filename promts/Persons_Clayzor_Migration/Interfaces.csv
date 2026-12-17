@@ -3,6 +3,7 @@ P05;search.aspx и {controller}.aspx/{action}/{id};BasePath, вход без act
 P05;Default.aspx/DialogResult;Получатель, control, одноразовый результат, JSON и разделитель 31;Две вкладки и секции досье;PersonDialogTests 16.12.2026;Адресный результат и U+001F;evidence/P05_Windows.md;IMPLEMENTED
 P11;URI_person_form;Входы Users по id, employeeid и hideoldver;;;;;TODO
 P07;sp_Лица_Поиск;CLID, маски, NULL и пробел, дата и лимиты;Владелец P07/P08;Справочники sys.parameters и PersonSearchQueryTests;Типизированный контракт подтверждён; реальная выдача на P08;evidence/P07_Search.md;IMPLEMENTED
+P08;Search/Search.aspx и return=1;Первый вход, execute, дополнительные фильтры, поколения, просмотр/выбор, форматы и сброс;Пользователи Persons и вызывающие формы;Home/PersonSearchFilters/PersonFilterLookupDataSource 17.12.2026;DS_person для лиц/проекта/тем/ОПФ; DS_user для стран/сотрудников; ID/label и внешние ограничения сохранены;evidence/P08_SearchForm.md;IMPLEMENTED
 P04;fn_Лица_УровеньДоступа и fn_ТекущиеРоли;Контекст SQL, замещения, глобальная и локальная роль;Владелец P04;DS_person/DS_user SELECT и таблица Роли 16.12.2026;Уровень 0–4 и effective roles разделены; свежий PersonAccessGuard;evidence/P04_Access.md;IMPLEMENTED
 P12;sp_Лица_Досье_Context и ПунктыМенюЛиц;Реальные TabID, поля, порядок, пороги и типы секций;;;;;TODO
 P13;sp_Лица_Досье_$Меню;RolesAccess, URLParameters и доступные внешние команды;;;;;TODO
