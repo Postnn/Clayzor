@@ -213,3 +213,14 @@
 - Скрытый проект в legacy остаётся в модели Card при сохранении комментария; текущий `PersonSearchQuery` сохраняет закреплённый проект. Реальная запись комментария не добавлялась: это зависимый сценарий E22 для P26.
 - `dotnet build Clayzor.sln -c Release` — 0 ошибок, 128 предупреждений. Общий набор без Browser — **3043 passed, 0 failed, 0 skipped**.
 - Протокол `evidence/P10_Sources.md`; P10-A/B/C PASS для реализованного этапа с явной зависимой проверкой E22. Development Persons на 5024 остановлен. Git, пакеты и IIS не изменялись. Следующий этап P11; `launcher.json` не трогать.
+
+
+## Выпуск P09/P10 — 17.12.2026
+
+- main сабмодулей: Entities `d39dc17a8d9e5b0e1ecd7e8b026df17ab69e8cff`, DBSelect `72d7569311bce9d60c70f48354eac0f80498c081`, Persons `3dfa00bb9c67c158fd44cfc93a8ec6579e5f9683`, Controls.Tests `5221fbcbbfdc6c3380c8d3c3644c587f23636a13`. Controls закреплён на опубликованном main `9249c7e3f86fd6142b136ca48b3d605bc4516986`.
+- Суперпроект: commit `b90c13e`, PR #104 слит в удалённый main `ca9830f7d53ba38d10155a3edd6ee95f9a68c33d`. После слияния Release — 0 ошибок, общий набор 3043 passed.
+- Перед публикацией приложение пересобрано и перезапущено на 5024; `/Search` ответил HTTP 200, затем development-экземпляр остановлен.
+- Установлен `Persons-20261217-203217-019.zip`, SHA-256 `1AFC0C22CA4854D787E3F388CE5C43B83A20CCC3C3DC6E3B78D67EFF2CF60072`.
+- `Test-ClayIis` со Styles `20261217-154920-343`: все маршруты 200, 67 ресурсов, SignalR шести приложений. Chrome IIS: 1198 записей, пагинация 24 страницы, 145 ОПФ при PersonType=1, MudAlert=0.
+- Прежние `Persons-20261217-151618-246.zip` и `Persons-20261217-154920-343.zip` удалены. В `C:\ClayzorPackages` остался только текущий Persons для отката. Временные Chrome и CDP-профили удалены.
+- Следующий этап P11; `launcher.json` не изменялся.

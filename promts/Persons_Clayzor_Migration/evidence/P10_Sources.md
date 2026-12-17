@@ -50,4 +50,11 @@ P10-C — PASS.
 - `dotnet build Clayzor.sln -c Release --nologo -clp:ErrorsOnly` — 0 ошибок, 128 предупреждений.
 - `dotnet test tests/Clayzor.Lib.Web.Controls.Tests -c Release --filter 'FullyQualifiedName!~Browser' --nologo --no-build --no-restore -clp:ErrorsOnly` — **3043 passed, 0 failed, 0 skipped**.
 
-Development Persons остановлен после браузерной приёмки. Git commit/push/merge, установочные пакеты и IIS-публикация не выполнялись.
+Development Persons остановлен после браузерной приёмки. Изменения отправлены в сабмодули и слиты в `main` суперпроекта через PR #104 (`ca9830f`).
+
+## Выпуск
+
+- Установлен `Persons-20261217-203217-019.zip`, SHA-256 `1AFC0C22CA4854D787E3F388CE5C43B83A20CCC3C3DC6E3B78D67EFF2CF60072`.
+- `Test-ClayIis` со Styles `20261217-154920-343`: 67 ресурсов и SignalR шести приложений, все маршруты HTTP 200.
+- Chrome на IIS: `/Persons/Search` отображает 1198 записей с пагинацией, 145 ОПФ при `PersonType=1`, ошибок MudAlert нет.
+- Прежние пакеты Persons удалены; текущий сохранён в `C:\ClayzorPackages` для отката.
