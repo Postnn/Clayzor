@@ -175,4 +175,11 @@
 - Установлены `Persons-20261217-120626-547.zip` (SHA-256 `C3EEF1799AC96651001A45EB2148F55FB94A65A876A00B85542896A9B3F2D12B`) и Styles с той же меткой (SHA-256 `95B783457604F0D690878E79024FDF01E423F7B6AF2F247EADE1D71C9234633A`). `Test-ClayIis` подтвердил 67 ресурсов и SignalR шести приложений.
 - IIS Persons открывается без MudAlert и переполнения, список проектов содержит 9 опций и HasMore. Users на IIS открывается по `/Users/search?selectedid=&return=2...` без t=1. Прежний Persons-20261216-183050-649.zip удалён; новые Persons и Styles сохранены для отката.
 - После слияния общих модулей `dotnet build Clayzor.sln` блокируется внешней ошибкой `ResourceWindowTests.cs`: отсутствует `ResourceCardEntry` в текущем Resources. До слияния Release был 0 ошибок, общий набор 2823 passed. Чужая несовместимость не изменялась.
-- Development Persons остановлен, созданный CDP Chrome и профиль `build/persons-search-cdp` удалены. Сквозной возврат Themes остаётся зависимостью параллельной разработки; следующий этап P09 после его проверки.
+- Development Persons остановлен, созданный CDP Chrome и профиль `build/persons-search-cdp` удалены.
+
+## returnFormat=items — выпуск 17.12.2026
+
+- По актуальным AGENTS.md оба вызова передают `returnFormat=items`; Persons применяет полученные value/label без дополнительного запроса за названиями. main Persons `8d63f62`, суперпроект после PR 93 `21c00df73c42237c07be76f8102386f265489047`.
+- Установлен `Persons-20261217-134735-542.zip`, SHA-256 `FEB699BDB2903732D609EF6F0BBDCB0F6573A4BD53DE8E208C6F84F99E41455C`. `Test-ClayIis` с активной Styles `20261217-themes-c04b953`: 67 ресурсов и SignalR шести приложений.
+- В IIS Users и Themes открываются с `returnFormat=items` и без t=1. Две темы выбраны и возвращены в Persons с полными названиями, окно закрыто, MudAlert=0. Сквозной возврат подтверждён.
+- Старые пакеты Persons удалены, сохранён только текущий. Полная сборка решения по-прежнему блокируется внешним отсутствием `ResourceCardEntry` для ResourceWindowTests; сборка Persons Release — 0 ошибок. Следующий этап P09.
