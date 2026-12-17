@@ -167,3 +167,12 @@
 - `sp_Лица_Поиск` через DS_person принял `PersonUsers` с четырьмя ID через запятую без ошибки и вернул пустую выдачу. Сериализация множественного списка также подтверждена существующими тестами.
 - Типы лиц реализованы аналогично через Themes `return=2`, `URI_theme_search=5025/search`. Текущий Themes отклоняет `requestId` сообщением «Неподдерживаемый параметр поиска»: его расширенный возврат разрабатывается другим агентом, поэтому сквозной выбор тем остаётся непроверенным.
 - Общий набор после изменений: **2823 passed, 0 failed, 0 skipped**; профильные Persons — 20 passed. Persons запущен на 5024, Users на 5022 и Themes на 5025 уже работали.
+- Из вызовов Users и Themes удалён унаследованный параметр `t=1`; в браузере оба URL сохраняют только selectedid/return/requestId/returnOrigin/returnAck.
+
+## Выпуск P08 — 17.12.2026
+
+- main: Persons `38a409b`, Entities `7b7613d`, Controls `bce703a`, DBSelect `953b600`, Controls.Tests `61e75da`. Суперпроект main после PR 90: `259514a3e3b7d557912e7c0f3e5cb5260840e9a0`.
+- Установлены `Persons-20261217-120626-547.zip` (SHA-256 `C3EEF1799AC96651001A45EB2148F55FB94A65A876A00B85542896A9B3F2D12B`) и Styles с той же меткой (SHA-256 `95B783457604F0D690878E79024FDF01E423F7B6AF2F247EADE1D71C9234633A`). `Test-ClayIis` подтвердил 67 ресурсов и SignalR шести приложений.
+- IIS Persons открывается без MudAlert и переполнения, список проектов содержит 9 опций и HasMore. Users на IIS открывается по `/Users/search?selectedid=&return=2...` без t=1. Прежний Persons-20261216-183050-649.zip удалён; новые Persons и Styles сохранены для отката.
+- После слияния общих модулей `dotnet build Clayzor.sln` блокируется внешней ошибкой `ResourceWindowTests.cs`: отсутствует `ResourceCardEntry` в текущем Resources. До слияния Release был 0 ошибок, общий набор 2823 passed. Чужая несовместимость не изменялась.
+- Development Persons остановлен, созданный CDP Chrome и профиль `build/persons-search-cdp` удалены. Сквозной возврат Themes остаётся зависимостью параллельной разработки; следующий этап P09 после его проверки.
