@@ -1,0 +1,9 @@
+ HTTP 200 Найдено ресурсов: 3643. Показано: 3643 filter=True old=False
+search=вода HTTP 200 Найдено ресурсов: 10. Показано: 10 filter=True old=False
+search=газ HTTP 200 Найдено ресурсов: 76. Показано: 76 filter=True old=False
+search=вода%20небывалыйзапрос229922 HTTP 200 Ресурсы не найдены filter=True old=False
+ResourceRoot=abc HTTP 200 Некорректное ограничение filter=False old=False
+ResourceRoot=1,2147483647 HTTP 200 Один из корней filter=True old=False
+resID=2147483647 HTTP 200 Выбранный ресурс недоступен filter=True old=False
+return=3 HTTP 200 Неверный или конфликтующий filter=False old=False
+return=2 HTTP 200 Неверный или конфликтующий filter=False old=False

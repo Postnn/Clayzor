@@ -1,0 +1,72 @@
+{
+  "filter": [
+    17,
+    21
+  ],
+  "nodes": [
+    {
+      "id": 100,
+      "parent": null,
+      "l": 1,
+      "r": 10,
+      "persons": [],
+      "name": "Корень"
+    },
+    {
+      "id": 110,
+      "parent": 100,
+      "l": 2,
+      "r": 7,
+      "persons": [],
+      "name": "X"
+    },
+    {
+      "id": 111,
+      "parent": 110,
+      "l": 3,
+      "r": 4,
+      "persons": [
+        17
+      ],
+      "name": "XA"
+    },
+    {
+      "id": 112,
+      "parent": 110,
+      "l": 5,
+      "r": 6,
+      "persons": [
+        21
+      ],
+      "name": "XB"
+    },
+    {
+      "id": 120,
+      "parent": 100,
+      "l": 8,
+      "r": 9,
+      "persons": [
+        17,
+        21
+      ],
+      "name": "Y"
+    }
+  ],
+  "directAnd": [
+    120
+  ],
+  "subtreeAnd": [
+    100,
+    110,
+    120
+  ],
+  "directOr": [
+    111,
+    112,
+    120
+  ],
+  "withoutDirectLinks": [
+    100,
+    110
+  ]
+}
