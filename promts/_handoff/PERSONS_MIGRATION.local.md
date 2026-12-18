@@ -224,3 +224,14 @@
 - `Test-ClayIis` со Styles `20261217-154920-343`: все маршруты 200, 67 ресурсов, SignalR шести приложений. Chrome IIS: 1198 записей, пагинация 24 страницы, 145 ОПФ при PersonType=1, MudAlert=0.
 - Прежние `Persons-20261217-151618-246.zip` и `Persons-20261217-154920-343.zip` удалены. В `C:\ClayzorPackages` остался только текущий Persons для отката. Временные Chrome и CDP-профили удалены.
 - Следующий этап P11; `launcher.json` не изменялся.
+
+
+## Этап P11 — 18.12.2026
+
+- Ошибочная ссылка Controls из выпуска P09/P10 исправлена отдельно: PR #107, удалённый main `d5513d9`, Controls `c3f4b8a`. Release 0 ошибок и 3043 теста прошли перед исправлением P11.
+- Реализованы `PersonDossierRequest`, `PersonDossierEntryData` и `Components/Pages/Dossier.razor`: id/employeeId, пять входов, конфликт, AccessDenied без чтения названия, режим сотрудника без лица, PersonMainMenu/hideoldver и отмена устаревших загрузок.
+- Chrome подтвердил id=5, employeeid=4 со связью, employeeid=10 без лица, неизвестного сотрудника, совпадающие и конфликтующие ключи, отсутствие лица. SPA-смена id согласована; 375 px без переполнения.
+- Добавлена форма `persons.dossier` в `tools/Clayzor.Launcher/launcher.json`; validate без предупреждений, scan видит маршруты, обе команды open --url-only подтверждены.
+- `PersonDossierP11Tests` — 6 passed; Release решения — 0 ошибок; общий набор — **3049 passed, 0 failed, 0 skipped**. P11-B PASS.
+- Для устранения блокировки в `src/Kesco.App.Web.Users/web.config` добавлен `URI_person_form=http://localhost:5024/Dossier.aspx`; Users перезапущен на 5022. Оба маршрута возвращают 302 и в Chrome открывают лицо 5 без цикла; `hideoldver` и `PersonMainMenu=false` сохраняются, 375 px без переполнения.
+- Протокол `evidence/P11_Dossier.md`; Progress P11=IMPLEMENTED, Checks P11-A/B=PASS. Development Persons на 5024 остановлен, Users оставлен запущенным. Git, пакеты и IIS не изменялись после команды на выпуск. Следующий этап P12.
