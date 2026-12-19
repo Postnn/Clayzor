@@ -289,3 +289,14 @@
 - Persons оставлен запущенным через Launcher, PID 4964, Release, порт 5024. IIS и пакеты не менялись. P16/P18 остаются DEFERRED; P14 не завершён.
 - Зафиксированы Persons `63c058e6ced92dfb9531073a12bdbf2c45003e46`, Controls.Tests `77778296fd12ac7bb77535ede4011ec2278253a8`; суперпроект commit `8d56dd2`, PR #112 слит, удалённый main `2c09d0cd4b5d271988ab5ed8e11ba43fe2b2af25`.
 - Следующее действие — блок В: единый URL/доступность, return=1, hideOldVer, ресурсы и F1.
+
+
+## Ревью · блок В — 20.12.2026
+
+- `PersonDossierLinks` едино проверяет/строит абсолютные URL, учитывает BaseUri/PathBase и отключает неперенесённые локальные формы до нажатия. Пункты 9/10 используют действующие URI_requisites_form/URI_natural_form при наличии. hideOldVer передаётся только в редактор версии реквизитов.
+- Команды досье используют одиночный return=1/items. Store.aspx и Card.aspx с особыми legacy-возвратами отключены до соответствующих редакторов; Stores-стенд отсутствует. Подтверждённое создание не повторяется при сбое навигации; сбой чтения после успеха имеет отдельный retry.
+- Добавлен безопасный разбор нескольких a.resourceRef с собственными ID. F1 учитывает активный модальный стек, repeat/defaultPrevented и двойную загрузку; отсутствие JS не блокирует форму.
+- Проверки: P13 **15 passed**, production Chrome F1 **1 passed**, общий набор **3084 passed, 0 failed**, Release **0 ошибок**. Внешний ResourcePageTests.ExtraUnitRoundTrip один раз упал по stale event handler, изолированно прошёл без изменений, полный повтор зелёный.
+- Реальный Chrome на 5024: лицо 5, F1=1 click, production script загружен, 13 секций, MudAlert=0. Временный Chrome/профили удалены. Persons после финальной сборки остановлен через Launcher. IIS и пакеты не менялись.
+- Код: Persons `5f675e3`, Controls `125038c`, Controls.Tests `56bf212`.
+- Протокол — `evidence/Review_After_P13.md`. Следующий этап после commit/push/merge — блок Г; P14 не завершён, P16/P18 DEFERRED.
