@@ -235,3 +235,38 @@
 - `PersonDossierP11Tests` — 6 passed; Release решения — 0 ошибок; общий набор — **3049 passed, 0 failed, 0 skipped**. P11-B PASS.
 - Для устранения блокировки в `src/Kesco.App.Web.Users/web.config` добавлен `URI_person_form=http://localhost:5024/Dossier.aspx`; Users перезапущен на 5022. Оба маршрута возвращают 302 и в Chrome открывают лицо 5 без цикла; `hideoldver` и `PersonMainMenu=false` сохраняются, 375 px без переполнения.
 - Протокол `evidence/P11_Dossier.md`; Progress P11=IMPLEMENTED, Checks P11-A/B=PASS. Development Persons на 5024 остановлен, Users оставлен запущенным. Git, пакеты и IIS не изменялись после команды на выпуск. Следующий этап P12.
+
+
+## Этап P12 — 18.12.2026
+
+- Реализованы `PersonDossierData` и `PersonDossierSections`: порядок 7–10/5/6, известные представления, безопасный неизвестный ViewName, независимые состояния и права при каждом RefreshSection.
+- На стенде подтверждена сигнатура `sp_Лица_Досье_Context`: только КодЛица, DateOld, Версия. Неподдерживаемый параметр списка удалён после воспроизведения ошибки; фильтрация секции выполняется в модели.
+- История 0/1/2 отменяет устаревшие запросы; начальная выдача используется повторно без SQL. Смена лица через `@key` удаляет прежний компонент и его состояние. Общего кэша пользователей нет.
+- `PersonDossierP12Tests` — 5 passed; фикстура P11 дополнена новой загрузкой секций. Release решения — 0 ошибок; общий набор — **3054 passed, 0 failed, 0 skipped**. Одиночный промежуточный сбой UsersSearch изолированно прошёл, итоговый прогон зелёный; тест не менялся.
+- Chrome: 14 секций, порядок legacy, 1→2→0, RefreshSection без изменения соседних, независимое сворачивание, 375 px без переполнения и MudAlert.
+- Протокол `evidence/P12_Sections.md`; P12-A/B/C PASS, Progress=IMPLEMENTED. bind-Message и UsersPhotoFlowTests не менялись. Новых записей Launcher не потребовалось.
+- Development Persons и временный Chrome остановлены. Git, пакеты и IIS не изменялись. Следующий этап P13.
+
+
+## Визуальная доработка P12 — 18.12.2026
+
+- По замечанию владельца заменён сырой вывод секций на общий `ClayFilterSection`: заголовок и действия в одной полосе, строки через `MudText`, HTML legacy из значений удалён.
+- Проверены снимки на 1440 и 640 px: выравнивание сохраняется, `<b>` не выводится, переполнения нет. Повторные Release-сборка — 0 ошибок и общий набор — **3054 passed**.
+- Development Persons и временный Chrome остановлены. Коммиты и IIS не изменялись.
+
+
+## Этап P13 — 19.12.2026
+
+- Добавлены `PersonDossierMenuData`, `PersonDossierLinks` и `PersonDossierMenu`: роли, динамические команды, специальные URL, единый возврат и отмена без изменений.
+- `PersonDossierSections` поддерживает скрытие меню, внешнее обновление и resourceRef с одиночным открытием текущего ID через общий механизм окон.
+- В Persons настроены URI_wiki_help и темы persons/search/persons/dossier. В Controls добавлен общий `clayFormHelp.js`; F1 открывает справку текущей вложенной формы один раз без повторных обработчиков. Вторая полоса действий досье отключена.
+- `PersonDossierP13Tests` — 6 passed. Release решения — 0 ошибок; общий набор — **3060 passed, 0 failed, 0 skipped**. Промежуточный ResourcePageTests изолированно прошёл, итоговый прогон зелёный; чужой тест не менялся.
+- Chrome: меню и причины недоступности, PersonMainMenu=false, ресурс после refresh, F1 с фактической загрузкой документации. Новых записей Launcher не потребовалось.
+- Протокол `evidence/P13_Menu.md`; P13-A/B/C PASS, Progress=IMPLEMENTED. Development Persons и временный Chrome остановлены. Git, пакеты и IIS не изменялись. Следующий этап P14.
+
+
+## Исправление меню P13 перед общей целью
+
+- Собственный `PersonDossierMenu` удалён. Досье использует существующий `ClayMenu` непосредственно в `PersonDossierSections`; поведение и тесты сохранены.
+- Release 0 ошибок, общий набор **3060 passed**. Chrome: три меню и их пункты доступны, PersonMainMenu=false скрывает меню, MudAlert=0.
+- По общей цели после этой проверки выполняются commit/push/merge. Затем P14, P15, P19, P20, P21, P22, P23 и P30. P16/P18 остаются DEFERRED.
