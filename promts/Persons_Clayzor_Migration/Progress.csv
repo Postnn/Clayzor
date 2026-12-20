@@ -24,7 +24,7 @@
 23;P21;Ответственные и признак «Личное»;P04, P10, P12;IMPLEMENTED;"Entities/Persons/ResponsibleEmployeeWriteData.cs; Components/PersonDossierSections.razor; tests/PersonResponsibleP21Tests.cs; evidence/P21_Responsible.md";4 профильных теста;"Release 0 ошибок; общий набор 3145";"P21-A/C PASS; P21-B IMPLEMENTED: отдельный Chrome из досье требует доступного лица"
 24;P22;Период действия и диалог новой карточки;P03, P04, P05;IMPLEMENTED;"Entities/Persons/PersonCardPeriodData.cs; Components/Pages/Card.razor; tests/PersonCardPeriodTests.cs; evidence/P22_CardPeriod.md";4 профильных теста;"Release 0 ошибок; общий набор 3149; реальный SQL и Chrome; Launcher persons.card";P22-A/B/C PASS
 25;P23;Дубли, совпадения и подтверждение;P04, P05, P12;IMPLEMENTED;"Entities/Persons/PersonDuplicatePolicy.cs; Components/PersonDuplicatesDialog.razor; tests/PersonDuplicatePolicyTests.cs; evidence/P23_Duplicates.md";4 профильных теста;"Release 0 ошибок; общий набор 3153; реальный IDialogService";P23-A/B/C PASS
-26;P30;Контакты в досье и отметка актуальности;P04, P12;TODO;;;;
+26;P30;Контакты в досье и отметка актуальности;P04, P12;IMPLEMENTED;"Entities/Persons/ContactActualData.cs; Components/PersonDossierSections.razor; tests/PersonContactActualTests.cs; evidence/P30_Contacts.md";5 профильных тестов;"Release 0 ошибок; общий набор 3158; read-only SQL и Chrome";P30-A/B/C PASS
 27;P44;Действия из контактов и подсказок, звонок и почта;P09, P18, P30;TODO;;;;
 28;P31;Связанные лица и сотрудники в досье;P12, P13, P30;TODO;;;;
 29;P32;Связь лиц и падежи;P04, P05, P09, P22;TODO;;;;
