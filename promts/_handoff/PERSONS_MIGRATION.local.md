@@ -450,3 +450,12 @@
 - Основной Launcher зарегистрировал persons.card; config validate 8 приложений без предупреждений, URL сформирован. Launcher main commit `d787284`, EXE не менялся.
 - Persons и временный Chrome остановлены/удалены, временные пробы удалены. IIS/пакеты/рабочие данные/роли не менялись. Доказательства — `evidence/P22_CardPeriod.md`.
 - Следующий этап после commit/push/merge — P23. P16/P18 DEFERRED, P31/P44 вне цели.
+
+
+## Этап P23 — 20.12.2026
+
+- PersonDuplicatePolicy разделяет полное/частичное, роли 11/12, WriteGranted и Granted=false без раскрытия. Snapshot SHA-256 связывает согласие с полями.
+- PersonDuplicatesDialog на MudDialog+ClayGrid возвращает Cancel/Existing/Confirmed без анализа подписи Confirmed, поддерживает ID=0 нового и блокирует повтор. Existing не сохраняет текущий объект.
+- Профильные **4 passed**, включая реальный IDialogService и все исходы. Release **0 ошибок**, общий набор **3153 passed**. P23-A/B/C PASS.
+- Отдельный маршрут ради теста не создавался; запись/Chrome-переход из будущих P24/P26 не объявлены проверенными. Доказательства — `evidence/P23_Duplicates.md`.
+- Рабочие данные/роли/IIS/пакеты не менялись. Следующий этап после commit/push/merge — P30, последний в текущей цели. P16/P18 DEFERRED, P31/P44 вне цели.
