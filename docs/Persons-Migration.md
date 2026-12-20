@@ -60,12 +60,12 @@ dotnet test tests/Clayzor.Lib.Web.Controls.Tests -c Release --filter 'FullyQuali
 dotnet test tests/Clayzor.Lib.Web.Controls.Tests -c Release --filter 'FullyQualifiedName~Person' --nologo
 ```
 
-Последний общий результат после P08: **2823 passed, 0 failed, 0 skipped**. Release-сборка решения — 0 ошибок.
+Последний общий результат после исправлений повторного ревью: **3125 passed, 0 failed, 0 skipped**. Release-сборка решения — 0 ошибок. Пункты А–Г и 1–6 зафиксированы в `promts/Persons_Clayzor_Migration/evidence/Review_After_P13.md`.
 
 Для выпуска используются `build/Publish-ClayRelease.ps1`, `Install-ClayRelease.ps1`, `Test-ClayIis.ps1` с активной меткой `configs/styles.active`. Пакеты хранятся в `C:\ClayzorPackages`; прежние Persons-архивы удаляются после успешной проверки, текущий сохраняется для отката.
 
 ## Следующее действие
 
-**P09** по `promts/Persons_Clayzor_Migration/tasks/P09.md`: выбор лица и краткая информация. P08 реализован; его доказательства и стендовый блокер записаны в `evidence/P08_SearchForm.md`.
+Завершить пункт 8 повторного ревью — итоговую приёмку исправлений — затем продолжить **P14** по `promts/Persons_Clayzor_Migration/tasks/P14.md`. P16/P18 остаются DEFERRED; P31/P44 не входят в текущую цель.
 
-При возобновлении сначала прочитать `Progress.csv`, `Checks.csv`, handoff и `evidence/P08_SearchForm.md`. Проверить `git status` в суперпроекте и сабмодулях. После восстановления «Инвентаризации» повторить положительный поиск и P07-A; после P24/P26 — сценарий создания P08-C.
+При возобновлении сначала прочитать `Progress.csv`, `Checks.csv`, handoff и `evidence/Review_After_P13.md`. Проверить `git status` и `git submodule status` в суперпроекте и сабмодулях. Старые протоколы P08 сохраняются как история; действующее поведение подтверждается постраничными запросами и текущими свидетельствами. После P24/P26 отдельно проверить сценарий создания P08-C.
