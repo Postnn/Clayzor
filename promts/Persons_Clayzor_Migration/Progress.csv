@@ -15,7 +15,7 @@
 14;P12;Секции досье, история и обновление;P11;IMPLEMENTED;"Entities/Persons/PersonDossierData.cs;  Components/PersonDossierSections.razor;  tests/PersonDossierP12Tests.cs;  tests/PersonDossierP11Tests.cs;  evidence/P12_Sections.md";"5 профильных тестов;  Release 0 ошибок";"общий набор 3054; P12-A/B/C PASS";Chrome: 14 секций, история 1→2→0, RefreshSection и 375 px
 15;P13;Меню, команды и ссылки разделов;P05, P12;IMPLEMENTED;"Entities/Persons/PersonDossierMenuData.cs;  Services/PersonDossierLink.cs;  Components/PersonDossierSections.razor;  Controls/ClayFormHelpButton.razor;  tests/PersonDossierP13Tests.cs;  evidence/P13_Menu.md";"6 профильных тестов;  Release 0 ошибок";"общий набор 3060; P13-A/B/C PASS";Chrome: меню, встроенный режим, ресурс после refresh и F1
 16;P14;Основные сведения и история реквизитов в досье;P12, P13;IMPLEMENTED;"Components/PersonDossierSections.razor; Entities/Persons/PersonDossierData.cs; tests/PersonDossierP14Tests.cs; evidence/P14_InfoProps.md";4 профильных теста;"Release 0 ошибок; общий набор 3126; Chrome Info/Props без MudAlert";P14-A/B PASS
-17;P15;Счета, склады, CertificateNP и внешние редакторы;P12, P13;TODO;;;;
+17;P15;Счета, склады, CertificateNP и внешние редакторы;P12, P13;IMPLEMENTED;"Components/PersonDossierSections.razor; Services/PersonDossierLink.cs; tests/PersonDossierP15Tests.cs; evidence/P15_Stores.md";4 профильных теста;"Release 0 ошибок; общий набор 3130; Chrome без MudAlert";"P15-A PASS; P15-B IMPLEMENTED: реальный Stores недоступен"
 18;P16;Дебиторская задолженность и отчёт;P04, P11;DEFERRED;;;;Отложено по указанию владельца
 19;P17;Логотип и кэш изображений;P04, P11;TODO;;;;
 20;P18;Печать, документы и вызовы из досье;P12, P13, P14, P15, P16;DEFERRED;;;;Отложено по указанию владельца
