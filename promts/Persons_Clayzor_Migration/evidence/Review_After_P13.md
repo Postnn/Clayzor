@@ -68,6 +68,19 @@ Chrome 159, реальные Users 5022/Themes 5025 и Release Persons 5024: в�
 
 Версии пункта 1: Persons `2dbb46e`, Controls.Tests `9eea151`.
 
+## Пункт 2 · входные ограничения — реализован, выпуск ожидает внешнего прогона
+
+- `PersonSearchRequest` различает источник, активность и редактируемость по правилам legacy QSFilterSetting: непустой URL активен и заблокирован, пустой — отключён и редактируем, `%20` для списка — включённый пустой набор с блокировкой. `_…`-значения хранятся отдельно, применяются при включении и не становятся блокировкой.
+- `PersonSearchQuery.LockedFilters` используется при сбросе и во всех видимых обработчиках. Сохраняются область, способ, текст, тип, проверенность, проект/дети/все, ОПФ, территория, союз, связи, дата, рассылка, расширенный режим, сотрудник, темы и ответственные. Кнопки добавления/удаления и поздние внешние ответы подчиняются тем же блокировкам.
+- Повтор одиночного ключа, конфликт двух дат, выход ticks за диапазон, невозможные даты, флаги 2 и неверные стартовые значения отклоняются до поиска. `WithDefaults` повторно проверяет итоговый запрос, поэтому неверная настройка CLID не проходит незаметно.
+- `Home` подписан на `LocationChanged`, отменяет прежнее чтение, очищает запрос, ограничения и requestId и повторно загружает сотрудника/настройки. `PersonSearchSession.Initialize` сбрасывает выдачу, пагинацию, сортировку и поколение.
+
+Проверки: `ResetPreservesEveryLockedExternalFilter`, `EmptyAndWhitespaceListsHaveDistinctMeaning`, `UnderscoreInitialValuesAreEditableAndOverrideDefaults`, `StrictRequestValidationRejectsInvalidInput`, `ExternalFiltersAreDisabledInUI`, `UnderscoreInitialValueAppliesWhenUserEnablesFilter`, `ExternalSelectionsDistinguishEmptyCancelAndInvalidResults`, `HomeNavigationReplacesRestrictionsAndRequestId`. Профильный прогон — **41 passed**, Release — **0 ошибок**, 132 предупреждения.
+
+Chrome 159: Search/HowSearch/тип/территория непустого вызова заблокированы и сохраняются при «Убрать ограничения»; SPA history/popstate заменяет PersonType=2/Area=188 на PersonType=1 без старого контекста; radio inputs disabled=true; `PersonValidAtTicks=9223372036854775807` показывает «Неверная календарная дата.» и не создаёт грид. MudAlert=0 до намеренной ошибки ввода. Временный Chrome и Persons остановлены/удалены.
+
+Первоначальный общий прогон содержал две внешние ошибки `NetFormTests.OkWithoutChanges_ClosesWithoutSql` и `NetFormTests.SocketValidation_DoesNotWrite` (+1 SQL). Диагностика показала справочные SELECT заказчика/розетки без бизнес-записи. После восстановления диагностических файлов и полной пересборки свежий общий прогон — **3107 passed, 0 failed**. Inventory и чужие тесты не менялись. Версии пункта 2: Entities `842792e`, Persons `bff0a66`, Controls.Tests `25a137e`.
+
 ## Остальные блоки
 
-Пункты 2–8 включены в активную цель и остаются в работе. P14 начат, но не отмечен завершённым. P16/P18 остаются DEFERRED.
+Пункты 3–8 включены в активную цель и остаются в работе. P14 начат, но не отмечен завершённым. P16/P18 остаются DEFERRED.

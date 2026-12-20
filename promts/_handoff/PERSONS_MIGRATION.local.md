@@ -321,3 +321,12 @@
 - Профильные **25 passed**, общий набор **3100 passed**, Release **0 ошибок**. Chrome: 2338 записей, 30 строк, 78 страниц; страницы 1 и 2 без общих ID, MudAlert=0. Persons и временный Chrome остановлены/удалены.
 - Код: Persons `2dbb46e`, Controls.Tests `9eea151`.
 - Детали — `evidence/Review_After_P13.md`. Следующий этап после commit/push/merge — пункт 2, входные ограничения. P14 не завершён, P16/P18 DEFERRED.
+
+
+## Ревью · пункт 2 — 20.12.2026
+
+- Реализованы LockedFilters/InitialValues, legacy-правила непустого/пустого/пробельного ввода и _-стартовых значений; сброс, UI и внешние возвраты используют одни ограничения. Строгие даты/ticks/повторы/флаги и WithDefaults проверяются до БД.
+- Home подписан на LocationChanged, сбрасывает старое состояние/requestId и отменяет чтение. Профильные **41 passed**, Release **0 ошибок**. Chrome подтвердил блокировки, сброс, SPA-навигацию и ошибку ticks без грида.
+- Первоначально этап не выпускался. Полный прогон содержал: внешние `NetFormTests.OkWithoutChanges_ClosesWithoutSql` и `SocketValidation_DoesNotWrite` стабильно получают +1 SQL, включая изолированный повтор. Остальные 3105 passed. Inventory и чужой тест не менялись.
+- Изменённые модули: Entities, Persons, Controls.Tests; evidence и этот handoff обновлены. Persons остановлен, временный Chrome/профиль удалены. IIS не менялся.
+- После восстановления диагностики выполнена полная пересборка: Release 0 ошибок, общий прогон **3107 passed, 0 failed**. Код: Entities `842792e`, Persons `bff0a66`, Controls.Tests `25a137e`. Внешний блокер снят; выполняется отложенный commit/push/merge пункта 2, затем пункт 3 (доставка выбора).
