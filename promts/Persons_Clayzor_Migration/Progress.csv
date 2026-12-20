@@ -20,7 +20,7 @@
 19;P17;Логотип и кэш изображений;P04, P11;TODO;;;;
 20;P18;Печать, документы и вызовы из досье;P12, P13, P14, P15, P16;DEFERRED;;;;Отложено по указанию владельца
 21;P19;Темы, каталоги и разрешённые типы;P04, P05, P10;IMPLEMENTED;"Entities/PersonTypes/PersonTypeSelection.cs; Persons/Services/PersonTypeSelectionSession.cs; tests/PersonTypeSelectionTests.cs; evidence/P19_TypeSelection.md";6 профильных тестов;"Release 0 ошибок; общий набор 3136; read-only DS_person и Chrome пройдены";P19-A/B/C PASS
-22;P20;Запись типов лица и обновление досье;P12, P19;TODO;;;;
+22;P20;Запись типов лица и обновление досье;P12, P19;IMPLEMENTED;"Entities/Persons/PersonTypeWriteData.cs; Persons/Services/PersonTypeSelectionSession.cs; tests/PersonTypeWriteTests.cs; evidence/P20_TypeWrite.md";5 профильных тестов;"Release 0 ошибок; общий набор 3141; метаданные процедуры и Chrome проверены";P20-A/B/C PASS
 23;P21;Ответственные и признак «Личное»;P04, P10, P12;TODO;;;;
 24;P22;Период действия и диалог новой карточки;P03, P04, P05;TODO;;;;
 25;P23;Дубли, совпадения и подтверждение;P04, P05, P12;TODO;;;;
