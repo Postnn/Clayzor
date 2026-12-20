@@ -81,6 +81,19 @@ Chrome 159: Search/HowSearch/тип/территория непустого вы
 
 Первоначальный общий прогон содержал две внешние ошибки `NetFormTests.OkWithoutChanges_ClosesWithoutSql` и `NetFormTests.SocketValidation_DoesNotWrite` (+1 SQL). Диагностика показала справочные SELECT заказчика/розетки без бизнес-записи. После восстановления диагностических файлов и полной пересборки свежий общий прогон — **3107 passed, 0 failed**. Inventory и чужие тесты не менялись. Версии пункта 2: Entities `842792e`, Persons `bff0a66`, Controls.Tests `25a137e`.
 
+## Пункт 3 · доставка выбора — исправлен
+
+- `PersonDialogEntry` сохраняет returnFormat, отклоняет дубли, отсутствие return при транспортных ключах, смешанные каналы и неверный returnAck. Для Legacy/Mvc без callbackUrl/callbackKey `CanDeliver=false` с явной причиной: выбор отключён, простое закрытие не выдаётся за передачу. Отмена имеет собственную обработку ошибок.
+- `Home.ReturnAsync` сначала проверяет ID через `PersonSearchData.CanSelectAsync` по последнему выполненному фильтру, а не по подписи из браузера. При смене фильтра/доступности значение не отправляется и не открывает досье. Обычный Clay сохраняет скалярный ID; `items` отправляет ровно один объект с числовым value и непустой label.
+- `CanSelectAsync` использует тот же `sp_Лица_Поиск` и при необходимости читает все страницы без лимита подсказки. Ошибка проверки и false/исключение транспорта не имитируют успех. Повтор после однозначного отказа сохраняет возможность новой попытки.
+- Существующие ACK/revision/receipt, recovery и изоляция окон подтверждены `ClaySelectAdvancedSearchServiceTests` без изменения общего Controls. Доверенные origin и прежний `/DialogResult.ashx` не расширялись. `PersonSelectionSession` по-прежнему относится к будущему редактору; второго состояния выбора в Razor не добавлялось.
+
+Регрессии: `EntryValidatesTransportAndDeliveryChannel`, `PickerItemsReturnsSingleObjectAfterFreshFilterCheck`, `StalePickerIdIsRejectedWithoutDelivery`, `LegacyWithoutDeliveryChannelDisablesSelection`, `SelectionCheckUsesFilterAndReadsToLastPage`, существующие `PickerReturnsExplicitRowWithoutOpeningDossier` и AdvancedSearchServiceTests. Связанный прогон — **38 passed**, общий набор — **3112 passed, 0 failed**, Release — **0 ошибок**, 132 предупреждения.
+
+Chrome 159: два независимых родителя получили по одному production `postMessage` с разными requestId; каждое значение — массив из одного объекта с числовым value и непустой label. Перекрёстной доставки нет. Получение не подменялось закрытием окна. Persons и временный Chrome остановлены/удалены. IIS и пакеты не менялись.
+
+Версии пункта 3: Entities `e0de542`, Persons `74af0a7`, Controls.Tests `5a58dc0`.
+
 ## Остальные блоки
 
-Пункты 3–8 включены в активную цель и остаются в работе. P14 начат, но не отмечен завершённым. P16/P18 остаются DEFERRED.
+Пункты 4–8 включены в активную цель и остаются в работе. P14 начат, но не отмечен завершённым. P16/P18 остаются DEFERRED.
