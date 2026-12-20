@@ -66,6 +66,6 @@ dotnet test tests/Clayzor.Lib.Web.Controls.Tests -c Release --filter 'FullyQuali
 
 ## Следующее действие
 
-Завершить пункт 8 повторного ревью — итоговую приёмку исправлений — затем продолжить **P14** по `promts/Persons_Clayzor_Migration/tasks/P14.md`. P16/P18 остаются DEFERRED; P31/P44 не входят в текущую цель.
+Повторное ревью завершено, включая пункт 8. Продолжить **P14** по `promts/Persons_Clayzor_Migration/tasks/P14.md`. P16/P18 остаются DEFERRED; P31/P44 не входят в текущую цель.
 
 При возобновлении сначала прочитать `Progress.csv`, `Checks.csv`, handoff и `evidence/Review_After_P13.md`. Проверить `git status` и `git submodule status` в суперпроекте и сабмодулях. Старые протоколы P08 сохраняются как история; действующее поведение подтверждается постраничными запросами и текущими свидетельствами. После P24/P26 отдельно проверить сценарий создания P08-C.
