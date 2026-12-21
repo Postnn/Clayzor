@@ -43,3 +43,6 @@
 [submodule "tools/Clayzor.Launcher"]
 	path = tools/Clayzor.Launcher
 	url = https://github.com/Postnn/Clayzor.Launcher.git
+[submodule "src/Kesco.App.Web.Stores"]
+	path = src/Kesco.App.Web.Stores
+	url = https://github.com/Postnn/Kesco.App.Web.Stores.git
