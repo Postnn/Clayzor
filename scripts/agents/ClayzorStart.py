@@ -47,14 +47,15 @@ def check():
     head = run_text(["git", "rev-parse", "--short=12", "HEAD"])
     print(f"Clayzor {root}  HEAD {head}", flush=True)
     docs = session.verified(root)
-    tracked = run_text(["git", "ls-tree", "-r", "--name-only", "HEAD", "--", ".agents/skills"])
-    missing = set(session.PIN) - set(tracked.splitlines())
+    pins = session.active_pins(root)
+    tracked = run_text(["git", "ls-tree", "-r", "--name-only", "HEAD", "--", *pins])
+    missing = set(pins) - set(tracked.splitlines())
     if missing:
         raise ValueError("Нет в HEAD: " + ", ".join(sorted(missing)))
-    changed_files = run_text(["git", "diff", "--name-only", "HEAD", "--", *session.PIN])
+    changed_files = run_text(["git", "diff", "--name-only", "HEAD", "--", *pins])
     if changed_files:
         raise ValueError("Отличаются от HEAD: " + changed_files)
-    print("OK  AGENTS.md live / 6 SKILL.md + 2 acceptance scripts verified", flush=True)
+    print(f"OK  AGENTS.md live / {len(docs)} SKILL.md / {len(pins)} pinned files verified", flush=True)
     return head, {name: doc[1] for name, doc in docs.items()}
 
 

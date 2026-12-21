@@ -1,0 +1,41 @@
+{
+  "name": "Users",
+  "source": "Clayzor dff81ac7cfaa, selected structural examples only. Not legacy parity.",
+  "files": [
+    {
+      "path": "src/Kesco.App.Web.Users/Components/Pages/Search.razor",
+      "ordered": [
+        "<ClaySearchPage Title=\"Сотрудники\"",
+        "<ClayTreePanel TreeLabel=\"Организации\"",
+        "<ClayTreeView ",
+        "<Details>",
+        "clay-search-controls",
+        "@onkeydown=\"SearchKeyAsync\"",
+        "<ClayText ",
+        "<ClayGrid TEntity=\"EmployeeSearchRow\"",
+        "clay-search-selection ",
+        "<ClayGrid TEntity=\"EmployeeSearchName\"",
+        "<RowActions",
+        "clay-search-selection-actions"
+      ],
+      "once": [
+        "<ClaySearchPage ",
+        "<ClayTreePanel "
+      ],
+      "contains": []
+    },
+    {
+      "path": "src/Kesco.App.Web.Users/Components/Pages/EmployeeFieldsEditor.razor",
+      "ordered": [
+        "<ClayEntityForm",
+        "<ClayToolbar>",
+        "<ClayPresencePanel",
+        "<ClayEditorFocusScope",
+        "<ClayFieldChange",
+        "<ClayText "
+      ],
+      "once": [],
+      "contains": []
+    }
+  ]
+}

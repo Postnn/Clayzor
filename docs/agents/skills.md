@@ -22,6 +22,11 @@
 | Приёмка | `$clayzor-acceptance` | `/skill:clayzor-acceptance` |
 | Ревью | `$clayzor-review` | `/skill:clayzor-review` |
 | Длинная задача | `$clayzor-goal` | `/skill:clayzor-goal` |
+| Сопоставление интерфейса с legacy | `$clayzor-ui-migration` | `/skill:clayzor-ui-migration` |
+| Компоновка форм Clayzor | `$clayzor-ui-layout` | `/skill:clayzor-ui-layout` |
+| Проверка интерфейса без браузера | `$clayzor-ui-validation` | `/skill:clayzor-ui-validation` |
+
+Для задач по интерфейсу используйте [порядок применения UI v1](ui.md) и [каталог проверенных фрагментов](../../.agents/skills/clayzor-ui-layout/references/patterns.md).
 
 Пример для Codex в отдельной сессии ревью
 

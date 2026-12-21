@@ -1,0 +1,19 @@
+persons @page "/Search.aspx" differences=1 => differences=0
+persons Label="контакты лиц" differences=2 => differences=0
+persons State="WhereFlag(4)" differences=1 => differences=0
+persons Text="поиск" differences=2 => differences=0
+persons DisplayName="ИНН" differences=1 => differences=0
+persons RowActions="ResultActions" differences=1 => differences=0
+persons Disabled="TypeLocked" differences=1 => differences=0
+persons <PageTitle>@Title</PageTitle> differences=1 => differences=0
+persons role="separator" differences=1 => differences=0
+persons 27.5% differences=1 => differences=0
+persons <ClayAssetHead differences=1 => differences=0
+persons Name="EntityFormActions" differences=1 => differences=0
+persons swapped labels differences=4 => differences=0
+inventory <Toolbar> differences=1 => differences=0
+locations <ClaySearchPage Title="Расположения и розетки" differences=2 => differences=0
+resources <ClayTreePanel  differences=1 => differences=0
+users <ClayTreePanel TreeLabel="Организации" differences=2 => differences=0
+themes <ClayTreePanel TreeLabel="Темы" differences=1 => differences=0
+medicaltests OnSave="HandleSave" differences=1 => differences=0

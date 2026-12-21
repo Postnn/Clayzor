@@ -1,0 +1,36 @@
+{
+  "name": "Resources",
+  "source": "Clayzor ca180bc780b3, selected structural examples only. Not legacy parity.",
+  "files": [
+    {
+      "path": "src/Kesco.App.Web.Resources/Components/Pages/Home.razor",
+      "ordered": [
+        "<ClaySearchPage ",
+        "<ClayTreePanel ",
+        "<ClayTreeView ",
+        "<Details>",
+        "<ResourceCard",
+        "</ClayTreePanel>"
+      ],
+      "once": [],
+      "contains": []
+    },
+    {
+      "path": "src/Kesco.App.Web.Resources/Components/Pages/ResourceCard.razor",
+      "ordered": [
+        "<ClayEntityForm",
+        "<ClayToolbar>",
+        "<ClayEditorFocusScope ",
+        "<ClayGrid TEntity=\"ResourceExtraUnit\"",
+        "OnAdd=",
+        "<RowActions",
+        "</ClayGrid>"
+      ],
+      "once": [],
+      "contains": [
+        "ShowAddButton = Row.Editable",
+        "Dialogs.ShowExAsync<T>"
+      ]
+    }
+  ]
+}

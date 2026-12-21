@@ -1,0 +1,44 @@
+{
+  "state": "Persons browse after execute=1, nonempty fixture",
+  "source": "MVC + Persons browse, without picker actions",
+  "ordered": [
+    {
+      "tag": "button",
+      "match": {
+        "aria-label": "поиск"
+      },
+      "attrs": {
+        "disabled": false
+      }
+    },
+    {
+      "tag": "section",
+      "match": {
+        "aria-label": "Дополнительные параметры"
+      }
+    },
+    {
+      "tag": "div",
+      "match": {
+        "role": "separator",
+        "aria-orientation": "vertical"
+      },
+      "attrs": {
+        "tabindex": "0"
+      }
+    },
+    {
+      "tag": "section",
+      "match": {
+        "aria-label": "Результаты поиска"
+      }
+    },
+    {
+      "tag": "button",
+      "match": {
+        "aria-label": "Выбрать"
+      },
+      "absent": true
+    }
+  ]
+}

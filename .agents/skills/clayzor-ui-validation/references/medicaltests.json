@@ -1,0 +1,24 @@
+{
+  "name": "MedicalTests",
+  "source": "Clayzor a0673cc50d40, selected structural examples only. Not legacy parity.",
+  "files": [
+    {
+      "path": "src/Clayzor.App.Web.MedicalTests/Components/Pages/MedicalTestEditDialog.razor",
+      "ordered": [
+        "<ClayEditForm ",
+        "OnSave=\"HandleSave\"",
+        "OnDelete=\"HandleDelete\"",
+        "ShowDelete=\"@(Model.Id != 0)\"",
+        "<ClayComboBox ",
+        "<ClayFormActions",
+        "</ClayEditForm>",
+        "DragMode = MudDialogDragMode.Simple",
+        "DialogService.ShowExAsync<ConfirmDialog>",
+        "result.Canceled",
+        "entity.DeleteAsync"
+      ],
+      "once": [],
+      "contains": []
+    }
+  ]
+}
