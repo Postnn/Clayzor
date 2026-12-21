@@ -1,0 +1,165 @@
+{
+  "name": "Persons/Search",
+  "source": "MVC4 20eb6b4 Views/Search/Index.cshtml:267-325, App_GlobalResources/Resources.ru.resx VW_103..108. Clayzor structure 64e863a, Controls 125038c. Intentional branch differences in reference notes.",
+  "files": [
+    {
+      "path": "src/Kesco.App.Web.Persons/Components/Pages/Home.razor",
+      "ordered": [
+        "@page \"/Search\"",
+        "@page \"/Search.aspx\"",
+        "<ClaySearchPage",
+        "<Commands>",
+        "OnClick=\"CancelAsync\"",
+        "OnClick=\"CreateJuridical\"",
+        "OnClick=\"CreateNatural\"",
+        "</Commands>",
+        "<ChildContent>",
+        "_initialLoading",
+        "<MudProgressLinear",
+        "<ClayAlert",
+        "clay-search-panel",
+        "clay-search-controls--spaced",
+        "State=\"WhereFlag(1)\"",
+        "Label=\"названия лиц\"",
+        "State=\"WhereFlag(2)\"",
+        "Label=\"реквизиты лиц\"",
+        "State=\"WhereFlag(4)\"",
+        "Label=\"контакты лиц\"",
+        "<ClayRadioGroup",
+        "ValueChanged=\"SetHowSearch\"",
+        "clay-search-entry--reduced",
+        "Text=\"поиск\" OnClick=\"SearchAsync\"",
+        "class=\"clay-search-input\" @onkeydown=\"SearchKeyAsync\"",
+        "<ClayText ",
+        "ValueChanged=\"EditSearch\"",
+        "<ClayTreePanel TreeLabel=\"Дополнительные параметры\"",
+        "<Tree>",
+        "<PersonSearchFilters",
+        "OnReset=\"Reset\"",
+        "</Tree>",
+        "<Details>",
+        "clay-search-results",
+        "_search.HasQuery",
+        "clay-search-matches",
+        "DeliveryError",
+        "_search.Failed",
+        "<ClayGrid ",
+        "TotalCount=\"_search.TotalCount\"",
+        "OnQueryChanged=\"ChangePageAsync\"",
+        "RowActions=\"ResultActions\"",
+        "DisplayName=\"Псевдоним\"",
+        "DisplayName=\"ИНН\"",
+        "<PersonInfoHint",
+        "OpenPersonAsync(context.Item.Id)",
+        "</ClayGrid>",
+        "</Details>",
+        "</ClayTreePanel>",
+        "</ClaySearchPage>"
+      ],
+      "once": [
+        "<ClaySearchPage ",
+        "<ClayGrid ",
+        "<ClayTreePanel ",
+        "Label=\"названия лиц\"",
+        "Label=\"реквизиты лиц\"",
+        "Label=\"контакты лиц\"",
+        "<ClayText ",
+        "Text=\"поиск\"",
+        "<PersonSearchFilters "
+      ],
+      "contains": [
+        "HideTitle=\"true\"",
+        "Title=\"Поиск по справочнику лиц\"",
+        "new(1, \"содержат\")",
+        "new(2, \"начинаются с\")",
+        "Class = \"clay-search-embedded\"",
+        "FillAvailableHeight = true",
+        "Repeat: false",
+        "CanSelectAsync",
+        "CanDeliver",
+        "Text=\"Выбрать\""
+      ],
+      "forbid": [
+        "<PageTitle",
+        "<ClayPageHeader",
+        "<table",
+        "window.open("
+      ]
+    },
+    {
+      "path": "src/Kesco.App.Web.Persons/Components/PersonSearchFilters.razor",
+      "ordered": [
+        "Options=\"TypeSection\"",
+        "Label=\"Показывать только\"",
+        "Options=\"CheckSection\"",
+        "Label=\"Достоверность лица\"",
+        "Options=\"ProjectSection\"",
+        "Label=\"Бизнес-проект\"",
+        "Options=\"AreaSection\"",
+        "Label=\"Страна регистрации\"",
+        "Options=\"LegalFormSection\"",
+        "Label=\"Организационно-правовая форма\"",
+        "Options=\"UsersSection\"",
+        "Label=\"Ответственные сотрудники\"",
+        "Options=\"ThemesSection\"",
+        "Label=\"Типы лиц\"",
+        "class=\"clay-filter-reset\"",
+        "OnClick=\"OnReset\""
+      ],
+      "contains": [
+        "Убрать ограничения на поиск",
+        "Disabled=\"TypeLocked\"",
+        "Disabled=\"CheckLocked\""
+      ]
+    },
+    {
+      "path": "src/Clayzor.Lib.Web.Controls/Components/ClaySearchPage.razor",
+      "once": [
+        "<PageTitle>@Title</PageTitle>",
+        "<ClayPageHeader",
+        "\"focusSearchPage\""
+      ],
+      "contains": [
+        "ChildContent=\"@Commands\"",
+        "HideTitle ? null : Title"
+      ]
+    },
+    {
+      "path": "src/Clayzor.Lib.Web.Controls/Components/Tree/ClayTreePanel.razor",
+      "ordered": [
+        "class=\"clay-tree-panel-pane",
+        "@Tree </section>",
+        "role=\"separator\"",
+        "class=\"clay-tree-panel-details\"",
+        "@Details"
+      ]
+    },
+    {
+      "path": "src/Clayzor.Lib.Web.Controls/wwwroot/css/clay.css",
+      "contains": [
+        ".clay-search-controls.clay-search-controls--spaced { gap: 24px;",
+        ".clay-search-entry.clay-search-entry--reduced { flex: 0 1 27.5%;",
+        "@media (max-width: 650px) { .clay-search-entry.clay-search-entry--reduced { flex: 1 1 100%;",
+        ".clay-search-panel > .clay-search-controls",
+        ".clay-search-panel .clay-search-embedded.mud-paper",
+        ".clay-tree-panel-details",
+        "--clay-tree-pane-width: clamp(208px, 27%, 384px);"
+      ]
+    },
+    {
+      "path": "src/Kesco.App.Web.Persons/Components/App.razor",
+      "ordered": [
+        "<ClayAssetHead",
+        "<Routes",
+        "<ClayAssetScripts"
+      ]
+    },
+    {
+      "path": "src/Kesco.App.Web.Persons/Components/Layout/MainLayout.razor",
+      "contains": [
+        "Name=\"EntityFormActions\"",
+        "<ClayFormActions"
+      ]
+    }
+  ]
+}

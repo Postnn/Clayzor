@@ -25,6 +25,7 @@ END = "# <<< Clayzor SessionStart 135 <<<"
 
 # Previous stand-alone releases, normalized to LF. Never replace a local fork.
 PREVIOUS = {
+    "e2b43ca3bf9eb5c3e17f68cc922706b75bbb630c7e95c7f1f8a28c8a906b1247",
     "26a2a281479f33368b80deaaa82122c279dd6d878ace11e13aa7fbad1890b574",
     "c66f646c14566534d7640a5a9b172cb4de4709e0786538f59e7f8d7eca47a429",
 }
@@ -235,7 +236,7 @@ def configure(mode):
             changes.append((path, old, new))
     if mode == "status":
         print("Runtime:", "OK" if current else "previous" if known else "missing or different")
-        print("Source policy: AGENTS.md live / 8 pinned files")
+        print("Source policy: AGENTS.md live / 8 base files + optional UI v1")
         return 0 if all(registrations) and current else 1
 
     require(installed is None or current or known, "Неизвестный обработчик. Сверьте его вручную.")

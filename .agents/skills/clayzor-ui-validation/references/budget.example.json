@@ -1,0 +1,22 @@
+[
+  {
+    "state": "Illustration / 1100 / two groups",
+    "available": 1100,
+    "fixed": 32,
+    "gap": 16,
+    "minima": [
+      520,
+      520
+    ]
+  },
+  {
+    "state": "Illustration / 360 / stacked line",
+    "available": 360,
+    "fixed": 32,
+    "gap": 8,
+    "minima": [
+      94,
+      210
+    ]
+  }
+]

@@ -1,0 +1,34 @@
+{
+  "name": "Themes",
+  "source": "Clayzor 302772de0e18, selected structural examples only. Not legacy parity.",
+  "files": [
+    {
+      "path": "src/Kesco.App.Web.Themes/Components/Pages/Search.razor",
+      "ordered": [
+        "<ClaySearchPage Title=\"Справочник тем\"",
+        "<ClayTreePanel TreeLabel=\"Темы\"",
+        "<ClayTreeView ",
+        "OnNodeCollapsed=\"CollapsedAsync\"",
+        "<Details>",
+        "<ClayToolbar>",
+        "<ClayGrid TEntity=\"PersonTheme\"",
+        "Items=\"@MarkedRows\""
+      ],
+      "once": [],
+      "contains": []
+    },
+    {
+      "path": "src/Kesco.App.Web.Themes/Components/Pages/Membership.razor",
+      "ordered": [
+        "<ClaySearchPage",
+        "<ClaySelect ",
+        "<ClayGrid TEntity=\"ThemeMembership\"",
+        "<ClayTreePanel ",
+        "<ClayTreeView",
+        "<Details>"
+      ],
+      "once": [],
+      "contains": []
+    }
+  ]
+}

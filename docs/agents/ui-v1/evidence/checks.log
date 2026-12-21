@@ -1,0 +1,12 @@
+false test_ui.py ['Ran 10 tests in 0.035s', '', 'OK']
+false test_ui_session.py ['Ran 2 tests in 0.354s', '', 'OK']
+false test_autoload.py ['Ran 10 tests in 1.992s', '', 'OK']
+CLI check 9 skills, 28 pins, 13 acceptance tests
+PR136 -> UI v1  bytes 16585
+patch applies and can be reversed, both clients, existing config preserved, rollback successful 27
+true test_ui.py ['Ran 10 tests in 0.035s', '', 'OK']
+true test_ui_session.py ['Ran 2 tests in 0.278s', '', 'OK']
+true test_autoload.py ['Ran 10 tests in 1.887s', '', 'OK']
+CLI check 9 skills, 28 pins, 13 acceptance tests
+PR136 -> UI v1  bytes 16585
+patch applies and can be reversed, both clients, existing config preserved, rollback successful 27

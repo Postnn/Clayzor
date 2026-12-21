@@ -1,0 +1,14 @@
+﻿Модуль,.razor,pages,routes,.css,.js,.cs,ClaySearchPage,ClayTreePanel,ClayGrid,ClayEntityForm,ClayEditorFocusScope,ClaySelect,MudDialog,ERROR,REVIEW
+Clayzor.App.Web.MedicalTests,8,2,2,1,1,1,0,0,1,0,0,0,0,0,4
+Clayzor.App.Web.Styles,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0
+Clayzor.Lib.Web.Controls,66,0,0,1,23,190,0,0,0,0,4,0,10,0,0
+Clayzor.Lib.Web.DBSelect,0,0,0,0,0,39,0,0,0,0,0,0,0,0,0
+Clayzor.Lib.Web.Menu.Queries,2,0,0,0,0,4,0,0,0,0,0,0,0,0,0
+Clayzor.Lib.Web.Settings,0,0,0,0,0,4,0,0,0,0,0,0,0,0,0
+Clayzor.ThemeStudio,7,1,1,0,0,3,0,0,2,0,0,2,1,3,0
+Kesco.App.Web.Inventory,52,26,43,1,5,128,3,1,29,15,28,60,18,0,31
+Kesco.App.Web.Locations,9,4,13,1,1,8,1,1,5,2,2,2,0,0,3
+Kesco.App.Web.Persons,13,4,12,0,0,16,1,1,2,3,1,4,1,1,3
+Kesco.App.Web.Resources,18,4,10,1,1,7,1,1,5,3,1,7,4,0,21
+Kesco.App.Web.Themes,12,5,16,1,0,11,4,2,4,0,3,6,2,0,3
+Kesco.App.Web.Users,19,9,15,1,2,10,1,1,4,7,4,4,2,5,9

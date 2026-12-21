@@ -9,7 +9,7 @@ import sys
 import tempfile
 import time
 
-# Only the six skills and two acceptance scripts are pinned. AGENTS.md is live project policy.
+# Base profile and optional UI pack v1 are pinned independently. AGENTS.md is live project policy.
 PIN = {
     '.agents/skills/clayzor-acceptance/SKILL.md': '203aad571345d4c69277a97c130a76772a35642cf49e8704cd9ea0e278eadd0b',
     '.agents/skills/clayzor-acceptance/scripts/check.py': '9be212e17736566d0e79db98840c4917dace14c498e981bfdf419c3d9f1f6233',
@@ -20,6 +20,40 @@ PIN = {
     '.agents/skills/clayzor-legacy-audit/SKILL.md': '765c865065472a40a5885acc06d744b637e2fda341953f343e253d95b1c1d82d',
     '.agents/skills/clayzor-review/SKILL.md': 'd4eb566bcd7aa7a92a19d9bff3e35fb2332bcd5341258f34f29b1d8bc982cc2e',
 }
+UI_EXTRA = ("ui-migration", "ui-layout", "ui-validation")
+UI_PIN = {
+    '.agents/skills/clayzor-ui-layout/SKILL.md': '3b4d5ce9dd3677f3170f7561d4df4acd541ddac031800b430c6d691c8c11173a',
+    '.agents/skills/clayzor-ui-layout/references/layout.md': 'd70ac0beb2e1bb5b3f36c9481fffa980f041b1ba80bcf37a71671548b530142c',
+    '.agents/skills/clayzor-ui-layout/references/patterns.md': '5852fb3c1bf7010b809de5d40f69485581540743bf8a1a49e5e964f4756ba37b',
+    '.agents/skills/clayzor-ui-layout/references/persons.md': '6a0b79ffc2637a85d614791ca14af880d949dc39b9780b4fa34298333bb9105e',
+    '.agents/skills/clayzor-ui-migration/SKILL.md': '45d78ec94a5209b225373dffb22e10c4efa794ba60eb9c7247a9104b1730e438',
+    '.agents/skills/clayzor-ui-migration/references/map.md': '3c2f01b3759a92ace8de316493bff21de32e9ee3a98e3b9218c1abf243ca31b9',
+    '.agents/skills/clayzor-ui-validation/SKILL.md': 'f0070e5d6a3b3720ad231c0261934916dbec71ccce46d3cdfa55f963c3f8be5b',
+    '.agents/skills/clayzor-ui-validation/references/PersonsSearchUiExample.cs.txt': '88a88989b31746f4305125416872c14c4dbd4c188c6ce351cd6745e28cdc533e',
+    '.agents/skills/clayzor-ui-validation/references/budget.example.json': '1aff2f61c74289ef54d23ec5d4b09b408e44e4e567114c99ca0843f0d73038d7',
+    '.agents/skills/clayzor-ui-validation/references/commands.md': '1ec677a059ae3e79f2fba81440d43b34b2ad540f875f1cfb12930654885872c6',
+    '.agents/skills/clayzor-ui-validation/references/inventory.json': '63d614e9a0c622de2721ff92755e5128244a3c354a049756680cb6bd663d0438',
+    '.agents/skills/clayzor-ui-validation/references/locations.json': 'cfbc48bbcfd92ffeda7662ffdcadfdebb6fe88222f0152769db6cf6453e64c58',
+    '.agents/skills/clayzor-ui-validation/references/medicaltests.json': 'e1489e5d7f01342e9c39cb8c07b41f6601a17b509a5019b052641a76f9d7be23',
+    '.agents/skills/clayzor-ui-validation/references/persons-browse.json': 'b82e6b7953ca02a508054ec4fcf90944cf563b2d195fa838de845d7f6a2babde',
+    '.agents/skills/clayzor-ui-validation/references/persons-search.json': '098fe7b9c3f03146654ee752ba6137580fc983275c125443dafe9b83e1d88198',
+    '.agents/skills/clayzor-ui-validation/references/resources.json': 'c291ba93ac91908d8f5f38c417c3cd990bc15a0be53f0a95fdcb44080bf04578',
+    '.agents/skills/clayzor-ui-validation/references/themes.json': '9f5840ff4cd33103c1b84c7d5970935683b15ccacf0c29cfac86085033ef0315',
+    '.agents/skills/clayzor-ui-validation/references/users.json': 'cbad763248717b92f40f15f8245cdf5b94d3dc89a3e03cd6d892bda621dd975f',
+    'scripts/agents/ClayzorUiCheck.py': '4cc9456244715b7d1a9e22fa0d59a7821c6570d4466e7c61de0aeb4c37ba7539',
+    'scripts/agents/test_ui.py': '6c4f630309001e18c0acd90160df13371df5710f296858cd7462b6a3b714d7bd',
+}
+
+
+def active_pins(root):
+    # Legacy worktrees may not have any UI files. Never trust a partial overlay.
+    if any(os.path.lexists(root / rel) for rel in UI_PIN) or any(
+        os.path.lexists(root / ".agents/skills" / ("clayzor-" + name)) for name in UI_EXTRA
+    ):
+        return {**PIN, **UI_PIN}
+    return PIN
+
+
 HOME = Path.home()
 STATE = HOME / ".clayzor-start"
 CORE = ("architecture", "acceptance")
@@ -56,7 +90,7 @@ def verified(root):
     rules = root / "AGENTS.md"
     require(rules.is_file() and regular(rules) and rules.resolve() == rules, "AGENTS.md")
     docs = {}
-    for rel, expected in PIN.items():
+    for rel, expected in active_pins(root).items():
         path = root/rel
         require(
             path.is_file() and regular(path) and path.resolve() == path
@@ -91,7 +125,13 @@ def context(docs, code):
         "Наличие контекста не разрешает код, запись, публикацию или переход к новой задаче.",
         "Дополнительные навыки. Ниже только описания. Читай полные инструкции по режиму."
     ]
-    for key in EXTRA:
+    ui = "clayzor-ui-layout" in docs
+    if ui:
+        parts.append("UI v1 проверен. Миграция интерфейса после legacy-audit требует clayzor-ui-migration. "
+                     "Для интерфейса прочитай clayzor-ui-layout, затем до приёмки clayzor-ui-validation. "
+                     "Используй проверки без браузера из scripts/agents/ClayzorUiCheck.py. "
+                     "В ревью изменений не вноси. Не объявляй геометрию проверенной по исходникам.")
+    for key in EXTRA + (UI_EXTRA if ui else ()):
         name = "clayzor-" + key
         parts.append(name + " — " + docs[name][0])
     for key in CORE:
@@ -122,9 +162,9 @@ def hook(client):
     except (OSError, ValueError, RuntimeError) as error:
         # Only disclose known relative paths, never OS messages or file contents.
         reason = str(error)
-        allowed = set(PIN) | {"AGENTS.md", "AGENTS.override.md"}
+        allowed = set(PIN) | set(UI_PIN) | {"AGENTS.md", "AGENTS.override.md"}
         record = "MISMATCH " + (reason if reason in allowed else "validation")
-        message = ("Проверка комплекта Clayzor PR 135 не пройдена. Автозагрузка пропущена. "
+        message = ("Проверка комплекта Clayzor не пройдена. Автозагрузка пропущена. "
                    "Сообщи об этом пользователю, следуй доступным правилам. Не заменяй файлы автоматически.")
     try:
         if STATE.is_dir() and STATE.resolve() == STATE:

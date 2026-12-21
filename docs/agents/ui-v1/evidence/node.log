@@ -1,0 +1,72 @@
+CONTRACT Persons/Search checks=114 differences=0 source-only
+CONTRACT Inventory checks=24 differences=0 source-only
+CONTRACT Locations checks=24 differences=0 source-only
+CONTRACT Resources checks=15 differences=0 source-only
+CONTRACT Users checks=20 differences=0 source-only
+CONTRACT Themes checks=14 differences=0 source-only
+CONTRACT MedicalTests checks=11 differences=0 source-only
+✔ loopback HTTP requests a key but remote HTTP is rejected before fetch (28.19933ms)
+✔ a changed revision keeps an editor open and preserves later input (9.899923ms)
+✔ concurrent attach and stream use one HTTPS request and reconnect restores typed and raw input (6.652039ms)
+✔ close waits for a pending write, permits cleanup retry and preserves sibling owners (6.19786ms)
+✔ a reloaded document never reads old ciphertext and changed employee revokes old handles (6.947462ms)
+✔ an unreadable owned RAM record is replaced without losing live input or another editor (3.750926ms)
+Clay editor focus: input, fixed lists, popup selection and dialog return passed
+✔ tests/Clayzor.Lib.Web.Controls.Tests/ClayEditorFocusScope.test.mjs (180.364667ms)
+✔ reconnect blocks a full reload after IndexedDB has persisted unsaved fields (33.626025ms)
+✔ a server-side unregister with unsaved raw input keeps reload protection (8.242701ms)
+✔ accepted reset clears only target raw and persists fresh baseline across registration (8.842058ms)
+✔ new input during reset aborts the write and preserves the original and newer local data (4.096092ms)
+✔ storage failure preserves current raw and typed values; accepted close has a durable tombstone (10.973479ms)
+✔ recovery cannot merge or overwrite input already made in the new registration (5.529769ms)
+✔ nested reset replaces the parent snapshot and only the selected scope in one revision (8.522069ms)
+✔ failed field rebase preserves original typed and raw values in memory and storage (7.98177ms)
+✔ a later edit aborts field rebase and preserves both the old baseline and the new raw input (8.24847ms)
+✔ pending retry restores only unavailable fields in the requested scope (12.021278ms)
+✔ an explicit clear supersedes pending raw without replaying the older text (5.033016ms)
+✔ ClaySelect raw remains pending until the matching editor accepts it (3.679609ms)
+✔ pending silent retry recovers textarea text without dispatching it as input (3.325308ms)
+✔ accepted baseline leaves late input marked and exact revert removes it (2.110029ms)
+✔ lookup caption loading does not mark input while an unresolved query does (0.356363ms)
+✔ restored raw text is marked without treating unrelated synthetic events as user edits (0.314911ms)
+✔ password fields never publish a raw marker even if an outer wrapper is configured (0.201782ms)
+✔ removes the frame when the browser closes or cancels the print dialog (3.876774ms)
+✔ cleans up after print fails (1.982589ms)
+✔ cleans up after write fails (1.624973ms)
+✔ cleans up after missing fails (1.615218ms)
+✔ tests/Clayzor.Lib.Web.Controls.Tests/ClaySelectAdvancedSearch.test.mjs (237.346484ms)
+✔ draft text requires a connected ClaySelect and acknowledgement from its component (3.938196ms)
+✔ ClaySelect preserves newer DOM input while old draft acknowledgement is in flight (2.234375ms)
+✔ Подпись узла целиком, включая код, и расширение панели (1.70315ms)
+✔ Изменения значения и защита чувствительных полей (0.26032ms)
+✔ Кнопка выбора показывает обрезанное значение или название действия (0.322022ms)
+✔ Существующая подсказка и полностью видимое значение остаются без изменений (0.3135ms)
+✔ native edit before blur exposes only volatile metadata (4.793476ms)
+✔ IME blocks freezes and the earlier revision remains stale after composition ends (2.239223ms)
+✔ late input invalidates the held lease and only a current accepted reset clears dirty (2.018351ms)
+✔ replacement, detachment and unwatch invalidate obsolete DOM leases (2.690469ms)
+ClayTree keyboard fake DOM: navigation, commands, checked, reload and focus safeguards passed
+✔ tests/Clayzor.Lib.Web.Controls.Tests/ClayTreeKeyboard.test.mjs (105.501667ms)
+✔ the splitter resizes the tree, preserves reading space and supports keyboard reset (2.470209ms)
+✔ refreshOpener waits for the opener and reports a late failure (2.800483ms)
+✔ refreshOpener distinguishes confirmation, explicit refusal and standalone entry (2.116299ms)
+✔ managed children refresh the opener registration captured when each child was opened (4.343463ms)
+✔ addressed callers do not fall back to an unrelated global refresh (1.531132ms)
+✔ a closed opener is an update failure, not a standalone card (1.513776ms)
+✔ a managed card cannot acknowledge an unrelated grid after an opener reload (4.130104ms)
+✔ parent markers keep application-relative paths and do not leave their origin (1.941457ms)
+✔ tests/Clayzor.Lib.Web.Controls.Tests/PhoneTemplateDraftStreams.test.mjs (152.724164ms)
+✔ move the square without resizing, scale 0.5 (2.384941ms)
+✔ move the square without resizing, scale 1 (0.290165ms)
+✔ move the square without resizing, scale 1.5 (0.183104ms)
+✔ all four handles keep the opposite corner fixed (0.52763ms)
+✔ draw outside, end drag and reset on cancel (0.332759ms)
+ℹ tests 54
+ℹ suites 0
+ℹ pass 54
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 382.374235
+Node finished. .NET not requested. No browser evidence.

@@ -1,0 +1,45 @@
+{
+  "name": "Locations",
+  "source": "Clayzor 34b1a09f946d, selected structural examples only. Not legacy parity.",
+  "files": [
+    {
+      "path": "src/Kesco.App.Web.Locations/Components/Pages/Locations/Search.razor",
+      "ordered": [
+        "<ClayInventoryMainMenu ",
+        "<ClaySearchPage Title=\"Расположения и розетки\"",
+        "HasMenu=\"true\"",
+        "<ClayTreePanel ",
+        "<ClayTreeQuickSearch",
+        "<ClayTreeView ",
+        "<Details>",
+        "TEntity=\"LocationSocketRow\"",
+        "TEntity=\"LocationNetworkRow\"",
+        "TEntity=\"LocationEmployeeRow\"",
+        "TEntity=\"LocationEquipmentRow\"",
+        "TEntity=\"LocationPersonRow\""
+      ],
+      "once": [
+        "<ClaySearchPage ",
+        "<ClayTreePanel "
+      ],
+      "contains": []
+    },
+    {
+      "path": "src/Kesco.App.Web.Locations/Components/Pages/Locations/SocketForm.razor",
+      "ordered": [
+        "<ClayEntityForm ",
+        "<Toolbar>",
+        "OnClick=\"SaveAsync\"",
+        "OnClick=\"ApplyAsync\"",
+        "OnClick=\"LoadAsync\"",
+        "OnClick=\"CancelAsync\"",
+        "<ClayEditorFocusScope ",
+        "<ClayTextBox ",
+        "<ClaySelect ",
+        "<ClayTextArea "
+      ],
+      "once": [],
+      "contains": []
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "name": "Inventory",
+  "source": "Clayzor 7bbbd77c39ba, selected structural examples only. Not legacy parity.",
+  "files": [
+    {
+      "path": "src/Kesco.App.Web.Inventory/Components/Pages/Equipment/EquipmentForm.razor",
+      "ordered": [
+        "<ClayEntityForm ",
+        "<Toolbar>",
+        "<ClayToolbar>",
+        "<ClayPresencePanel",
+        "<ClayEditorFocusScope",
+        "<ClayGrid ",
+        "</ClayEntityForm>"
+      ],
+      "once": [
+        "<ClayEntityForm "
+      ],
+      "contains": []
+    },
+    {
+      "path": "src/Kesco.App.Web.Inventory/Components/Pages/Equipment/Details/EquipmentLocationDialog.razor",
+      "ordered": [
+        "<MudDialog",
+        "<ClayFormActions",
+        "<ClayEditorFocusScope",
+        "<ClaySelect ",
+        "<ClayDateTime ",
+        "<ClaySelect ",
+        "<ClayDatePicker ",
+        "<ClayTextArea ",
+        "</ClayEditorFocusScope>",
+        "<DialogActions>",
+        "OnClick=\"CancelScopedAsync\"",
+        "OnClick=\"Apply\""
+      ],
+      "once": [],
+      "contains": [
+        "Label = \"Ответственный\"",
+        "Label = \"Расположение\""
+      ]
+    },
+    {
+      "path": "src/Kesco.App.Web.Inventory/Components/Pages/Equipment/EquipmentForm.razor.cs",
+      "ordered": [
+        "options.DragMode = MudDialogDragMode.Simple",
+        "DialogService.ShowExAsync<T>"
+      ],
+      "once": [],
+      "contains": []
+    }
+  ]
+}

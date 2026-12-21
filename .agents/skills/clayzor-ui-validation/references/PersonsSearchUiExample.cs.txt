@@ -1,0 +1,34 @@
+using Bunit;
+using Xunit;
+
+namespace Clayzor.Lib.Web.Controls.Tests;
+
+// Пример добавляется только в разрешённую отдельную копию тестового проекта.
+// Используется его internal RenderPage и фиктивное соединение с синтетическими строками.
+public sealed class PersonsSearchUiExample
+{
+    [Fact]
+    public async Task BrowseHasOneScopeAndNoPickerAction()
+    {
+        await using var ctx = PersonSearchFormTests.RenderPage(
+            "http://localhost/Persons/Search?execute=1&Search=Тест", out var page, out _);
+        page.WaitForAssertion(() =>
+        {
+            Assert.NotNull(page.Find("#persons-search-grid tbody a"));
+            var labels = page.FindAll(".clay-search-controls .clay-checkbox-label")
+                .Select(x => x.TextContent.Trim()).ToArray();
+            Assert.Equal(new[] { "названия лиц", "реквизиты лиц", "контакты лиц" }, labels);
+            Assert.Single(page.FindAll(".clay-search-panel > .clay-search-controls"));
+            Assert.Single(page.FindAll(".clay-search-panel > .clay-tree-panel-layout"));
+            Assert.Single(page.FindAll("button[aria-label='поиск']"));
+            Assert.Empty(page.FindAll("#persons-search-grid button[aria-label='Выбрать']"));
+        });
+        // Опциональный экспорт только на локальной синтетической фикстуре. Не перезаписывать файл.
+        if (Environment.GetEnvironmentVariable("CLAYZOR_UI_FIXTURE") == "1")
+        {
+            var file = Path.Combine(Path.GetTempPath(), "ClayzorPersonsFixture.html");
+            await using var output = new FileStream(file, FileMode.CreateNew, FileAccess.Write);
+            await output.WriteAsync(System.Text.Encoding.UTF8.GetBytes(page.Markup));
+        }
+    }
+}
