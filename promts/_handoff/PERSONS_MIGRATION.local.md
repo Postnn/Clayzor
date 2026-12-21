@@ -481,7 +481,7 @@
 ## P32 — реализация и проверки завершены 21.12.2026
 
 - Работа была приостановлена по команде владельца и возобновлена по последующей команде Continue. Сейчас выполняется выпуск P32.
-- P32 реализован. Progress.csv и Checks.csv обновлены: P32 IMPLEMENTED, A/B/C PASS. Entities main `c1def300f50c245f03128a9540e1f2306c197d9b`; Persons main `7888bb912f104db2cffc2a8b7fa853a98611f255`; Controls.Tests main `2f8be874996c5f0172dd1f6f1be6c6aa7f254805`. Выполняется слияние суперпроекта.
+- P32 реализован. Progress.csv и Checks.csv обновлены: P32 IMPLEMENTED, A/B/C PASS. Entities main `c1def300f50c245f03128a9540e1f2306c197d9b`; Persons main `7888bb912f104db2cffc2a8b7fa853a98611f255`; Controls.Tests main `2f8be874996c5f0172dd1f6f1be6c6aa7f254805`. Суперпроект слит через PR #133; удалённый main `81be6cc7f5812ea42d15a820b4aa7f51fe189b73`.
 - Изменены `src/Clayzor.Lib.Entities/DatabaseEnums.cs`: добавлены подтверждённые `ТипыСвязейЛиц` 1–4; `SQLQueries.cs`: чтение/запись связи, контакты и падежи; новый `Persons/PersonLinkData.cs`. В Persons добавлены `Services/PersonLinkRequest.cs`, `Components/Pages/Link.razor`, локальный `@link_form` в `Services/PersonDossierLink.cs`. В Controls.Tests добавлены `PersonLinkDataTests.cs` и `PersonLinkFormTests.cs`.
 - Домен реализует чтение по ID или новой паре, фиксированную сторону, проверку фактических типов, обязательные стороны, From<To, Description≤300, Parameter 0/1/2, включительную До→исключительную +1 день, свежую Windows-личность, транзакцию, точный повтор без второй вставки, конфликт исходного снимка и запрет удаления при контактах. Процедура `dbo.sp_Лица_InsUpdDel_СвязиЛиц`, WhatDo 0/1/2.
 - `PersonLinkDataTests` — **10 passed**, `PersonLink*` с P31 и формой — **15 passed**. Полная Release-сборка решения — **0 ошибок**, общий набор без Browser — **3173 passed, 0 failed**. Проверены четыре пары и обе стороны входа, смена типа, даты/длина/параметр, направление и невалидная пара, идемпотентность, удаление/чужой ID/контакты, неизвестное слово без записи, фильтры ClaySelect и повторный Save без второй вставки.
@@ -490,3 +490,12 @@
 - UI создан: `/Link`, `/Link.aspx`, `/Link/Index`, строгий parser, фильтрованные ClaySelect, один Save для Enter/кнопки, фокус свободной стороны, FORM-01 отмена/reset, ClayEditorFocusScope, ClayChanged, ConfirmDialog удаления и возвраты. Локальный `@link_form` подключён в `PersonDossierLinks`.
 - Chrome/read-only проверка выполнена после исправления перевода строки в составном SQL: новая и существующая связь открываются без MudAlert, фокус на свободной стороне, 375 px без переполнения. Доказательства — `evidence/P32_Links.md`. Следующий этап P28 начать после commit/push/merge P32.
 - Временная `build/validation-artifacts/p32-metadata` удалена. IIS/пакеты/рабочие данные/роли не менялись. Persons не запускался.
+
+
+## Этап P28 — 21.12.2026
+
+- Добавлены типизированные Individual/Juridical InsUpd, SaveAction 0–3, RETURN NewID, SaveIssue и серверная политика Check. Действие 2 не получает карточные поля. Подтверждение совпадения связано со снимком и ролями.
+- PersonCompositeSaveData использует одну транзакцию DS_person и внутренние методы P20/P21/P32. Natural 2→1/3, зависимости после NewID, работодатель через P32, один commit, rollback без автоматического retry. PersonSaveOperationSession объединяет Enter/кнопку.
+- P28 — **14 passed**; регрессии транзакционных рефакторингов — **19/19**; полная Release — **0 ошибок**; общий набор — **3187 passed**. Chrome Dossier/Link без MudAlert. Доказательства — `evidence/P28_Save.md`; A/C PASS.
+- P28-B IMPLEMENTED, не PASS: рабочая запись не разрешена, реальные RETURN/commit не проверялись. Текст процедур недоступен principal; игнорирование полей сервером не присвоено бездоказательно.
+- Persons остановлен, временные пробы/профили удалены. IIS/пакеты/рабочие данные/роли/схема не менялись. Entities main `423d63a2506b653a7965fca1c978a38fa487dd49`; Persons main `64e863ad18c9c38e7400dafaf30d94aff09b3251`; Controls.Tests main `485023b3eebcd59b5dda050e6fd26cff9d7794a1`. Выполняется слияние суперпроекта P28; затем P24.
