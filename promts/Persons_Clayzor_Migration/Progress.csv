@@ -27,7 +27,7 @@
 26;P30;Контакты в досье и отметка актуальности;P04, P12;IMPLEMENTED;"Entities/Persons/ContactActualData.cs; Components/PersonDossierSections.razor; tests/PersonContactActualTests.cs; evidence/P30_Contacts.md";5 профильных тестов;"Release 0 ошибок; общий набор 3158; read-only SQL и Chrome";P30-A/B/C PASS
 27;P44;Действия из контактов и подсказок, звонок и почта;P09, P18, P30;TODO;;;;
 28;P31;Связанные лица и сотрудники в досье;P12, P13, P30;IMPLEMENTED;"src/Clayzor.Lib.Entities/DatabaseEnums.cs; src/Clayzor.Lib.Entities/Persons/PersonDossierData.cs; src/Kesco.App.Web.Persons/Components/PersonDossierSections.razor";"PersonLinkedSectionsTests 3 passed; Release 0 ошибок; общий набор 3161 passed";"P31-A/B/C PASS; read-only SQL; Chrome Release 5024";evidence/P31_Links.md
-29;P32;Связь лиц и падежи;P04, P05, P09, P22;TODO;;;;
+29;P32;Связь лиц и падежи;P04, P05, P09, P22;IMPLEMENTED;"src/Clayzor.Lib.Entities/Persons/PersonLinkData.cs; src/Kesco.App.Web.Persons/Components/Pages/Link.razor; src/Kesco.App.Web.Persons/Services/PersonLinkRequest.cs";"PersonLinkDataTests 10 passed; PersonLinkFormTests 2 passed; Release 0 ошибок; общий набор 3173 passed";"P32-A/B/C PASS; Chrome новая/существующая связь и 375 px; read-only SQL";"evidence/P32_Links.md; реальный GetWordCases BLOCKED: fn_SplitIntoWords отсутствует (SQL 208)"
 30;P28;Сохранение лица, карточки и зависимых назначений;P03, P04, P20, P21, P22, P23, P32;TODO;;;;
 31;P24;Карточка физлица и создание ИП;P06, P09, P10, P19, P20, P21, P22, P23, P28, P32;TODO;;;;
 32;P25;Исторические реквизиты физлица;P22, P23, P24, P28;TODO;;;;
