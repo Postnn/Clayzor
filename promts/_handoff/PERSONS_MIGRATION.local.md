@@ -468,3 +468,11 @@
 - Профильные **5 passed**, Release **0 ошибок**, общий набор **3158 passed**. Read-only SQL и Chrome Contacts прошли. Доказательства — `evidence/P30_Contacts.md`. P30-A/B/C PASS.
 - Persons и временный Chrome остановлены/удалены, временная проба удалена. IIS/пакеты/рабочие данные/роли не менялись.
 - После commit/push/merge P30 выполнить финальный аудит активной цели: все требуемые этапы и реестры, verify.py, gitlink, удалённый main. P16/P18 DEFERRED, P31/P44 не входят.
+
+
+## Этап P31 — 21.12.2026
+
+- Links и LinksEmpls используют Link для перехода и PersonInfoHint, Id — для правки. TabId 11/12 объединяются, сортируются по LinkText+Field; Order=200/300 выводят штатные сообщения. Refresh заменяет снимок без дублей.
+- `PersonLinkedSectionsTests` — **3 passed**; Release **0 ошибок**, общий набор **3161 passed**. Read-only SQL и Chrome на Release 5024 прошли без MudAlert. Доказательства — `evidence/P31_Links.md`; P31-A/B/C PASS.
+- Persons и временные пробы остановлены/удалены. IIS/пакеты/рабочие данные/роли не менялись. Entities main `cb753634765703625677bd0bb51b2e69102fe74f`; Persons main `6d1626162cd0dab0704c8d8c8fb0bec7e90c758d`; Controls.Tests main `408c5660a1151548ca75df575871368f43ba41af`. Слияние суперпроекта выполняется после этой записи.
+- Следующий этап — P32 по `tasks/P32.md`; затем P28 → P24 → P25 → P27 → P26 → P29 → P33. P16/P18 DEFERRED, P44 исключён.
