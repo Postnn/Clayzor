@@ -8,6 +8,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 HERE=Path(__file__).resolve().parent
 REPO=HERE.parents[1]
@@ -58,7 +59,38 @@ class UiSession(unittest.TestCase):
                 self.assertNotIn(body,message)
             self.assertNotIn("Local modifications",message)
         (self.root/"AGENTS.md").write_text("New local edits")
-        self.assertIn("UI v1",self.fire("codex"))
+        self.assertIn("UI v1.1 проверен",self.fire("codex"))
+
+    def test_previous_is_a_whole_release(self):
+        self.copy(session.UI_PIN)
+        self.assertEqual(len(session.active_pins(self.root)),29)
+        # Simulate previous hashes without shipping executable copies of old tools.
+        old = {}
+        for rel in session.PREVIOUS_HASHES:
+            path=self.root/rel
+            raw=path.read_bytes()+b"\r\n"
+            path.write_bytes(raw)
+            old[rel]=hashlib.sha256(raw.replace(b"\r\n",b"\n")).hexdigest()
+        with patch.object(session,"PREVIOUS_HASHES",old):
+            with self.assertRaises(ValueError):
+                session.verified(self.root,previous=True)
+            for rel in session.NEW_UI_FILES:
+                (self.root/rel).unlink()
+            with self.assertRaises(ValueError):
+                session.verified(self.root)
+            docs=session.verified(self.root,previous=True)
+            self.assertEqual(len(docs),9)
+            self.assertIn("UI v1 проверен",session.context(docs,"TEST",previous=True))
+            self.copy([".agents/skills/clayzor-review/SKILL.md"])
+            with self.assertRaises(ValueError):
+                session.verified(self.root,previous=True)
+            self.assertNotIn("CZ135-",self.fire("codex"))
+
+    def test_missing_stores_is_not_v1(self):
+        self.copy(session.UI_PIN)
+        (self.root/session.NEW_UI_FILES[0]).unlink()
+        for client in session.CLIENTS:
+            self.assertNotIn("CZ135-",self.fire(client))
 
     def test_partial_and_changed(self):
         self.copy(list(session.UI_PIN)[:1])

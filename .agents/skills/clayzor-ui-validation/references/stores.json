@@ -1,0 +1,35 @@
+{
+  "name": "Stores/Search",
+  "source": "V4 ef702c1 Stores/Search.aspx.cs 907–923 (общий текст и код), docs/agents/interface.md и grid.md, Stores 14dbcd6 (базовый просмотр). Только структура, без приёмки S06/S08.",
+  "files": [
+    {
+      "path": "src/Kesco.App.Web.Stores/Components/Pages/Search.razor",
+      "ordered": [
+        "@page \"/Search\"",
+        "@page \"/Search.aspx\"",
+        "<ClaySearchPage",
+        "<ClayButton",
+        "OnClick=",
+        "@onkeydown=",
+        "<ClayText ",
+        "<ClayGrid ",
+        "Items=",
+        "PageNumber=",
+        "TotalCount=",
+        "OnQueryChanged=",
+        "</ClayGrid>",
+        "</ClaySearchPage>"
+      ],
+      "once": ["<ClaySearchPage "],
+      "forbid": ["<PageTitle", "<ClayPageHeader", "<table", "window.open("]
+    },
+    {
+      "path": "src/Kesco.App.Web.Stores/Components/App.razor",
+      "ordered": ["<ClayAssetHead", "<Routes", "<ClayAssetScripts"]
+    },
+    {
+      "path": "src/Kesco.App.Web.Stores/Components/Layout/MainLayout.razor",
+      "ordered": ["<ClayErrorBar", "Name=\"EntityFormActions\"", "<ClayFormActions"]
+    }
+  ]
+}

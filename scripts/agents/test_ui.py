@@ -7,6 +7,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 sys.dont_write_bytecode=True
 sys.path.insert(0,str(Path(__file__).resolve().parent))
@@ -88,6 +89,55 @@ class Ui(unittest.TestCase):
         self.assertEqual(u.budget(data),0)
         data[0]["available"]=359
         self.assertEqual(u.budget(data),1)
+
+    def test_paging_review_boundaries(self):
+        def codes(source):
+            return [x[3] for x in u.issues("Search.razor",source)]
+        grid = '<ClayGrid TEntity="Row"\n TotalCount="n" OnQueryChanged="Changed" />'
+        self.assertEqual(["UI24"], codes(grid))
+        self.assertEqual(["UI24"], codes('<ClayGrid OnQueryChanged="x" TotalCount="n"/>'))
+        self.assertEqual([], codes('<ClayGrid TotalCount="n"/><ClayGrid OnQueryChanged="x"/>'))
+        self.assertEqual([], codes('@* '+grid+' *@'))
+        self.assertEqual(["UI25"], codes('total = rows.FirstOrDefault()?.Total ?? 0;'))
+        self.assertEqual([], codes('total = response.TotalCount;'))
+
+    def test_vertical_budget(self):
+        row=dict(state="two rows",axis="height",available=100,fixed=40,minima=[22,22],gap=16)
+        self.assertEqual(0,u.budget([row]))
+        self.assertEqual(1,u.budget([dict(row,available=99)]))
+        with self.assertRaises(ValueError):
+            u.budget([dict(row,axis="other")])
+
+    def test_stores_contract_and_missing_pager(self):
+        spec = json.loads((u.VALIDATION/"stores.json").read_text(encoding="utf-8"))
+        self.assertIn("stores",u.PROFILES)
+        self.assertIn("StoreEntryTests.MixedSearchCommand",u.METHODS["stores"])
+        for part in spec["files"]:
+            path=self.root/part["path"]
+            path.parent.mkdir(parents=True,exist_ok=True)
+            path.write_text(" ".join(part["ordered"]),encoding="utf-8")
+        self.assertEqual(0,u.contract(self.root,spec))
+        page=self.root/spec["files"][0]["path"]
+        page.write_text(page.read_text(encoding="utf-8").replace("OnQueryChanged=", "NoEvent="),encoding="utf-8")
+        self.assertEqual(1,u.contract(self.root,spec))
+
+    def test_explicit_node_with_spaces_and_empty_path(self):
+        for name in u.JS:
+            path=self.root/u.TEST/(name+".test.mjs")
+            path.parent.mkdir(parents=True,exist_ok=True)
+            path.touch()
+        node=self.root/"Node JS"/"node.exe"
+        node.parent.mkdir()
+        node.touch(mode=0o755)
+        with patch.object(u.shutil,"which",return_value=None), patch.object(u.subprocess,"run") as call:
+            for path in (None,Path("node"),node.parent,node.with_name("missing")):
+                with self.assertRaises(ValueError):
+                    u.run(self.root,"shared",False,path)
+            call.assert_not_called()
+            u.run(self.root,"shared",False,node)
+            call.assert_called_once_with([str(node),"--test",*[
+                str(self.root/u.TEST/(name+".test.mjs")) for name in u.JS
+            ]],cwd=self.root,check=True)
 
     def test_nonpassing_or_partial_trx(self):
         file=self.root/"results.trx"
