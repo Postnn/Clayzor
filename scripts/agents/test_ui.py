@@ -101,6 +101,18 @@ class Ui(unittest.TestCase):
         self.assertEqual(["UI25"], codes('total = rows.FirstOrDefault()?.Total ?? 0;'))
         self.assertEqual([], codes('total = response.TotalCount;'))
 
+    def test_overlap_review_once_per_consumer(self):
+        grid = '<ClayGrid OnQueryChanged="Read" TotalCount="n" />'
+        tree = '<ClayTreeView\n OnNodeClick="Choose" />'
+        def hints(source, path="Search.razor"):
+            return [(line, level) for _, line, level, code, _ in u.issues(path, source) if code == "UI26"]
+        self.assertEqual([(2, "REVIEW")], hints(tree + "\n" + grid * 5))
+        self.assertEqual([(1, "REVIEW")], hints('<ClayText ValueChanged="Edit" />' + grid))
+        self.assertEqual([(1, "REVIEW")], hints('<ClayGrid OnQueryChanged="Read" OnRowActivate="Pick"/>'))
+        self.assertFalse(hints(grid + '@* ' + tree + ' *@'))
+        self.assertFalse(hints(tree + '<ClayGrid Items="items" />'))
+        self.assertFalse(hints(tree + grid, "src/Clayzor.Lib.Web.Controls/Example.razor"))
+
     def test_vertical_budget(self):
         row=dict(state="two rows",axis="height",available=100,fixed=40,minima=[22,22],gap=16)
         self.assertEqual(0,u.budget([row]))

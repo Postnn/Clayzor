@@ -126,6 +126,13 @@ def issues(name, text):
         # Identify a server-paging consumer, not a proven defect in the grid.
         yield from emit(r"<ClayGrid\b(?=[^<>]*\bTotalCount\s*=)(?=[^<>]*\bOnQueryChanged\s*=)",
                         "UI24", "Verify 5/8 reachability, shrinking results and delayed size changes")
+        # One reminder per form. Mark the competing action, even outside the grid.
+        if re.search(r"<ClayGrid\b[^<>]*\sOnQueryChanged\s*=", s, re.I):
+            action = (re.search(r"\s(?:OnNodeClick|OnRowActivate|OnAdd|ValueChanged)\s*=", s, re.I)
+                      or re.search(r"\s@?onclick\s*=", s, re.I))
+            if action:
+                yield (name, s.count("\n", 0, action.start() + 1) + 1, "REVIEW", "UI26",
+                       "Trigger a second action while the first is pending. Check owner, effects and next action")
     if ext in (".razor", ".cs") and not shared:
         yield from emit(r"\bFirstOrDefault\s*\(\s*\)\s*\?\.\s*(?:Total|TotalCount)\s*\?\?\s*0\b",
                         "UI25", "Check lost total on an empty page beyond page 1")

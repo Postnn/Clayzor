@@ -9,16 +9,17 @@ import sys
 import tempfile
 import time
 
-# Base profile and optional UI pack v1.1 are pinned independently. AGENTS.md is live project policy.
+# Base and optional UI profiles are pinned independently. AGENTS.md is live project policy.
+CURRENT = "1.2"
 PIN = {
-    '.agents/skills/clayzor-acceptance/SKILL.md': 'd094820c6da43c5f7025fb865dc6bf1e5bf80273e254d3702701fc759f1ed0bb',
+    '.agents/skills/clayzor-acceptance/SKILL.md': '52805f43bf951c955af689739678ae7bb70944eadc91727fd23b5236b5546861',
     '.agents/skills/clayzor-acceptance/scripts/check.py': '9be212e17736566d0e79db98840c4917dace14c498e981bfdf419c3d9f1f6233',
     '.agents/skills/clayzor-acceptance/scripts/test_check.py': '6584095d50f936c062bc5a7d942b036e3debe89e28091ef875f55e841bec5b25',
     '.agents/skills/clayzor-architecture/SKILL.md': '2881f5abed8a532571754ef1a904088b6f55fa88e1a7dcecfec251f99f2dbc04',
     '.agents/skills/clayzor-goal/SKILL.md': '390924117b5712e75f6cf7e9ea513a22553a8d9dc1dfc40f356453aaf767e751',
-    '.agents/skills/clayzor-implementation/SKILL.md': '979ae147944ee3a8ff6156afa95395f32ef2f50305271c9a50a0587ecb662478',
+    '.agents/skills/clayzor-implementation/SKILL.md': '3d37a9dee9b23018957db56705022b5543d18b05298e50a0a03b466a8d96a203',
     '.agents/skills/clayzor-legacy-audit/SKILL.md': 'b0699cc5902ec7affcbdbaa8fadabfee9564dac9ee0aef2218ea7d6f70591406',
-    '.agents/skills/clayzor-review/SKILL.md': '9c7b280dd75307154015896a36485d69f16c484f47b71131a9b16becb49d93a5',
+    '.agents/skills/clayzor-review/SKILL.md': '963c317b75bcc41ae241d780b77f8217e7d46c171582ee50d7df7375619249f8',
 }
 UI_EXTRA = ("ui-migration", "ui-layout", "ui-validation")
 UI_PIN = {
@@ -28,10 +29,10 @@ UI_PIN = {
     '.agents/skills/clayzor-ui-layout/references/persons.md': '6a0b79ffc2637a85d614791ca14af880d949dc39b9780b4fa34298333bb9105e',
     '.agents/skills/clayzor-ui-migration/SKILL.md': '9bd2f9fda3e10eca3822a1314e02d3c52706dcb4a3ce8f2ea7f131a0112afa5a',
     '.agents/skills/clayzor-ui-migration/references/map.md': 'ab0078c98942c1c32f39b943ed48bd8b1eae5083798a4fcb081508a2e66417a6',
-    '.agents/skills/clayzor-ui-validation/SKILL.md': '8e03fb8dd338f750504865e2ea525d38f64c0232cef30deaf7aa208ef7135f85',
+    '.agents/skills/clayzor-ui-validation/SKILL.md': 'f203e98e3fdabd2df627dbb4d248f8f7b173d109285725959f1458ed6fc787b7',
     '.agents/skills/clayzor-ui-validation/references/PersonsSearchUiExample.cs.txt': '88a88989b31746f4305125416872c14c4dbd4c188c6ce351cd6745e28cdc533e',
     '.agents/skills/clayzor-ui-validation/references/budget.example.json': 'f67e05157d979b856a326a0c7a957878bdae91677d0890ad8cc355a943d202f8',
-    '.agents/skills/clayzor-ui-validation/references/commands.md': '30079cf9e1dd2a99ef2c98892cb111dd44482a809dd85c713dd9d2c1b14efbdf',
+    '.agents/skills/clayzor-ui-validation/references/commands.md': '4ff76d539534f7e2bd6173b83964f5ed85cdfaf1b34cee5191d96cf0512cf2e1',
     '.agents/skills/clayzor-ui-validation/references/inventory.json': '63d614e9a0c622de2721ff92755e5128244a3c354a049756680cb6bd663d0438',
     '.agents/skills/clayzor-ui-validation/references/locations.json': 'cfbc48bbcfd92ffeda7662ffdcadfdebb6fe88222f0152769db6cf6453e64c58',
     '.agents/skills/clayzor-ui-validation/references/medicaltests.json': 'e1489e5d7f01342e9c39cb8c07b41f6601a17b509a5019b052641a76f9d7be23',
@@ -41,14 +42,23 @@ UI_PIN = {
     '.agents/skills/clayzor-ui-validation/references/stores.json': '9dcd085f419f38f877dd897e7917ccc566c33c5338b621b8d58a5a6053dab848',
     '.agents/skills/clayzor-ui-validation/references/themes.json': '9f5840ff4cd33103c1b84c7d5970935683b15ccacf0c29cfac86085033ef0315',
     '.agents/skills/clayzor-ui-validation/references/users.json': 'cbad763248717b92f40f15f8245cdf5b94d3dc89a3e03cd6d892bda621dd975f',
-    'scripts/agents/ClayzorUiCheck.py': 'dd9ad9bf42f2b9646cdd8cd6540fa1f8c37135107755d62550997ea061cf3841',
-    'scripts/agents/test_ui.py': 'b38494d26a35e12618963b930b9f6cec9dd6f327e14e3f002ba0b031eeb7d1a9',
+    'scripts/agents/ClayzorUiCheck.py': 'b89514a1dce740ebb3faf1667016653ec8185600489f2b19faf22fa7a3a08b64',
+    'scripts/agents/test_ui.py': 'd355ac9a47085aa4999c4ee8ceb73ee0b28023a4f86ac7c766f62169a6742880',
 }
 
 
-# SessionStart alone can also read a complete pre-upgrade worktree (7fd2374b).
-# Select one whole release. Never accept a combination of old and new files.
-PREVIOUS_HASHES = {
+# SessionStart alone may fall back to a complete earlier release.
+# Each delta reverses one release. Never mix hashes on a per-file basis.
+V11_HASHES = {
+    '.agents/skills/clayzor-acceptance/SKILL.md': 'd094820c6da43c5f7025fb865dc6bf1e5bf80273e254d3702701fc759f1ed0bb',
+    '.agents/skills/clayzor-implementation/SKILL.md': '979ae147944ee3a8ff6156afa95395f32ef2f50305271c9a50a0587ecb662478',
+    '.agents/skills/clayzor-review/SKILL.md': '9c7b280dd75307154015896a36485d69f16c484f47b71131a9b16becb49d93a5',
+    '.agents/skills/clayzor-ui-validation/SKILL.md': '8e03fb8dd338f750504865e2ea525d38f64c0232cef30deaf7aa208ef7135f85',
+    '.agents/skills/clayzor-ui-validation/references/commands.md': '30079cf9e1dd2a99ef2c98892cb111dd44482a809dd85c713dd9d2c1b14efbdf',
+    'scripts/agents/ClayzorUiCheck.py': 'dd9ad9bf42f2b9646cdd8cd6540fa1f8c37135107755d62550997ea061cf3841',
+    'scripts/agents/test_ui.py': 'b38494d26a35e12618963b930b9f6cec9dd6f327e14e3f002ba0b031eeb7d1a9',
+}
+V1_HASHES = {
     '.agents/skills/clayzor-acceptance/SKILL.md': '203aad571345d4c69277a97c130a76772a35642cf49e8704cd9ea0e278eadd0b',
     '.agents/skills/clayzor-implementation/SKILL.md': '4b7bb4191909571c2660c298d0df3f72ac74bbf7107357cfeeb61c518c9e8ded',
     '.agents/skills/clayzor-legacy-audit/SKILL.md': '765c865065472a40a5885acc06d744b637e2fda341953f343e253d95b1c1d82d',
@@ -63,7 +73,7 @@ PREVIOUS_HASHES = {
     'scripts/agents/ClayzorUiCheck.py': '4cc9456244715b7d1a9e22fa0d59a7821c6570d4466e7c61de0aeb4c37ba7539',
     'scripts/agents/test_ui.py': '6c4f630309001e18c0acd90160df13371df5710f296858cd7462b6a3b714d7bd',
 }
-NEW_UI_FILES = (".agents/skills/clayzor-ui-validation/references/stores.json",)
+V11_ADDED = (".agents/skills/clayzor-ui-validation/references/stores.json",)
 
 
 def active_pins(root):
@@ -106,12 +116,15 @@ def project(cwd):
     return None
 
 
-def verified(root, *, previous=False):
+def verified(root, *, version=CURRENT):
     pins = active_pins(root)
-    if previous:
-        require(not any(os.path.lexists(root / rel) for rel in NEW_UI_FILES), "Mixed releases")
-        pins = {rel: PREVIOUS_HASHES.get(rel, sha) for rel, sha in pins.items()
-                if rel not in NEW_UI_FILES}
+    require(version in (CURRENT, "1.1", "1"), "Unknown release")
+    if version != CURRENT:
+        pins = {rel: V11_HASHES.get(rel, sha) for rel, sha in pins.items()}
+    if version == "1":
+        require(not any(os.path.lexists(root / rel) for rel in V11_ADDED), "Mixed releases")
+        pins = {rel: V1_HASHES.get(rel, sha) for rel, sha in pins.items()
+                if rel not in V11_ADDED}
     require(not os.path.lexists(root / "AGENTS.override.md"), "AGENTS.override.md")
     rules = root / "AGENTS.md"
     require(rules.is_file() and regular(rules) and rules.resolve() == rules, "AGENTS.md")
@@ -132,9 +145,9 @@ def verified(root, *, previous=False):
     return docs
 
 
-def context(docs, code, *, previous=False):
+def context(docs, code, *, version=CURRENT):
     parts = [
-        "Clayzor. " + ("Прежний комплект. " if previous else "Комплект 1.1. ") +
+        f"Clayzor. Комплект {version}. "
         "Проверены шесть базовых навыков и два скрипта приёмки. Задачу задаёт пользователь. "
         "Последнее явное поручение определяет режим. Не восстанавливай прежние цели по handoff. "
         "При проверке подключения без инструментов сообщи метку в конце, два встроенных навыка и их последние заголовки. "
@@ -154,7 +167,7 @@ def context(docs, code, *, previous=False):
     ]
     ui = "clayzor-ui-layout" in docs
     if ui:
-        parts.append(("UI v1 проверен. " if previous else "UI v1.1 проверен. ") +
+        parts.append(f"UI v{version} проверен. "
                      "Для сверки с legacy после legacy-audit прочитай clayzor-ui-migration. "
                      "Для интерфейса прочитай clayzor-ui-layout, затем до приёмки clayzor-ui-validation. "
                      "Используй проверки без браузера из scripts/agents/ClayzorUiCheck.py. "
@@ -171,6 +184,20 @@ def context(docs, code, *, previous=False):
     return result
 
 
+def session_context(root, code):
+    try:
+        docs = verified(root)
+    except ValueError as current_error:
+        for version in ("1.1", "1"):
+            try:
+                docs = verified(root, version=version)
+            except (OSError, ValueError, RuntimeError):
+                continue
+            return context(docs, code, version=version)
+        raise current_error
+    return context(docs, code)
+
+
 def hook(client):
     # No shell, Git, network or repository code execution in this path.
     payload = json.loads(sys.stdin.buffer.read(262144).decode("utf-8-sig"))
@@ -184,16 +211,7 @@ def hook(client):
         return
     code = "CZ135-" + client.upper() + "-" + secrets.token_hex(4).upper()
     try:
-        previous = False
-        try:
-            docs = verified(root)
-        except ValueError as current_error:
-            try:
-                docs = verified(root, previous=True)
-                previous = True
-            except (OSError, ValueError, RuntimeError):
-                raise current_error
-        message = context(docs, code, previous=previous)
+        message = session_context(root, code)
         record = code
     except (OSError, ValueError, RuntimeError) as error:
         # Only disclose known relative paths, never OS messages or file contents.

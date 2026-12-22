@@ -53,42 +53,64 @@ class UiSession(unittest.TestCase):
             message=self.fire(client)
             self.assertIn("CZ135-"+client.upper(),message)
             self.assertLess(len(message.encode()),24000)
+            self.assertIn("Действия во время ожидания", message)
+            self.assertIn("UI v1.2 проверен", message)
             for name in session.UI_EXTRA:
                 desc,body=docs["clayzor-"+name]
                 self.assertIn(desc,message)
                 self.assertNotIn(body,message)
             self.assertNotIn("Local modifications",message)
         (self.root/"AGENTS.md").write_text("New local edits")
-        self.assertIn("UI v1.1 проверен",self.fire("codex"))
+        self.assertIn("UI v1.2 проверен",self.fire("codex"))
+
+    def test_v11_and_mixed_worktrees(self):
+        self.copy(session.UI_PIN)
+        # Stand in for 1.1 bytes in this test only. Even one 1.2 file must fail.
+        old = {}
+        for rel in session.V11_HASHES:
+            path = self.root / rel
+            data = path.read_bytes() + b"\r\n"
+            path.write_bytes(data)
+            old[rel] = hashlib.sha256(data.replace(b"\r\n", b"\n")).hexdigest()
+        with patch.object(session, "V11_HASHES", old):
+            with self.assertRaises(ValueError):
+                session.verified(self.root)
+            self.assertIn("UI v1.1 проверен", session.session_context(self.root, "TEST"))
+            for rel in old:
+                saved = (self.root / rel).read_bytes()
+                self.copy([rel])
+                with self.assertRaises(ValueError):
+                    session.session_context(self.root, "TEST")
+                (self.root / rel).write_bytes(saved)
 
     def test_previous_is_a_whole_release(self):
         self.copy(session.UI_PIN)
         self.assertEqual(len(session.active_pins(self.root)),29)
         # Simulate previous hashes without shipping executable copies of old tools.
         old = {}
-        for rel in session.PREVIOUS_HASHES:
+        for rel in session.V1_HASHES:
             path=self.root/rel
             raw=path.read_bytes()+b"\r\n"
             path.write_bytes(raw)
             old[rel]=hashlib.sha256(raw.replace(b"\r\n",b"\n")).hexdigest()
-        with patch.object(session,"PREVIOUS_HASHES",old):
+        with patch.object(session,"V1_HASHES",old):
             with self.assertRaises(ValueError):
-                session.verified(self.root,previous=True)
-            for rel in session.NEW_UI_FILES:
+                session.verified(self.root,version="1")
+            for rel in session.V11_ADDED:
                 (self.root/rel).unlink()
             with self.assertRaises(ValueError):
                 session.verified(self.root)
-            docs=session.verified(self.root,previous=True)
+            docs=session.verified(self.root,version="1")
             self.assertEqual(len(docs),9)
-            self.assertIn("UI v1 проверен",session.context(docs,"TEST",previous=True))
+            self.assertIn("UI v1 проверен",session.session_context(self.root,"TEST"))
             self.copy([".agents/skills/clayzor-review/SKILL.md"])
             with self.assertRaises(ValueError):
-                session.verified(self.root,previous=True)
+                session.verified(self.root,version="1")
             self.assertNotIn("CZ135-",self.fire("codex"))
 
     def test_missing_stores_is_not_v1(self):
         self.copy(session.UI_PIN)
-        (self.root/session.NEW_UI_FILES[0]).unlink()
+        (self.root/session.V11_ADDED[0]).unlink()
         for client in session.CLIENTS:
             self.assertNotIn("CZ135-",self.fire(client))
 
