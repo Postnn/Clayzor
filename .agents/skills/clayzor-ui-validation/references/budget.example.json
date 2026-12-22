@@ -18,5 +18,13 @@
       94,
       210
     ]
+  },
+  {
+    "state": "Illustration / 720 / Compact / results with two rows",
+    "axis": "height",
+    "available": 720,
+    "fixed": 94,
+    "gap": 8,
+    "minima": [96, 42, 44]
   }
 ]

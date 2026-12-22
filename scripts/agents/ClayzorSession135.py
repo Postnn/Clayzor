@@ -9,40 +9,61 @@ import sys
 import tempfile
 import time
 
-# Base profile and optional UI pack v1 are pinned independently. AGENTS.md is live project policy.
+# Base profile and optional UI pack v1.1 are pinned independently. AGENTS.md is live project policy.
 PIN = {
-    '.agents/skills/clayzor-acceptance/SKILL.md': '203aad571345d4c69277a97c130a76772a35642cf49e8704cd9ea0e278eadd0b',
+    '.agents/skills/clayzor-acceptance/SKILL.md': 'eeabc1306887c18d4f6ccab166039cc5ba68feff85e7b19d6e4b2c8858faee45',
     '.agents/skills/clayzor-acceptance/scripts/check.py': '9be212e17736566d0e79db98840c4917dace14c498e981bfdf419c3d9f1f6233',
     '.agents/skills/clayzor-acceptance/scripts/test_check.py': '6584095d50f936c062bc5a7d942b036e3debe89e28091ef875f55e841bec5b25',
     '.agents/skills/clayzor-architecture/SKILL.md': '2881f5abed8a532571754ef1a904088b6f55fa88e1a7dcecfec251f99f2dbc04',
     '.agents/skills/clayzor-goal/SKILL.md': '390924117b5712e75f6cf7e9ea513a22553a8d9dc1dfc40f356453aaf767e751',
-    '.agents/skills/clayzor-implementation/SKILL.md': '4b7bb4191909571c2660c298d0df3f72ac74bbf7107357cfeeb61c518c9e8ded',
-    '.agents/skills/clayzor-legacy-audit/SKILL.md': '765c865065472a40a5885acc06d744b637e2fda341953f343e253d95b1c1d82d',
-    '.agents/skills/clayzor-review/SKILL.md': 'd4eb566bcd7aa7a92a19d9bff3e35fb2332bcd5341258f34f29b1d8bc982cc2e',
+    '.agents/skills/clayzor-implementation/SKILL.md': 'e113fbd0f756dffc08d53a14db869fd330a6515c3bba80182ebc6a2ff150ff0e',
+    '.agents/skills/clayzor-legacy-audit/SKILL.md': 'b0699cc5902ec7affcbdbaa8fadabfee9564dac9ee0aef2218ea7d6f70591406',
+    '.agents/skills/clayzor-review/SKILL.md': 'cfafb64b36f75a2b6ca4d0acbddce26fb78f2800cf8cae5a369b76db2b9940c0',
 }
 UI_EXTRA = ("ui-migration", "ui-layout", "ui-validation")
 UI_PIN = {
-    '.agents/skills/clayzor-ui-layout/SKILL.md': '3b4d5ce9dd3677f3170f7561d4df4acd541ddac031800b430c6d691c8c11173a',
-    '.agents/skills/clayzor-ui-layout/references/layout.md': 'd70ac0beb2e1bb5b3f36c9481fffa980f041b1ba80bcf37a71671548b530142c',
+    '.agents/skills/clayzor-ui-layout/SKILL.md': '5e91c53d4c586ba7410943b8326ca0fd2df67b662833e77997d1738eba09d0f1',
+    '.agents/skills/clayzor-ui-layout/references/layout.md': '11f4ea3b54977bc993afee32dbd4a31b57db83e4fff6980487842b38247f3676',
     '.agents/skills/clayzor-ui-layout/references/patterns.md': '5852fb3c1bf7010b809de5d40f69485581540743bf8a1a49e5e964f4756ba37b',
     '.agents/skills/clayzor-ui-layout/references/persons.md': '6a0b79ffc2637a85d614791ca14af880d949dc39b9780b4fa34298333bb9105e',
-    '.agents/skills/clayzor-ui-migration/SKILL.md': '45d78ec94a5209b225373dffb22e10c4efa794ba60eb9c7247a9104b1730e438',
-    '.agents/skills/clayzor-ui-migration/references/map.md': '3c2f01b3759a92ace8de316493bff21de32e9ee3a98e3b9218c1abf243ca31b9',
-    '.agents/skills/clayzor-ui-validation/SKILL.md': 'f0070e5d6a3b3720ad231c0261934916dbec71ccce46d3cdfa55f963c3f8be5b',
+    '.agents/skills/clayzor-ui-migration/SKILL.md': '9bd2f9fda3e10eca3822a1314e02d3c52706dcb4a3ce8f2ea7f131a0112afa5a',
+    '.agents/skills/clayzor-ui-migration/references/map.md': 'ab0078c98942c1c32f39b943ed48bd8b1eae5083798a4fcb081508a2e66417a6',
+    '.agents/skills/clayzor-ui-validation/SKILL.md': '85c3d0062a0b73984bb932e2bf381d7fc9bbc7e515aaab3e0725891006a86607',
     '.agents/skills/clayzor-ui-validation/references/PersonsSearchUiExample.cs.txt': '88a88989b31746f4305125416872c14c4dbd4c188c6ce351cd6745e28cdc533e',
-    '.agents/skills/clayzor-ui-validation/references/budget.example.json': '1aff2f61c74289ef54d23ec5d4b09b408e44e4e567114c99ca0843f0d73038d7',
-    '.agents/skills/clayzor-ui-validation/references/commands.md': '1ec677a059ae3e79f2fba81440d43b34b2ad540f875f1cfb12930654885872c6',
+    '.agents/skills/clayzor-ui-validation/references/budget.example.json': 'f67e05157d979b856a326a0c7a957878bdae91677d0890ad8cc355a943d202f8',
+    '.agents/skills/clayzor-ui-validation/references/commands.md': '60f9eb6309ed99994c9ed685c21e4ad69bf1758847d902423fef8d5cb22c5583',
     '.agents/skills/clayzor-ui-validation/references/inventory.json': '63d614e9a0c622de2721ff92755e5128244a3c354a049756680cb6bd663d0438',
     '.agents/skills/clayzor-ui-validation/references/locations.json': 'cfbc48bbcfd92ffeda7662ffdcadfdebb6fe88222f0152769db6cf6453e64c58',
     '.agents/skills/clayzor-ui-validation/references/medicaltests.json': 'e1489e5d7f01342e9c39cb8c07b41f6601a17b509a5019b052641a76f9d7be23',
     '.agents/skills/clayzor-ui-validation/references/persons-browse.json': 'b82e6b7953ca02a508054ec4fcf90944cf563b2d195fa838de845d7f6a2babde',
     '.agents/skills/clayzor-ui-validation/references/persons-search.json': '098fe7b9c3f03146654ee752ba6137580fc983275c125443dafe9b83e1d88198',
     '.agents/skills/clayzor-ui-validation/references/resources.json': 'c291ba93ac91908d8f5f38c417c3cd990bc15a0be53f0a95fdcb44080bf04578',
+    '.agents/skills/clayzor-ui-validation/references/stores.json': '9dcd085f419f38f877dd897e7917ccc566c33c5338b621b8d58a5a6053dab848',
     '.agents/skills/clayzor-ui-validation/references/themes.json': '9f5840ff4cd33103c1b84c7d5970935683b15ccacf0c29cfac86085033ef0315',
     '.agents/skills/clayzor-ui-validation/references/users.json': 'cbad763248717b92f40f15f8245cdf5b94d3dc89a3e03cd6d892bda621dd975f',
+    'scripts/agents/ClayzorUiCheck.py': 'dd9ad9bf42f2b9646cdd8cd6540fa1f8c37135107755d62550997ea061cf3841',
+    'scripts/agents/test_ui.py': 'b38494d26a35e12618963b930b9f6cec9dd6f327e14e3f002ba0b031eeb7d1a9',
+}
+
+
+# SessionStart alone can also read a complete pre-upgrade worktree (7fd2374b).
+# Select one whole release. Never accept a combination of old and new files.
+PREVIOUS_HASHES = {
+    '.agents/skills/clayzor-acceptance/SKILL.md': '203aad571345d4c69277a97c130a76772a35642cf49e8704cd9ea0e278eadd0b',
+    '.agents/skills/clayzor-implementation/SKILL.md': '4b7bb4191909571c2660c298d0df3f72ac74bbf7107357cfeeb61c518c9e8ded',
+    '.agents/skills/clayzor-legacy-audit/SKILL.md': '765c865065472a40a5885acc06d744b637e2fda341953f343e253d95b1c1d82d',
+    '.agents/skills/clayzor-review/SKILL.md': 'd4eb566bcd7aa7a92a19d9bff3e35fb2332bcd5341258f34f29b1d8bc982cc2e',
+    '.agents/skills/clayzor-ui-layout/SKILL.md': '3b4d5ce9dd3677f3170f7561d4df4acd541ddac031800b430c6d691c8c11173a',
+    '.agents/skills/clayzor-ui-layout/references/layout.md': 'd70ac0beb2e1bb5b3f36c9481fffa980f041b1ba80bcf37a71671548b530142c',
+    '.agents/skills/clayzor-ui-migration/SKILL.md': '45d78ec94a5209b225373dffb22e10c4efa794ba60eb9c7247a9104b1730e438',
+    '.agents/skills/clayzor-ui-migration/references/map.md': '3c2f01b3759a92ace8de316493bff21de32e9ee3a98e3b9218c1abf243ca31b9',
+    '.agents/skills/clayzor-ui-validation/SKILL.md': 'f0070e5d6a3b3720ad231c0261934916dbec71ccce46d3cdfa55f963c3f8be5b',
+    '.agents/skills/clayzor-ui-validation/references/budget.example.json': '1aff2f61c74289ef54d23ec5d4b09b408e44e4e567114c99ca0843f0d73038d7',
+    '.agents/skills/clayzor-ui-validation/references/commands.md': '1ec677a059ae3e79f2fba81440d43b34b2ad540f875f1cfb12930654885872c6',
     'scripts/agents/ClayzorUiCheck.py': '4cc9456244715b7d1a9e22fa0d59a7821c6570d4466e7c61de0aeb4c37ba7539',
     'scripts/agents/test_ui.py': '6c4f630309001e18c0acd90160df13371df5710f296858cd7462b6a3b714d7bd',
 }
+NEW_UI_FILES = (".agents/skills/clayzor-ui-validation/references/stores.json",)
 
 
 def active_pins(root):
@@ -85,12 +106,17 @@ def project(cwd):
     return None
 
 
-def verified(root):
+def verified(root, *, previous=False):
+    pins = active_pins(root)
+    if previous:
+        require(not any(os.path.lexists(root / rel) for rel in NEW_UI_FILES), "Mixed releases")
+        pins = {rel: PREVIOUS_HASHES.get(rel, sha) for rel, sha in pins.items()
+                if rel not in NEW_UI_FILES}
     require(not os.path.lexists(root / "AGENTS.override.md"), "AGENTS.override.md")
     rules = root / "AGENTS.md"
     require(rules.is_file() and regular(rules) and rules.resolve() == rules, "AGENTS.md")
     docs = {}
-    for rel, expected in active_pins(root).items():
+    for rel, expected in pins.items():
         path = root/rel
         require(
             path.is_file() and regular(path) and path.resolve() == path
@@ -106,9 +132,10 @@ def verified(root):
     return docs
 
 
-def context(docs, code):
+def context(docs, code, *, previous=False):
     parts = [
-        "Clayzor. Шесть навыков и два скрипта приёмки сверены с PR 135. Задачу задаёт пользователь. "
+        "Clayzor. " + ("Прежний комплект. " if previous else "Комплект 1.1. ") +
+        "Проверены шесть базовых навыков и два скрипта приёмки. Задачу задаёт пользователь. "
         "Последнее явное поручение определяет режим. Не восстанавливай прежние цели по handoff. "
         "При проверке подключения без инструментов сообщи метку в конце, два встроенных навыка и их последние заголовки. "
         "При обычной работе служебную метку выводить не нужно.",
@@ -127,7 +154,8 @@ def context(docs, code):
     ]
     ui = "clayzor-ui-layout" in docs
     if ui:
-        parts.append("UI v1 проверен. Миграция интерфейса после legacy-audit требует clayzor-ui-migration. "
+        parts.append(("UI v1 проверен. " if previous else "UI v1.1 проверен. ") +
+                     "Для сверки с legacy после legacy-audit прочитай clayzor-ui-migration. "
                      "Для интерфейса прочитай clayzor-ui-layout, затем до приёмки clayzor-ui-validation. "
                      "Используй проверки без браузера из scripts/agents/ClayzorUiCheck.py. "
                      "В ревью изменений не вноси. Не объявляй геометрию проверенной по исходникам.")
@@ -156,8 +184,16 @@ def hook(client):
         return
     code = "CZ135-" + client.upper() + "-" + secrets.token_hex(4).upper()
     try:
-        docs = verified(root)
-        message = context(docs, code)
+        previous = False
+        try:
+            docs = verified(root)
+        except ValueError as current_error:
+            try:
+                docs = verified(root, previous=True)
+                previous = True
+            except (OSError, ValueError, RuntimeError):
+                raise current_error
+        message = context(docs, code, previous=previous)
         record = code
     except (OSError, ValueError, RuntimeError) as error:
         # Only disclose known relative paths, never OS messages or file contents.
