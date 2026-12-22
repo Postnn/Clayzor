@@ -123,6 +123,12 @@ def issues(name, text):
         yield from emit(r"<style\b", "UI12", "Move styling to its owner")
         yield from emit(r"""\bstyle\s*=\s*["'][^"']*?(?<![-\w])(?:background(?:-color)?|color|font-size|font-family|border-color)\s*:""",
                         "UI13", "Inline appearance, verify StyleGuard and theme")
+        # Identify a server-paging consumer, not a proven defect in the grid.
+        yield from emit(r"<ClayGrid\b(?=[^<>]*\bTotalCount\s*=)(?=[^<>]*\bOnQueryChanged\s*=)",
+                        "UI24", "Verify 5/8 reachability, shrinking results and delayed size changes")
+    if ext in (".razor", ".cs") and not shared:
+        yield from emit(r"\bFirstOrDefault\s*\(\s*\)\s*\?\.\s*(?:Total|TotalCount)\s*\?\?\s*0\b",
+                        "UI25", "Check lost total on an empty page beyond page 1")
     if ext == ".css" and not shared:
         yield from emit(r"(?<![-\w])--clay-tree-pane-width\s*:", "UI19", "Check split-panel width boundary and owner agreement")
         yield from emit(r"(?:--clay-(?:control-height|date-width|time-width|grid-row-height|font-size))\s*:",
@@ -237,11 +243,12 @@ def render(markup, spec):
 
 
 def budget(matrix):
-    """Minimum width of each non-wrapping line; all measurements in CSS pixels."""
+    """Space for a row or column on one axis; all measurements in CSS pixels."""
     check(isinstance(matrix,list) and matrix,"Empty layout matrix")
     issues=0
     for row in matrix:
-        check(isinstance(row,dict) and set(row)=={"state","available","fixed","gap","minima"} and
+        check(isinstance(row,dict) and set(row)-{"axis"}=={"state","available","fixed","gap","minima"} and
+              row.get("axis","width") in ("width","height") and
               strings([row["state"]]) and isinstance(row["minima"],list) and row["minima"],
               "Invalid layout row")
         check(all(type(x) in (float,int) and 0 <= x < 100000 for x in
@@ -250,11 +257,11 @@ def budget(matrix):
         need=row["fixed"] + sum(row["minima"]) + row["gap"]*(len(row["minima"])-1)
         remaining=round(row["available"]-need,3)
         issues += remaining<0
-        print("OVERFLOW-RISK" if remaining<0 else "ESTIMATE",row["state"],"free px",remaining)
+        print("OVERFLOW-RISK" if remaining<0 else "ESTIMATE",row["state"],row.get("axis","width"),"free px",remaining)
     return int(bool(issues))
 
 
-PROFILES = ("persons", "inventory", "locations", "resources", "users", "themes", "medicaltests")
+PROFILES = ("persons", "stores", "inventory", "locations", "resources", "users", "themes", "medicaltests")
 
 METHODS = {
     "shared": [
@@ -263,6 +270,15 @@ METHODS = {
         "ClayPageHeaderTests.WindowTitleMatchesForm",
         "ClayRequiredFieldStyleTests.SelectHighlightsMissingSelectionUntilChoiceAndAgainAfterClear",
         "ClayRequiredFieldStyleTests.DatePickerSupportsEmptyHighlightWithTechnicalReadOnlyInput"
+    ],
+    "stores": [
+        "StoreEntryTests.EmptySearchKey",
+        "StoreEntryTests.RepeatedStoreTypes",
+        "StoreEntryTests.MixedSearchCommand",
+        "StoreEntryTests.ParameterPriority",
+        "StoreEntryTests.SearchScope",
+        "StoreEntryTests.SeparateRoutes",
+        "StoreEntryTests.DirectoryPage"
     ],
     "persons": [
         "PersonSearchFormTests.PickerItemsReturnsSingleObjectAfterFreshFilterCheck",
@@ -305,7 +321,7 @@ def read_trx(trx, expected):
     print("DOTNET matched results",len(results),"methods",len(found))
 
 
-def run(root, profile, dotnet):
+def run(root, profile, dotnet, node_path=None):
     folder=inside(root,TEST)
     tests=[inside(folder,n+".test.mjs") for n in JS]
     check(all(t.is_file() for t in tests), "Incomplete JS suite in Controls.Tests")
@@ -316,8 +332,16 @@ def run(root, profile, dotnet):
             failures+=contract(root,json.loads(read(VALIDATION/(name+".json"))))
     if failures:
         return 1
-    node=shutil.which("node")
-    check(node,"Node.js not found")
+    if node_path is None:
+        node=shutil.which("node")
+        check(node, "Node.js not found. Use run --node with a trusted absolute path.")
+    else:
+        check(node_path.is_absolute() and node_path.is_file() and os.access(node_path,os.X_OK),
+              "Expected an absolute path to the Node.js executable")
+        if os.name == "nt":
+            check(node_path.suffix.lower()==".exe", "Use node.exe directly")
+        node=str(node_path)
+    print("NODE",node,"files",len(tests),flush=True)
     subprocess.run([node,"--test",*map(str,tests)],cwd=root,check=True)
     if not dotnet:
         print("Node finished. .NET not requested. No browser evidence.")
@@ -351,6 +375,7 @@ def main(argv=None):
         if mode=="render":
             a.add_argument("html",type=Path)
     a=commands.add_parser("run")
+    a.add_argument("--node",type=Path,help="Trusted absolute Node.js executable path (no installation)")
     a.add_argument("--dotnet",action="store_true")
     a.add_argument("--profile",choices=["all","shared",*PROFILES],default="shared")
     opts=p.parse_args(argv)
@@ -358,7 +383,7 @@ def main(argv=None):
     if opts.action=="scan":
         return scan(root,opts.paths,opts.changed,opts.strict)
     if opts.action=="run":
-        return run(root,opts.profile,opts.dotnet) or 0
+        return run(root,opts.profile,opts.dotnet,opts.node) or 0
     data=json.loads(read(opts.spec))
     if opts.action=="budget":
         return budget(data)
