@@ -11,27 +11,27 @@ import time
 
 # Base profile and optional UI pack v1.1 are pinned independently. AGENTS.md is live project policy.
 PIN = {
-    '.agents/skills/clayzor-acceptance/SKILL.md': 'eeabc1306887c18d4f6ccab166039cc5ba68feff85e7b19d6e4b2c8858faee45',
+    '.agents/skills/clayzor-acceptance/SKILL.md': 'd094820c6da43c5f7025fb865dc6bf1e5bf80273e254d3702701fc759f1ed0bb',
     '.agents/skills/clayzor-acceptance/scripts/check.py': '9be212e17736566d0e79db98840c4917dace14c498e981bfdf419c3d9f1f6233',
     '.agents/skills/clayzor-acceptance/scripts/test_check.py': '6584095d50f936c062bc5a7d942b036e3debe89e28091ef875f55e841bec5b25',
     '.agents/skills/clayzor-architecture/SKILL.md': '2881f5abed8a532571754ef1a904088b6f55fa88e1a7dcecfec251f99f2dbc04',
     '.agents/skills/clayzor-goal/SKILL.md': '390924117b5712e75f6cf7e9ea513a22553a8d9dc1dfc40f356453aaf767e751',
-    '.agents/skills/clayzor-implementation/SKILL.md': 'e113fbd0f756dffc08d53a14db869fd330a6515c3bba80182ebc6a2ff150ff0e',
+    '.agents/skills/clayzor-implementation/SKILL.md': '979ae147944ee3a8ff6156afa95395f32ef2f50305271c9a50a0587ecb662478',
     '.agents/skills/clayzor-legacy-audit/SKILL.md': 'b0699cc5902ec7affcbdbaa8fadabfee9564dac9ee0aef2218ea7d6f70591406',
-    '.agents/skills/clayzor-review/SKILL.md': 'cfafb64b36f75a2b6ca4d0acbddce26fb78f2800cf8cae5a369b76db2b9940c0',
+    '.agents/skills/clayzor-review/SKILL.md': '9c7b280dd75307154015896a36485d69f16c484f47b71131a9b16becb49d93a5',
 }
 UI_EXTRA = ("ui-migration", "ui-layout", "ui-validation")
 UI_PIN = {
-    '.agents/skills/clayzor-ui-layout/SKILL.md': '5e91c53d4c586ba7410943b8326ca0fd2df67b662833e77997d1738eba09d0f1',
+    '.agents/skills/clayzor-ui-layout/SKILL.md': '27ef13bae8555eadc7f1aba142d5342d72c2eba61ed68585543b7ee6883e7fae',
     '.agents/skills/clayzor-ui-layout/references/layout.md': '11f4ea3b54977bc993afee32dbd4a31b57db83e4fff6980487842b38247f3676',
     '.agents/skills/clayzor-ui-layout/references/patterns.md': '5852fb3c1bf7010b809de5d40f69485581540743bf8a1a49e5e964f4756ba37b',
     '.agents/skills/clayzor-ui-layout/references/persons.md': '6a0b79ffc2637a85d614791ca14af880d949dc39b9780b4fa34298333bb9105e',
     '.agents/skills/clayzor-ui-migration/SKILL.md': '9bd2f9fda3e10eca3822a1314e02d3c52706dcb4a3ce8f2ea7f131a0112afa5a',
     '.agents/skills/clayzor-ui-migration/references/map.md': 'ab0078c98942c1c32f39b943ed48bd8b1eae5083798a4fcb081508a2e66417a6',
-    '.agents/skills/clayzor-ui-validation/SKILL.md': '85c3d0062a0b73984bb932e2bf381d7fc9bbc7e515aaab3e0725891006a86607',
+    '.agents/skills/clayzor-ui-validation/SKILL.md': '8e03fb8dd338f750504865e2ea525d38f64c0232cef30deaf7aa208ef7135f85',
     '.agents/skills/clayzor-ui-validation/references/PersonsSearchUiExample.cs.txt': '88a88989b31746f4305125416872c14c4dbd4c188c6ce351cd6745e28cdc533e',
     '.agents/skills/clayzor-ui-validation/references/budget.example.json': 'f67e05157d979b856a326a0c7a957878bdae91677d0890ad8cc355a943d202f8',
-    '.agents/skills/clayzor-ui-validation/references/commands.md': '60f9eb6309ed99994c9ed685c21e4ad69bf1758847d902423fef8d5cb22c5583',
+    '.agents/skills/clayzor-ui-validation/references/commands.md': '30079cf9e1dd2a99ef2c98892cb111dd44482a809dd85c713dd9d2c1b14efbdf',
     '.agents/skills/clayzor-ui-validation/references/inventory.json': '63d614e9a0c622de2721ff92755e5128244a3c354a049756680cb6bd663d0438',
     '.agents/skills/clayzor-ui-validation/references/locations.json': 'cfbc48bbcfd92ffeda7662ffdcadfdebb6fe88222f0152769db6cf6453e64c58',
     '.agents/skills/clayzor-ui-validation/references/medicaltests.json': 'e1489e5d7f01342e9c39cb8c07b41f6601a17b509a5019b052641a76f9d7be23',
