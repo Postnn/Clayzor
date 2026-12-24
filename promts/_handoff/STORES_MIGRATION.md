@@ -420,3 +420,26 @@ Release Clayzor.sln --no-restore -m:2, код 0, 176 предупреждени�
 ### Сравнение main
 
 - [Clayzor.Lib.Web.Controls.Tests](https://github.com/Postnn/Clayzor.Lib.Web.Controls.Tests/compare/1abdf01dcc9362ee9f17f426ef5e41e3bc1b628e...007384f09aca85109def2c3e9698521a8a71f4a5) — 1abdf01dcc9362ee9f17f426ef5e41e3bc1b628e → 007384f09aca85109def2c3e9698521a8a71f4a5
+
+## 24.12.2026 — [#152 R2](https://github.com/Postnn/Clayzor/issues/152#issuecomment-8031384628), смешанный поиск
+
+База main 11575a1000200588f0ca5dc8fb862fc93a7e4c9a. Начало 14:34:01 МСК. По #151 §1 несовместимые прямые условия отклоняются в StoreSearchEntry.CheckTextConflict, вызываемом на входе формы до Employee и в Parse. В StoreConditions.Read и Text сохраняется исходное имя StoreSrchTextMode, без синтетического SearchMode. Прямой режим приоритетнее подсказки, одинаковые способы совместимы. Рабочие изменения ограничены этими двумя файлами Stores. Entities, SQLQueries.cs, DBSelect, общий API и политика ExpandAsync не менялись.
+
+### S03-01, S06-01 и S06-03
+
+- [Store152MixedTests и Store152MixedModes](https://github.com/Postnn/Clayzor.Lib.Web.Controls.Tests/tree/1341a74dc1a85bfa9c021877c4890784e9340702/Stores152R2). До исправления Search=pear со StoreSrchTextMode=23 или 24, в том числе с равным StoreSrchText=pear, показывал pear, режим и лишнее описание «Режим — Размер страницы». Parse принимал pear. Две команды DS_user и одна DS_person. В Dapper p0 был пуст, для числа 211 добавлялось OR по ID. На синтетических строках 211=(pear,A,B,C), 223=(plum,'',B,C) получены 223 у 23 и обе строки у 24 вместо 211. Для 211 и 23 в модель попали оба ID.
+- Теперь отказ до обоих каналов, в сообщении названы Search и StoreSrchTextMode без значений. Проверены регистр, декодирование и 023. При переходе через Router нет предыдущей выдачи, прежний callback не выполняет запрос и не пишет. Следующий согласованный вход даёт %pear%. Разные прямые значения по-прежнему отклоняются. Обычный и равный pear, режимы 11 и 21, старый StoreHowSearch, обе подсказки и одиночные современные 23/24 проверены отдельно. Пустой Search не является обязательным словом. При прямой проверке пустоты старая подсказка ID не добавляет OR. Прямые несовместимые StoreHowSearch и StoreSrchTextMode дают отказ, совпадающие 0/17 и 1/15 допустимы.
+- Одиночная современная семантика 23/24 не изменена. Остальные §§2–8 действуют по предыдущей сдаче. По §6 при 501 результате старый клиент ExpandAsync по-прежнему получает явный отказ. До решения владельца сохранять этот вариант и использовать ExpandPageAsync с HasMore в новых клиентах. Возврат усечённого массива старому клиенту требует отдельного согласования.
+
+### Проверки
+
+До правок первый набор 13/26, после добавления отдельных случаев способов поиска baseline.trx 13 прошли, 20 упали, код 1. После исправления after.trx 33/33, код 0. Для каждого из 20 Failed → Passed выполнен check.py proof, неизменность SHA256 обоих тестовых файлов проверена. [Обезличенные входы, состояние UI и команды с аргументами](https://github.com/Postnn/Clayzor.Lib.Web.Controls.Tests/blob/1341a74dc1a85bfa9c021877c4890784e9340702/Stores152R2/evidence.json). Имя тестовой identity заменено на synthetic. Модель отдельно исполняет захваченные команды каталога, не выдаёт их за реальную БД.
+
+Из корня dotnet build Clayzor.sln -c Release --no-restore -m:2 — 178 предупреждений, 0 ошибок. dotnet test tests/Clayzor.Lib.Web.Controls.Tests -c Release --no-build. Фильтр новых тестов FullyQualifiedName~Store152Mixed. Профиль #146 258/258, G1 285/285, общий без Browser 3826/3826, коды 0, пропусков 0. Сохранены 3793 прежних имени. UI 1.2 scan 19 файлов, ошибок 0, сигналы UI24/25/26 проверены bUnit, contract 25/25, budget расчётный, Node 54/54. Все коды 0.
+
+На свежем TRX по версии --151 модели #145 71 и 34+8, #146 154, #150 6, R2 75, R3 11 и #152 80+5 сохранённых вызовов. Исторические JSON R2/R3 и #152/R4 отдельно, все коды 0. Новая модель проверила 22 пары на baseline.trx и after.trx, отдельный запуск по JSON дал тот же вывод. Команда из тестового репозитория — python -X utf8 -I Stores152R2/verify_mixed.py Stores152R2/evidence.json. Каталог C:\ClayzorPackages\Promts\Clayzor_Continue_20261224\Codex\result-152-R2-20261224, фильтры в commands.txt. Наборы пересекаются. Настоящие SQL Server, триггеры, права, collation, процедура и браузер не проверены. Далее только #146 R5 на подтверждённой версии.
+
+### Сравнения main
+
+- [Kesco.App.Web.Stores](https://github.com/Postnn/Kesco.App.Web.Stores/compare/57112490a8eb773fc1960ec7f9ec3960dcc7badb...b8125eb5f30be3b68abe7d8bcba4872062bcbb2f) — 57112490a8eb773fc1960ec7f9ec3960dcc7badb → b8125eb5f30be3b68abe7d8bcba4872062bcbb2f
+- [Clayzor.Lib.Web.Controls.Tests](https://github.com/Postnn/Clayzor.Lib.Web.Controls.Tests/compare/007384f09aca85109def2c3e9698521a8a71f4a5...1341a74dc1a85bfa9c021877c4890784e9340702) — 007384f09aca85109def2c3e9698521a8a71f4a5 → 1341a74dc1a85bfa9c021877c4890784e9340702
