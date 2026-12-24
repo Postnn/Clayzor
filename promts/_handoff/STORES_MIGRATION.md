@@ -443,3 +443,44 @@ Release Clayzor.sln --no-restore -m:2, код 0, 176 предупреждени�
 
 - [Kesco.App.Web.Stores](https://github.com/Postnn/Kesco.App.Web.Stores/compare/57112490a8eb773fc1960ec7f9ec3960dcc7badb...b8125eb5f30be3b68abe7d8bcba4872062bcbb2f) — 57112490a8eb773fc1960ec7f9ec3960dcc7badb → b8125eb5f30be3b68abe7d8bcba4872062bcbb2f
 - [Clayzor.Lib.Web.Controls.Tests](https://github.com/Postnn/Clayzor.Lib.Web.Controls.Tests/compare/007384f09aca85109def2c3e9698521a8a71f4a5...1341a74dc1a85bfa9c021877c4890784e9340702) — 007384f09aca85109def2c3e9698521a8a71f4a5 → 1341a74dc1a85bfa9c021877c4890784e9340702
+
+## 24.12.2026 · #154 · S07, S08, #153 и #146 R5 · независимое ревью OPEN
+
+Основа main 10a76e3075eda3c136d0e4e3c130c52bcb251d58 уже содержит #152 R2. Сохранены начатые проверки R5. Работа #154 с 14:45 МСК, публикация модулей к 15:12. Условия #148, #151, #153 и #154. Только синтетика. Общая приёмка остаётся открытой.
+
+### S07 · IMPLEMENTED на фикстуре
+
+- S07-01. StoreSearchEntry → StoreQueryCatalog → StoreDirectoryRow.ReadSearchPageAsync → SQLQueries. Перед чтением каждой страницы проверяются Windows identity, сотрудник, роли, тип «Склады» и доступ. DS_user возвращает локализованные метаданные. Только серверная карта разрешает фиксированные предикаты до COUNT и ROW_NUMBER. Текст каталога не исполняется. Два условия AND дали 12,15 / 20,22 / 29, везде 5. Удаление одного добавляет 53 либо 51 и 52.
+- S07-02/03. Неизвестный ID, неверный тип, смена сотрудника, отзыв разрешения или ошибка DS_user не расширили выдачу. При отказе на второй странице сетка снята, лишнего запроса DS_person нет. Повтор после восстановления успешен. Проверены русские и английские подписи.
+- Реальный каталог BLOCKED. Нет утверждённых сопоставлений и правил доступа для рабочих ID. По умолчанию карта пуста, активное условие блокирует поиск. 801 и 802 существуют только в тестах.
+
+### S08 · IMPLEMENTED в доступном объёме
+
+- S08-01. Search.razor, Search.Filters.cs, StoreSearchEditor и локальный CSS. ClaySearchPage, 15 условий, режимы, множества, включение и зависимости, описание и очистка. До команды результатов нет. Проверены пустой ответ, 1 и 8 строк, единый счётчик, 12 колонок ClayGrid по SearchResult.xslt. Подписи без удаления строки при отсутствии связи. CLID по Search.aspx и разметке подбора — склады и условия 75, место 26, хранитель 15, распорядитель 16, ресурс 17. Это проверка назначения внутри формы. Внешнюю доставку не проверяли. Ссылка лица требует URI_person_form и доступную подпись, выбор договора требует DS_doc.
+- S08-02. После правки старая сетка исчезает. Доставленные события кнопки лица с Detail 1 и 0 и старого пагинатора не вызвали JS или SQL. Enter поиска применил NEXT. Физический Enter на строке не проверен.
+- S08-03. При удержании A на DS_user сняли условие, B на DS_person показал 2 строки до выхода A. Поздние данные и ошибка A не заменили B, далее C показал 4. Исключение 91 сохранено. Отдельно проверена последовательная очередь восстановления страницы.
+- S08-04. Отмена настройки без записи. Применение записало видимость один раз. После повторного открытия скрыто описание, Name активно. Очистка оставила Manager 7 и исключение 91.
+- S08-05. Сортировка на панели Stores, поскольку штатный порядок ключей ClayGrid не даёт нужного продвижения. Склад → IBAN → Склад дал DESC, ASC и КодСклада. При сокращении 101 → 57 восстановлена страница 2 с ID 51–57. Общие контролы не менялись.
+
+### Совместимость и R5
+
+ExpandAsync запрашивает 500 и возвращает возможный неполный массив, ExpandPageAsync запрашивает 501 и сообщает HasMore. Прежнее ожидание исключения заменено по #153. В Debug до изменения 4 падения Prefix из-за Take 501 и исключения, после 8/8 вместе с Limit. check.py proof подтвердил 4 перехода. SHA256 неизменного StoreExpandCompatibilityTests.cs 4E25E452592C22CD114C47295504B822EB6F0D33DF92287FC599335E22FEFD37. Проверены 0/499/500/501 после исключения 3. Прежний LegacyClient.dll E961106C9B8249CB8E42F0D3C1667E7BDF51F785E4F01F216CD7966CD1C4198D запущен через client.ps1 -Reuse без пересборки. При 499/500/501 оба транспорта дали первые 499/500/500 в том же порядке, отмена и отказ переданы.
+
+R5. В Store150RecoveryTests.Pending ожидаем только окончание поисков 1, 5, 6 через BeginFind. Стенд probe.ps1 с неизменной вставкой Probe.cs.txt (SHA256 2D2475B09A4D3E7F01827509C1FD754B0AB7F3C49F9C41ADAFAA8ADB588A0E9F) дал 12 Failed → 12 Passed по check.py proof. До исправления при удержании первого ответа Last читал пустой набор, при 5/6 сетка ещё не появилась. После исправления во время удержания 0 строк и кнопок, диапазон 1–50, задача ждёт. После первого ответа 50 из 151 и 7 кнопок. В сценариях со сменой текста переход удержан до действия B, в current оставлено A. Для data/error/cancel/current проверены применимые сигналы отмены, 7/0/0/0 доставленных строк, ограничение 403, 401 и 402, шесть команд и C. Воспроизведено раннее чтение в тесте. Причина исторических падений Pending(error) и Users не установлена. Первый запуск подготовки стенда потребовал добавить SqlExceptionFactory в изолированную копию.
+
+Независимые векторы четырёх FK, NULL, #10 и #2, равные подписи и повторы. 144 команды ASC/DESC с размерами 1 и 2 проверены по ID, COUNT и порядку. Подмена кода, константа, чужая связь в подзапросе и прежний ключ в памяти дали код 1 каждая по всем четырём полям, исходный вариант 0. [Обезличенная ведомость, команды, хеши, трассы и кратности](https://github.com/Postnn/Clayzor.Lib.Web.Controls.Tests/blob/18e059feee2dada9338d480a9bbcc8eb6f1006c7/Stores146R5/evidence.json). Из каталога тестов python -X utf8 -I Stores146R5/verify_related.py Stores146R5/evidence.json и аналогично Stores154/verify154.py. Вывод совпал с TRX. После тестового 6d549e5 добавлена только ведомость.
+
+### Итоговый состав
+
+- dotnet build Clayzor.sln -c Release --no-restore -m:2, код 0, 222 предупреждения, ошибок 0. dotnet test tests/Clayzor.Lib.Web.Controls.Tests -c Release --no-build. Stores 286/286, G1 285/285, общий 3854/3854, коды 0, пропусков нет. Сохранены все 3826 прежних случаев. Совпала кратность 133 методов профиля в общем наборе. Наборы пересекаются.
+- Фильтры соответственно `FullyQualifiedName~Tests.Store&FullyQualifiedName!~Browser|FullyQualifiedName~ClayGridG1ConsumerTests`, `(FullyQualifiedName~ClayGrid|FullyQualifiedName~StoreG1PaginationTests|FullyQualifiedName~StoreSearchFormTests|FullyQualifiedName~PersonSearchFormTests)&FullyQualifiedName!~Browser`, `FullyQualifiedName!~Browser`.
+- Первичные адресные S07 20/20, S08 22/22. Расширенный запуск 44/45, Modes искал родителя вне разметки компонента bUnit. Исправлена адресация списков, ожидания сохранены, Modes прошёл. UI 1.2 scan 32 файла, 0 ошибок. UI24/25/26 сверены по пагинации и перекрытию, UI04 очистка проверена в bUnit, фактический фокус открыт. Contract 25/25, budget расчётный 360/1280/1920, Node 54/54, коды 0.
+- Модели --151 на focus.trx по #145 71 и 34+8, #146 154, #150 6, R2 75, R3 11, #152 80 и 5 сохранённых вызовов, mixed 22 пары. Исторические JSON R2/R3 и #152/R4 отдельно. Все коды 0. SQLite BINARY не подтверждает collation SQL Server.
+- C:\ClayzorPackages\Promts\Clayzor_Continue_20261224\Codex\result-154-20261224 содержит commands.txt, TRX, files.csv и рабочий пакет с Checks, Progress и evidence/S07.md, S08.md. verify.py код 0, 104 проверки в реестре. Общий check.py audit код 2, формат Stores не содержит Interfaces.csv. Не заявляем --ready.
+- На localhost:5026 процесс 7688 из этой копии Release, Stores 21ebfc3, Entities 3ba450e. Подтверждён слушатель. Браузер, фокус, раскладка, реальные справочники, роли, SQL Server и окна остаются открыты. Следующий шаг — независимое ревью #154. S09, merge, синхронизация веток и развёртывание не начинались.
+
+### Сравнения main
+- [Clayzor.Lib.Entities](https://github.com/Postnn/Clayzor.Lib.Entities/compare/e75fbe47dfeb91a037512034dbddd63d0f0faa6c...3ba450e36ecb5ddb1e534f721c45ee7b563b9aa3) — e75fbe47dfeb91a037512034dbddd63d0f0faa6c → 3ba450e36ecb5ddb1e534f721c45ee7b563b9aa3
+- [Clayzor.Lib.Web.DBSelect](https://github.com/Postnn/Clayzor.Lib.Web.DBSelect/compare/231a8379187c6e1393675e3d1ff5f59f4d022a33...f28f3572f3dd747e71631bd38ffa19b8f5f3b15b) — 231a8379187c6e1393675e3d1ff5f59f4d022a33 → f28f3572f3dd747e71631bd38ffa19b8f5f3b15b
+- [Kesco.App.Web.Stores](https://github.com/Postnn/Kesco.App.Web.Stores/compare/b8125eb5f30be3b68abe7d8bcba4872062bcbb2f...21ebfc3158180091062a5a767579a9b47d7d5424) — b8125eb5f30be3b68abe7d8bcba4872062bcbb2f → 21ebfc3158180091062a5a767579a9b47d7d5424
+- [Clayzor.Lib.Web.Controls.Tests](https://github.com/Postnn/Clayzor.Lib.Web.Controls.Tests/compare/1341a74dc1a85bfa9c021877c4890784e9340702...18e059feee2dada9338d480a9bbcc8eb6f1006c7) — 1341a74dc1a85bfa9c021877c4890784e9340702 → 18e059feee2dada9338d480a9bbcc8eb6f1006c7
