@@ -84,3 +84,56 @@ D1 остаётся открытым. StoreManager=7 с StoreSrchExceptions=42 �
 - [Clayzor.Lib.Web.DBSelect](https://github.com/Postnn/Clayzor.Lib.Web.DBSelect/compare/c4c62aa6b96bccb2b98e1c0351bd0f998b1eb25a...cf6e3eb025721fc391d406650b4cd106420b6cbb) — c4c62aa6b96bccb2b98e1c0351bd0f998b1eb25a → cf6e3eb025721fc391d406650b4cd106420b6cbb
 - [Kesco.App.Web.Stores](https://github.com/Postnn/Kesco.App.Web.Stores/compare/537aa7f64bd11de2f8926db17bb8322d49da9b1f...7d08f1dcadacb071426896612bec6fc55798830e) — 537aa7f64bd11de2f8926db17bb8322d49da9b1f → 7d08f1dcadacb071426896612bec6fc55798830e
 - [Clayzor.Lib.Web.Controls.Tests](https://github.com/Postnn/Clayzor.Lib.Web.Controls.Tests/compare/27d81a3bd1f2bb81bf8026362277177ea3576d50...fb4896981022f60eb5cc2c67b53b3639f50ab037) — 27d81a3bd1f2bb81bf8026362277177ea3576d50 → fb4896981022f60eb5cc2c67b53b3639f50ab037
+
+## 24.12.2026 — Stores, повторная проверка [#145](https://github.com/Postnn/Clayzor/issues/145)
+
+Goal исправлений, main e9f72d3e2f1fe1ecb5aa47fa5b2f613bde4a00fe. Контрольный интервал 11:05:36–11:16:38 МСК до подтверждения четырёх модулей. Ночные результаты выше сохранены. Сроки и статусы ниже относятся к этому запуску. Самопроверка автора. Не переходить к S07 и не закрывать Issue до независимого ревью.
+
+### Исправления и открытые решения
+
+1. StoreConditions и Search.razor. Активность Text отделена от значения и режима. Отключённый Query остаётся в профиле. Прямой и активный Query останавливают выдачу. V4 Search.aspx.cs 1435–1451 включает Text и Query в список галочек. Пустой современный ключ уступает настройке, затем подсказке (StoresPageHelper.cs 436–456). Старый Search= подавляет подсказку. Прямой Manager=7 без прямого режима не наследует исключение 2 или наличие 3. Противоречие значения и явного режима наличия даёт отказ. D1 по смешанным семействам остаётся открытым.
+2. StorePreferences, StoreUserContext и Search.razor. Перед каждым INSERT Employee.GetCurrentAsync повторно сверяет Windows/SQL principal на том же соединении DS_user. Прямой вызов без подтверждения запрещён. Recheck проверяет исчезновение и смену сотрудника до первого или второго ключа. UnknownOutcome не повторяет INSERT. PendingWrite145 удерживает запись A, затем выполняет Б, ошибку либо смену CLID. После освобождения проверены владелец, число попыток и поиск C. ReopenAfterDelete моделирует удаление пустого параметра, новый экземпляр формы, CLID 11→12→11 и второго сотрудника. При очистке сначала снимается Text, сохраняются остальные галочки. Если удаление последней галочки вернуло бы общий отбор, форма предупреждает об очистке только в данном окне без изменения постоянного профиля. Нужен контракт владельца для постоянного пустого переопределения в этом случае. Служебных литералов нет.
+3. StoreSearchEntry и StoreConditions.Valid. Для активного режима 0–3 без даты выбран текущий календарный день при открытии, чтобы избежать расширения. Явная пустая дата не ограничивает. Это защитное решение, точное совпадение V4 не заявлено. В Search.aspx.cs 1532–1545 проверяется null, но V4Control._value изначально пуст, DatePicker.Value при неудаче разбора присваивает пустую строку. Условие подстановки сегодня в V4 по этому пути не срабатывает. Зафиксировать решение при ревью. Тестовая дата 21.12.2026.
+4. StorePreferenceSession.Sort и StorePageSql восстанавливают 12 ключей SearchResult.xslt через закрытую карту, до четырёх по приоритету и ID. Связанные подписи получены скалярно без потери строк. Повреждённая сортировка не заявляется как применённая и не перезаписывается. Проверены 24 страницы, разные порядки, дубли и NULL.
+5. StoreScope, StoreLookup, StoreSelectDataSource и изолированный потребитель StoreDepartmentSelect.razor. DBSelect включает 20 в обоих справочниках, старый поиск требует >20. Обе перегрузки каталога сохраняют ночной контроль виртуального ID <0 и ресурса, более раннее поведение до ночи допускало любой тип −1. D2 по этому ограничению открыт. Учитываются массивы типов и распорядителей и отдельное явное AddVirtual для отсутствующего распорядителя. Только явный NoDependency разрешает отсутствие отбора по корням, компаниям или сторонам в поиске. Пустой обязательный набор отклоняется. DS_doc проверен отдельным подменным транспортом, без него отказ. Реального подключения и экрана S08 нет. Банк по БИК/SWIFT требует подтверждения эквивалентности старому клиенту. Лимит SearchAsync 1–500 с контрольной строкой. ExpandPageAsync сообщает HasMore, старый ExpandAsync отказывает при неполном наборе. В bUnit с настоящим ClaySelect смена A→Б→A пересоздаёт только зависимый контрол, снимает подпись, выбор и отвергает старое событие. После ошибки либо данных прежнего поколения принимается новый ID 11.
+6. Entities/Stores/StoreCodes.cs. Ресурсы.КодРесурса 1 Деньги и 2 Товары по V4 Enums/Resources.cs и FOptTypeStoreIsAccount/IsWarehouse передаются через @VirtualResource из StoreLookup.VirtualResource и StoreDirectoryRow.ReadAsync. ТипыДокументов.КодТипаДокумента 2304/2308/2310/2311 по Enums/Docs.cs вынесены из частного enum в Entities. В SQLQueries.cs изменены только SELECT_StorePreferences, StoreLookupSql, StoreSortFields, StorePageSql, SELECT_StoreDirectoryPage.
+
+### Проверки 24.12
+
+Артефакты C:\ClayzorPackages\Promts\Clayzor_Continue_20261224\Codex\result-145-20261224. Реестр files.csv, MATRIX.csv, commands.txt, TRX, proof.txt и вывод моделей. До правки 11/11 упали. После правки check.py proof подтвердил все 11 переходов с прежними ожиданиями. StoreIssue145Tests.cs SHA256 7965AA0115F497948D57BF4FEC974E516D1441A80435BB25760E037BB98A47ED. Метод ProfileOff145 сохранил проверку команды. В промежуточном owners.trx 113/114, один поиск элемента до отрисовки. Исправлено ожидание строки через WaitForElement. Старые тесты сохранены, фикстуры дополнены чтениями Employee, проверками двух флагов и параметра ресурса.
+
+- dotnet build Clayzor.sln -c Release --no-restore -m:2 — 224 предупреждения, ошибок 0.
+- dotnet test tests/Clayzor.Lib.Web.Controls.Tests -c Release --no-build --filter с прежними фильтрами сдачи. after.trx 118/118, g1.trx 285/285, common.trx без Browser 3686/3686. Все 3659 прежних имён сохранены. В финальных наборах падений и пропусков 0. Наборы пересекаются.
+- ClayzorUiCheck.py scan 29 файлов, 0 ошибок. UI24/25/26 покрыты G1, VanishedPage, TextRoundTrip и PendingWrite145. contract 25/25, budget расчётный, run --profile stores Node 54/54. Рабочие данные, браузер, службы и другие приложения не изменялись. Геометрия, фокус, SQL Server, триггер и фактические права BLOCKED.
+- Из каталога тестов выполнить python -I Stores145/replay.py <after.trx> и python -I Stores145/lookups.py <after.trx>. Используются только доверенные TRX текущего профиля. На SQLite в памяти проверены 71 команда поиска, 34 команды справочников и 8 вариантов ресурса после адаптации диалекта. Старый фиксированный ID 8 не отличал инверсию режимов от корректного результата. Отдельная модель проверяет множества, порядок и COUNT. Интеграция SQL Server не подтверждена.
+
+### Матрица S03–S06 на фикстуре
+
+- S03-01 IMPLEMENTED — Origins, EmptyModern и RequiredManager. Прямой 7 перекрывает старые режимы 2/3. direct2 и direct3 дают 1,2. Пустой современный ключ получает 8 перед подсказкой 9.
+- S03-02 IMPLEMENTED — SeparateRoutes, group и oldgroup. Тип 20 не попадает в старый Search. Обе перегрузки требуют знак ID и соответствующий ресурс.
+- S03-03 IMPLEMENTED — MixedSearchCommand и excluded. Нет 41 и 42, конфликт с Manager закрыт отказом. CombinedLimit сохранён.
+- S03-04 IMPLEMENTED — BadCard. Неверный и повторный ID не открывают создание.
+- S03-05 IMPLEMENTED — DossierReturn и SearchScope. Сам формат не включает выбор.
+- S04-01 IMPLEMENTED — ReopenAfterDelete и Recheck. CLID 11→12→11, другой сотрудник, общий default, отказ при потере личности и частичный успех.
+- S04-02 IMPLEMENTED — Isolation, PersonalChanges, PendingWrite145. Выбор без DML, очередь обычного окна проверена при ошибке, повторе и смене CLID.
+- S04-03 IMPLEMENTED — Modes и unknown. Сохранены 1–4, 11–24, 10010/10021 и неизвестный код. TextOff и DormantQuery не меняют набор при выключении.
+- S04-04 IMPLEMENTED — RelatedSort, RejectedOrder145, UnknownOutcome. sort0–11 по две страницы, совпадающий COUNT=4, дубли, NULL. 5-й ключ отброшен.
+- S05-01 IMPLEMENTED — TypeTwenty. scope.11 даёт -1,20,21, группа складов и счетов проверена для корней 1/2.
+- S05-02 IMPLEMENTED — Store и Scope145. people.2–6 проверяют два распорядителя и два типа, код 10 отклонён, AddVirtual добавляет 13, выбранный 7 исключается в store. Limit и FiveHundred проверяют 499–501.
+- S05-03 IMPLEMENTED — Department и CompanyRoundTrip. При A→Б→A сняты старые ID и подпись, поздняя ошибка и данные не мешают выбору 11 в новом поколении.
+- S05-04 IMPLEMENTED — Filters. scope.0–3 дают 4, пусто, 4 и 8, 8. Банк и обычный хранитель проверены по разным критериям.
+- S05-05 IMPLEMENTED — Scope145. docs.0–2 дают 1–4, 1–4 и 3,4 на отдельном транспорте. Нет DS_doc — отказ.
+- S06-01 IMPLEMENTED — Commands nine и ten. 000000123 даёт 123, 0000000123 не добавляет поиск кода.
+- S06-02 IMPLEMENTED — name и both дают 1,2 и 1. Раздельные предикаты Name и IBAN.
+- S06-03 IMPLEMENTED — text11–24, split и neg12/16. 12 даёт 3,4,5,8, режим 16 даёт 5,8. NULL проверен отдельно.
+- S06-04 IMPLEMENTED — missingDate при D=21.12.2026 даёт 1,2,7,8. explicitEmpty и disabledDate дают все 8 строк.
+- S06-05 IMPLEMENTED — date1 даёт 3,4,5,6. Истёкшие карточки сторон разделены.
+- S06-06 IMPLEMENTED — date2–4 дают 2,4,8 и 2,3,7 и 1,6. open совпадает с date4.
+- S06-07 IMPLEMENTED — missing даёт -2,-1,4,5,41,42,123. Обе страницы каждого ключа сохраняют строки без связей.
+
+### Подтверждённые версии main
+
+- [Clayzor.Lib.Entities](https://github.com/Postnn/Clayzor.Lib.Entities/compare/dc004dd36b1e390bcdc66244bfeb2ab0d7a7a3e8...a5387bf02fc80b04f927ff70a55f514a637322c2) — dc004dd36b1e390bcdc66244bfeb2ab0d7a7a3e8 → a5387bf02fc80b04f927ff70a55f514a637322c2
+- [Clayzor.Lib.Web.DBSelect](https://github.com/Postnn/Clayzor.Lib.Web.DBSelect/compare/cf6e3eb025721fc391d406650b4cd106420b6cbb...231a8379187c6e1393675e3d1ff5f59f4d022a33) — cf6e3eb025721fc391d406650b4cd106420b6cbb → 231a8379187c6e1393675e3d1ff5f59f4d022a33
+- [Kesco.App.Web.Stores](https://github.com/Postnn/Kesco.App.Web.Stores/compare/7d08f1dcadacb071426896612bec6fc55798830e...dc1d97090ceb56ce1b11b59e7d50b17dca7d52ee) — 7d08f1dcadacb071426896612bec6fc55798830e → dc1d97090ceb56ce1b11b59e7d50b17dca7d52ee
+- [Clayzor.Lib.Web.Controls.Tests](https://github.com/Postnn/Clayzor.Lib.Web.Controls.Tests/compare/fb4896981022f60eb5cc2c67b53b3639f50ab037...27967f3ffa43504f9b03407bd2fe884d61b2400e) — fb4896981022f60eb5cc2c67b53b3639f50ab037 → 27967f3ffa43504f9b03407bd2fe884d61b2400e
