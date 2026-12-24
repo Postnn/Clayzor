@@ -47,3 +47,40 @@ Release-сборки решения до и после через dotnet build C
 - [Controls.Tests #80](https://github.com/Postnn/Clayzor.Lib.Web.Controls.Tests/pull/80) — `784b013903cc4b3d19a27692deea48a7d6c1ce43`.
 
 P1-01 исправлено в связанной серии. До отправки подтверждены 27/27 исходных Stores, 325/325 профильных проверок и 12 переходов Failed → Passed. Контрольные суммы исходников и тестов сверены с ClayGrid-G1-evidence.zip (SHA-256 `44B66C3AA62EA897A5B06D256A630E8C7AD6A875E615C9DDC803C75F5E7D291A`). SHA коммита суперпроекта и результат проверки чистой копии фиксируются в описаниях PR. После интеграции требуется совместная проверка G1 и Persons/Search, в том числе независимых изменений PersonSearchFormTests.cs. Миграции остаются на паузе.
+
+## 24.12.2026 — сдача ночной реализации Stores S03–S06 в main
+
+Режим «Сдать ночь». Исходная база Clayzor 34c25c884fb175d81a515a9455ed702a3b77983c. Проверяемый интервал ночных TRX 23.12 с 23:31:02 до 23:50:59 МСК. Полная длительность ночной работы не установлена. Повторная сверка начата 24.12 в 10:40:06 МСК. Все 16 исходников и тестов совпали с ночными SHA256 и Git blob ID до и после обычного switch Stores. Входной gitlink Stores 7be6fa53cae44b92e15d85d1b77044d43f5060d1 — предок базы main, деревья совпали. В остальных трёх изменяемых модулях исходный gitlink равен базе ветки. Controls, Persons и ветка kimi не менялись.
+
+### Состав
+
+- S03 (5 IMPLEMENTED). В Services/StoreSearchEntry.cs и новом Services/StoreConditions.cs разбор источника, CLID, семейства URL и ограничений. Общий предел 500 до устранения дублей. Был пропущен 501-й повтор в другом семействе. Ночные before/after и proof для StoreLimitsTests.CombinedLimit подтверждают исправление. StoreExcept=41 плюс StoreSrchExceptions=42 исключают оба ID.
+- S04 (4 IMPLEMENTED). Services/StoreUserContext.cs и новый Entities/Stores/StorePreferences.cs. Загрузка через DS_user не пишет. В обычном каталоге сохраняются принятые изменения текста и размера. Разовое предзаполнение не сохраняется. Повтор PageClose и неизвестный исход записи не ведут к повтору INSERT. Смена CLID 1→2→1 защищена поколением. Расширенные настройки проверены в модели.
+- S05 (5 IMPLEMENTED). Новые Entities/Stores/StoreLookup.cs и DBSelect/Stores/StoreSelectDataSource.cs. Общий фильтр краткого и расширенного подбора и проверки ID. Отмена при смене компании с проверкой 1→2→1, разделение виртуальных счетов и складов, сторон договора. Источники пока без редакторов S08.
+- S06 (7 IMPLEMENTED). Новый Entities/Stores/StoreFilter.cs, перегрузка StoreDirectoryRow.ReadAsync и Components/Pages/Search.razor. Общая группа OR, остальные AND, 14 текстовых режимов и 5 режимов Valid. Счётчик и серверная страница из одной выборки DS_person с дополнительным ключом. В общем SQLQueries.cs только SELECT_StorePreferences, StoreLookupSql, StorePageSql и SELECT_StoreDirectoryPage. Существующий INSERT_PersonPreference используется без изменения.
+- Controls.Tests. Изменены StoreG1PaginationTests.cs и StoreSearchFormTests.cs. Добавлены StoreConditionsTests.cs, StoreLimitsTests.cs, StoreLookupTests.cs и StorePreferencesTests.cs. Девять новых файлов во всех модулях вместе. Состав и 21 отдельный результат находятся в files.csv и MATRIX.csv.
+
+### Проверки и ограничения
+
+Ночью Release 222 предупреждения, ошибок 0. Исходные 30 входа и 27 поиска прошли. Итоговые профиль 91/91, G1 278/278, общий без Browser 3659/3659, Node 54/54. Промежуточные сбои двух G1 при исчерпании ответов DS_user устранены расширением фикстуры. Тайм-аут UsersSearchTests.OrganisationsRestoreBothBranchesAndSaveSelectedDepartment при широком фильтре не повторился отдельно и в итоговом общем наборе. Причина нестабильности открыта.
+
+Сегодня повторены dotnet build Clayzor.sln -c Release --no-restore -m:2 (178 предупреждений, 0 ошибок) и dotnet test tests/Clayzor.Lib.Web.Controls.Tests -c Release --no-build с фильтрами FullyQualifiedName:
+- `~Tests.Store&!~Browser|~ClayGridG1ConsumerTests` — 91/91, включая 89 Stores.
+- `(~ClayGrid|~StoreG1PaginationTests|~StoreSearchFormTests|~PersonSearchFormTests)&!~Browser` — 278/278. Размер 5 при 8 строках, один счётчик, порядок колонок, исчезновение страницы, задержанный ответ и следующая команда.
+- `!~Browser` — 3659/3659, имена совпали с ночным suite.trx. Во всех трёх сегодняшних прогонах код 0, падений и пропусков 0.
+- ClayzorUiCheck.py scan 25 файлов, ошибок 0. UI24/25/26 проверены через bUnit. TextRoundTrip меняет A→B→A во время чтения, старые данные и ошибка не возвращают таблицу, следующий поиск C получает 4 строки. Поздняя SqlException может отразиться в общем ClayErrorService. contract 25/25, budget расчётный, run --profile stores Node 54/54. Повтор SQLite на полученных командах Dapper дал 38 сценариев поиска и 24 команды справочников плюс 8 вариантов. verify.py успешен. Общий audit для пакета Stores не применим без Interfaces.csv (ночной код 2).
+
+D1 остаётся открытым. StoreManager=7 с StoreSrchExceptions=42 отклоняется. Режим 12 отрицает все слова в поле, 16 отрицает любое, затем OR между полями. Пустая дата 0–3 не ограничивает. D2 требует проверки границы типа 20, виртуальных ID, банка и договоров 11/12. На форме доступны общий текст, поиск, размер и навигация. Прочие условия задаются через URL или модель. DeferredKeys блокирует ключи карточки, старую тройку ValidPeriod/From/To, StoreSrchQuery, параметры отчёта, id, personId и selected. Режимы с получателем закрыты до S09. Ввод без применения не сохраняется.
+
+Реальные сотрудник, роли, DS_user/DS_person/DS_doc, непустая выдача SQL Server, геометрия, фокус, старый клиент и доставка BLOCKED. Рабочих записей, запуска приложений, IIS и браузера не было. Статус IMPLEMENTED на фикстуре. Следующее действие — независимое ревью опубликованных изменений, начиная с D1, S04 и полномочий S05. Очередь S07 и далее не начиналась.
+
+Ночь — C:\ClayzorPackages\Night-20261223\Codex\result-20261223-232903. Сдача — C:\ClayzorPackages\Promts\Clayzor_Continue_20261224\Codex\result-20261224-104006.
+
+Четыре модуля подтверждены в 10:43:43 МСК, через 3 мин 37 с от начала контрольного интервала. Автор коммитов Codex, задан только на время команд. Полные команды проверки находятся в commands.txt каталога сдачи.
+
+### Подтверждённые версии модулей main
+
+- [Clayzor.Lib.Entities](https://github.com/Postnn/Clayzor.Lib.Entities/compare/6450b2469e3cab007810025a5d2fd8e8e13afcdc...dc004dd36b1e390bcdc66244bfeb2ab0d7a7a3e8) — 6450b2469e3cab007810025a5d2fd8e8e13afcdc → dc004dd36b1e390bcdc66244bfeb2ab0d7a7a3e8
+- [Clayzor.Lib.Web.DBSelect](https://github.com/Postnn/Clayzor.Lib.Web.DBSelect/compare/c4c62aa6b96bccb2b98e1c0351bd0f998b1eb25a...cf6e3eb025721fc391d406650b4cd106420b6cbb) — c4c62aa6b96bccb2b98e1c0351bd0f998b1eb25a → cf6e3eb025721fc391d406650b4cd106420b6cbb
+- [Kesco.App.Web.Stores](https://github.com/Postnn/Kesco.App.Web.Stores/compare/537aa7f64bd11de2f8926db17bb8322d49da9b1f...7d08f1dcadacb071426896612bec6fc55798830e) — 537aa7f64bd11de2f8926db17bb8322d49da9b1f → 7d08f1dcadacb071426896612bec6fc55798830e
+- [Clayzor.Lib.Web.Controls.Tests](https://github.com/Postnn/Clayzor.Lib.Web.Controls.Tests/compare/27d81a3bd1f2bb81bf8026362277177ea3576d50...fb4896981022f60eb5cc2c67b53b3639f50ab037) — 27d81a3bd1f2bb81bf8026362277177ea3576d50 → fb4896981022f60eb5cc2c67b53b3639f50ab037
