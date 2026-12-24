@@ -293,3 +293,36 @@ python -X utf8 -I "$r/verify_r2.py" "$r/evidence.json"
 - [Clayzor.Lib.Entities](https://github.com/Postnn/Clayzor.Lib.Entities/compare/2a32533ac3e50f10631f156c2dc984a886bbcefc...f895169bd75567c022aabe1df89d74db9a394548) — 2a32533ac3e50f10631f156c2dc984a886bbcefc → f895169bd75567c022aabe1df89d74db9a394548
 - [Kesco.App.Web.Stores](https://github.com/Postnn/Kesco.App.Web.Stores/compare/91e02e1f6406965ad748578fdde8751c0f37c3db...a5f0defe25c89702219097b22a27aa1b6a265a42) — 91e02e1f6406965ad748578fdde8751c0f37c3db → a5f0defe25c89702219097b22a27aa1b6a265a42
 - [Clayzor.Lib.Web.Controls.Tests](https://github.com/Postnn/Clayzor.Lib.Web.Controls.Tests/compare/66ef4c4dc6ee79312291e74c28da72092613540a...c9e473cc2def8a730388cb78230465ba87536f0e) — 66ef4c4dc6ee79312291e74c28da72092613540a → c9e473cc2def8a730388cb78230465ba87536f0e
+
+## 24.12.2026 — [#146 R3](https://github.com/Postnn/Clayzor/issues/146#issuecomment-8029184150), проверка после #150 R2
+
+База main 2fa2703dbf9c4f5a9df165e00440c8896ad32721, начало 13:21:04 МСК. В тестах только новые Stores146R3 и синхронизация StoreG1PaginationTests. Исторический Stores146R2/evidence.json неизменён. Ни одного изменения продукта, общего контроля или чужих тестов.
+
+### S05-02 · чувствительность проекции
+
+[StoreR3ProjectionTests](https://github.com/Postnn/Clayzor.Lib.Web.Controls.Tests/blob/6ee9b3ec9442680fbd52345f007fbe477c5eb5bd/Stores146R3/StoreR3ProjectionTests.cs) фиксирует команды, параметры и объекты DBSelect после Dapper. ScriptedConnection возвращает заданные строки. [verify_projection.py](https://github.com/Postnn/Clayzor.Lib.Web.Controls.Tests/blob/6ee9b3ec9442680fbd52345f007fbe477c5eb5bd/Stores146R3/verify_projection.py) независимо исполняет эти команды на синтетических строках, сопоставляет cursor.description, семь полей и DisplayName/FullName/GetCaption с фактическими объектами. SQLite в памяти, dbo убран, TOP перенесён в LIMIT, функция действующих лиц замещена только при Day=NULL.
+
+- У A два Zulu с порядком вставки 99,98, у B в том числе Alpha. На границе 1 отображается 98, контрольный 99. Для лимита 6 позиции 98,99,93,94,6501,92 и контрольный 95. Расширенный список и разрешение ID согласованы. У 94 пустые части и 21 знак подстановки FullName. 96 не разрешён по типу, 97 исключён без запроса по ID.
+- В 11 новых командах по отдельности проверены три замены в памяти, исходные команды и ожидания не трогались. Склад вместо IBAN выявлен в 9 случаях, пустой IBAN в 8. У 92 ожидался RX, получены Dock либо пустая строка. Удаление Keeper выявлено в трёх списках, на отсечке получены 93,94 вместо 98,99. Все три отрицательных контроля обнаружены, исходный набор прошёл.
+
+### S06/G1 · синхронизация
+
+На базе без изменений SingleTotalAcrossPages прошёл отдельно 1/1 и в профиле 192/192. В [HeldFirstRead](https://github.com/Postnn/Clayzor.Lib.Web.Controls.Tests/blob/6ee9b3ec9442680fbd52345f007fbe477c5eb5bd/Stores146R3/StoreR3PagingTests.cs) для того же экземпляра G1 задержан первый ответ через ScriptedConnection.Respond. Доступ к закрытым полям тестовой фикстуры через reflection только для установки задержки и наблюдения. Штатные строки очереди не менялись.
+
+До исправления одна команда, рендеры 1→5, показана загрузка и 0 строк. Тест уже завершился ошибкой в Check, ожидал 50 строк. После замены Click на await ClickAsync — те же 1→5, 1 команда и 0 строк, проверка ожидает. После освобождения исходные проверки первой страницы видят 50 строк. Всего 7 команд с началом 1,1,1,6,1,1,1, итог 5 строк из 8 и один счётчик. Все 23 строки Assert и вызовов Check сохранены. Подтверждена проверка до окончания чтения. Отдельный исторический сбой при пустом журнале не воспроизведён, нельзя утверждать ту же причину. Recalculate проверяет 101→100 с ID 51–100, повторную потерю страницы, предупреждение и следующий поиск с 4 строками. При каждом непустом результате ровно один актуальный счётчик.
+
+### Ведомость и воспроизведение
+
+[Обезличенные доказательства](https://github.com/Postnn/Clayzor.Lib.Web.Controls.Tests/blob/6ee9b3ec9442680fbd52345f007fbe477c5eb5bd/Stores146R3/evidence.json) содержат список методов с кратностью в профиле и общем TRX, хеши, переходы по случаям, исходные версии и команды с параметрами. Для старого R2 171+2=173, для R3 194+2=196. Остаток в обоих наборах — PersonDossierP15Tests.StoresKeepGroupsAndRecordIds и ClayGridG1ConsumerTests.LocalPagesAndSelection по одному. Все имена и случаи профиля найдены в общем наборе с той же кратностью. check.py proof повторён по 15 парам #150, 17 парам #150 R2 и отдельно одной паре фикстуры R3. Все 33 команды с кодом 0. Хеши неизменных тестов сверены отдельно от различия G1. Для повторения без SDK:
+
+```powershell
+$r='tests/Clayzor.Lib.Web.Controls.Tests/Stores146R3'
+python -X utf8 -I "$r/verify_projection.py" "$r/evidence.json"
+```
+
+- dotnet build Clayzor.sln -c Release --no-restore -m:2 — 176 предупреждений, 0 ошибок, код 0. Контролируемый before.trx 2 прошли и 1 упал, код 1. После синхронизации after.trx 5/5, код 0. Фильтры профиля и G1 из записи #146, dotnet test -c Release --no-build. Профиль 196/196, G1 285/285, общий FullyQualifiedName!~Browser 3764/3764, коды 0. Пропущенных 0. Сохранены все 3760 имён базы. Прогоны пересекаются.
+- scan 20 файлов, ошибок 0, UI24/25/26 проверены bUnit. contract 25/25, budget расчётный, Node 54/54. Все коды 0. На focus.trx обе модели #145 71 и 34+8, #146 154, #150 6, R2 75 и R3 11, коды 0. Вывод проверки из JSON совпал с TRX. SQL Server, процедура, права, триггеры, браузер и геометрия открыты. Артефакты C:\ClayzorPackages\Promts\Clayzor_Continue_20261224\Codex\result-146-R3-20261224. Следующий шаг — независимое ревью обеих сдач. Не начинать S07 или слияние.
+
+### Сравнение main тестов
+
+- [Clayzor.Lib.Web.Controls.Tests](https://github.com/Postnn/Clayzor.Lib.Web.Controls.Tests/compare/c9e473cc2def8a730388cb78230465ba87536f0e...6ee9b3ec9442680fbd52345f007fbe477c5eb5bd) — c9e473cc2def8a730388cb78230465ba87536f0e → 6ee9b3ec9442680fbd52345f007fbe477c5eb5bd
