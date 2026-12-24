@@ -326,3 +326,20 @@ python -X utf8 -I "$r/verify_projection.py" "$r/evidence.json"
 ### Сравнение main тестов
 
 - [Clayzor.Lib.Web.Controls.Tests](https://github.com/Postnn/Clayzor.Lib.Web.Controls.Tests/compare/c9e473cc2def8a730388cb78230465ba87536f0e...6ee9b3ec9442680fbd52345f007fbe477c5eb5bd) — c9e473cc2def8a730388cb78230465ba87536f0e → 6ee9b3ec9442680fbd52345f007fbe477c5eb5bd
+
+## 24.12.2026 — [#150 R3](https://github.com/Postnn/Clayzor/issues/150#issuecomment-8030075348), S03/S04
+
+Начало 13:58:24 МСК. База main 7aa6ef757d3e6c6db687e5d6a77923c8150ae932. Следующая сдача отдельно по #152. Правила #151 сохранены. Здесь не менялись D1/D2, сигнатуры, HowSearch, форматы настроек и сортировка.
+
+- Entities/Stores/StorePreferences.SaveAsync повторно получает подтверждённое имя после Employee.GetCurrentAsync и до ExecuteAsync на том же соединении. При несовпадении имени, отсутствии подтверждения или смене сотрудника второй INSERT не отправляется. Публичный контракт и DALC не менялись.
+- Stores/Components/Pages/Search.razor, OpenAsync сбрасывает адрес после SqlException только для текущей ревизии. Запись не повторяется. Компонент не пересоздаётся.
+- Store150RouteTests.cs и новый Store150RouteTests.R3.cs. В PrincipalAfterSelect SQL возвращает сотрудника 54 даже при отказе. После Text=FIRST на 54/11 и до второго INSERT отдельно менялись IsAuthenticated при прежнем имени, пустая identity и другое подтверждённое имя. До исправления во всех трёх случаях был также INSERT Checked=Manager,Text. Теперь остаётся только FIRST. Проверены ввод B до освобождения, отсутствие его выдачи при отказе, запоздалый вызов, повторное открытие 54/12 и следующий поиск. Контроль без смены личности сохраняет FIRST → Checked → B один раз.
+- SameAddressRetry проверяет по отдельности сбой Employee и SELECT настроек на 12. При двух повторных событиях NavigationManager проходит одно успешное открытие, нет автоматического повтора или DML. LateOpeningError удерживает настройки 11. Вызов 12 с Search=NEW проходит без занятого канала профиля. Поздняя ошибка 11 не сбрасывает новый адрес или его выдачу, следующая команда NEXT принята.
+- before.trx 11 успешных и 5 падений, код 1. after.trx 16/16, код 0. Фильтр FullyQualifiedName~Store150RouteTests. Пять отдельных check.py proof, код 0, SHA обоих файлов одинаковы между прогонами. Release Clayzor.sln --no-restore -m:2, 224 предупреждения, ошибок 0. dotnet test tests/Clayzor.Lib.Web.Controls.Tests -c Release --no-build. Профиль из #146 сначала 202/203, код 1. Pending(error) строка 70 получила пустой список кнопок после синхронного Find до удержания повторного чтения. Отдельно 4/4, повтор 203/203, G1 285/285, общий без Browser 3771/3771, коды 0, пропусков 0. Причина первичного сбоя не установлена. Наборы пересекаются.
+- scan 23 файла без ошибок, UI24/25/26 проверены bUnit. contract 25/25, budget расчётный, Node 54/54. Все шесть моделей на свежем TRX — 71, 34+8, 154, 6, 75 и 11 с тремя контрольными мутациями, коды 0. SQL Server, триггеры, фактические права, процедура, браузер и геометрия открыты. Рабочих записей нет. Материалы, точные команды, фильтры, хеши и TRX в C:\ClayzorPackages\Promts\Clayzor_Continue_20261224\Codex\result-150-R3-20261224.
+
+### Сравнения main
+
+- [Clayzor.Lib.Entities](https://github.com/Postnn/Clayzor.Lib.Entities/compare/f895169bd75567c022aabe1df89d74db9a394548...f30c396f25120a50d495bdecc38c554db0bbaf51) — f895169bd75567c022aabe1df89d74db9a394548 → f30c396f25120a50d495bdecc38c554db0bbaf51
+- [Kesco.App.Web.Stores](https://github.com/Postnn/Kesco.App.Web.Stores/compare/a5f0defe25c89702219097b22a27aa1b6a265a42...37b8e8bf5fbc62b2e7102cdbce7fbff767616920) — a5f0defe25c89702219097b22a27aa1b6a265a42 → 37b8e8bf5fbc62b2e7102cdbce7fbff767616920
+- [Clayzor.Lib.Web.Controls.Tests](https://github.com/Postnn/Clayzor.Lib.Web.Controls.Tests/compare/6ee9b3ec9442680fbd52345f007fbe477c5eb5bd...76732fc8d503222eef2c34c90fe58e3323fff4a9) — 6ee9b3ec9442680fbd52345f007fbe477c5eb5bd → 76732fc8d503222eef2c34c90fe58e3323fff4a9
