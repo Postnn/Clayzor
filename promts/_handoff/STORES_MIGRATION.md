@@ -508,3 +508,41 @@ Release Stores 0edfe0bd запущен на localhost:5026, PID 10080. Подт�
 ### Сравнения main
 - [Kesco.App.Web.Stores](https://github.com/Postnn/Kesco.App.Web.Stores/compare/21ebfc3158180091062a5a767579a9b47d7d5424...0edfe0bd1ff7b93264e2d772e619c947b5ed9c83) — 21ebfc3158180091062a5a767579a9b47d7d5424 → 0edfe0bd1ff7b93264e2d772e619c947b5ed9c83
 - [Clayzor.Lib.Web.Controls.Tests](https://github.com/Postnn/Clayzor.Lib.Web.Controls.Tests/compare/18e059feee2dada9338d480a9bbcc8eb6f1006c7...a6cea969609be041073f8aa4f44ab68673d8a1b6) — 18e059feee2dada9338d480a9bbcc8eb6f1006c7 → a6cea969609be041073f8aa4f44ab68673d8a1b6
+
+## 24.12.2026 · GOAL 01 · #158 · S09–S18 · передача на независимую проверку
+
+Начало 17:27 МСК. Рабочее место C:\CLAYZOR-CODEX\Clayzor. С чистого 782e4d1d выполнен только fast-forward до b116f93697112774308dedf919256c2f7cfcaf37. Перед правкой проверены main и 16 gitlink, включая Controls 22943d74. Активное задание #158 и решение #153. Отдельных пересдач S03–S08 не было. Следующий шаг — сверить десять этапов в пределах изолированного транспорта, не переходить к S19.
+
+### Реализация и проверка
+
+Статус IMPLEMENTED в изолированном контуре по всем десяти этапам. Открытых блокеров в проверенных сценариях 0. Это не разрешение на рабочую запись или выпуск. [Ведомость, наблюдения по 49 ID, хеши, команды](https://github.com/Postnn/Clayzor.Lib.Web.Controls.Tests/blob/331c7df55739c82ef9b1aad248c6805628d50edb/Stores158/evidence.json). Подробные тесты и оборудование стенда находятся в Stores158. Код проверен на тестовом коммите a4b0e0e, далее добавлена только ведомость.
+
+| Этап | Результат | Тест |
+|---|---|---|
+| S09 | Поиск, создание, CLID, получение ID 42, одно обновление, отказ старому окну. MVC и V4 в Node | StoreSelectionTests, selection.cjs, RoundTrip |
+| S10 | Store и Store.aspx, предзаполнение, автор, даты, отсутствие доступа. Поздний ответ 42 не замещает 43 | StoreCardTests.Read, StoreEditorTests.Navigation |
+| S11 | Правила типов, 21 подчёркивание, переходы и изменение только флага или места | Rules, Changed |
+| S12 | Стороны и запасной путь, зависимости. Второй договор сохраняет участников 20/21 | Roles, StoreSurfaceTests.Agreement |
+| S13 | DS_person, Serializable, контроль снимка, RETURN, проверка чтением, разница связей и откаты. Скрытый отчёт сохранил позицию 9 | StoreWriteTests, StoreAtomicTests.Card, verify_scope.py |
+| S14 | Apply → ID 42 → поздняя правка → изменение того же ID. Отмена, draft, возврат, URL экспорта | StoreEditorTests, StoreActionTests |
+| S15 | StoreOrder и StoreOrder.aspx, перемещение и исключение, 7+24 исходных массива | StorePlanTests, StoreSurfaceTests.Plan |
+| S16 | Два независимых отчёта, 701 строка, откат, отказ при изменении состава, смена A/B | StorePlanSaveTests, StoreAtomicTests.Plan |
+| S17 | Карточка на дату, банковские счета, 183, валюты, подпись, однозначная должность | StoreRequisiteTests, verify_scope.py |
+| S18 | StorePerson и StorePerson.aspx. Девять флагов, RU/EN, повторная проверка перед открытием. Очистка во время проверки отменила отправку | StoreSurfaceTests.Print, StoreRequisiteTests.Print |
+
+Общие изменения ограничены Entities. Добавлены StoreCard, StoreRules, StoreAgreement, StoreReport, StoreWrite, IStoreWriteAccess, StoreCommitUnknownException, StorePosition, StorePlan, StorePlanData, StoreRequisites, RequisitePerson/Account/Signer и внутренние SQLQueries.Store… для этих сценариев. Существующие публичные сигнатуры, DBSelect, Controls, DALC, Persons, схема и роли не менялись.
+
+### Проверки, первичные ошибки и границы
+
+Одна сборка dotnet build Clayzor.sln -c Release --no-restore -m:2, код 0, 224 предупреждения. dotnet test tests/Clayzor.Lib.Web.Controls.Tests -c Release --no-build. На Stores 4fe0ed7 профиль 354/374, общий без Browser 4038/4058, коды 1. В обоих одни и те же 20 падений. G1 287/287, код 0. Удалён дублирующий маршруты StoreRoutes.razor и вынесен текст команд из значения ячейки в доступные подписи. На a1483771 адресные Release-сборки Stores и тестов завершены успешно. Проверена DLL. Весь профиль Stores 374/374, включая 57 новых случаев, код 0. check.py proof подтвердил все 20 Failed → Passed. Общий набор повторно не запускался. Пропусков нет, наборы пересекаются.
+
+Фильтры профиля и G1 как в #154. Общий FullyQualifiedName!~Browser. UI 1.2 scan 53 файла, затем повтор изменённой области, ошибок 0, 14 сигналов ручной проверки, включая Mud-контролы, фокус, пагинацию и действия во время ожидания. Contract 25, budget расчётный, Node 54/54 и отдельная модель selection.cjs. SQLite verify_scope.py исполняет захваченные запросы с моделью ролей и действующих лиц. Код 0. При разработке исправлены материализация строки отчёта Dapper, неверное снятие места при пустом ответе справочника и повторное завершение регистрации draft после сброса. Первые ошибки подготовки тестов включали отсутствующие зависимости, неверный селектор autofocus и импорт пространства имён. Логи сохранены.
+
+Рабочая копия пакета, исходные TRX, commands.txt и files.csv в C:\ClayzorPackages\Promts\Clayzor_Continue_20261224\Codex\result-158. verify.py проверил 22 этапа, 104 строки, 81 параметр. Таблица аргументов V4 в evidence/S13.md. Реальные типы, длины SP и триггеры D3 не проверены. В рабочем хосте нет подтверждённого поставщика IStoreWriteAccess, поэтому сохранение карточки и порядка отключено. В тестах реальная команда Dapper выполняется на изолированных соединениях. Для D2 до подтверждения запрещены спорные типы и пустая пара 2, у 11/12 договор зависит от несовпадения сторон. Внешние D5/D6, настоящие роли и каталог, конкуренция SQL Server, 1С, SSRS, CSS, фокус, drag, cookies другого домена и S21 не проверялись. Реальных записей и внешних бизнес-вызовов не было.
+
+#156 содержит ST-001 VERIFIED, ST-002 BLOCKED, ST-003 OPEN. Для плана остаются ссылки лиц, для карточки — проверка присутствия по ID. Автопроверка разрешений отклонила отдельную публикацию в #156. Новые ID там не зарегистрированы. На localhost:5026 работает Release a1483771, PID 9584. Следующий шаг — независимое ревью #158.
+
+### Сравнения main
+- [Clayzor.Lib.Entities](https://github.com/Postnn/Clayzor.Lib.Entities/compare/ad059ad29d2f5a8faf396387f00a1b91cb39a1d9...58884cc3fa19b3ebaa464d80a61c38e513ac61c2) — ad059ad29d2f5a8faf396387f00a1b91cb39a1d9 → 58884cc3fa19b3ebaa464d80a61c38e513ac61c2
+- [Kesco.App.Web.Stores](https://github.com/Postnn/Kesco.App.Web.Stores/compare/0edfe0bd1ff7b93264e2d772e619c947b5ed9c83...a14837719589dc67b63dab63470e0b6ca473ce95) — 0edfe0bd1ff7b93264e2d772e619c947b5ed9c83 → a14837719589dc67b63dab63470e0b6ca473ce95
+- [Clayzor.Lib.Web.Controls.Tests](https://github.com/Postnn/Clayzor.Lib.Web.Controls.Tests/compare/53584ca3342098a5c705cc95ba095d74da0e14b6...331c7df55739c82ef9b1aad248c6805628d50edb) — 53584ca3342098a5c705cc95ba095d74da0e14b6 → 331c7df55739c82ef9b1aad248c6805628d50edb
