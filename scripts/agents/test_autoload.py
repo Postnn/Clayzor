@@ -86,6 +86,16 @@ class AutoTests(unittest.TestCase):
         self.assertEqual(setup.toml_data(self.k.read_bytes()), expected)
         self.assertFalse(self.runtime.exists())
 
+    def test_secondary_model_preserved(self):
+        raw = self.before + b'\n[secondary_model]\ndefault_model = "kimi-code/k3.2-flash"\n'
+        self.k.write_bytes(raw)
+        self.cli("install")
+        self.cli("update")
+        self.assertEqual(setup.toml_data(self.k.read_bytes())["secondary_model"],
+                         setup.toml_data(raw)["secondary_model"])
+        self.cli("uninstall")
+        self.assertEqual(setup.toml_data(self.k.read_bytes()), setup.toml_data(raw))
+
     def test_new_config_and_empty_list(self):
         self.c.unlink()
         self.k.write_bytes(b"hooks = []\n")
@@ -127,9 +137,9 @@ class AutoTests(unittest.TestCase):
         self.assertEqual(self.fire("codex", event="UserPromptSubmit"), "")
         self.assertNotIn(b"Last hook", self.cli("status"))
 
-    def test_reject_all_eight_changes_and_override(self):
+    def test_reject_all_base_changes_and_override(self):
         self.cli("install")
-        self.assertEqual(len(session.PIN), 8)
+        self.assertEqual(len(session.PIN), 9)
         for rel in session.PIN:
             path = self.root / rel
             old = path.read_bytes()
@@ -189,7 +199,7 @@ class AutoTests(unittest.TestCase):
             return ""
 
         with patch.object(Path, "cwd", return_value=self.root), patch.object(launcher, "run_text", side_effect=git):
-            self.assertEqual(len(launcher.check()[1]), 6)
+            self.assertEqual(len(launcher.check()[1]), 7)
 
 
 if __name__ == "__main__":

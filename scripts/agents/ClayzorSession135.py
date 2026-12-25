@@ -11,7 +11,9 @@ import time
 
 # Base and optional UI profiles are pinned independently. AGENTS.md is live project policy.
 CURRENT = "1.2"
+DELEGATION = ".agents/skills/clayzor-delegation/SKILL.md"
 PIN = {
+    DELEGATION: "4d1f76cd5af8cc1086e2c3726716ba2d1edbaa3c7ce19cf6d29107b53abcb5a8",
     '.agents/skills/clayzor-acceptance/SKILL.md': '52805f43bf951c955af689739678ae7bb70944eadc91727fd23b5236b5546861',
     '.agents/skills/clayzor-acceptance/scripts/check.py': '9be212e17736566d0e79db98840c4917dace14c498e981bfdf419c3d9f1f6233',
     '.agents/skills/clayzor-acceptance/scripts/test_check.py': '6584095d50f936c062bc5a7d942b036e3debe89e28091ef875f55e841bec5b25',
@@ -87,7 +89,7 @@ def active_pins(root):
 
 HOME = Path.home()
 STATE = HOME / ".clayzor-start"
-CORE = ("architecture", "acceptance")
+CORE = ("architecture", "acceptance", "delegation")
 EXTRA = ("goal", "review", "legacy-audit", "implementation")
 CLIENTS = ("kimi", "codex")
 
@@ -116,7 +118,7 @@ def project(cwd):
     return None
 
 
-def verified(root, *, version=CURRENT):
+def verified(root, *, version=CURRENT, legacy=False):
     pins = active_pins(root)
     require(version in (CURRENT, "1.1", "1"), "Unknown release")
     if version != CURRENT:
@@ -128,6 +130,12 @@ def verified(root, *, version=CURRENT):
     require(not os.path.lexists(root / "AGENTS.override.md"), "AGENTS.override.md")
     rules = root / "AGENTS.md"
     require(rules.is_file() and regular(rules) and rules.resolve() == rules, "AGENTS.md")
+    if legacy or version != CURRENT:
+        # Only complete pre-delegation worktrees can use the old profiles.
+        require(not os.path.lexists((root / DELEGATION).parent), DELEGATION)
+        require(rules.stat().st_size <= 256 * 1024 and
+                b"clayzor-delegation" not in rules.read_bytes(), DELEGATION)
+        pins = {rel: sha for rel, sha in pins.items() if rel != DELEGATION}
     docs = {}
     for rel, expected in pins.items():
         path = root/rel
@@ -146,11 +154,12 @@ def verified(root, *, version=CURRENT):
 
 
 def context(docs, code, *, version=CURRENT):
+    core = CORE if "clayzor-delegation" in docs else ("architecture", "acceptance")
     parts = [
         f"Clayzor. Комплект {version}. "
-        "Проверены шесть базовых навыков и два скрипта приёмки. Задачу задаёт пользователь. "
+        "Проверены базовые навыки и два скрипта приёмки. Задачу задаёт пользователь. "
         "Последнее явное поручение определяет режим. Не восстанавливай прежние цели по handoff. "
-        "При проверке подключения без инструментов сообщи метку в конце, два встроенных навыка и их последние заголовки. "
+        "При проверке подключения без инструментов сообщи метку в конце, встроенные навыки и их последние заголовки. "
         "При обычной работе служебную метку выводить не нужно.",
         "Для задач Clayzor сначала определи корень суперпроекта по Clayzor.sln и .agents/skills, "
         "применяй актуальный корневой AGENTS.md и правила затронутых модулей. Порядок ниже уточняй по действующему AGENTS.md. "
@@ -175,7 +184,7 @@ def context(docs, code, *, version=CURRENT):
     for key in EXTRA + (UI_EXTRA if ui else ()):
         name = "clayzor-" + key
         parts.append(name + " — " + docs[name][0])
-    for key in CORE:
+    for key in core:
         name = "clayzor-" + key
         parts.append("Встроен .agents/skills/" + name + "/SKILL.md\n" + docs[name][1])
     parts.append("Метка запуска Clayzor " + code)
@@ -188,9 +197,9 @@ def session_context(root, code):
     try:
         docs = verified(root)
     except ValueError as current_error:
-        for version in ("1.1", "1"):
+        for version in (CURRENT, "1.1", "1"):
             try:
-                docs = verified(root, version=version)
+                docs = verified(root, version=version, legacy=True)
             except (OSError, ValueError, RuntimeError):
                 continue
             return context(docs, code, version=version)
