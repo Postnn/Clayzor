@@ -636,3 +636,33 @@ C:\ClayzorPackages\Promts\Clayzor_Continue_20261224\Codex\result-160-D5 соде
 ### Сравнения main
 - [Clayzor.Lib.Entities](https://github.com/Postnn/Clayzor.Lib.Entities/compare/53de7bdfd30c2da14da45266a5e50628d4045acc...e2623bc53d30b601a4045b4c2ad1f966494bb9ec) — 53de7bdfd30c2da14da45266a5e50628d4045acc → e2623bc53d30b601a4045b4c2ad1f966494bb9ec
 - [Clayzor.Lib.Web.Controls.Tests](https://github.com/Postnn/Clayzor.Lib.Web.Controls.Tests/compare/21398ac6dfbff59eb5473d1be157fe3afa649b5b...0b273dd14df0a3df9fc636d471f3e5930d7a2da6) — 21398ac6dfbff59eb5473d1be157fe3afa649b5b → 0b273dd14df0a3df9fc636d471f3e5930d7a2da6
+
+## 25.12.2026 · GOAL 02 · #160 · S19-04 · окончательная семантика D5
+
+[Решение владельца](https://github.com/Postnn/Clayzor/issues/160#issuecomment-8061495001) отменяет прежний отказ для 1 и 0. [Контрольные примеры](https://github.com/Postnn/Clayzor/issues/160#issuecomment-8061392045). Исходная база ревью 3262795283cd03e59af2ae6ee67b6245390572e1. На момент запуска main уже содержал её прямого потомка ddcb635b с поддержкой явной даты. Эта работа сохранена. Исправление ограничено S19-04. Статус IMPLEMENTED в изолированном контуре.
+
+Entities 0898de03. StoreSoapSearch.FindAsync сохраняет прежнюю сигнатуру и получил перегрузку с TimeProvider. Параметры yyyyMMdd и 1 выбирают действующие склады. 0 отрицает полное условие действия в SQLQueries.StoreSoapSearch, сохраняя проверку остальных фильтров. Срок [От, До), NULL открывает границу. Каждое указанное лицо проверяется на ту же дату. При отсутствии ключа нет @D и проверки действительности. Stores eb00db57 передаёт часы запроса, по умолчанию системные. Публичный SOAP-контракт и рабочий HTTP 501 сохранены. Изменений классификации Fault по ST-011 нет.
+
+| Набор на 25.12.2026 | Без ключа | 1 и явная 20261225 | 0 |
+|---|---|---|---|
+| Dock, все лица действуют | 101, 102 | 101, 102 | ∅ |
+| Dock, не действует распорядитель 10 | 101, 102 | 101 | 102 |
+| Dock, не действует хранитель 7 | 101, 102 | ∅ | 101, 102 |
+| Dock, только 7/10, ресурс 5, тип 2, не действует 10 | 102 | ∅ | 102 |
+| Boundary, ресурс 4, тип 1, кроме 114 | 108, 109, 110, 111 | 108 | 109, 110, 111 |
+| Solo, распорядитель не задан | 107 | 107 | ∅ |
+
+Оба протокола дали одинаковые результаты. В каждой строке проверены равенство 1 и явной даты, пустое пересечение 1 и 0 и равенство объединения выдаче без ключа. 108 начинается сегодня, 109 заканчивается сегодня исключительно, 110 будущий, 111 истёкший. Исключены 112–115, не удовлетворяющие ресурсу, тексту, исключению или типу. Для исходного Dock без даты, затем 20251231, 20260101, 20261225 и 20261226 получены 2/1/2/2/1. Проверены открытые границы, 29 февраля, регистр, повторы и контролируемые отказы.
+
+[Сценарии, SOAP, SQL, параметры, ID, ответы до и после](https://github.com/Postnn/Clayzor.Lib.Web.Controls.Tests/blob/fac570f4f60aed69bce168ea0767cbb9dc270bdd/Stores160/d5-final.json). Сохранились хеши всех шести файлов проверок. Для базы 32627952 Entities 53de7bdf собрана из git archive в отдельном каталоге с локальной ссылкой на DALC. Одна тестовая DLL на обеих исходных версиях, 2/2 Failed в каждой. Из 104 запросов на первой базе 60 допустимых запросов получили Fault, после предыдущей сдачи 28. На итоговом составе 76 ожидаемых успехов и 28 ожидаемых Fault до DS_person, 0 ложных отказов. check.py proof подтвердил переходы по обоим протоколам относительно обеих баз.
+
+Тестовый коммит b07b4c9, после прогона добавлен только d5-final.json. Реальный Kestrel /virtual/srv.asmx, фиксированный календарь 25.12.2026, для сокращений ровно одно чтение за запрос. DbType.Date передан в SQL. Модель SQLite исполняет захваченный SELECT с параметрами Dapper, возвращает найденные ID в тестовый транспорт. SearchResult проверен по HTTP. Команда из тестового репозитория python -X utf8 -I Stores160/actual.py Stores160/d5-final.json подтвердила 104 случая. Реальный SQL Server, UDF, рабочие права и исторический клиент не проверены. Прокси из отражённого WSDL пересобраны, не использованы как доказательство запуска реального клиента.
+
+dotnet build Clayzor.sln -c Release --no-restore -m:2, 225 предупреждений и 0 ошибок. dotnet test tests/Clayzor.Lib.Web.Controls.Tests -c Release --no-build с фильтром FullyQualifiedName~StoreSoapSearchTests|FullyQualifiedName~StoreSoapContractTests.StoreActual, 4/4, нет пропусков. Оба кода 0. Рабочий пакет C:\ClayzorPackages\Promts\Clayzor_Continue_20261224\Codex\result-160-D5-final, verify.py код 0. Обновлены строка S19, проверка S19-04 и evidence/S19.md. Остальные строки сохранены.
+
+Stores слушает localhost:5026, PID 6236, версии eb00db57 и 0898de03. Следующий шаг — адресная проверка D5. Остановка перед S21. S21, S22, merge и развёртывание не запускались.
+
+### Сравнения main
+- [Clayzor.Lib.Entities](https://github.com/Postnn/Clayzor.Lib.Entities/compare/e2623bc53d30b601a4045b4c2ad1f966494bb9ec...0898de034ec1e69a3b1a92d3dade5d51faf31c66) — e2623bc53d30b601a4045b4c2ad1f966494bb9ec → 0898de034ec1e69a3b1a92d3dade5d51faf31c66
+- [Kesco.App.Web.Stores](https://github.com/Postnn/Kesco.App.Web.Stores/compare/bf3f953fd764318f609b19625c42a31155f8c787...eb00db57dea0d32d66991bcac45492ce1c07ebc6) — bf3f953fd764318f609b19625c42a31155f8c787 → eb00db57dea0d32d66991bcac45492ce1c07ebc6
+- [Clayzor.Lib.Web.Controls.Tests](https://github.com/Postnn/Clayzor.Lib.Web.Controls.Tests/compare/0b273dd14df0a3df9fc636d471f3e5930d7a2da6...fac570f4f60aed69bce168ea0767cbb9dc270bdd) — 0b273dd14df0a3df9fc636d471f3e5930d7a2da6 → fac570f4f60aed69bce168ea0767cbb9dc270bdd
