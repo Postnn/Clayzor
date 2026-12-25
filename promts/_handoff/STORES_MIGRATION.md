@@ -571,3 +571,40 @@ Release Stores 0edfe0bd запущен на localhost:5026, PID 10080. Подт�
 - [Clayzor.Lib.Entities](https://github.com/Postnn/Clayzor.Lib.Entities/compare/58884cc3fa19b3ebaa464d80a61c38e513ac61c2...f50f306069e7913d7cf498c179c3cb95a00c7b04) — 58884cc3fa19b3ebaa464d80a61c38e513ac61c2 → f50f306069e7913d7cf498c179c3cb95a00c7b04
 - [Kesco.App.Web.Stores](https://github.com/Postnn/Kesco.App.Web.Stores/compare/a14837719589dc67b63dab63470e0b6ca473ce95...8fa6cee5183773b0dd2ce383dd646fd978f5bb3e) — a14837719589dc67b63dab63470e0b6ca473ce95 → 8fa6cee5183773b0dd2ce383dd646fd978f5bb3e
 - [Clayzor.Lib.Web.Controls.Tests](https://github.com/Postnn/Clayzor.Lib.Web.Controls.Tests/compare/331c7df55739c82ef9b1aad248c6805628d50edb...f0e0c475e3fceb8eaeaf52c51e232448c4c4a163) — 331c7df55739c82ef9b1aad248c6805628d50edb → f0e0c475e3fceb8eaeaf52c51e232448c4c4a163
+
+## 25.12.2026 · GOAL 02 · #160 · S19/S20 — остановка перед S21
+
+Запуск 1 с 11:14 МСК. База ea17f34edb3187e759eee3bbcdca3f9056bbb897, main, 16 закреплённых модулей. Рабочий маршрут /srv.asmx сохранён на HTTP 501. Только тестовый Kestrel на loopback со случайным портом. S21 и S22 не начинались. Merge и синхронизацию с kimi не выполняли. Ожидать явного сообщения координатора в #160 об окончании второй интеграции с точным SHA и разрешением продолжить. GOAL 02 не завершён.
+
+[Реестр девяти проверок и SQL](https://github.com/Postnn/Clayzor.Lib.Web.Controls.Tests/blob/21398ac6dfbff59eb5473d1be157fe3afa649b5b/Stores160/evidence.json) · [Обмен и diff](https://github.com/Postnn/Clayzor.Lib.Web.Controls.Tests/blob/21398ac6dfbff59eb5473d1be157fe3afa649b5b/Stores160/exchanges.json)
+
+| ID | Статус | Результат |
+|---|---|---|
+| S19-01 | IMPLEMENTED | Search(777, …) вернул 0, 1, 2 без out id. В модели SQL совпадения ∅, [101], [101,102]. |
+| S19-02 | IMPLEMENTED | North и Dock  North дали [101,102], обратный порядок ∅. UI нашёл [103] по филиалу. Пустая кличка допустила 103, отсутствующая строка и NULL не дали 104/105. |
+| S19-03 | IMPLEMENTED | Пять фильтров кодов, регистр, пересечение повторных списков, исключения и противоречия проверены после Dapper. Неверные параметры и неподдержанные значения storeactual не дошли до DS_person. |
+| S19-04 | BLOCKED | D5 BLOCKED. На 25.12.2026 12:00 старые 1 → [101], 0 → [102,103]. По интервалу активны [101,102], неактивны [103,106], только истекшие [103]. До решения оба значения возвращают Fault. |
+| S20-01 | IMPLEMENTED | GetCaption вернул I/Склад <А> & Б, подпись выбора в обратном порядке. Проверены I, N, #46 для SQL NULL и ограничение 100. |
+| S20-02 | IMPLEMENTED | GetCaption_Keeper и GetCaption_Keeper1 вернули Банк & Ко и Банк & Ко--Склад <А> & Б. При отсутствии #999. Длинная составная подпись сохранила 211 символов. |
+| S20-03 | IMPLEMENTED | GetInfo отдал storeKeeper, storeManager, storeType, storeResource по порядку. Полный набор 7/9/2/183, частичный 7/пусто/2/пусто, четыре пустые строки для отсутствующего. |
+| S20-04 | IMPLEMENTED | Два клиента wsdl.exe из WSDL, отражённого по исходному классу V4, успешно разобрали 18 обменов. У 5 операций SOAP 1.1/1.2 семантический diff пуст. Боевой WSDL и клиент не проверены. |
+| S20-05 | IMPLEMENTED | По каждой операции и версии проверены анонимный вход, неизвестный сотрудник, сбои DS_user и DS_person. HTTP 500 Fault без деталей и ложного успешного ответа. Нет чтения складов без сотрудника. |
+
+### Контракт и границы
+
+Entities добавляет StoreSoapSearch.FindAsync, StoreSoapRow.ReadAsync и внутренние SQLQueries.StoreSoapSearch, StoreSoapRead. DS_person и представления под текущим сотрудником. Поиск не вызывает Search.aspx. Параметры передаются через Dapper. Повтор списка типов означает пересечение, исключения накапливаются, противоречивые скаляры, пустые значения и неизвестные ключи отклоняются. D5 не решён. В старом условии для 1 одновременно До раньше текущего момента и До минус день позже него. Для обычного конечного срока это невозможно. Обе ветки 0 и 1 на тестовом хосте дают явный SOAP Fault до чтения складов. SQLite проверяет фиксированные данные, для обычных слов моделирует функции Инвентаризации тождественным преобразованием. Реальные UDF, varchar(100), collation, WSDL с сервера и исторический бинарный клиент не проверены.
+
+Stores добавляет SoapCore 1.2.1.18 и IStoreSoapService, StoreSoapService с проверкой HTTP-пользователя и Employee на DS_user при каждом вызове. Существующие API не менялись. Единственный потребитель новых операций в этом составе — изолированный хост в Stores160. Старый srv.asmx.cs взят из ef702c191c66222b38a50a771f2cf22e13d8cb63 (кодировка 1251), SQLQueries.cs из 7049398ee10b8412932b38b2e1a9549197aa2f77. В legacy.ps1 неизменённый класс скомпилирован с недоступными для выполнения зависимостями SQL и отражён ServiceDescriptionReflector. Внешних обращений к V4 не было. Полученный WSDL SHA256 4B099104A3688808A61C2DCE72917E6B340573A5D5D33E662D1CD5DE0314A89E. wsdl.exe из SDK .NET Framework 4.8 сгенерировал отдельные SOAP и SOAP12 прокси. Сравнение учитывает типы, порядок, namespace, wrapper, message, binding, SOAPAction и адрес. Отличия документации, префиксов и отступов не учитываются. Исходные серверные faults не снимались.
+
+### Доказательства запуска
+
+Первая реализация GetInfo передавала правильный XML, но WSDL содержал лишнее GetInfoResult. После добавления строгой проверки Description было 5/6. Использована исходная сигнатура с четырьмя out, теперь 6/6 и пустой семантический diff. Сохранены 120 обезличенных пар. На каждую версию 28 успешных и 23 отрицательных запроса через HttpClient, дополнительно 8 успешных и один Fault через прокси старого контракта. Проверены /srv.asmx и /virtual/srv.asmx, форматы text/xml и application/soap+xml.
+
+dotnet build Clayzor.sln -c Release --no-restore -m:2 — 224 предупреждения, 0 ошибок. dotnet test tests/Clayzor.Lib.Web.Controls.Tests -c Release --no-build с фильтром FullyQualifiedName~StoreSoapSearchTests|FullyQualifiedName~StoreSoapContractTests, задан STORES160_CLIENT. 8/8, пропусков 0. На проверенном коммите 99315e8 после прогона добавлены только evidence.json и exchanges.json. Все коды итоговых проверок 0. Повтор моделей из каталога тестов — python -X utf8 -I Stores160/verify_search.py Stores160/evidence.json, verify_read.py с тем же файлом и verify_wire.py с Stores160/exchanges.json. Результаты совпали с TRX. Общие и UI-наборы принятых этапов не повторялись.
+
+Пакет C:\ClayzorPackages\Promts\Clayzor_Continue_20261224\Codex\result-160 содержит команды, WSDL, TRX, файлы и рабочий Stores_Clayzor_Migration. Обновлены только S19/S20 в Progress.csv, Checks.csv и evidence. verify.py завершён с кодом 0. Сохранены 104 проверки и прежние строки. Приложение Stores на localhost:5026, PID 13324, Release bf3f953, Entities 53de7bd. Тестовые хосты завершены. Рабочих запросов, записей, IIS, 1С и SSRS не было.
+
+### Сравнения main
+- [Clayzor.Lib.Entities](https://github.com/Postnn/Clayzor.Lib.Entities/compare/f50f306069e7913d7cf498c179c3cb95a00c7b04...53de7bdfd30c2da14da45266a5e50628d4045acc) — f50f306069e7913d7cf498c179c3cb95a00c7b04 → 53de7bdfd30c2da14da45266a5e50628d4045acc
+- [Kesco.App.Web.Stores](https://github.com/Postnn/Kesco.App.Web.Stores/compare/8fa6cee5183773b0dd2ce383dd646fd978f5bb3e...bf3f953fd764318f609b19625c42a31155f8c787) — 8fa6cee5183773b0dd2ce383dd646fd978f5bb3e → bf3f953fd764318f609b19625c42a31155f8c787
+- [Clayzor.Lib.Web.Controls.Tests](https://github.com/Postnn/Clayzor.Lib.Web.Controls.Tests/compare/f0e0c475e3fceb8eaeaf52c51e232448c4c4a163...21398ac6dfbff59eb5473d1be157fe3afa649b5b) — f0e0c475e3fceb8eaeaf52c51e232448c4c4a163 → 21398ac6dfbff59eb5473d1be157fe3afa649b5b
