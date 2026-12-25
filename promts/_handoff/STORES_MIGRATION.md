@@ -608,3 +608,31 @@ dotnet build Clayzor.sln -c Release --no-restore -m:2 — 224 предупреж
 - [Clayzor.Lib.Entities](https://github.com/Postnn/Clayzor.Lib.Entities/compare/f50f306069e7913d7cf498c179c3cb95a00c7b04...53de7bdfd30c2da14da45266a5e50628d4045acc) — f50f306069e7913d7cf498c179c3cb95a00c7b04 → 53de7bdfd30c2da14da45266a5e50628d4045acc
 - [Kesco.App.Web.Stores](https://github.com/Postnn/Kesco.App.Web.Stores/compare/8fa6cee5183773b0dd2ce383dd646fd978f5bb3e...bf3f953fd764318f609b19625c42a31155f8c787) — 8fa6cee5183773b0dd2ce383dd646fd978f5bb3e → bf3f953fd764318f609b19625c42a31155f8c787
 - [Clayzor.Lib.Web.Controls.Tests](https://github.com/Postnn/Clayzor.Lib.Web.Controls.Tests/compare/f0e0c475e3fceb8eaeaf52c51e232448c4c4a163...21398ac6dfbff59eb5473d1be157fe3afa649b5b) — f0e0c475e3fceb8eaeaf52c51e232448c4c4a163 → 21398ac6dfbff59eb5473d1be157fe3afa649b5b
+
+## 25.12.2026 · GOAL 02 · #160 · адресная сдача S19-04 по D5
+
+База main 3262795283cd03e59af2ae6ee67b6245390572e1. Только [решение D5](https://github.com/Postnn/Clayzor/issues/160#issuecomment-8061320671) и [контрольные примеры](https://github.com/Postnn/Clayzor/issues/160#issuecomment-8061392045). S19-04 IMPLEMENTED на изолированном транспорте. [Парные HTTP-запросы, SQL, параметры, ID, ответы и хеши](https://github.com/Postnn/Clayzor.Lib.Web.Controls.Tests/blob/0b273dd14df0a3df9fc636d471f3e5930d7a2da6/Stores160/d5-evidence.json)
+
+Entities e2623bc. StoreSoapSearch.Parameters разбирает строго yyyyMMdd через DateOnly, одинаковый повтор допустим. SQLQueries.StoreSoapSearch добавляет фиксированный предикат только при наличии ключа. DbType.Date, параметр @D, обе указанные стороны проверяются через fn_ДействующиеЛица(@D). Текстовый поиск, публичные сигнатуры, Stores bf3f953f, DBSelect, UI, ST-011 и рабочий HTTP 501 не менялись.
+
+| StoreActual | Условие | Ожидались и получены ID | SearchResult |
+|---|---|---|---|
+| отсутствует | без ограничений даты | 101, 102 | 2 |
+| 20251231 | до начала 102 | 101 | 1 |
+| 20260101 | начало 102 включительно | 101, 102 | 2 |
+| 20261225 | оба лица действуют | 101, 102 | 2 |
+| 20261226 | конец 102 исключительно | 101 | 1 |
+| 20261225 | не действует распорядитель 10 | 101 | 1 |
+| 20261225 | не действует хранитель 7 | ∅ | 0 |
+
+На обеих версиях SOAP 25.12.2026 выполнено по 23 запроса к локальному /virtual/srv.asmx до и после. На исходной Entities 53de7bdf все 20 корректных входов с датой получили HTTP 500 без чтения складов, после исправления HTTP 200 и точные ID и количество. Четыре входа без даты остались успешными. Все 22 недопустимых или несогласованных входа, включая 1/0, невозможную дату и разные даты в повторах, получили Fault до DS_person. Проверены открытые границы 101, отсутствие распорядителя у 107, високосная дата, регистр и сочетание с типами и исключением.
+
+Тестовый коммит 91f58fd. После прогона добавлен только d5-evidence.json. Проверены blob и SHA256 четырёх неизменных файлов стенда. Условие Fault задано явно. Для этих тестов Kestrel передаёт SQL и параметры после Dapper в actual.py. SQLite исполняет SELECT с моделью действующих лиц. Полученные ID формируют ответ транспорта для Search. Текстовые UDF моделируются для простых слов. Реальный SQL Server, UDF и исторический клиент не проверялись.
+
+Исходный Release 0/2, код 1. Debug 4/4. Итоговый dotnet build Clayzor.sln -c Release --no-restore -m:2, 224 предупреждения, 0 ошибок. dotnet test tests/Clayzor.Lib.Web.Controls.Tests -c Release --no-build с фильтром FullyQualifiedName~StoreSoapSearchTests|FullyQualifiedName~StoreSoapContractTests.StoreActual, 4/4, пропусков 0. check.py proof подтвердил два перехода Failed → Passed. Повтор из тестового репозитория python -X utf8 -I Stores160/actual.py Stores160/d5-evidence.json подтвердил 46 случаев. Итоговые коды 0.
+
+C:\ClayzorPackages\Promts\Clayzor_Continue_20261224\Codex\result-160-D5 содержит TRX, команды, хеши и рабочий комплект. Обновлены S19-04, строка S19 и evidence/S19.md, остальные записи сверены. verify.py код 0. Stores на localhost:5026, PID 7076, Release Entities e2623bc. Следующий шаг — адресная проверка S19-04. Остановка до завершения второй интеграции и отдельного разрешения координатора. S21, S22 и merge не начинались.
+
+### Сравнения main
+- [Clayzor.Lib.Entities](https://github.com/Postnn/Clayzor.Lib.Entities/compare/53de7bdfd30c2da14da45266a5e50628d4045acc...e2623bc53d30b601a4045b4c2ad1f966494bb9ec) — 53de7bdfd30c2da14da45266a5e50628d4045acc → e2623bc53d30b601a4045b4c2ad1f966494bb9ec
+- [Clayzor.Lib.Web.Controls.Tests](https://github.com/Postnn/Clayzor.Lib.Web.Controls.Tests/compare/21398ac6dfbff59eb5473d1be157fe3afa649b5b...0b273dd14df0a3df9fc636d471f3e5930d7a2da6) — 21398ac6dfbff59eb5473d1be157fe3afa649b5b → 0b273dd14df0a3df9fc636d471f3e5930d7a2da6
