@@ -831,3 +831,11 @@ tests/Clayzor.Lib.Web.Controls.Tests 89bcab79603e9a493af903b639f969e0f5c687dd
 Release r50all 220/220. Фильтры PersonSearch PersonLinkForm PersonEntryP40 PersonDialog PersonSelectionP09 PersonSettings. r49, r49b, r50, r52 — 14 Failed → Passed. В r50ok один лишний запрос по стартовому тексту. Проверка при создании применяется к ограничениям вызова, не предлагаемой подписи. POST модели адресован локальному маршруту, подтверждён отказ другому владельцу. Users и Themes получают CLID. Эффект флагов UserOur/UserStaffMembers в Users не подтверждён.
 
 Следующий шаг — PE-002/003/007/008/009, затем 030/031/046/055/056/057/059/062. Проверки общего набора и отчёты #157, #162 обязательны.
+
+### H3 · #157 · PE-002 003 007 008 009 062 · 27.12.2026 01:38:17 МСК
+
+tests/Clayzor.Lib.Web.Controls.Tests 8c7ce937663ce4e59a68bacfdc845692294a4816
+
+Release r62final 209/209 по NaturalPersonFormTests PersonLinkedSectionsTests PersonLinkFormTests JuridicalFormR2Tests ContactFormR2Tests PersonDossierP13 PersonDossierP12 PersonLookupSelectDataSourceTests ClaySelectTests PersonSelectionP09 PersonSearchP10 EmployeeSelect PersonSelectionP09Tests. Реальные bUnit события и имитаторы. PE-002 два разных транспорта и ОПФ, PE-003 Link→досье через ApplyAsync, PE-007 проверен SQL-предикат при фиктивном нулевом результате, PE-008 создание до JS и отмена, PE-009 смена владельца с тем же ID, двойной клик, ввод 017 вместо 009 блокирует старую запись и новая сохраняет 017. PE-062 история с игнорированием отмены, клавиатура и ID в ClaySelect трёх моделей. Реальная клавиатура, БД и межоконный JS не запускались.
+
+Следующий шаг — PE-030/046/055/059 для редакторов, PE-031/056/057 в Users. Затем общий Release и адресная сдача #157, #162.
