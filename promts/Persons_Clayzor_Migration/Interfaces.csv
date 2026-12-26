@@ -44,8 +44,8 @@ P05;Start, clientContext и sectionId;Модель владельца, возв�
 P06;vwНастройки;Ключ, CLID, частичное обновление, сохранение при закрытии;Два окна и текущий SID сотрудника;НастройкиПараметры и trigger 16.12.2026;"Только разрешённые изменения;  ошибка настройки отделена";evidence/P06_Settings.md;IMPLEMENTED
 P13;URI_resource_form и URI_wiki_help;Переход по ID ресурса и справка текущего окна;;;;;TODO
 P43;ClaySelect и DBSelect;Ввод и подтверждение, GetItem, ограниченный расширенный поиск;Лицо, территория и сотрудник;PersonSelectionSessionTests 16.12.2026;"Версии и отмена ответов;  явный ID";evidence/P43_Selection.md;IMPLEMENTED
-P44;URI_phones и URI_contacts_caller;CID, CType, определение номера, доступность провайдера и один вызов;;;;;TODO
-P44;Email, Hyperlink, YahooIM и MSN;Действующие протоколы и отображение неподдерживаемых контактов;;;;;TODO
+P44;URI_phones и URI_contacts_caller;CID, CType, определение номера, доступность провайдера и один вызов;Досье и подсказка;Legacy 20eb6b4;Допускается только имитатор с повторной проверкой адресата;evidence/P44_Contacts.md;BLOCKED
+P44;Email, Hyperlink, YahooIM и MSN;Действующие протоколы и отображение неподдерживаемых контактов;Досье и подсказка;Legacy 20eb6b4;Допускается только имитатор с повторной проверкой адресата;evidence/P44_Contacts.md;BLOCKED
 P36;URI_user_form_simple и DossierEmployeeInfo;Состав данных, версии клиентов и доступ к полям;;;;;TODO
 P37;CheckCoworkersAndCommonEmployees и EmployeeWorkplace.Check;Запрет, подтверждение, отсутствие изменений и проверка прав;;;;;TODO
 P45;ЗамещенияСотрудников;Направление, дата окончания, сохранение строки, полномочия Users;;;;;TODO
