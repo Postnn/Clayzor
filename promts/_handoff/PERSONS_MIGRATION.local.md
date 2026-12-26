@@ -761,3 +761,7 @@ S01–S05 IMPLEMENTED на изолированном транспорте. Enti
 ### H3 · S16 · 27.12.2026 00:23 МСК
 
 S06–S16 IMPLEMENTED изолированно. Entities 793d5c8d60b85c7dfee979135af422cf20b33ecf, Persons baf3b35c901f9cc4568a784d80b19c83c8bae6d5, Controls.Tests 6124a0a6b9de365720fa269faeffa62f6ddccb39. Профиль 192/192, см. evidence/S06-S16.md. Рабочие маршруты не менялись. Далее P16-A/B по tasks/P16.md, DS_Buh только после доступа к текущему лицу, затем P18, P44, Q01/Q02, полное ревью и исправления.
+
+### H3 · P16 и P18 · 27.12.2026 00:31 МСК
+
+Entities 3fd3cc3ed2fa8af13660e7b9a0faa5a53afc8217, Persons 0c985aaae2698a59d6071a34f5bda803c1364a4e, Controls.Tests e92def590495d48cf97608735a9ddc42950c5e20. 114/114, см. evidence/P16-P18.md. Реальный мост не найден, листы и права на стенде не подтверждены. Далее P44-A/B по tasks/P44.md. Не вызывать внешнего клиента, сверить номер, владельца и получателя на имитаторе.

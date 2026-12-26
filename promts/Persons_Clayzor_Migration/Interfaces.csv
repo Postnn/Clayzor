@@ -7,9 +7,9 @@ P08;Search/Search.aspx и return=1;Первый вход, execute, дополн�
 P04;fn_Лица_УровеньДоступа и fn_ТекущиеРоли;Контекст SQL, замещения, глобальная и локальная роль;Владелец P04;DS_person/DS_user SELECT и таблица Роли 16.12.2026;"Уровень 0–4 и effective roles разделены;  свежий PersonAccessGuard";evidence/P04_Access.md;IMPLEMENTED
 P12;sp_Лица_Досье_Context и ПунктыМенюЛиц;Реальные TabID, поля, порядок, пороги и типы секций;;;;;TODO
 P13;sp_Лица_Досье_$Меню;RolesAccess, URLParameters и доступные внешние команды;;;;;TODO
-P16;DS_Buh и URI_Report;Сводка и отдельное право отчёта;;;;;TODO
+P16;DS_Buh и URI_Report;Сводка и отдельное право отчёта;Досье;Legacy 20eb6b4;Видимость текста без права отчёта проверить на стенде;evidence/P16-P18.md;IMPLEMENTED
 P17;Assets.aspx/Logo и PersonLogo;id, phId, w, h, кэш и видимость;Пользователи досье и подсказок;Legacy 20eb6b4;Единый защищённый PersonLogoEndpoint с GIF и приватным ETag;evidence/P17_Logo.md;IMPLEMENTED
-P18;URI_store_person и SEARCHDISCONNECTED;Документы, реквизиты, возврат, поддерживаемый клиент;;;;;TODO
+P18;URI_store_person и SEARCHDISCONNECTED;Документы, реквизиты, возврат, поддерживаемый клиент;Досье;Legacy 20eb6b4;Рабочий мост отсутствует, печать не проверена;evidence/P16-P18.md;IMPLEMENTED
 P19;URI_theme_search;Список выбранных ID, ноль типов, уточнение нескольких каталогов;;;;;TODO
 P20;sp_Лица_InsDel_ТипыЛиц;Дельта, код действия, служебные назначения и транзакция;;;;;TODO
 P21;vwЛица_Сотрудники и URI_user_search;Массовый выбор, сохранение флага Личное, снятие себя;;;;;TODO
