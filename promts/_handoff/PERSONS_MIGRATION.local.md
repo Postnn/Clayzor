@@ -785,3 +785,15 @@ tests/Clayzor.Lib.Web.Controls.Tests b020f34c55c6b5b6fdfe1ce4c1868c880b1bdf6c
 Ревью на 6b3fc507, список https://github.com/Postnn/Clayzor/issues/157#issuecomment-8104103382 от Codex, отдельный от #159. Режим исправлений. Release 97/97 по фильтру PersonEmployeeComparisonP38, PersonLinkDataTests, PersonLinkFormTests, PersonLogoP17, JuridicalFormR2, ContactFormR2, NaturalPersonFormTests, RequisitesFormTests. Исходные r1 и r2 дали 7 и 5 отказов. Проверены смена связи при удалении, недоступная карточка, отзыв доступа при сравнении, невалидные дата и id. В r2ok сбой Pe014SavedDeleteOnlyRedelivers, возврат команды повторной доставки восстановлен. Субагент указал на отмену после подтверждения, дополнительно исправлены токены и отказ устаревших ACK. PE-032 требует общего повтора. Рабочих операций нет.
 
 Следующий шаг — PE-048 фокус и отзыв прав у PersonInfoHint, PE-029/053/054. Остальные ID из списка, затем финальная проверка и сообщение либо H4. Старт 26.12.2026 23:39:02, окно передачи 27.12 05:19:02, предел 05:39:02.
+
+### H3 · #157 · PE-029 040 041 048 053 054 · 27.12.2026 01:03:44 МСК
+
+src/Clayzor.Lib.Entities 5c57b76ac554bfe119f510aebf8e3e48a465434c
+
+src/Kesco.App.Web.Persons 555c0c20655c54ef312d24ff62db75ccbfe88e7b
+
+tests/Clayzor.Lib.Web.Controls.Tests 0317d851d43ecf28613be47e3f2d81a50231d85e
+
+Release r34all 132/132, включая PersonSelectionP09Tests, PersonContactRulesTests, PersonLookupSelectDataSourceTests, PersonContactP44Tests, Issue159R2ContactRemainingTests, PersonTypeWriteTests, PersonResponsibleP21Tests, PersonCompositeSaveTests, NaturalPersonFormTests и JuridicalFormR2Tests. r3 7 отказов, r4 2, r48 дополнительный отказ при повторном фокусе в ожидании. Поиск проверен до параметров и синтаксиса TSql100Parser. Реальная выборка SQL открыта.
+
+Следующий шаг — PE-039/043 редактор типов, затем текущий перечень #157. До H4 остаются также PE-001–009,030–031,042,044–047,049–052,055–057,059–060,062 и итоговые прогоны.
