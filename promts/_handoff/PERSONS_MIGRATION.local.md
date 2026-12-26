@@ -849,3 +849,15 @@ tests/Clayzor.Lib.Web.Controls.Tests df653c031cb79563d01fc8040379c26d428184fe
 Release r55final 61/61 по JuridicalFormR2 ContactFormR2 PersonPhoneDataTests PersonContactRulesTests RequisitesFormTests. Исходные r46, r55, r55extra. Фокус — до вызова JS, внешний справочник имитирован. Смена ручного БИК не допускает старый ответ. Код города без страны разделяется через нормализацию. Внешние окна не открывались.
 
 Следующий шаг — PE-031/056/057 в Users, PE-059 в редакторах, повторная приёмка и отчёты #157 и #162.
+
+### H3 · #157 · PE-057 · 27.12.2026 01:54:06 МСК
+
+src/Clayzor.Lib.Entities ba425d2cd0d5d699f047d87c42fa9ff4fa0ff6cd
+
+tests/Clayzor.Lib.Web.Controls.Tests 7b2a1b5940ff08040ea8510211372cc02ea832bd
+
+src/Kesco.App.Web.Users 747e2d6efe85cddb1cc3b3c6505c7a084c27084d
+
+Release r57final 26/26, UserFillingR2Tests, UsersDialogTests, EmployeeReplacementHistoryTests, UsersAccessR2Tests. Применить в Users сохраняет ID замещения, открывает запись и повторно читает узел. Следующая правка выполняет UPDATE. Триггер INSTEAD OF требует отдельного стенда, без рабочего SQL.
+
+Следующий шаг — PE-031/056 интеграция рабочего места, PE-059 общая панель, итоговая приёмка и отчёты.
