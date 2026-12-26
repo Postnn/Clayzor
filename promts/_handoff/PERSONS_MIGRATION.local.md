@@ -757,3 +757,7 @@ Controls.Tests 1249def6ac39a356790e3ba6a784c4edeb752726. Сохранён legacy
 ### H3 · S05 · 27.12.2026 00:16 МСК
 
 S01–S05 IMPLEMENTED на изолированном транспорте. Entities b55b63cd2b11582dfdda52096fdc771fd38e6510, Persons bb98c854a3ca94962413efb60df1977eb3961008, Controls.Tests b0561d72b266d63c7f244aca4e07950580d3f4cd. Release профиль 131/131, команды и пробелы в evidence/S01-S05.md. Нет рабочих операций. Далее S06-A в tasks/S06_GetFullName.md по srv.asmx.cs 516–549. Сохранить краткое имя, пустую латинскую строку и отдельное правило отсутствия карточки.
+
+### H3 · S16 · 27.12.2026 00:23 МСК
+
+S06–S16 IMPLEMENTED изолированно. Entities 793d5c8d60b85c7dfee979135af422cf20b33ecf, Persons baf3b35c901f9cc4568a784d80b19c83c8bae6d5, Controls.Tests 6124a0a6b9de365720fa269faeffa62f6ddccb39. Профиль 192/192, см. evidence/S06-S16.md. Рабочие маршруты не менялись. Далее P16-A/B по tasks/P16.md, DS_Buh только после доступа к текущему лицу, затем P18, P44, Q01/Q02, полное ревью и исправления.
