@@ -797,3 +797,15 @@ tests/Clayzor.Lib.Web.Controls.Tests 0317d851d43ecf28613be47e3f2d81a50231d85e
 Release r34all 132/132, включая PersonSelectionP09Tests, PersonContactRulesTests, PersonLookupSelectDataSourceTests, PersonContactP44Tests, Issue159R2ContactRemainingTests, PersonTypeWriteTests, PersonResponsibleP21Tests, PersonCompositeSaveTests, NaturalPersonFormTests и JuridicalFormR2Tests. r3 7 отказов, r4 2, r48 дополнительный отказ при повторном фокусе в ожидании. Поиск проверен до параметров и синтаксиса TSql100Parser. Реальная выборка SQL открыта.
 
 Следующий шаг — PE-039/043 редактор типов, затем текущий перечень #157. До H4 остаются также PE-001–009,030–031,042,044–047,049–052,055–057,059–060,062 и итоговые прогоны.
+
+### H3 · #157 · PE-005 039 042 043 · 27.12.2026 01:13:27 МСК
+
+src/Clayzor.Lib.Entities ea0653478153422f8ed267917d5ef43f0b968c14
+
+src/Kesco.App.Web.Persons de72d6a0d8d19b0860bfc935291002eefd6cb56a
+
+tests/Clayzor.Lib.Web.Controls.Tests 18f64c89bff5c02220b5eee827a1a2d89140e09c
+
+Release r42all 128/128, фильтры PersonTypeSelectionTests PersonTypeWriteTests PersonDossierP13Tests JuridicalFormR2Tests NaturalPersonFormTests PersonCompositeSaveTests PersonVerificationDataTests PersonCardSaveTests PersonDuplicatePolicyTests PersonResponsibleP21Tests RequisitesFormTests. r39b отсутствовала команда, некорректный выбор принят, проверка уточнена с разрешённым меню и отзывом choosetypes. r42 и r42stage три отказа → Passed, чужой снимок, ИНН и действие отклонены. Проверки отката 2→1 и 2→3 на фикстуре. Без рабочих записей.
+
+Следующий шаг — PE-001/004/006/044/045, передача периода и результаты редактора. Далее остальные пункты #157, адресные и итоговые прогоны.
