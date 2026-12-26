@@ -1,0 +1,357 @@
+{
+  "runs": {
+    "s21b": {
+      "sha256": "d60ee89eb7822d11f3732905900f9f54462f20bd21da845ee7c25ee0492fcb10",
+      "summary": {
+        "Failed": 2,
+        "Passed": 13
+      },
+      "failed": [
+        "StorePlanNumberTests.OriginalNumber(enter: False)",
+        "StorePlanNumberTests.OriginalNumber(enter: True)"
+      ]
+    },
+    "s21c": {
+      "sha256": "e8deec2eeb052119bd62a8215fe909693ad80b1a62da37dc1a92782ce3e40ef5",
+      "summary": {
+        "Passed": 30
+      },
+      "failed": []
+    },
+    "baseAll": {
+      "sha256": "8a6c252cf3c37cf8109b453e6cf81ae06f479916a2c590569ff2b150d276293f",
+      "summary": {
+        "Passed": 4295,
+        "NotExecuted": 1,
+        "Failed": 1
+      },
+      "failed": [
+        "PersonSettingsTests.CultureAndDisabledDrafts"
+      ]
+    },
+    "stage22All": {
+      "sha256": "166009098a513b12731d95ecae23e52de351581b168c59fdfbf341377c046c95",
+      "summary": {
+        "Passed": 4295,
+        "NotExecuted": 1,
+        "Failed": 1
+      },
+      "failed": [
+        "ContactFormR2Tests.Pe014InflightDeleteDoesNotReturnOrBlockAnotherContact"
+      ]
+    },
+    "red": {
+      "sha256": "516ed3c182d3d7855eec813dda11f2d60e30c5d479bcc0000e2ba213339383fc",
+      "summary": {
+        "Failed": 11,
+        "Passed": 3
+      },
+      "failed": [
+        "StoreSecondPassTests.Signer",
+        "StoreSecondPassTests.RawInput(command: \"Применить\")",
+        "StoreSecondPassTests.Query(revoke: False)",
+        "StoreSoapContractTests.Faults(twelve: False)",
+        "StoreSoapContractTests.Faults(twelve: True)",
+        "StoreSecondPassTests.Sort",
+        "StoreSecondPassTests.DateLimit",
+        "StoreSecondPassTests.Query(revoke: True)",
+        "StoreSecondPassTests.RawInput(command: \"OK\")",
+        "StoreSecondPassTests.PlanRoute",
+        "StoreSecondPassTests.Excluded"
+      ]
+    },
+    "groupred": {
+      "sha256": "83101618747c94d58df3dbf6a23132e17b2ddf1e9b3f186538e4fc545ec285ba",
+      "summary": {
+        "Passed": 13,
+        "Failed": 2
+      },
+      "failed": [
+        "StoreSecondPassTests.EmptyGroups",
+        "StoreSecondPassTests.GroupSelection"
+      ]
+    },
+    "lateRed": {
+      "sha256": "0978297302c144c0f5c9ec2eff99a6320f69a4db29e0f1dba1666974e3470bf3",
+      "summary": {
+        "Passed": 14,
+        "Failed": 2
+      },
+      "failed": [
+        "StoreSecondPassTests.PlanRoute",
+        "StoreSecondPassTests.ChildType(visible: False, parameter: \"StoreSrchType\")"
+      ]
+    },
+    "draftRed": {
+      "sha256": "14ba487197036bf3dc7e80ddc271a581715ae7b805c905fe5a393bafbb1951dd",
+      "summary": {
+        "Failed": 2
+      },
+      "failed": [
+        "StoreSecondPassTests.DraftAfterCommit",
+        "StoreSecondPassTests.MissingExport"
+      ]
+    },
+    "draft2Red": {
+      "sha256": "8e4e6aed8c9ea5407c4b6fd8f51e06a015402d27cd50e924aa7347e9192a369f",
+      "summary": {
+        "Failed": 2
+      },
+      "failed": [
+        "StoreSecondPassTests.DraftAfterCommit(command: \"OK\")",
+        "StoreSecondPassTests.DraftAfterCommit(command: \"Применить\")"
+      ]
+    },
+    "extraGreen": {
+      "sha256": "1b54ca9da49e10de1f5e84dfc73e51905ba26148a25b9d77e72c0d6d4df48106",
+      "summary": {
+        "Passed": 50,
+        "Failed": 2
+      },
+      "failed": [
+        "StoreSecondPassTests.MissingExport",
+        "ContactFormR2Tests.Pe014InflightDeleteDoesNotReturnOrBlockAnotherContact"
+      ]
+    },
+    "adjacentBase": {
+      "sha256": "fd7744e4bdaf05ddb66c7e7415d3dee2c91d860d962b25f92a0ffa6e0cf67f87",
+      "summary": {
+        "Passed": 6
+      },
+      "failed": []
+    },
+    "adjacentHead": {
+      "sha256": "783bd8898fd1f70d444682cc42adf7d1976c2625dbc7dad55380b8e67c5b9abd",
+      "summary": {
+        "Passed": 6
+      },
+      "failed": []
+    },
+    "storesFinal2": {
+      "sha256": "0d910a3a849e1f2a1314fa7e0c868bd702919e350811d0c5c0ee6cfa93567768",
+      "summary": {
+        "Passed": 460
+      },
+      "failed": []
+    },
+    "fullFinal2": {
+      "sha256": "92e3b5121a7d5e2f124e0b699c71a8eb657949b542c72e3f54834a2f4b204821",
+      "summary": {
+        "Passed": 4315,
+        "Failed": 2
+      },
+      "failed": [
+        "NetFormTests.ExpiredReturnDateDoesNotBlockNormalSave",
+        "ContactFormR2Tests.Pe014SavedDeleteOnlyRedelivers"
+      ]
+    },
+    "fullRepeat": {
+      "sha256": "4845c5a8aca03e62ed2c88b312b3b43bd35b2eb24384a89bbe958d61e18bc3ab",
+      "summary": {
+        "Passed": 4317
+      },
+      "failed": []
+    },
+    "before2": {
+      "sha256": "3231d57bcbab6fd396ab7394f514b131d8756841c4725e34283e860d00d70fb5",
+      "summary": {
+        "Failed": 18,
+        "Passed": 3
+      },
+      "failed": [
+        "StoreSecondPassTests.Sort",
+        "StoreSecondPassTests.GroupSelection",
+        "StoreSecondPassTests.PlanRoute",
+        "StoreSecondPassTests.RawInput(command: \"OK\")",
+        "StoreSecondPassTests.Signer",
+        "StoreSecondPassTests.DateLimit",
+        "StoreSecondPassTests.DraftAfterCommit(command: \"Применить\")",
+        "StoreSecondPassTests.MissingExport",
+        "StoreSecondPassTests.Excluded",
+        "StoreSecondPassTests.ParameterLimit",
+        "StoreSecondPassTests.RawInput(command: \"Применить\")",
+        "StoreSecondPassTests.EmptyGroups",
+        "StoreSecondPassTests.ChildType(visible: True, parameter: \"StoreType\")",
+        "StoreSecondPassTests.DraftAfterCommit(command: \"OK\")",
+        "StoreSecondPassTests.Query(revoke: True)",
+        "StoreSecondPassTests.ChildType(visible: False, parameter: \"StoreType\")",
+        "StoreSecondPassTests.Query(revoke: False)",
+        "StoreSecondPassTests.ChildType(visible: False, parameter: \"StoreSrchType\")"
+      ]
+    }
+  },
+  "proofs": [
+    {
+      "from": "before2",
+      "to": "storesFinal2",
+      "test": "StoreSecondPassTests.Sort"
+    },
+    {
+      "from": "before2",
+      "to": "storesFinal2",
+      "test": "StoreSecondPassTests.GroupSelection"
+    },
+    {
+      "from": "before2",
+      "to": "storesFinal2",
+      "test": "StoreSecondPassTests.PlanRoute"
+    },
+    {
+      "from": "before2",
+      "to": "storesFinal2",
+      "test": "StoreSecondPassTests.RawInput(command: \"OK\")"
+    },
+    {
+      "from": "before2",
+      "to": "storesFinal2",
+      "test": "StoreSecondPassTests.Signer"
+    },
+    {
+      "from": "before2",
+      "to": "storesFinal2",
+      "test": "StoreSecondPassTests.DateLimit"
+    },
+    {
+      "from": "before2",
+      "to": "storesFinal2",
+      "test": "StoreSecondPassTests.DraftAfterCommit(command: \"Применить\")"
+    },
+    {
+      "from": "before2",
+      "to": "storesFinal2",
+      "test": "StoreSecondPassTests.MissingExport"
+    },
+    {
+      "from": "before2",
+      "to": "storesFinal2",
+      "test": "StoreSecondPassTests.Excluded"
+    },
+    {
+      "from": "before2",
+      "to": "storesFinal2",
+      "test": "StoreSecondPassTests.ParameterLimit"
+    },
+    {
+      "from": "before2",
+      "to": "storesFinal2",
+      "test": "StoreSecondPassTests.RawInput(command: \"Применить\")"
+    },
+    {
+      "from": "before2",
+      "to": "storesFinal2",
+      "test": "StoreSecondPassTests.EmptyGroups"
+    },
+    {
+      "from": "before2",
+      "to": "storesFinal2",
+      "test": "StoreSecondPassTests.ChildType(visible: True, parameter: \"StoreType\")"
+    },
+    {
+      "from": "before2",
+      "to": "storesFinal2",
+      "test": "StoreSecondPassTests.DraftAfterCommit(command: \"OK\")"
+    },
+    {
+      "from": "before2",
+      "to": "storesFinal2",
+      "test": "StoreSecondPassTests.Query(revoke: True)"
+    },
+    {
+      "from": "before2",
+      "to": "storesFinal2",
+      "test": "StoreSecondPassTests.ChildType(visible: False, parameter: \"StoreType\")"
+    },
+    {
+      "from": "before2",
+      "to": "storesFinal2",
+      "test": "StoreSecondPassTests.Query(revoke: False)"
+    },
+    {
+      "from": "before2",
+      "to": "storesFinal2",
+      "test": "StoreSecondPassTests.ChildType(visible: False, parameter: \"StoreSrchType\")"
+    },
+    {
+      "from": "red",
+      "to": "storesFinal2",
+      "test": "StoreSoapContractTests.Faults(twelve: False)"
+    },
+    {
+      "from": "red",
+      "to": "storesFinal2",
+      "test": "StoreSoapContractTests.Faults(twelve: True)"
+    },
+    {
+      "from": "s21b",
+      "to": "storesFinal2",
+      "test": "StorePlanNumberTests.OriginalNumber(enter: False)"
+    },
+    {
+      "from": "s21b",
+      "to": "storesFinal2",
+      "test": "StorePlanNumberTests.OriginalNumber(enter: True)"
+    }
+  ],
+  "stores": {
+    "Store150Tests": 14,
+    "Store146QueryTests": 5,
+    "StoreEntryTests": 29,
+    "StoreUiLayoutTests": 17,
+    "StoreAdditionalTests": 9,
+    "StoreSearchFormTests": 38,
+    "StoreDossierTests": 5,
+    "StorePreferencesTests": 5,
+    "StoreRepairProfileTests": 3,
+    "StoreGoalRepairTests": 22,
+    "StoreEditorTests": 6,
+    "Store146ProfileTests": 9,
+    "StoreR2LookupTests": 7,
+    "Store152Tests": 22,
+    "Store150AuthenticationTests": 2,
+    "StorePlanPartyTests": 5,
+    "Store152MixedModes": 7,
+    "StoreWriteTests": 10,
+    "StoreAtomicTests": 8,
+    "Store152MixedTests": 24,
+    "StoreGridTests": 7,
+    "StoreSelectionTests": 5,
+    "StoreLookupTests": 9,
+    "Store150BankTests": 3,
+    "StoreG1PaginationTests": 2,
+    "StoreActionTests": 3,
+    "StoreRepairTests": 26,
+    "StorePlanSaveTests": 9,
+    "Store150RouteTests": 19,
+    "Store150FaceTests": 8,
+    "StorePlanTests": 2,
+    "StoreOwnerTests": 9,
+    "Store150RecoveryTests": 6,
+    "StoreR5RelatedTests": 4,
+    "StoreConditionsTests": 12,
+    "StoreExpandCompatibilityTests": 5,
+    "StoreSecondPassTests": 20,
+    "StoreSurfaceTests": 3,
+    "StoreIssue145Tests": 10,
+    "PersonDossierP15Tests": 1,
+    "StoreR2Commands": 11,
+    "StoreScopeCommands": 1,
+    "StoreSoapSearchTests": 2,
+    "StoreSoapContractTests": 8,
+    "StorePlanNumberTests": 2,
+    "StorePresenceTests": 1,
+    "StoreCardTests": 5,
+    "StoreSearchStageTests": 10,
+    "StoreR3ProjectionTests": 1,
+    "StoreRequisiteTests": 5,
+    "StoreR3PagingTests": 3,
+    "StoreLimitsTests": 1
+  },
+  "soap": {
+    "D5": 104,
+    "WSDLdiff": {},
+    "client": 18,
+    "otherWire": 102,
+    "wire11Faults": 23,
+    "wire12Faults": 23
+  }
+}

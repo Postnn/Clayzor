@@ -1,0 +1,52 @@
+{
+  "name": "Stores/Search · ClayGrid",
+  "source": "Решение владельца по единственному полю поиска в ClayGrid. Дополнение к статическому профилю UI 1.2 для main 3832ba0e.",
+  "files": [
+    {
+      "path": "src/Kesco.App.Web.Stores/Components/Pages/Search.razor",
+      "ordered": [
+        "@page \"/Search\"",
+        "@page \"/Search.aspx\"",
+        "<ClaySearchPage",
+        "<ClayButton",
+        "OnClick=",
+        "class=\"store-grid-form\"",
+        "@onsubmit=\"SearchAsync\"",
+        "<ClayGrid ",
+        "Items=",
+        "PageNumber=",
+        "TotalCount=",
+        "OnQueryChanged=",
+        "</ClayGrid>",
+        "</ClaySearchPage>"
+      ],
+      "once": [
+        "<ClaySearchPage "
+      ],
+      "forbid": [
+        "<PageTitle",
+        "<ClayPageHeader",
+        "<table",
+        "window.open(",
+        "<ClayText ",
+        "class=\"store-fixed\""
+      ]
+    },
+    {
+      "path": "src/Kesco.App.Web.Stores/Components/App.razor",
+      "ordered": [
+        "<ClayAssetHead",
+        "<Routes",
+        "<ClayAssetScripts"
+      ]
+    },
+    {
+      "path": "src/Kesco.App.Web.Stores/Components/Layout/MainLayout.razor",
+      "ordered": [
+        "<ClayErrorBar",
+        "Name=\"EntityFormActions\"",
+        "<ClayFormActions"
+      ]
+    }
+  ]
+}

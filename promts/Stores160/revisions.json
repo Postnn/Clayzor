@@ -1,0 +1,95 @@
+{
+  "baseline": {
+    ".": {
+      "main": "3832ba0efe106e13efd7ec8d968b6e674f6f016f",
+      "kimi": "df35b1b30d577de63a226ab2f543530c69a09fe0"
+    },
+    "src/Clayzor.App.Web.MedicalTests": {
+      "main": "a0673cc50d408bac0e8a426dce9c343d992ce737",
+      "kimi": "a0673cc50d408bac0e8a426dce9c343d992ce737"
+    },
+    "src/Clayzor.Lib.DALC": {
+      "main": "786fed7a55d7fbf7d8515dac0b90c91a13ca1879",
+      "kimi": "786fed7a55d7fbf7d8515dac0b90c91a13ca1879"
+    },
+    "src/Clayzor.Lib.Entities": {
+      "main": "f3ccc3a2d637fce33222aa731a32b03309481019",
+      "kimi": "b795b1d98d5bd92e717f3b0b4bf98ee80ad0e69d"
+    },
+    "src/Clayzor.Lib.Web.Controls": {
+      "main": "a889ecfd5c6a613fb5e787d24f5b5cd332ad11bd",
+      "kimi": "077eb45b2ad0f67e77e6b6bfbb518dee03528d22"
+    },
+    "src/Clayzor.Lib.Web.DBSelect": {
+      "main": "abf8807c0798e9315cbae2bf20045d6e41e19db1",
+      "kimi": "abf8807c0798e9315cbae2bf20045d6e41e19db1"
+    },
+    "src/Clayzor.Lib.Web.Menu.Queries": {
+      "main": "618fc1ccd1dcc800accf7e4daf7180ae33dd7150",
+      "kimi": "618fc1ccd1dcc800accf7e4daf7180ae33dd7150"
+    },
+    "src/Clayzor.Lib.Web.Settings": {
+      "main": "80d8cd3c487654589560f85d86d91a570490414c",
+      "kimi": "80d8cd3c487654589560f85d86d91a570490414c"
+    },
+    "src/Kesco.App.Web.Inventory": {
+      "main": "50dac4ad0886ef64825643e030543cbf8955b78f",
+      "kimi": "7bbbd77c39ba8a7c2ae9fc1347e2a06c5ad751d8"
+    },
+    "src/Kesco.App.Web.Locations": {
+      "main": "64ecd3978eb3e5bc72ed1c87ea833a30ee2f5988",
+      "kimi": "7687f56c077b3740c71eb331158906944c506789"
+    },
+    "src/Kesco.App.Web.Persons": {
+      "main": "2b720dcd2e136126a91e7598f316b81fd8b7102c",
+      "kimi": "52c9192ca74c1031da58bf2940661ce160975ee5"
+    },
+    "src/Kesco.App.Web.Resources": {
+      "main": "a0ce9173ddb88689ce0ae21eb5710ab6bff6ce62",
+      "kimi": "ca180bc780b3f881dd1f3d13b98fd14c6bbb6aa4"
+    },
+    "src/Kesco.App.Web.Stores": {
+      "main": "1e250cfe2d9001fb5d84fd74355b4b5a5b5aabd1",
+      "kimi": "ed498686ce01066f75fd436117682fd27fece0d7"
+    },
+    "src/Kesco.App.Web.Themes": {
+      "main": "302772de0e18076a2a82dd3582766089e77d1250",
+      "kimi": "302772de0e18076a2a82dd3582766089e77d1250"
+    },
+    "src/Kesco.App.Web.Users": {
+      "main": "acaa77afb5482f78bb6eaf74fa4ce35d3242fe06",
+      "kimi": "6e4ed66a08966908c683280218ec6a23339bfc0b"
+    },
+    "tests/Clayzor.Lib.Web.Controls.Tests": {
+      "main": "686c7901c16eef1bc4a14c7832368fc5c8315fa4",
+      "kimi": "05c07c13058d54ba7d2b31178dd4c59fda1fa0f8"
+    },
+    "tools/Clayzor.Launcher": {
+      "main": "6e1894d9b4b82a0fc42e02d58e69f07e2879c137",
+      "kimi": "6e1894d9b4b82a0fc42e02d58e69f07e2879c137"
+    }
+  },
+  "published": {
+    "src/Clayzor.Lib.Entities": "3e342d86c2ac54f3d891ff4a97801136bbe5e7b8",
+    "src/Kesco.App.Web.Stores": "dc0d5e10cf2e2f7d8bde530d53168858870ccebe",
+    "tests/Clayzor.Lib.Web.Controls.Tests": "bab2e56d8a0de902fe8a1a369c7cee42c0c168de"
+  },
+  "tested_blobs": {
+    "src/Kesco.App.Web.Stores/Components/Pages/Search.Grid.cs": "234cc13bbc7f501e80d0adc69dcb10c73c6485cd",
+    "src/Kesco.App.Web.Stores/Components/Pages/Search.Selection.cs": "fd51b2839b75318c72c3e2fcb49bc199131a9a41",
+    "src/Kesco.App.Web.Stores/Components/Pages/Search.razor": "c846dd09d55644563e4f11276d1c8cea8e61693e",
+    "src/Kesco.App.Web.Stores/Components/Pages/StoreEditor.Actions.cs": "1de14206d6a915cf1d84eb5333ccf1ad00133ab8",
+    "src/Kesco.App.Web.Stores/Components/Pages/StoreEditor.razor": "52717ad3ecc480e5d74d439987cd7f54dcfa1be1",
+    "src/Kesco.App.Web.Stores/Components/Pages/StoreOrder.razor": "62b8b715372335ddc37d4b23adeab40d70fef639",
+    "src/Kesco.App.Web.Stores/Services/StoreCardInput.cs": "8cd7b2941f26d919055b3d72a39ea9566efeaf76",
+    "src/Kesco.App.Web.Stores/Services/StorePrint.cs": "890889653e099938977cee1be687ca9dec3d3d69",
+    "src/Kesco.App.Web.Stores/Services/StoreSearchEditor.cs": "f77e9310318c8a83b1dd17f27e4880f705ba8361",
+    "src/Kesco.App.Web.Stores/Services/StoreSoapService.cs": "aa1deefd4ada27a200a101d0378228b2306a5004",
+    "src/Kesco.App.Web.Stores/Components/Pages/Search.Groups.cs": "b686a70d34eca93204fbadf5b9f855a9497c081f",
+    "src/Clayzor.Lib.Entities/SQLQueries.cs": "6e38e02cd5c3c644a7cfce0514f066aaf7ce3dac",
+    "src/Clayzor.Lib.Entities/Stores/StoreDirectoryRow.cs": "c81ff2fab8e4efea68eb172567cd4067b1981b87",
+    "tests/Clayzor.Lib.Web.Controls.Tests/Stores160/StoreSoapContractTests.cs": "3b0df5b35e30a10837f0b285720372cfcdc971fa",
+    "tests/Clayzor.Lib.Web.Controls.Tests/Stores160/StoreSoapHost.cs": "abf653900272f0e6ce130e408d4b67454ab16821",
+    "tests/Clayzor.Lib.Web.Controls.Tests/Stores160/StoreSecondPassTests.cs": "124c5f10e910f49292a481f01b8e0e1c2244d51f"
+  }
+}
