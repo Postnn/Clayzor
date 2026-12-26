@@ -48,12 +48,15 @@ class UiSession(unittest.TestCase):
             self.assertNotIn("clayzor-ui-",self.fire(client))
         self.copy(session.UI_PIN)
         docs=session.verified(self.root)
-        self.assertEqual(len(docs),9)
+        self.assertEqual(len(docs),10)
         for client in session.CLIENTS:
             message=self.fire(client)
             self.assertIn("CZ135-"+client.upper(),message)
             self.assertLess(len(message.encode()),24000)
             self.assertIn("Действия во время ожидания", message)
+            self.assertEqual(message.count(docs["clayzor-delegation"][1]),1)
+            self.assertEqual(message.count("Встроен .agents/skills/"),3)
+            self.assertTrue(message.split()[-1].startswith("CZ135-"+client.upper()+"-"))
             self.assertIn("UI v1.2 проверен", message)
             for name in session.UI_EXTRA:
                 desc,body=docs["clayzor-"+name]
@@ -63,7 +66,81 @@ class UiSession(unittest.TestCase):
         (self.root/"AGENTS.md").write_text("New local edits")
         self.assertIn("UI v1.2 проверен",self.fire("codex"))
 
+    def test_editor_context_both_clients(self):
+        self.copy(session.UI_PIN)
+        for client in session.CLIENTS:
+            self.assertNotIn("clayzor-editor-conventions", self.fire(client))
+        self.copy(session.EDITOR_PIN)
+        (self.root/"AGENTS.md").write_bytes((REPO/"AGENTS.md").read_bytes())
+        docs = session.verified(self.root)
+        self.assertEqual(len(docs), 11)
+        self.assertEqual(len(session.active_pins(self.root)), 32)
+        desc, body = docs["clayzor-editor-conventions"]
+        for client in session.CLIENTS:
+            message = self.fire(client)
+            self.assertIn("CZ135-" + client.upper(), message)
+            self.assertLess(len(message.encode()), 24000)
+            self.assertEqual(message.count("Встроен .agents/skills/"), 3)
+            self.assertIn(desc, message)
+            self.assertNotIn(body, message)
+            self.assertNotIn("StoreActual", message)
+            self.assertIn("UI v1.2 проверен", message)
+
+    def test_editor_partial_or_changed_never_falls_back(self):
+        self.copy(session.UI_PIN)
+        self.copy(session.EDITOR_PIN)
+        for rel in session.EDITOR_PIN:
+            path = self.root/rel
+            path.unlink()
+            for client in session.CLIENTS:
+                self.assertNotIn("CZ135-", self.fire(client))
+            path.write_bytes(b"sentinel untrusted")
+            for client in session.CLIENTS:
+                message = self.fire(client)
+                self.assertNotIn("CZ135-", message)
+                self.assertNotIn("sentinel untrusted", message)
+            self.copy([rel])
+        shutil.rmtree(self.root/session.EDITOR_DIR)
+        (self.root/"AGENTS.md").write_bytes((REPO/"AGENTS.md").read_bytes())
+        for client in session.CLIENTS:
+            self.assertNotIn("CZ135-", self.fire(client))
+
+    def test_editor_requires_ui_and_delegation(self):
+        self.copy(session.EDITOR_PIN)
+        self.assertNotIn("CZ135-", self.fire("kimi"))
+        self.copy(session.UI_PIN)
+        self.remove_delegation()
+        self.assertNotIn("CZ135-", self.fire("codex"))
+
+    def remove_delegation(self):
+        shutil.rmtree((self.root/session.DELEGATION).parent)
+
+    def test_previous_v12_and_incomplete_delegation(self):
+        self.copy(session.UI_PIN)
+        path=self.root/session.DELEGATION
+        for data in (b"untrusted sentinel", None):
+            if data is None:
+                path.unlink()
+            else:
+                path.write_bytes(data)
+            for client in session.CLIENTS:
+                message=self.fire(client)
+                self.assertNotIn("CZ135-",message)
+                self.assertNotIn("untrusted sentinel",message)
+        self.remove_delegation()
+        with self.assertRaises(ValueError):
+            session.verified(self.root)
+        for client in session.CLIENTS:
+            message=self.fire(client)
+            self.assertIn("UI v1.2 проверен",message)
+            self.assertEqual(message.count("Встроен .agents/skills/"),2)
+            self.assertNotIn("clayzor-delegation",message)
+        (self.root/"AGENTS.md").write_bytes((REPO/"AGENTS.md").read_bytes())
+        for client in session.CLIENTS:
+            self.assertNotIn("CZ135-",self.fire(client))
+
     def test_v11_and_mixed_worktrees(self):
+        self.remove_delegation()
         self.copy(session.UI_PIN)
         # Stand in for 1.1 bytes in this test only. Even one 1.2 file must fail.
         old = {}
@@ -85,7 +162,8 @@ class UiSession(unittest.TestCase):
 
     def test_previous_is_a_whole_release(self):
         self.copy(session.UI_PIN)
-        self.assertEqual(len(session.active_pins(self.root)),29)
+        self.assertEqual(len(session.active_pins(self.root)),30)
+        self.remove_delegation()
         # Simulate previous hashes without shipping executable copies of old tools.
         old = {}
         for rel in session.V1_HASHES:

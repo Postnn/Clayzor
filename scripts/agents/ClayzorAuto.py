@@ -25,6 +25,8 @@ END = "# <<< Clayzor SessionStart 135 <<<"
 
 # Previous stand-alone releases, normalized to LF. Never replace a local fork.
 PREVIOUS = {
+    "4b4d7687c30531e3aa6e55a8b667d2cf8fa1b948a6513f5759f8db77df741d89",  # UI 1.2 with delegation, before editor conventions
+    "9bcecc921efc878b46707c64ff2e0bfd4c757d0ed06b7ed1aec2e8fd466c70ce",  # UI 1.2 before delegation
     "3dae5f7ce069f433979bb621d96936d2588687d5f3e4d6b9be14e56fd4a9ca59",  # UI 1.1 at 66d0228
     "3adbbe919ea42fcb5f3456b07be93769c8b14e2d6a14fc8c4c8d930f78c98733",  # PR 142, 946f78c5
     "60c0ccd9e4cf32abc3cccc0781cb421cadd243d6fe5c70e08bef2346dbbe6a48",
@@ -239,7 +241,7 @@ def configure(mode):
             changes.append((path, old, new))
     if mode == "status":
         print("Runtime:", "OK" if current else "previous" if known else "missing or different")
-        print(f"Source policy: AGENTS.md live / 8 base files + optional UI v{session.CURRENT} (complete v1.1 and v1 supported)")
+        print(f"Source policy: AGENTS.md live / 9 base files including delegation + optional UI v{session.CURRENT} and editor profile (complete v1.1 and v1 supported)")
         return 0 if all(registrations) and current else 1
 
     require(installed is None or current or known, "Неизвестный обработчик. Сверьте его вручную.")

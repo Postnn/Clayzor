@@ -91,6 +91,7 @@ def modern_kimi(help_text):
 def launch(client, profile, head, docs):
     exe = executable(client)
     names = ["clayzor-" + name for name in ORDER[profile].split()]
+    names.append("clayzor-delegation")
     print(run_text([exe, "--version"]))
     print(profile, " -> ".join(names))
     for name in names:

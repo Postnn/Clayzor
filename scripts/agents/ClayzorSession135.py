@@ -11,7 +11,9 @@ import time
 
 # Base and optional UI profiles are pinned independently. AGENTS.md is live project policy.
 CURRENT = "1.2"
+DELEGATION = ".agents/skills/clayzor-delegation/SKILL.md"
 PIN = {
+    DELEGATION: "4d1f76cd5af8cc1086e2c3726716ba2d1edbaa3c7ce19cf6d29107b53abcb5a8",
     '.agents/skills/clayzor-acceptance/SKILL.md': '52805f43bf951c955af689739678ae7bb70944eadc91727fd23b5236b5546861',
     '.agents/skills/clayzor-acceptance/scripts/check.py': '9be212e17736566d0e79db98840c4917dace14c498e981bfdf419c3d9f1f6233',
     '.agents/skills/clayzor-acceptance/scripts/test_check.py': '6584095d50f936c062bc5a7d942b036e3debe89e28091ef875f55e841bec5b25',
@@ -76,7 +78,17 @@ V1_HASHES = {
 V11_ADDED = (".agents/skills/clayzor-ui-validation/references/stores.json",)
 
 
+EDITOR_DIR = ".agents/skills/clayzor-editor-conventions"
+EDITOR_PIN = {
+    ".agents/skills/clayzor-editor-conventions/SKILL.md": "f16939740ea07a8b791104a9f0830066d16180d8aec1b5d068d6fc9dd44d2b3d",
+    ".agents/skills/clayzor-editor-conventions/references/stores.md": "8421eb9d417fe854925814fd2d1d3c115b98371418fb0363969d89d460a2389a",
+}
+
+
 def active_pins(root):
+    # The editor profile is an overlay on the complete UI 1.2 + delegation release.
+    if os.path.lexists(root / EDITOR_DIR):
+        return {**PIN, **UI_PIN, **EDITOR_PIN}
     # Legacy worktrees may not have any UI files. Never trust a partial overlay.
     if any(os.path.lexists(root / rel) for rel in UI_PIN) or any(
         os.path.lexists(root / ".agents/skills" / ("clayzor-" + name)) for name in UI_EXTRA
@@ -87,7 +99,7 @@ def active_pins(root):
 
 HOME = Path.home()
 STATE = HOME / ".clayzor-start"
-CORE = ("architecture", "acceptance")
+CORE = ("architecture", "acceptance", "delegation")
 EXTRA = ("goal", "review", "legacy-audit", "implementation")
 CLIENTS = ("kimi", "codex")
 
@@ -116,7 +128,7 @@ def project(cwd):
     return None
 
 
-def verified(root, *, version=CURRENT):
+def verified(root, *, version=CURRENT, legacy=False):
     pins = active_pins(root)
     require(version in (CURRENT, "1.1", "1"), "Unknown release")
     if version != CURRENT:
@@ -128,6 +140,18 @@ def verified(root, *, version=CURRENT):
     require(not os.path.lexists(root / "AGENTS.override.md"), "AGENTS.override.md")
     rules = root / "AGENTS.md"
     require(rules.is_file() and regular(rules) and rules.resolve() == rules, "AGENTS.md")
+    editor = EDITOR_DIR + "/SKILL.md" in pins
+    if editor:
+        require(not legacy and version == CURRENT, EDITOR_DIR)
+    else:
+        require(rules.stat().st_size <= 256 * 1024 and
+                b"clayzor-editor-conventions" not in rules.read_bytes(), EDITOR_DIR)
+    if legacy or version != CURRENT:
+        # Only complete pre-delegation worktrees can use the old profiles.
+        require(not os.path.lexists((root / DELEGATION).parent), DELEGATION)
+        require(rules.stat().st_size <= 256 * 1024 and
+                b"clayzor-delegation" not in rules.read_bytes(), DELEGATION)
+        pins = {rel: sha for rel, sha in pins.items() if rel != DELEGATION}
     docs = {}
     for rel, expected in pins.items():
         path = root/rel
@@ -146,11 +170,12 @@ def verified(root, *, version=CURRENT):
 
 
 def context(docs, code, *, version=CURRENT):
+    core = CORE if "clayzor-delegation" in docs else ("architecture", "acceptance")
     parts = [
         f"Clayzor. Комплект {version}. "
-        "Проверены шесть базовых навыков и два скрипта приёмки. Задачу задаёт пользователь. "
+        "Проверены базовые навыки и два скрипта приёмки. Задачу задаёт пользователь. "
         "Последнее явное поручение определяет режим. Не восстанавливай прежние цели по handoff. "
-        "При проверке подключения без инструментов сообщи метку в конце, два встроенных навыка и их последние заголовки. "
+        "При проверке подключения без инструментов сообщи метку в конце, встроенные навыки и их последние заголовки. "
         "При обычной работе служебную метку выводить не нужно.",
         "Для задач Clayzor сначала определи корень суперпроекта по Clayzor.sln и .agents/skills, "
         "применяй актуальный корневой AGENTS.md и правила затронутых модулей. Порядок ниже уточняй по действующему AGENTS.md. "
@@ -172,10 +197,12 @@ def context(docs, code, *, version=CURRENT):
                      "Для интерфейса прочитай clayzor-ui-layout, затем до приёмки clayzor-ui-validation. "
                      "Используй проверки без браузера из scripts/agents/ClayzorUiCheck.py. "
                      "В ревью изменений не вноси. Не объявляй геометрию проверенной по исходникам.")
+    if "clayzor-editor-conventions" in docs:
+        parts.append("clayzor-editor-conventions — " + docs["clayzor-editor-conventions"][0])
     for key in EXTRA + (UI_EXTRA if ui else ()):
         name = "clayzor-" + key
         parts.append(name + " — " + docs[name][0])
-    for key in CORE:
+    for key in core:
         name = "clayzor-" + key
         parts.append("Встроен .agents/skills/" + name + "/SKILL.md\n" + docs[name][1])
     parts.append("Метка запуска Clayzor " + code)
@@ -188,9 +215,9 @@ def session_context(root, code):
     try:
         docs = verified(root)
     except ValueError as current_error:
-        for version in ("1.1", "1"):
+        for version in (CURRENT, "1.1", "1"):
             try:
-                docs = verified(root, version=version)
+                docs = verified(root, version=version, legacy=True)
             except (OSError, ValueError, RuntimeError):
                 continue
             return context(docs, code, version=version)
@@ -216,7 +243,7 @@ def hook(client):
     except (OSError, ValueError, RuntimeError) as error:
         # Only disclose known relative paths, never OS messages or file contents.
         reason = str(error)
-        allowed = set(PIN) | set(UI_PIN) | {"AGENTS.md", "AGENTS.override.md"}
+        allowed = set(PIN) | set(UI_PIN) | set(EDITOR_PIN) | {EDITOR_DIR, "AGENTS.md", "AGENTS.override.md"}
         record = "MISMATCH " + (reason if reason in allowed else "validation")
         message = ("Проверка комплекта Clayzor не пройдена. Автозагрузка пропущена. "
                    "Сообщи об этом пользователю, следуй доступным правилам. Не заменяй файлы автоматически.")
