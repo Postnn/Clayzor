@@ -21,7 +21,7 @@ P32;sp_Лица_InsUpdDel_СвязиЛиц;Параметр 0/1/2, ориент�
 P34;vwКонтакты и fn_Лица_ФормированиеКонтакта;Контакт лица или связи, SCOPE_IDENTITY, DocView;;;;;TODO
 P35;URI_area_search;Коды страны и города, CLID, недостаточная длина номера;;;;;TODO
 P37;URI_location_search и Users;Существующие действия рабочего места и замещений;;;;;TODO
-P38;Synchronize.aspx и SyncUser;Разделить доказанное сравнение и неподтверждённое исполнение;;;;;TODO
+P38;Synchronize.aspx и SyncUser;Разделить доказанное сравнение и неподтверждённое исполнение;Досье и прямой вход idPerson/idEmployee;Legacy 20eb6b4;Только чтение PersonEmployeeComparison; SyncUser отсутствует;evidence/P38_Comparison.md;IMPLEMENTED
 P39;master.dbo.sp_Delete_Лицо;Только безопасный стенд, последствия для зависимостей, удаление и замещение;Владелец P39;Метаданные DS_user/master 16.12.2026;"Процедура не найдена;  удаление отключено";evidence/P03_Connections.md;BLOCKED
 S01;srv.asmx · Search;public string Search(string searchText, string searchParams);"Внешний клиент не установлен;  проверка S01";Legacy 20eb6b4;Сохранить вход до подтверждённой замены;evidence/P01_Baseline.md;BLOCKED
 S02;srv.asmx · SearchBIK;public int SearchBIK(out int id, string searchText, string searchParams);"Внешний клиент не установлен;  проверка S02";Legacy 20eb6b4;Сохранить вход до подтверждённой замены;evidence/P01_Baseline.md;BLOCKED
