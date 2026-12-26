@@ -66,6 +66,52 @@ class UiSession(unittest.TestCase):
         (self.root/"AGENTS.md").write_text("New local edits")
         self.assertIn("UI v1.2 проверен",self.fire("codex"))
 
+    def test_editor_context_both_clients(self):
+        self.copy(session.UI_PIN)
+        for client in session.CLIENTS:
+            self.assertNotIn("clayzor-editor-conventions", self.fire(client))
+        self.copy(session.EDITOR_PIN)
+        (self.root/"AGENTS.md").write_bytes((REPO/"AGENTS.md").read_bytes())
+        docs = session.verified(self.root)
+        self.assertEqual(len(docs), 11)
+        self.assertEqual(len(session.active_pins(self.root)), 32)
+        desc, body = docs["clayzor-editor-conventions"]
+        for client in session.CLIENTS:
+            message = self.fire(client)
+            self.assertIn("CZ135-" + client.upper(), message)
+            self.assertLess(len(message.encode()), 24000)
+            self.assertEqual(message.count("Встроен .agents/skills/"), 3)
+            self.assertIn(desc, message)
+            self.assertNotIn(body, message)
+            self.assertNotIn("StoreActual", message)
+            self.assertIn("UI v1.2 проверен", message)
+
+    def test_editor_partial_or_changed_never_falls_back(self):
+        self.copy(session.UI_PIN)
+        self.copy(session.EDITOR_PIN)
+        for rel in session.EDITOR_PIN:
+            path = self.root/rel
+            path.unlink()
+            for client in session.CLIENTS:
+                self.assertNotIn("CZ135-", self.fire(client))
+            path.write_bytes(b"sentinel untrusted")
+            for client in session.CLIENTS:
+                message = self.fire(client)
+                self.assertNotIn("CZ135-", message)
+                self.assertNotIn("sentinel untrusted", message)
+            self.copy([rel])
+        shutil.rmtree(self.root/session.EDITOR_DIR)
+        (self.root/"AGENTS.md").write_bytes((REPO/"AGENTS.md").read_bytes())
+        for client in session.CLIENTS:
+            self.assertNotIn("CZ135-", self.fire(client))
+
+    def test_editor_requires_ui_and_delegation(self):
+        self.copy(session.EDITOR_PIN)
+        self.assertNotIn("CZ135-", self.fire("kimi"))
+        self.copy(session.UI_PIN)
+        self.remove_delegation()
+        self.assertNotIn("CZ135-", self.fire("codex"))
+
     def remove_delegation(self):
         shutil.rmtree((self.root/session.DELEGATION).parent)
 

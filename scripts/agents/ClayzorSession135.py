@@ -78,7 +78,17 @@ V1_HASHES = {
 V11_ADDED = (".agents/skills/clayzor-ui-validation/references/stores.json",)
 
 
+EDITOR_DIR = ".agents/skills/clayzor-editor-conventions"
+EDITOR_PIN = {
+    ".agents/skills/clayzor-editor-conventions/SKILL.md": "f16939740ea07a8b791104a9f0830066d16180d8aec1b5d068d6fc9dd44d2b3d",
+    ".agents/skills/clayzor-editor-conventions/references/stores.md": "8421eb9d417fe854925814fd2d1d3c115b98371418fb0363969d89d460a2389a",
+}
+
+
 def active_pins(root):
+    # The editor profile is an overlay on the complete UI 1.2 + delegation release.
+    if os.path.lexists(root / EDITOR_DIR):
+        return {**PIN, **UI_PIN, **EDITOR_PIN}
     # Legacy worktrees may not have any UI files. Never trust a partial overlay.
     if any(os.path.lexists(root / rel) for rel in UI_PIN) or any(
         os.path.lexists(root / ".agents/skills" / ("clayzor-" + name)) for name in UI_EXTRA
@@ -130,6 +140,12 @@ def verified(root, *, version=CURRENT, legacy=False):
     require(not os.path.lexists(root / "AGENTS.override.md"), "AGENTS.override.md")
     rules = root / "AGENTS.md"
     require(rules.is_file() and regular(rules) and rules.resolve() == rules, "AGENTS.md")
+    editor = EDITOR_DIR + "/SKILL.md" in pins
+    if editor:
+        require(not legacy and version == CURRENT, EDITOR_DIR)
+    else:
+        require(rules.stat().st_size <= 256 * 1024 and
+                b"clayzor-editor-conventions" not in rules.read_bytes(), EDITOR_DIR)
     if legacy or version != CURRENT:
         # Only complete pre-delegation worktrees can use the old profiles.
         require(not os.path.lexists((root / DELEGATION).parent), DELEGATION)
@@ -181,6 +197,8 @@ def context(docs, code, *, version=CURRENT):
                      "Для интерфейса прочитай clayzor-ui-layout, затем до приёмки clayzor-ui-validation. "
                      "Используй проверки без браузера из scripts/agents/ClayzorUiCheck.py. "
                      "В ревью изменений не вноси. Не объявляй геометрию проверенной по исходникам.")
+    if "clayzor-editor-conventions" in docs:
+        parts.append("clayzor-editor-conventions — " + docs["clayzor-editor-conventions"][0])
     for key in EXTRA + (UI_EXTRA if ui else ()):
         name = "clayzor-" + key
         parts.append(name + " — " + docs[name][0])
@@ -225,7 +243,7 @@ def hook(client):
     except (OSError, ValueError, RuntimeError) as error:
         # Only disclose known relative paths, never OS messages or file contents.
         reason = str(error)
-        allowed = set(PIN) | set(UI_PIN) | {"AGENTS.md", "AGENTS.override.md"}
+        allowed = set(PIN) | set(UI_PIN) | set(EDITOR_PIN) | {EDITOR_DIR, "AGENTS.md", "AGENTS.override.md"}
         record = "MISMATCH " + (reason if reason in allowed else "validation")
         message = ("Проверка комплекта Clayzor не пройдена. Автозагрузка пропущена. "
                    "Сообщи об этом пользователю, следуй доступным правилам. Не заменяй файлы автоматически.")

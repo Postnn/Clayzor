@@ -86,6 +86,22 @@ class AutoTests(unittest.TestCase):
         self.assertEqual(setup.toml_data(self.k.read_bytes()), expected)
         self.assertFalse(self.runtime.exists())
 
+    def test_editor_installed_payload_and_update(self):
+        for rel in {**session.UI_PIN, **session.EDITOR_PIN}:
+            path = self.root/rel
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes((REPO/rel).read_bytes())
+        self.rules.write_bytes((REPO/"AGENTS.md").read_bytes())
+        self.cli("install")
+        self.cli("update")
+        for client in session.CLIENTS:
+            for source in ("startup", "resume"):
+                msg = self.fire(client, self.child, source=source)
+                self.assertIn("clayzor-editor-conventions", msg)
+                self.assertIn("CZ135-" + client.upper(), msg)
+                self.assertNotIn("StoreActual", msg)
+        self.cli("uninstall")
+
     def test_secondary_model_preserved(self):
         raw = self.before + b'\n[secondary_model]\ndefault_model = "kimi-code/k3.2-flash"\n'
         self.k.write_bytes(raw)
