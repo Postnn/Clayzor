@@ -41,7 +41,7 @@
 40;P37;Рабочее место и действия Users;P10, P36;TODO;;;;
 41;P45;Замещения в контексте сотрудника и сохранность истории;P36, P37;TODO;;;;
 42;P38;Сравнение сотрудника с физлицом;P04, P11, P36;IMPLEMENTED;"src/Clayzor.Lib.Entities/Persons/PersonEmployeeComparison.cs; PersonEmployeeComparisonData.cs; src/Kesco.App.Web.Persons/Components/Pages/Synchronize.razor; tests/PersonEmployeeComparisonP38Tests.cs";"4 профильных теста PASS";"P38-A/B PASS на изолированном транспорте; SyncUser и записи нет";evidence/P38_Comparison.md
-43;P39;Удаление лица с заменой и без неё;P04, P05, P09, P11, P13, P29;IMPLEMENTED;"src/Clayzor.Lib.Entities/Persons/PersonDeleteData.cs; PersonDeleteWriteGate.cs; src/Kesco.App.Web.Persons/Components/PersonDeleteDialog.razor; Services/PersonDeleteSession.cs";"8 профильных тестов PASS; P17/P09/P39 общий набор 31/31";"P39-A/B/C PASS на изолированном транспорте; В завершился до Б на независимых соединениях";evidence/P39_Delete.md
+43;P39;Удаление лица с заменой и без неё;P04, P05, P09, P11, P13, P29;IMPLEMENTED;"src/Clayzor.Lib.Entities/Persons/PersonDeleteData.cs; PersonDeleteWriteGate.cs; src/Kesco.App.Web.Persons/Components/PersonDeleteDialog.razor; Services/PersonDeleteSession.cs";"12 профильных тестов PASS; P17/P09/P39 общий набор 35/35";"P39-C PASS на изолированном транспорте; P39-A/B IMPLEMENTED до проверки переключения режима в UI и результата у страницы-потребителя";evidence/P39_Delete.md
 44;P40;Старые точки входа и остаточные зависимости;P01, P05, P08, P19, P24, P26, P27, P36;TODO;;;;
 45;P41;Граница совместимости srv.asmx;P01, P03, P04;TODO;;;;
 46;S01;Search;P41;TODO;;;;
