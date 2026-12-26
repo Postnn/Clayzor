@@ -31,3 +31,7 @@
 160000 commit 383aef40300411cb5ce3e89b339aee591c12c155	tests/Clayzor.Lib.Web.Controls.Tests
 160000 commit 6e1894d9b4b82a0fc42e02d58e69f07e2879c137	tools/Clayzor.Launcher
 ```
+
+## После исправлений GOAL 02
+
+[Итоговый состав, адресные проверки и оставшиеся ограничения](GOAL02_Final.md). Приведённые выше результаты относятся к прежнему срезу.
