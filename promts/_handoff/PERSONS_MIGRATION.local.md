@@ -773,3 +773,15 @@ Persons 60bc7c2c3e3e7b900e5c98d37f1b32878a9c673e, Controls.Tests 383aef40300411c
 ### H3 · Q01 и Q02 · 27.12.2026 00:44 МСК
 
 Проверен f62322e01bfc709a94765a78e1a81fd150ffc0ed, gitlink перечислены в Q02_Rollback.md. 61 этап IMPLEMENTED, Q01/Q02 BLOCKED. Реестры 63/163/56, отдельные 59 критериев #162. Release 0 ошибок, общий 4405/1/1 (успешные/ошибки/пропуски), PE-032 отдельно 1/1. Профили UI Persons 14 и Users 9, Node 54. Повтор JS01–10, модель Q02. Никаких внешних действий. Далее полное ревью кода всех этапов на опубликованном составе. Сначала список в #157, затем исправления с адресной проверкой. Не считать Q01 независимым ревью.
+
+### H3 · #157 · PE-032-038 058 061 · 27.12.2026 00:58:03 МСК
+
+src/Clayzor.Lib.Entities 91cd3534a67937ec45806ac19b1746da56b85c4f
+
+src/Kesco.App.Web.Persons b127e3e8e03aea85226f5f0530b69f5f40a149a9
+
+tests/Clayzor.Lib.Web.Controls.Tests b020f34c55c6b5b6fdfe1ce4c1868c880b1bdf6c
+
+Ревью на 6b3fc507, список https://github.com/Postnn/Clayzor/issues/157#issuecomment-8104103382 от Codex, отдельный от #159. Режим исправлений. Release 97/97 по фильтру PersonEmployeeComparisonP38, PersonLinkDataTests, PersonLinkFormTests, PersonLogoP17, JuridicalFormR2, ContactFormR2, NaturalPersonFormTests, RequisitesFormTests. Исходные r1 и r2 дали 7 и 5 отказов. Проверены смена связи при удалении, недоступная карточка, отзыв доступа при сравнении, невалидные дата и id. В r2ok сбой Pe014SavedDeleteOnlyRedelivers, возврат команды повторной доставки восстановлен. Субагент указал на отмену после подтверждения, дополнительно исправлены токены и отказ устаревших ACK. PE-032 требует общего повтора. Рабочих операций нет.
+
+Следующий шаг — PE-048 фокус и отзыв прав у PersonInfoHint, PE-029/053/054. Остальные ID из списка, затем финальная проверка и сообщение либо H4. Старт 26.12.2026 23:39:02, окно передачи 27.12 05:19:02, предел 05:39:02.
