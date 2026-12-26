@@ -44,11 +44,11 @@
 43;P39;Удаление лица с заменой и без неё;P04, P05, P09, P11, P13, P29;IMPLEMENTED;PersonDeleteData, PersonDeleteSession, PersonDeleteDialog, PersonDossierSections;PersonDelete*P39Tests 18/18;Изолированное выполнение, рабочая запись запрещена;evidence/P39_Delete.md
 44;P40;Старые точки входа и остаточные зависимости;P01, P05, P08, P19, P24, P26, P27, P36;IMPLEMENTED;PersonDossierLink.cs и evidence/P40_Entries.md;PersonEntryP40Tests и PersonDossierP15Tests, группа 78/78;Изолированная маршрутизация и bUnit;Серверные URL и клиенты вне копии не проверены
 45;P41;Граница совместимости srv.asmx;P01, P03, P04;IMPLEMENTED;Сохранён legacy srv.asmx;PersonSoapP41.py и .mjs, 16/16;Изолированная модель клиента;evidence/P41_Soap.md
-46;S01;Search;P41;TODO;;;;
-47;S02;SearchBIK;P41;TODO;;;;
-48;S03;SearchSWIFT;P41;TODO;;;;
-49;S04;GetCaption;P41;TODO;;;;
-50;S05;GetPersonID;P41;TODO;;;;
+46;S01;Search;P41;IMPLEMENTED;PersonSoapAdapter, Entities/Persons и SQLQueries;PersonSoapTests;Синтетические HTTP и SQL, живой ASMX не переключён;evidence/S01-S05.md
+47;S02;SearchBIK;P41;IMPLEMENTED;PersonSoapAdapter, Entities/Persons и SQLQueries;PersonSoapTests;Синтетические HTTP и SQL, живой ASMX не переключён;evidence/S01-S05.md
+48;S03;SearchSWIFT;P41;IMPLEMENTED;PersonSoapAdapter, Entities/Persons и SQLQueries;PersonSoapTests;Синтетические HTTP и SQL, живой ASMX не переключён;evidence/S01-S05.md
+49;S04;GetCaption;P41;IMPLEMENTED;PersonSoapAdapter, Entities/Persons и SQLQueries;PersonSoapTests;Синтетические HTTP и SQL, живой ASMX не переключён;evidence/S01-S05.md
+50;S05;GetPersonID;P41;IMPLEMENTED;PersonSoapAdapter, Entities/Persons и SQLQueries;PersonSoapTests;Синтетические HTTP и SQL, живой ASMX не переключён;evidence/S01-S05.md
 51;S06;GetFullName;P41;TODO;;;;
 52;S07;GetType;P41;TODO;;;;
 53;S08;GetInn;P41;TODO;;;;

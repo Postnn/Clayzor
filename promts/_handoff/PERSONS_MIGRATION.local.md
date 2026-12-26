@@ -753,3 +753,7 @@ Persons 5d281dfd36d19c856bd176890f7cfc269f838007, Controls.Tests 9eb69a79b8dd0e0
 ### H3 · P41 · 27.12.2026 00:08 МСК
 
 Controls.Tests 1249def6ac39a356790e3ba6a784c4edeb752726. Сохранён legacy URL. PersonSoapP41.py 16/16 на локальных исходниках и синтетических ответах, P40 6/6. P41-B BLOCKED до стенда. См. evidence/P41_Soap.md. Далее S01-A/B/C по tasks/S01_Search.md и srv.asmx.cs 79–292. Изолировать SQL и лимиты SOAP от веб-поиска и подсказки. Не расширять пустой idlimit резервом рекомендаций.
+
+### H3 · S05 · 27.12.2026 00:16 МСК
+
+S01–S05 IMPLEMENTED на изолированном транспорте. Entities b55b63cd2b11582dfdda52096fdc771fd38e6510, Persons bb98c854a3ca94962413efb60df1977eb3961008, Controls.Tests b0561d72b266d63c7f244aca4e07950580d3f4cd. Release профиль 131/131, команды и пробелы в evidence/S01-S05.md. Нет рабочих операций. Далее S06-A в tasks/S06_GetFullName.md по srv.asmx.cs 516–549. Сохранить краткое имя, пустую латинскую строку и отдельное правило отсутствия карточки.
