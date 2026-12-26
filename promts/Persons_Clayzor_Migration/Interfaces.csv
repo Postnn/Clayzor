@@ -8,7 +8,7 @@ P04;fn_Лица_УровеньДоступа и fn_ТекущиеРоли;Кон
 P12;sp_Лица_Досье_Context и ПунктыМенюЛиц;Реальные TabID, поля, порядок, пороги и типы секций;;;;;TODO
 P13;sp_Лица_Досье_$Меню;RolesAccess, URLParameters и доступные внешние команды;;;;;TODO
 P16;DS_Buh и URI_Report;Сводка и отдельное право отчёта;;;;;TODO
-P17;Assets.aspx/Logo;id, phId, w, h, кэш и видимость;;;;;TODO
+P17;Assets.aspx/Logo и PersonLogo;id, phId, w, h, кэш и видимость;Пользователи досье и подсказок;Legacy 20eb6b4;Единый защищённый PersonLogoEndpoint с GIF и приватным ETag;evidence/P17_Logo.md;IMPLEMENTED
 P18;URI_store_person и SEARCHDISCONNECTED;Документы, реквизиты, возврат, поддерживаемый клиент;;;;;TODO
 P19;URI_theme_search;Список выбранных ID, ноль типов, уточнение нескольких каталогов;;;;;TODO
 P20;sp_Лица_InsDel_ТипыЛиц;Дельта, код действия, служебные назначения и транзакция;;;;;TODO
