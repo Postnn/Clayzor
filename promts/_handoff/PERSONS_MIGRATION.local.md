@@ -809,3 +809,13 @@ tests/Clayzor.Lib.Web.Controls.Tests 18f64c89bff5c02220b5eee827a1a2d89140e09c
 Release r42all 128/128, фильтры PersonTypeSelectionTests PersonTypeWriteTests PersonDossierP13Tests JuridicalFormR2Tests NaturalPersonFormTests PersonCompositeSaveTests PersonVerificationDataTests PersonCardSaveTests PersonDuplicatePolicyTests PersonResponsibleP21Tests RequisitesFormTests. r39b отсутствовала команда, некорректный выбор принят, проверка уточнена с разрешённым меню и отзывом choosetypes. r42 и r42stage три отказа → Passed, чужой снимок, ИНН и действие отклонены. Проверки отката 2→1 и 2→3 на фикстуре. Без рабочих записей.
 
 Следующий шаг — PE-001/004/006/044/045, передача периода и результаты редактора. Далее остальные пункты #157, адресные и итоговые прогоны.
+
+### H3 · #157 · PE-001 004 006 044 045 047 060 · 27.12.2026 01:21:56 МСК
+
+src/Kesco.App.Web.Persons 19960fd85e1759489b05f7c0936fb6e7e9db5a3c
+
+tests/Clayzor.Lib.Web.Controls.Tests 02812a7490c577dbf872f967a81c7f909a34e970
+
+Release r47final 142/142, фильтры PersonLinkedSectionsTests PersonCardPeriodTests JuridicalFormR2Tests RequisitesFormTests PersonDossierP13 PersonDossierP14 PersonDelete PersonContactActualTests PersonDossierP12Tests PersonContactP44Tests. Контрпримеры r45, r45extra2, r60 и r47b. Два нестабильных теста PE-006/032 прошли пять парных прогонов до финального усиления отмены. PE-060 проверены адреса двух инертных рамок и повтор чтения, не готовность их содержимого. PE-001 уточнён текст вместо обещания повтора. Старая операция не переносится на новый канал.
+
+Следующий шаг — PE-049–052, поиск и возврат. Остаток #157 PE-002/003/007/008/009/030/031/046/055/056/057/059/062. Итоговый прогон и отдельная публикация статусов в #157 обязательны.
