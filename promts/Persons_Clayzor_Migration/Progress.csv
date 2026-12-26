@@ -17,7 +17,7 @@
 16;P14;Основные сведения и история реквизитов в досье;P12, P13;IMPLEMENTED;"Components/PersonDossierSections.razor; Entities/Persons/PersonDossierData.cs; tests/PersonDossierP14Tests.cs; evidence/P14_InfoProps.md";4 профильных теста;"Release 0 ошибок; общий набор 3126; Chrome Info/Props без MudAlert";P14-A/B PASS
 17;P15;Счета, склады, CertificateNP и внешние редакторы;P12, P13;IMPLEMENTED;"Components/PersonDossierSections.razor; Services/PersonDossierLink.cs; tests/PersonDossierP15Tests.cs; evidence/P15_Stores.md";4 профильных теста;"Release 0 ошибок; общий набор 3130; Chrome без MudAlert";"P15-A PASS; P15-B IMPLEMENTED: реальный Stores недоступен"
 18;P16;Дебиторская задолженность и отчёт;P04, P11;DEFERRED;;;;Отложено по указанию владельца
-19;P17;Логотип и кэш изображений;P04, P11;IMPLEMENTED;"src/Kesco.App.Web.Persons/Services/PersonLogoEndpoint.cs; src/Clayzor.Lib.Entities/Persons/PersonInfoData.cs; tests/PersonLogoP17Tests.cs";"22 профильных теста P17/P09 PASS";"P17-A/B PASS на изолированном транспорте; внешний браузер и SQL не проверялись";evidence/P17_Logo.md
+19;P17;Логотип и кэш изображений;P04, P11;IMPLEMENTED;"src/Kesco.App.Web.Persons/Services/PersonLogoEndpoint.cs; src/Clayzor.Lib.Entities/Persons/PersonInfoData.cs; tests/PersonLogoP17Tests.cs";"23 профильных теста P17/P09 PASS";"P17-A/B PASS на изолированном транспорте; внешний браузер и SQL не проверялись";evidence/P17_Logo.md
 20;P18;Печать, документы и вызовы из досье;P12, P13, P14, P15, P16;DEFERRED;;;;Отложено по указанию владельца
 21;P19;Темы, каталоги и разрешённые типы;P04, P05, P10;IMPLEMENTED;"Entities/PersonTypes/PersonTypeSelection.cs; Persons/Services/PersonTypeSelectionSession.cs; tests/PersonTypeSelectionTests.cs; evidence/P19_TypeSelection.md";6 профильных тестов;"Release 0 ошибок; общий набор 3136; read-only DS_person и Chrome пройдены";P19-A/B/C PASS
 22;P20;Запись типов лица и обновление досье;P12, P19;IMPLEMENTED;"Entities/Persons/PersonTypeWriteData.cs; Persons/Services/PersonTypeSelectionSession.cs; tests/PersonTypeWriteTests.cs; evidence/P20_TypeWrite.md";5 профильных тестов;"Release 0 ошибок; общий набор 3141; метаданные процедуры и Chrome проверены";P20-A/B/C PASS
@@ -41,7 +41,7 @@
 40;P37;Рабочее место и действия Users;P10, P36;TODO;;;;
 41;P45;Замещения в контексте сотрудника и сохранность истории;P36, P37;TODO;;;;
 42;P38;Сравнение сотрудника с физлицом;P04, P11, P36;IMPLEMENTED;"src/Clayzor.Lib.Entities/Persons/PersonEmployeeComparison.cs; PersonEmployeeComparisonData.cs; src/Kesco.App.Web.Persons/Components/Pages/Synchronize.razor; tests/PersonEmployeeComparisonP38Tests.cs";"4 профильных теста PASS";"P38-A/B PASS на изолированном транспорте; SyncUser и записи нет";evidence/P38_Comparison.md
-43;P39;Удаление лица с заменой и без неё;P04, P05, P09, P11, P13, P29;TODO;;;;
+43;P39;Удаление лица с заменой и без неё;P04, P05, P09, P11, P13, P29;IMPLEMENTED;"src/Clayzor.Lib.Entities/Persons/PersonDeleteData.cs; PersonDeleteWriteGate.cs; src/Kesco.App.Web.Persons/Components/PersonDeleteDialog.razor; Services/PersonDeleteSession.cs";"8 профильных тестов PASS; P17/P09/P39 общий набор 31/31";"P39-A/B PASS; P39-C IMPLEMENTED: обратный порядок ответов на одном соединении не воспроизведён";evidence/P39_Delete.md
 44;P40;Старые точки входа и остаточные зависимости;P01, P05, P08, P19, P24, P26, P27, P36;TODO;;;;
 45;P41;Граница совместимости srv.asmx;P01, P03, P04;TODO;;;;
 46;S01;Search;P41;TODO;;;;

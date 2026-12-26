@@ -708,3 +708,15 @@
 - Разный регистр должности и лишняя строка лица не дают различий; отсутствующая работа сотрудника выводится в направлении сотрудник → лицо. Отсутствие действующей карточки объясняется без ложного равенства ФИО.
 - P38-A/B PASS: 4/4. Доказательство `evidence/P38_Comparison.md`. Внешний стенд не проверялся.
 - Следующий этап P39 на изолированном транспорте.
+
+
+## GOAL 02 #162 · передача H1 после P17/P38/P39
+
+- Рабочая копия `C:\CLAYZOR-KIMI\Clayzor`, ветки `kimi`. Опубликованы и сверены с удалёнными: Entities `75d20825ef6300f322bede162d2ebcd69da815c6`, Persons `4fe41b722e1d9c921d2f348c6e891cff3d9dbdcd`, Controls.Tests `d999d7d16c4ca5ca6f70f5746455331a190abfc5`.
+- P17-A/B PASS: 23/23 P17/P09. Добавлены route-id и совместимые Assets-маршруты, доступ проверяется до чтения байтов, прежний API сохранён. `evidence/P17_Logo.md`.
+- P38-A/B PASS: 4/4, прежнее доказательство `evidence/P38_Comparison.md` действует.
+- P39 IMPLEMENTED: data 4/4, dialog 2/2, session 2/2; общий P17/P09/P39 31/31, TRX `/tmp/clayzor-goal02/p17-p39-final.trx`. P39-A/B PASS. P39-C IMPLEMENTED: устаревший ответ и очистка проверены, но одно соединение сериализует чтения, поэтому обратный порядок ответов Б/В не воспроизведён. `evidence/P39_Delete.md`.
+- Release `Clayzor.sln`: 0 ошибок. Полный небраузерный набор: 4253 passed, 1 skipped, 2 failed; сбои `PersonLinkedSectionsTests.R22NewCardPeriodOverridesCancelledChoice` (Expected Accepted, actual Stale) и `JuridicalFormR2Tests.Pe014RequisitesInflightDeleteDoesNotReturnOrBlockAnotherCard` (ConfirmDialog не найден). Они не относятся к изменённым P17/P39-файлам и не исправлялись в этом проходе. TRX `/tmp/clayzor-goal02/full-nonbrowser-final.trx`.
+- `check.py audit`: 8 прежних REVIEW-флагов Interfaces/TODO/BLOCKED; новых ошибок формата после исправления кавычек P38 нет. UI scan/contract в этом проходе не запускались; фактическая геометрия, браузер, Windows/SQL-права, IIS и реальные записи не проверялись.
+- Следующее действие: сначала завершить P39-C на двух независимых соединениях с контролируемым обратным завершением; затем P40 по `promts/Persons_Clayzor_Migration/tasks/P40.md`, далее P41 → S01–S16 → P16 → P18 → P44 → Q01 → Q02. P40/P41 и последующие этапы не начинались. Два полных сбоя воспроизвести отдельно перед Q01.
+- Фоновые dotnet-процессы остановлены или завершены, субагентов и запущенных приложений нет. Схема БД, main, процессы Codex, реальные данные, merge и развёртывание не изменялись. GOAL 02 остаётся активным.
