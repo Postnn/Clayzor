@@ -49,3 +49,4 @@ P44;Email, Hyperlink, YahooIM и MSN;Действующие протоколы �
 P36;URI_user_form_simple и DossierEmployeeInfo;Состав данных, версии клиентов и доступ к полям;;;;;TODO
 P37;CheckCoworkersAndCommonEmployees и EmployeeWorkplace.Check;Запрет, подтверждение, отсутствие изменений и проверка прав;;;;;TODO
 P45;ЗамещенияСотрудников;Направление, дата окончания, сохранение строки, полномочия Users;;;;;TODO
+P40;Старые входы и DialogResult.ashx;Маршрут и эффект у потребителя;Users, досье, поиск и редакторы;Legacy 20eb6b4;Сохранить условные входы до сверки внешних конфигураций;evidence/P40_Entries.md;IMPLEMENTED
