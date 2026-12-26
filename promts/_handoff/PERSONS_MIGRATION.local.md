@@ -749,3 +749,7 @@ P39-A PASS на фикстуре, B IMPLEMENTED, C прежний PASS. См. ev
 ### H3 · P40 · 27.12.2026 00:04 МСК
 
 Persons 5d281dfd36d19c856bd176890f7cfc269f838007, Controls.Tests 9eb69a79b8dd0e00046e897823f0012e2c52426f. P40 IMPLEMENTED, локальные маршруты и изоляция, 78/78. См. evidence/P40_Entries.md. Старые входы не отключались. Далее P41-A по tasks/P41.md, сверить srv.asmx.cs и синтетические вызовы 16 методов. Реальные вызовы запрещены.
+
+### H3 · P41 · 27.12.2026 00:08 МСК
+
+Controls.Tests 1249def6ac39a356790e3ba6a784c4edeb752726. Сохранён legacy URL. PersonSoapP41.py 16/16 на локальных исходниках и синтетических ответах, P40 6/6. P41-B BLOCKED до стенда. См. evidence/P41_Soap.md. Далее S01-A/B/C по tasks/S01_Search.md и srv.asmx.cs 79–292. Изолировать SQL и лимиты SOAP от веб-поиска и подсказки. Не расширять пустой idlimit резервом рекомендаций.
