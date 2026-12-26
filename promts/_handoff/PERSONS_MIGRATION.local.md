@@ -861,3 +861,17 @@ src/Kesco.App.Web.Users 747e2d6efe85cddb1cc3b3c6505c7a084c27084d
 Release r57final 26/26, UserFillingR2Tests, UsersDialogTests, EmployeeReplacementHistoryTests, UsersAccessR2Tests. Применить в Users сохраняет ID замещения, открывает запись и повторно читает узел. Следующая правка выполняет UPDATE. Триггер INSTEAD OF требует отдельного стенда, без рабочего SQL.
 
 Следующий шаг — PE-031/056 интеграция рабочего места, PE-059 общая панель, итоговая приёмка и отчёты.
+
+### H3 · #157 · PE-031 056 · 27.12.2026 02:00:35 МСК
+
+src/Clayzor.Lib.Entities 06890963f27d36732062a8fcdc9f1ffa1f35ed41
+
+src/Kesco.App.Web.Persons a487106d1141115f312758ef9f4f94c8730fa407
+
+tests/Clayzor.Lib.Web.Controls.Tests 0bf9358840a3fcc243a0c8618bdb25c3e1156123
+
+src/Kesco.App.Web.Users 0651c5ffbcaf3938596211fa1206804b795b97f3
+
+Release r56all 47/47. Входы и границы по сотрудникам в evidence/P36_Employee.md. Тип места 0 отклонён до записи, успешный ответ Users применён один раз в досье на двух bUnit экземплярах.
+
+Следующий шаг — PE-059 в карточках Persons. Затем полные проверки, публикация #157 и единая сдача #162 либо H4. Три read-only модуля в detached HEAD неизменны.
