@@ -695,3 +695,46 @@ C:\ClayzorPackages\Promts\Clayzor_Continue_20261224\Codex\result-156 — TRX, к
 - [Clayzor.Lib.Entities](https://github.com/Postnn/Clayzor.Lib.Entities/compare/0898de034ec1e69a3b1a92d3dade5d51faf31c66...15212612371ea464027bdd8fd7042f445664fa9b) — 0898de034ec1e69a3b1a92d3dade5d51faf31c66 → 15212612371ea464027bdd8fd7042f445664fa9b
 - [Kesco.App.Web.Stores](https://github.com/Postnn/Kesco.App.Web.Stores/compare/eb00db57dea0d32d66991bcac45492ce1c07ebc6...1fa683b457e6c1c11064145da409ce74f7e1401a) — eb00db57dea0d32d66991bcac45492ce1c07ebc6 → 1fa683b457e6c1c11064145da409ce74f7e1401a
 - [Clayzor.Lib.Web.Controls.Tests](https://github.com/Postnn/Clayzor.Lib.Web.Controls.Tests/compare/fac570f4f60aed69bce168ea0767cbb9dc270bdd...6c88042e0138b4b22d2322563052183b4d1feea7) — fac570f4f60aed69bce168ea0767cbb9dc270bdd → 6c88042e0138b4b22d2322563052183b4d1feea7
+
+## 26.12.2026 · #161 · UI-01–04 · остановка перед S21
+
+База 7b57d5bd28252231cc5598001904bdcfb38bbab5. Работа с 15:21 МСК. Все четыре компоновки IMPLEMENTED. [Галерея 27 пар PNG](https://github.com/Postnn/Clayzor.Lib.Web.Controls.Tests/blob/59bd22d03c4dcb72f278759cbbe439e73ec1f1d7/Stores161/comparison/README.md) · [Измерения 228 пар, SHA256 и результаты тестов](https://github.com/Postnn/Clayzor.Lib.Web.Controls.Tests/blob/59bd22d03c4dcb72f278759cbbe439e73ec1f1d7/Stores161/comparison/measurements.json)
+
+### Источники и пределы проверки
+
+| Форма | Основание V4, ревизия ef702c19 | Наблюдения на синтетических данных Clayzor |
+|---|---|---|
+| UI-01 | [Store.aspx](https://github.com/KescoDev/Kesco.App.Web.V4.Stores/blob/ef702c191c66222b38a50a771f2cf22e13d8cb63/Stores/Store.aspx#L26-L151), [справка](https://github.com/KescoDev/Kesco.App.Web.V4.Stores/blob/ef702c191c66222b38a50a771f2cf22e13d8cb63/Stores/hlp/store.htm) | Вместо двух растянутых колонок одна последовательность. Наверху доступные отчёты, потом период и тип. В окне 1366 подписи шириной 140 px, поле названия 400 px. Общая левая граница полей x=171. Филиал и примечание многострочные. |
+| UI-02 | [Search.aspx](https://github.com/KescoDev/Kesco.App.Web.V4.Stores/blob/ef702c191c66222b38a50a771f2cf22e13d8cb63/Stores/Search.aspx#L25-L209), [справка](https://github.com/KescoDev/Kesco.App.Web.V4.Stores/blob/ef702c191c66222b38a50a771f2cf22e13d8cb63/Stores/hlp/store_search.htm) | Строка поиска одна. Подпись с флажком, режим и значение сгруппированы, дополнительные запросы последние. При 1366 значение занимает до 220 px. На Full HD обычной плотности панель показывает все 15 условий без внутренней прокрутки. |
+| UI-03 | [StoreOrder.aspx](https://github.com/KescoDev/Kesco.App.Web.V4.Stores/blob/ef702c191c66222b38a50a771f2cf22e13d8cb63/Stores/StoreOrder.aspx#L16-L38), [справка](https://github.com/KescoDev/Kesco.App.Web.V4.Stores/blob/ef702c191c66222b38a50a771f2cf22e13d8cb63/Stores/hlp/store_order.htm) | Выбор отчёта, выделение и перемещения собраны над таблицей. Цель и вставка объединены. Без выделения групповые команды видны и отключены. Enter при цели 0 дал первые строки 2 и 4. |
+| UI-04 | [StorePerson.aspx](https://github.com/KescoDev/Kesco.App.Web.V4.Stores/blob/ef702c191c66222b38a50a771f2cf22e13d8cb63/Stores/StorePerson.aspx#L36-L154), [обработчики](https://github.com/KescoDev/Kesco.App.Web.V4.Stores/blob/ef702c191c66222b38a50a771f2cf22e13d8cb63/Stores/StorePerson.aspx.cs#L285-L329) | Заголовок с именем, явный выбор русского или английского, отдельная группа из девяти строк. Валюта, счёт и банковское превью в своей строке. Недоступные варианты остаются отключёнными. |
+
+Дополнительно сверены [CSS V4](https://github.com/KescoDev/Kesco.App.Web.V4.Stores/blob/ef702c191c66222b38a50a771f2cf22e13d8cb63/Stores/Kesco.Stores.css), обработчики, JS и [ресурсы RU](https://github.com/KescoDev/Kesco.Lib.Localization/blob/6249acedf9c8b0dcb6cc0387c27afbd37eee8317/ResContainer.ru.resx). Два субагента только читали исходники и проверяли diff. В доступной справке и пакетах нет подлинных снимков V4. По [уточнению](https://github.com/Postnn/Clayzor/issues/161#issuecomment-8092878330) визуальный паритет V4 BLOCKED для всех четырёх форм. Нужны сопоставимые состояния карточки новой, склада, банковских типов, отказа, поиска с условиями и без, выбора, пустой выдачи, плана с выделением и подтверждением, печати на обоих языках, трёх видов счетов, отсутствия счетов и подписи. Скриншоты показывают эффект изменений Clayzor, эталонная структура восстановлена по коду.
+
+### Измерения
+
+Chrome 159.0.8154.113 headless, Windows, масштаб 100%, 36 одинаковых синтетических строк. Высота строки и видимая область считались по DOM, только полностью видимые по вертикали строки. Основные формы Classic Light/Dark при трёх плотностях и ширине 1920, 1366, 650, 360. Дополнительно 651, 480, 320 в Classic Light обычной плотности. Числа для Light ниже.
+
+| Окно и плотность | Поиск свёрнут | Поиск раскрыт | План |
+|---|---|---|---|
+| 1920×1080 обычная | 21 → 22 | 13 → 14 | 19 → 20 |
+| 1920×1080 компактная | 29 → 30 | 19 → 22 | 27 → 27 |
+| 1920×1080 суперкомпактная | 29 → 30 | 20 → 23 | 27 → 27 |
+| 1366×768 обычная | 6 → 10 | 2 → 4 | 10 → 12 |
+| 651×800 обычная | 6 → 10 | 1 → 4 | 5 → 5 |
+| 650×800 обычная | 6 → 10 | 1 → 5 | 5 → 5 |
+| 360×800 обычная | 1 → 1 | 0 → 0 | 1 → 1 |
+
+На 1366 панель всех фильтров имеет 274 px видимой высоты и 352 px содержимого, поэтому вертикальный скролл нужен. При 1920 обе высоты 272 px. Переполнение замеренных панелей инструментов по горизонтали сократилось с 25 случаев до 0. На 320–480 при обычной плотности раскрытый поиск требует прокрутки даже для первой полной карточной строки ClayGrid. Прокрутка внутри таблицы и ограничения общего компонента сохранены. Автофокус подтверждён в карточке и поиске. Tab перешёл от названия к хранителю. Превью и подпись проверены на синтетике, код валюты в карточке показан тестовым общим ресурсом. Нет подлинной рабочей БД и печати. Для выбора сохранён один результат. multiReturn проверен как параметр MVC в Node, отдельное групповое возвращение отсутствует в контракте.
+
+### Проверки и публикация
+
+Release решения на Stores 935f66ee и тестах 0c51c23 — 179 предупреждений и 0 ошибок. Фильтр FullyQualifiedName~Tests.Store&FullyQualifiedName!~Browser&FullyQualifiedName!~StoreSoap дал 409/409. Общий FullyQualifiedName!~Browser — 4103 прошли, ошибок 0, пропущен StoreSoapContractTests.Framework без клиента. Новые проверки компоновки 0/8 на базе и 8/8 после, check.py proof для всех. Первичные ошибки старых тестов из-за первого поля и textarea исправлены адресацией по назначению, ожидания поведения сохранены. UI 1.2 scan 33 файла, 0 ошибок, 19 сигналов ручной проверки, contract 25/25, budget расчётный, Node 54/54, selection.cjs код 0.
+
+Отдельно после первого прогона Chrome обнаружил перехват Enter в плане. Через штатный data-clay-enter-native исправлена только группа вставки. На ee22217d и тестах 9da869b адресные Release-сборки и 27/27 проверок успешны, один дополнительный Failed → Passed. Общий набор повторно не запускался. Пересняты план и дополнительные состояния. На 59bd22d добавлены измерения, PNG и уточнение сценария захвата для проверки сброса. Все сравнения, команды и TRX находятся в C:\ClayzorPackages\Promts\Clayzor_Continue_20261224\Codex\result-161. Интерактивный хост работал только на loopback с ScriptedConnection, отдельными настройками в памяти, отключённой записью и черновиками. Отказ, ACK, черновик, сохранение, права, присутствие и переходы проверялись отдельно в тестах компонентов. Не заявляется сквозная приёмка рабочего стенда.
+
+На localhost:5026 процесс 13556, Release ee22217d. Тестовые хосты завершены. Общие сборки, права, SQL, маршруты и бизнес-правила не менялись. Далее адресная проверка четырёх форм. S21, S22, merge и развёртывание не запускались.
+
+### Сравнения main
+- [Kesco.App.Web.Stores](https://github.com/Postnn/Kesco.App.Web.Stores/compare/1fa683b457e6c1c11064145da409ce74f7e1401a...ee22217d30eb30fe9283896e04993b05bbe5ebd9) — 1fa683b457e6c1c11064145da409ce74f7e1401a → ee22217d30eb30fe9283896e04993b05bbe5ebd9
+- [Clayzor.Lib.Web.Controls.Tests](https://github.com/Postnn/Clayzor.Lib.Web.Controls.Tests/compare/6c88042e0138b4b22d2322563052183b4d1feea7...59bd22d03c4dcb72f278759cbbe439e73ec1f1d7) — 6c88042e0138b4b22d2322563052183b4d1feea7 → 59bd22d03c4dcb72f278759cbbe439e73ec1f1d7
