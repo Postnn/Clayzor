@@ -819,3 +819,15 @@ tests/Clayzor.Lib.Web.Controls.Tests 02812a7490c577dbf872f967a81c7f909a34e970
 Release r47final 142/142, фильтры PersonLinkedSectionsTests PersonCardPeriodTests JuridicalFormR2Tests RequisitesFormTests PersonDossierP13 PersonDossierP14 PersonDelete PersonContactActualTests PersonDossierP12Tests PersonContactP44Tests. Контрпримеры r45, r45extra2, r60 и r47b. Два нестабильных теста PE-006/032 прошли пять парных прогонов до финального усиления отмены. PE-060 проверены адреса двух инертных рамок и повтор чтения, не готовность их содержимого. PE-001 уточнён текст вместо обещания повтора. Старая операция не переносится на новый канал.
 
 Следующий шаг — PE-049–052, поиск и возврат. Остаток #157 PE-002/003/007/008/009/030/031/046/055/056/057/059/062. Итоговый прогон и отдельная публикация статусов в #157 обязательны.
+
+### H3 · #157 · PE-049-052 · 27.12.2026 01:29:11 МСК
+
+src/Clayzor.Lib.Entities 036f67cadcfa7bfd2cd034abd928af22475baa90
+
+src/Kesco.App.Web.Persons 231eeb3623246756ca6fd04e3180f26e9adf0006
+
+tests/Clayzor.Lib.Web.Controls.Tests 89bcab79603e9a493af903b639f969e0f5c687dd
+
+Release r50all 220/220. Фильтры PersonSearch PersonLinkForm PersonEntryP40 PersonDialog PersonSelectionP09 PersonSettings. r49, r49b, r50, r52 — 14 Failed → Passed. В r50ok один лишний запрос по стартовому тексту. Проверка при создании применяется к ограничениям вызова, не предлагаемой подписи. POST модели адресован локальному маршруту, подтверждён отказ другому владельцу. Users и Themes получают CLID. Эффект флагов UserOur/UserStaffMembers в Users не подтверждён.
+
+Следующий шаг — PE-002/003/007/008/009, затем 030/031/046/055/056/057/059/062. Проверки общего набора и отчёты #157, #162 обязательны.
