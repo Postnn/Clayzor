@@ -1,0 +1,5 @@
+REVIEW UI04 src/Kesco.App.Web.Inventory/Components/Pages/Duty/DutyEditor.razor.cs:768 Check FORM-04, validation priority, late responses
+REVIEW UI04 src/Kesco.App.Web.Inventory/Components/Pages/Duty/DutyEditor.razor.cs:770 Check FORM-04, validation priority, late responses
+REVIEW UI07 src/Kesco.App.Web.Stores/Components/Pages/StoreOrder.razor:40 Check Clay analogue and special-purpose exceptions
+REVIEW UI07 src/Kesco.App.Web.Stores/Components/Pages/StoreOrder.razor:63 Check Clay analogue and special-purpose exceptions
+SCAN files=62 errors=0 review=4 static-only

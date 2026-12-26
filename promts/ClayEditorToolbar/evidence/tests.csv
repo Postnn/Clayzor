@@ -1,0 +1,978 @@
+﻿Область;Тест;etfull;etretry;etlast;etverify
+ET-07;BeelineParamsNtfTests.MissingEquipmentUsesLegacyInformation;Passed;;;
+ET-07;BeelineParamsNtfTests.MissingParametersUseLegacyValidationSummary;Passed;;;
+ET-07;BeelineParamsNtfTests.RejectedWriteUsesErrorAndDoesNotCloseEditor;Passed;;;
+ET-07;"BeelineParamsNtfTests.SaveValidationFocusesFirstIncorrectField(timeZone: """", email: ""not an address"", focusKey: ""beeline.zone"", field: ""zone"", message: ""Необходимо указать Time Zone!"")";Passed;;;
+ET-07;"BeelineParamsNtfTests.SaveValidationFocusesFirstIncorrectField(timeZone: ""Russian Standard Time"", email: ""not an address"", focusKey: ""beeline.email"", field: ""email"", message: ""Email менеджера указан некорректно!"")";Passed;;;
+Controls;ClayEditorToolbarTests.ChangeOwnerDuringCommit;Passed;;Passed;Passed
+Controls;ClayEditorToolbarTests.LocationCreateThenRename;;;Passed;Passed
+Controls;ClayEditorToolbarTests.Overlap(ok: False);Passed;;Passed;Passed
+Controls;ClayEditorToolbarTests.Overlap(ok: True);Passed;;Passed;Passed
+Controls;ClayEditorToolbarTests.Positions;Passed;;Passed;Passed
+ET-16;DutyTests.CleanClosedViewDoesNotPersistDraft;Passed;;;Passed
+ET-16;"DutyTests.ClosedResultKeepsLegacyMeaning(actual: 8, employer: 12, expected: ""Замечаний к дежурству нет"")";Passed;;;Passed
+ET-16;"DutyTests.ClosedResultKeepsLegacyMeaning(actual: 9, employer: 12, expected: ""Инженер замены"")";Passed;;;Passed
+ET-16;"DutyTests.ClosedResultKeepsLegacyMeaning(actual: 9, employer: null, expected: ""Инженер замены"")";Passed;;;Passed
+ET-16;"DutyTests.ClosedResultKeepsLegacyMeaning(actual: null, employer: 12, expected: ""Никто не дежурил"")";Passed;;;Passed
+ET-16;DutyTests.DisplayNameChangesDoNotRejectMatchingBusinessVersion;Passed;;;Passed
+ET-16;DutyTests.DraftFactAndEffectiveCalendarUseCorrectEmployee(workDay: False);Passed;;;Passed
+ET-16;DutyTests.DraftFactAndEffectiveCalendarUseCorrectEmployee(workDay: True);Passed;;;Passed
+ET-16;DutyTests.DutyAutomaticRawRetryDoesNotReapplyRestoredFields(fails: False);Passed;;;Passed
+ET-16;DutyTests.DutyAutomaticRawRetryDoesNotReapplyRestoredFields(fails: True);Passed;;;Passed
+ET-16;"DutyTests.DutyCancelAcceptsThreeChoicesForRawOnlyNewEditor(action: ""close"")";Passed;;;Passed
+ET-16;"DutyTests.DutyCancelAcceptsThreeChoicesForRawOnlyNewEditor(action: ""continue"")";Passed;;;Passed
+ET-16;"DutyTests.DutyCancelAcceptsThreeChoicesForRawOnlyNewEditor(action: ""reset"")";Passed;;;Passed
+ET-16;DutyTests.DutyConflictedReopenSurfacesBlockedRawWithoutApplying(failed: False);Passed;;;Passed
+ET-16;DutyTests.DutyConflictedReopenSurfacesBlockedRawWithoutApplying(failed: True);Passed;;;Passed
+ET-16;DutyTests.DutyExitPreservesReadOnlyRecovery;Passed;;;Passed
+ET-16;DutyTests.DutyInternalNavigationOnlyProceedsAfterScopedDiscard(discard: False);Passed;;;Passed
+ET-16;DutyTests.DutyInternalNavigationOnlyProceedsAfterScopedDiscard(discard: True);Passed;;;Passed
+ET-16;DutyTests.DutyRamCloseFailureRetainsHandleAndRetryDoesNotSendDml;Passed;;;Passed
+ET-16;DutyTests.DutyResetDoesNotAcceptDelayedReadForPreviousRoute;Passed;;;Passed
+ET-16;"DutyTests.DutyResetPreservesDraftUntilFreshEditableRowAndRevisionMatch(mode: ""calendar"")";Passed;;;Passed
+ET-16;"DutyTests.DutyResetPreservesDraftUntilFreshEditableRowAndRevisionMatch(mode: ""closed"")";Passed;;;Passed
+ET-16;"DutyTests.DutyResetPreservesDraftUntilFreshEditableRowAndRevisionMatch(mode: ""employee"")";Passed;;;Passed
+ET-16;"DutyTests.DutyResetPreservesDraftUntilFreshEditableRowAndRevisionMatch(mode: ""fresh"")";Passed;;;Passed
+ET-16;"DutyTests.DutyResetPreservesDraftUntilFreshEditableRowAndRevisionMatch(mode: ""late"")";Passed;;;Passed
+ET-16;"DutyTests.DutyResetPreservesDraftUntilFreshEditableRowAndRevisionMatch(mode: ""missing"")";Passed;;;Passed
+ET-16;"DutyTests.DutyResetPreservesDraftUntilFreshEditableRowAndRevisionMatch(mode: ""read-denied"")";Passed;;;Passed
+ET-16;"DutyTests.DutyResetPreservesDraftUntilFreshEditableRowAndRevisionMatch(mode: ""write-denied"")";Passed;;;Passed
+ET-16;DutyTests.DutySaveKeepsFormWhenInputChangesAfterAcceptedRevision;Passed;;;Passed
+ET-16;DutyTests.DutySaveRechecksMainRawBeforeDispatch;Passed;;;Passed
+ET-16;DutyTests.DutyStalePlanRebaseRechecksRawAfterUserComparison;Passed;;;Passed
+ET-16;DutyTests.EmployeeChangeTransfersOnlyMatchingOldInterval;Passed;;;Passed
+ET-16;DutyTests.InitialFocusUsesWritableReadyScopeWithoutGenericEnter(canWrite: False, closed: False, ready: False);Passed;;;Passed
+ET-16;DutyTests.InitialFocusUsesWritableReadyScopeWithoutGenericEnter(canWrite: True, closed: False, ready: True);Passed;;;Passed
+ET-16;DutyTests.InitialFocusUsesWritableReadyScopeWithoutGenericEnter(canWrite: True, closed: True, ready: False);Passed;;;Passed
+ET-16;DutyTests.MissingActualRequiresExplicitConfirmation;Passed;;;Passed
+ET-16;DutyTests.MissingDutyDateShowsValidationInsteadOfSilentlyReturning;Passed;;;Passed
+ET-16;DutyTests.MissingDutyWithRawOnlyDraftRendersRecoveryTargets;Passed;;;Passed
+ET-16;DutyTests.MultipleOriginalIntervalsArePreserved;Passed;;;Passed
+ET-16;DutyTests.NewReadOnlyEditorDisplaysDefaultWithoutWriting;Passed;;;Passed
+ET-16;DutyTests.PlanInsertAndUpdateAvoidFactAndAbsenceCommands;Passed;;;Passed
+ET-16;"DutyTests.ProcedureFailureRollsBackScheduleAndIntervals(failing: ""delete"")";Passed;;;Passed
+ET-16;"DutyTests.ProcedureFailureRollsBackScheduleAndIntervals(failing: ""insert"")";Passed;;;Passed
+ET-16;"DutyTests.ReadOnlyRecoveryFreshComparisonRemainsSeparate(mode: ""closed"")";Passed;;;Passed
+ET-16;"DutyTests.ReadOnlyRecoveryFreshComparisonRemainsSeparate(mode: ""denied-read"")";Passed;;;Passed
+ET-16;"DutyTests.ReadOnlyRecoveryFreshComparisonRemainsSeparate(mode: ""missing"")";Passed;;;Passed
+ET-16;"DutyTests.ReadOnlyRecoveryFreshComparisonRemainsSeparate(mode: ""read-only"")";Passed;;;Passed
+ET-16;DutyTests.ReadOnlyRegistrationIsReleasedWhenRouteChangesBeforeItReturns;Passed;;;Passed
+ET-16;"DutyTests.ReadOnlyRouteDisplaysOwnDraftWithoutDml(mode: ""closed"")";Passed;;;Passed
+ET-16;"DutyTests.ReadOnlyRouteDisplaysOwnDraftWithoutDml(mode: ""denied-read"")";Passed;;;Passed
+ET-16;"DutyTests.ReadOnlyRouteDisplaysOwnDraftWithoutDml(mode: ""missing"")";Passed;;;Passed
+ET-16;"DutyTests.ReadOnlyRouteDisplaysOwnDraftWithoutDml(mode: ""read-only"")";Passed;;;Passed
+ET-16;"DutyTests.RouteKeyUsesExplicitFormats(value: ""04/05/2026"", accepted: False)";Passed;;;Passed
+ET-16;"DutyTests.RouteKeyUsesExplicitFormats(value: ""11/21/2026 00:00:00"", accepted: True)";Passed;;;Passed
+ET-16;"DutyTests.RouteKeyUsesExplicitFormats(value: ""11/21/2026 12:00:00 AM"", accepted: True)";Passed;;;Passed
+ET-16;"DutyTests.RouteKeyUsesExplicitFormats(value: ""2026-11-21"", accepted: True)";Passed;;;Passed
+ET-16;"DutyTests.RouteKeyUsesExplicitFormats(value: ""2026-11-21T00:00:00"", accepted: True)";Passed;;;Passed
+ET-16;"DutyTests.RouteKeyUsesExplicitFormats(value: ""2026-11-21T12:00:00"", accepted: False)";Passed;;;Passed
+ET-16;"DutyTests.RouteKeyUsesExplicitFormats(value: ""20260229"", accepted: False)";Passed;;;Passed
+ET-16;"DutyTests.RouteKeyUsesExplicitFormats(value: ""20261121"", accepted: True)";Passed;;;Passed
+ET-16;"DutyTests.RouteKeyUsesExplicitFormats(value: ""21.11.2026 0:00:00"", accepted: True)";Passed;;;Passed
+ET-16;"DutyTests.ServerRevalidatesStateUnderLock(reason: ""changed"")";Passed;;;Passed
+ET-16;"DutyTests.ServerRevalidatesStateUnderLock(reason: ""closed"")";Passed;;;Passed
+ET-16;"DutyTests.ServerRevalidatesStateUnderLock(reason: ""duplicate"")";Passed;;;Passed
+ET-16;"DutyTests.ServerRevalidatesStateUnderLock(reason: ""rights"")";Passed;;;Passed
+ET-16;"DutyTests.ServerRevalidatesStateUnderLock(reason: ""today"")";Passed;;;Passed
+ET-16;DutyTests.StalePlanCanExplicitlyKeepLocalEngineerWithoutWriting(accepted: False, hasRaw: False, changedAgain: False);Passed;;;Passed
+ET-16;DutyTests.StalePlanCanExplicitlyKeepLocalEngineerWithoutWriting(accepted: True, hasRaw: False, changedAgain: False);Passed;;;Passed
+ET-16;DutyTests.StalePlanCanExplicitlyKeepLocalEngineerWithoutWriting(accepted: True, hasRaw: False, changedAgain: True);Passed;;;Passed
+ET-16;DutyTests.StalePlanCanExplicitlyKeepLocalEngineerWithoutWriting(accepted: True, hasRaw: True, changedAgain: False);Passed;;;Passed
+ET-16;DutyTests.StalePlanOrMidnightEntersReadOnlyComparison(midnight: False);Passed;;;Passed
+ET-16;DutyTests.StalePlanOrMidnightEntersReadOnlyComparison(midnight: True);Passed;;;Passed
+ET-16;DutyTests.TimeOffFollowsEffectiveBranch;Passed;;;Passed
+ET-16;"DutyTests.UntrustedRouteOrIdentityDoesNotOpenStoredDraft(route: ""20261121"", authenticated: False)";Passed;;;Passed
+ET-16;"DutyTests.UntrustedRouteOrIdentityDoesNotOpenStoredDraft(route: ""invalid"", authenticated: True)";Passed;;;Passed
+ET-02;EditorCancelReachabilityTests.ReadOnlyTemplate_DoesNotOfferUnreachableReset;Passed;;;
+ET-04;EmployeeFieldsTests.AccountNotificationsKeepOrderAndUtcBoundary;Passed;;;
+ET-04;EmployeeFieldsTests.ApplyChecksActorAndOriginalStatus(personnel: False, mixed: False, affected: 1, success: False);Passed;;;
+ET-04;EmployeeFieldsTests.ApplyChecksActorAndOriginalStatus(personnel: True, mixed: False, affected: 0, success: False);Passed;;;
+ET-04;EmployeeFieldsTests.ApplyChecksActorAndOriginalStatus(personnel: True, mixed: False, affected: 1, success: True);Passed;;;
+ET-04;EmployeeFieldsTests.ApplyChecksActorAndOriginalStatus(personnel: True, mixed: True, affected: 1, success: False);Passed;;;
+ET-04;EmployeeFieldsTests.MixedChangesAreRejected;Passed;;;
+ET-04;EmployeeFieldsTests.StatusIsFreshAndOuIsRestricted;Passed;;;
+ET-04;EmployeeFieldsTests.UnlockRequiresFreshGrant(role: 101, permitted: True);Passed;;;
+ET-04;EmployeeFieldsTests.UnlockRequiresFreshGrant(role: 102, permitted: True);Passed;;;
+ET-04;EmployeeFieldsTests.UnlockRequiresFreshGrant(role: 103, permitted: False);Passed;;;
+ET-04;EmployeeFieldsTests.UnlockRequiresFreshGrant(role: 31, permitted: False);Passed;;;
+ET-04;EmployeeFieldsTests.ValidateNamesAndAccount;Passed;;;
+ET-04;EmployeeFieldsTests.ValidationPreservesLegacyMessagePriority;Passed;;;
+ET-04;EmployeeFieldsToolbarTests.ToolbarFollowsActualChanges(close: False, affected: 0, privileged: False);Passed;;;
+ET-04;EmployeeFieldsToolbarTests.ToolbarFollowsActualChanges(close: False, affected: 0, privileged: True);Passed;;;
+ET-04;EmployeeFieldsToolbarTests.ToolbarFollowsActualChanges(close: False, affected: 1, privileged: True);Passed;;;
+ET-04;EmployeeFieldsToolbarTests.ToolbarFollowsActualChanges(close: True, affected: 0, privileged: False);Passed;;;
+ET-04;EmployeeFieldsToolbarTests.ToolbarFollowsActualChanges(close: True, affected: 0, privileged: True);Passed;;;
+ET-04;EmployeeFieldsToolbarTests.ToolbarFollowsActualChanges(close: True, affected: 1, privileged: True);Passed;;;
+ET-12;EmployeeReplacementHistoryTests.DirectionUsesImmutableSideIds;Passed;;;
+ET-12;EmployeeReplacementHistoryTests.HistoryReadsBothDirectionsWithoutChangingRows;Passed;;;
+ET-23;EquipmentFormLayoutTests.ComputerEditor_ConfigurationRequirementsFollowRelatedValues;Passed;;;
+ET-23;EquipmentFormLayoutTests.CreationEditor_UsesFullWidthEntityForm;Passed;;;
+ET-23;EquipmentFormLayoutTests.DetailEditors_DoNotUseLegacyLabelSpans;Passed;;;
+ET-23;EquipmentFormLayoutTests.DetailEditors_NotesUseTwoLines(editorType: typeof(Kesco.App.Web.Inventory.Components.Pages.Equipment.Details.EquipmentAccountDialog));Passed;;;
+ET-23;EquipmentFormLayoutTests.DetailEditors_NotesUseTwoLines(editorType: typeof(Kesco.App.Web.Inventory.Components.Pages.Equipment.Details.EquipmentAccountingDialog));Passed;;;
+ET-23;EquipmentFormLayoutTests.DetailEditors_NotesUseTwoLines(editorType: typeof(Kesco.App.Web.Inventory.Components.Pages.Equipment.Details.EquipmentComputerDialog));Passed;;;
+ET-23;EquipmentFormLayoutTests.DetailEditors_NotesUseTwoLines(editorType: typeof(Kesco.App.Web.Inventory.Components.Pages.Equipment.Details.EquipmentLocationDialog));Passed;;;
+ET-23;EquipmentFormLayoutTests.DetailEditors_NotesUseTwoLines(editorType: typeof(Kesco.App.Web.Inventory.Components.Pages.Equipment.Details.EquipmentPhoneDialog));Passed;;;
+ET-23;EquipmentFormLayoutTests.DetailEditors_NotesUseTwoLines(editorType: typeof(Kesco.App.Web.Inventory.Components.Pages.Equipment.Details.EquipmentResponsibleDialog));Passed;;;
+ET-23;EquipmentFormLayoutTests.DetailEditors_NotesUseTwoLines(editorType: typeof(Kesco.App.Web.Inventory.Components.Pages.Equipment.Details.EquipmentSoftwareDialog));Passed;;;
+ET-23;EquipmentFormLayoutTests.DetailEditors_RequiredMarkersMatchValidation;Passed;;;
+ET-23;EquipmentFormLayoutTests.LicenseEditor_TemporaryTypeRequiresBothDateLabels;Passed;;;
+ET-23;EquipmentFormLayoutTests.MainFields_UseSharedLeftLabelsAndRequiredMarkers;Passed;;;
+ET-23;EquipmentFormLayoutTests.RelationSelectors_UseMatchingSearchSettings;Passed;;;
+ET-23;"EquipmentFormTests.AccountApplyUsesSavedLoginForNextAction(action: ""cancel"")";Passed;;;Passed
+ET-23;"EquipmentFormTests.AccountApplyUsesSavedLoginForNextAction(action: ""decline-delete"")";Passed;;;Passed
+ET-23;"EquipmentFormTests.AccountApplyUsesSavedLoginForNextAction(action: ""delete"")";Passed;;;Passed
+ET-23;"EquipmentFormTests.AccountApplyUsesSavedLoginForNextAction(action: ""stale-delete"")";Passed;;;Passed
+ET-23;"EquipmentFormTests.AccountApplyUsesSavedLoginForNextAction(action: ""update"")";Passed;;;Passed
+ET-23;"EquipmentFormTests.AccountCommittedWithoutBaselineProtectsLateInput(late: ""none"")";Passed;;;Passed
+ET-23;"EquipmentFormTests.AccountCommittedWithoutBaselineProtectsLateInput(late: ""reread"")";Passed;;;Passed
+ET-23;"EquipmentFormTests.AccountCommittedWithoutBaselineProtectsLateInput(late: ""secret"")";Passed;;;Passed
+ET-23;"EquipmentFormTests.AccountCommittedWithoutBaselineProtectsLateInput(late: ""sql"")";Passed;;;Passed
+ET-23;EquipmentFormTests.AccountDelete_LegacyConfirmationKeepsSecretOutOfMarkup;Passed;;;Passed
+ET-23;EquipmentFormTests.AccountDialogFromPreviousId_DoesNotSaveIntoNewEquipment;Passed;;;Passed
+ET-23;EquipmentFormTests.AccountDialogPresenceUsesSavedAccountAndConfiguredKey(configured: False);Passed;;;Passed
+ET-23;EquipmentFormTests.AccountDialogPresenceUsesSavedAccountAndConfiguredKey(configured: True);Passed;;;Passed
+ET-23;EquipmentFormTests.AccountOk_WritesOnlyWhenProtectedInputChanges(editPassword: False, expectedWrites: 0);Passed;;;Passed
+ET-23;EquipmentFormTests.AccountOk_WritesOnlyWhenProtectedInputChanges(editPassword: True, expectedWrites: 1);Passed;;;Passed
+ET-23;EquipmentFormTests.AccountPasswordUnavailable_ShowsLegacyWarning;Passed;;;Passed
+ET-23;EquipmentFormTests.AccountPassword_ShowHideDoesNotRequireEditRole;Passed;;;Passed
+ET-23;"EquipmentFormTests.AccountResetAdoptsCredentialOnlyWithCurrentSecureRevision(outcome: ""accepted"")";Passed;;;Passed
+ET-23;"EquipmentFormTests.AccountResetAdoptsCredentialOnlyWithCurrentSecureRevision(outcome: ""denied"")";Passed;;;Passed
+ET-23;"EquipmentFormTests.AccountResetAdoptsCredentialOnlyWithCurrentSecureRevision(outcome: ""stale"")";Passed;;;Passed
+ET-23;EquipmentFormTests.AccountingAdd_OpensForAnotherAccountingOwner;Passed;;;Passed
+ET-23;EquipmentFormTests.AccountingAndLicenseResetAdoptFreshVersionWithoutSaving(license: False);Passed;;;Passed
+ET-23;EquipmentFormTests.AccountingAndLicenseResetAdoptFreshVersionWithoutSaving(license: True);Passed;;;Passed
+ET-23;EquipmentFormTests.AccountingInsert_MissingDocumentStopsBeforeInsert;Passed;;;Passed
+ET-23;EquipmentFormTests.AccountingNew_MaterialSelectionAllowsWrite;Passed;;;Passed
+ET-23;EquipmentFormTests.AccountingNew_ReportsMissingOwnerTypeAndDateTogether;Passed;;;Passed
+ET-23;EquipmentFormTests.AccountingUnchanged_OkDoesNotWrite;Passed;;;Passed
+ET-23;EquipmentFormTests.AccountingWithoutWriteAccess_RemainsVisible;Passed;;;Passed
+ET-23;EquipmentFormTests.AccountingWriteOff_MissingDocumentDoesNotWrite;Passed;;;Passed
+ET-23;EquipmentFormTests.AccountsVisibility_RequiresMacTypeAndDutyRole;Passed;;;Passed
+ET-23;EquipmentFormTests.ApplyTwice_SavesEachNewEdit;Passed;;;Passed
+ET-23;EquipmentFormTests.ApplyWithPhones_ReportsSuccessfulSynchronization;Passed;;;Passed
+ET-23;EquipmentFormTests.Apply_SavesOnceAndRefreshesOpener;Passed;;;Passed
+ET-23;EquipmentFormTests.BusinessDayRollover_RefreshesOverdueAndSimBlockWithoutReload;Passed;;;Passed
+ET-23;EquipmentFormTests.CameraAndPhonePool_RequireIpPhoneType;Passed;;;Passed
+ET-23;EquipmentFormTests.CancelPendingSync_ConfirmationKeepsUndocumentedLegacyOutcome;Passed;;;Passed
+ET-23;EquipmentFormTests.CancelPendingSync_ShowsWarningAndHonoursRejection;Passed;;;Passed
+ET-23;EquipmentFormTests.ChildRawRestore_ClosingBeforeSuccessfulRetryKeepsTheExactScope;Passed;;;Passed
+ET-23;EquipmentFormTests.ChildRefresh_ConflictingMainChange_DoesNotIssueFreshTokenOrOverwrite;Passed;;;Passed
+ET-23;EquipmentFormTests.ChildRefresh_DerivedLocationAndResponsible_MergeWithoutConflict(freshEmployeeId: 5);Passed;;;Passed
+ET-23;EquipmentFormTests.ChildRefresh_DerivedLocationAndResponsible_MergeWithoutConflict(freshEmployeeId: null);Passed;;;Passed
+ET-23;EquipmentFormTests.ChildRefresh_IndependentChanges_MergesWithoutConflict;Passed;;;Passed
+ET-23;"EquipmentFormTests.CommittedWithoutBaselineLocksComputerUpsAndSim(kind: ""computer"")";Passed;;;Passed
+ET-23;"EquipmentFormTests.CommittedWithoutBaselineLocksComputerUpsAndSim(kind: ""sim"")";Passed;;;Passed
+ET-23;"EquipmentFormTests.CommittedWithoutBaselineLocksComputerUpsAndSim(kind: ""ups"")";Passed;;;Passed
+ET-23;EquipmentFormTests.ComputerAndSimServiceResetUseFreshVersionOnlyForExactContext(computer: False, freshAvailable: False);Passed;;;Passed
+ET-23;EquipmentFormTests.ComputerAndSimServiceResetUseFreshVersionOnlyForExactContext(computer: False, freshAvailable: True);Passed;;;Passed
+ET-23;EquipmentFormTests.ComputerAndSimServiceResetUseFreshVersionOnlyForExactContext(computer: True, freshAvailable: False);Passed;;;Passed
+ET-23;EquipmentFormTests.ComputerAndSimServiceResetUseFreshVersionOnlyForExactContext(computer: True, freshAvailable: True);Passed;;;Passed
+ET-23;EquipmentFormTests.ComputerApplyThenEditUsesCommittedBaseline(cancelSecond: False);Passed;;;Passed
+ET-23;EquipmentFormTests.ComputerApplyThenEditUsesCommittedBaseline(cancelSecond: True);Passed;;;Passed
+ET-23;EquipmentFormTests.ComputerGrid_BuildsDynamicModuleAndConfigurationColumns;Passed;;;Passed
+ET-23;EquipmentFormTests.ComputerOpen_DeferredTimeAfterNavigation_DoesNotOpenOrSave;Passed;;;Passed
+ET-23;EquipmentFormTests.ComputerRefresh_LocalizesNewChangedAt;Passed;;;Passed
+ET-23;EquipmentFormTests.ComputerSave_ActualCallbackAwaitsWriteAndObservesFault(fault: False);Passed;;;Passed
+ET-23;EquipmentFormTests.ComputerSave_ActualCallbackAwaitsWriteAndObservesFault(fault: True);Passed;;;Passed
+ET-23;EquipmentFormTests.ComputerSave_DeferredTimeAfterNavigation_DoesNotDispatch;Passed;;;Passed
+ET-23;EquipmentFormTests.ConcurrentSave_ExecutesSingleUpdate;Passed;;;Passed
+ET-23;EquipmentFormTests.ConfigureDirtyPhone_KeepsInputAndSkipsCommand;Passed;;;Passed
+ET-23;EquipmentFormTests.ConfigureLegacyCheckpointRemainsBlockedWithoutServerProof;Passed;;;Passed
+ET-23;EquipmentFormTests.ConfigureSavedPhone_PlanningFailureIsNotReportedAsSuccess;Passed;;;Passed
+ET-23;"EquipmentFormTests.ConfigureSavedPhone_UsesAtsCommandWithoutUpdate(hasOperation: False, status: ""Изменения в настройке АТС не требуются."")";Passed;;;Passed
+ET-23;"EquipmentFormTests.ConfigureSavedPhone_UsesAtsCommandWithoutUpdate(hasOperation: True, status: ""Настройка оборудования выполнена."")";Passed;;;Passed
+ET-23;EquipmentFormTests.DeleteMissingSim_ReportsUnavailableAndDoesNotWrite;Passed;;;Passed
+ET-23;EquipmentFormTests.DeleteSimConfirmationFromPreviousId_DoesNotDeleteNewEquipment;Passed;;;Passed
+ET-23;EquipmentFormTests.DetailGridEmployeeLink_OpensUserFormAndHeadersArePassive;Passed;;;Passed
+ET-23;EquipmentFormTests.DetailMetadataChanges_DoNotMarkMainFormModified;Passed;;;Passed
+ET-23;EquipmentFormTests.DisposeDuringLoad_LateResultIsIgnored;Passed;;;Passed
+ET-23;EquipmentFormTests.DisposeDuringRefreshCallback_AfterSuccessfulSaveIsObserved;Passed;;;Passed
+ET-23;EquipmentFormTests.DraftTypeChange_KeepsPersistedComputerDataVisibleReadOnly;Passed;;;Passed
+ET-23;EquipmentFormTests.EditorToolbarNetworkMenu;Passed;;Passed;Passed
+ET-23;EquipmentFormTests.EquipmentFocus_FirstEditorIsSerialNumberAndRequiresWriteAccess(canEdit: False);Passed;;;Passed
+ET-23;EquipmentFormTests.EquipmentFocus_FirstEditorIsSerialNumberAndRequiresWriteAccess(canEdit: True);Passed;;;Passed
+ET-23;"EquipmentFormTests.EquipmentObservationEnforcesScopeAndLimits(mode: ""deadline"", sends: 1, status: ""Время наблюдения истекло"")";Passed;;;Passed
+ET-23;"EquipmentFormTests.EquipmentObservationEnforcesScopeAndLimits(mode: ""limit"", sends: 5, status: ""Наблюдение завершено"")";Passed;;;Passed
+ET-23;"EquipmentFormTests.EquipmentObservationEnforcesScopeAndLimits(mode: ""revoke"", sends: 1, status: ""Не удалось подтвердить текущего сотрудника"")";Passed;;;Passed
+ET-23;"EquipmentFormTests.EquipmentObservationEnforcesScopeAndLimits(mode: ""route"", sends: 1, status: null)";Passed;;;Passed
+ET-23;"EquipmentFormTests.EquipmentObservationEnforcesScopeAndLimits(mode: ""stop"", sends: 1, status: ""Наблюдение остановлено"")";Passed;;;Passed
+ET-23;EquipmentFormTests.EquipmentPhoneResetRequiresMatchingParentBaseline(changed: False);Passed;;;Passed
+ET-23;EquipmentFormTests.EquipmentPhoneResetRequiresMatchingParentBaseline(changed: True);Passed;;;Passed
+ET-23;EquipmentFormTests.EquipmentPresenceUsesTheConfirmedExistingEntityKey;Passed;;;Passed
+ET-23;EquipmentFormTests.EquipmentReachabilityCancelsPendingReadOnRouteChange;Passed;;;Passed
+ET-23;"EquipmentFormTests.EquipmentReachabilityDoesNotSendForRejectedTarget(mode: ""denied"", expected: ""Не удалось подтвердить текущего сотрудника"")";Passed;;;Passed
+ET-23;"EquipmentFormTests.EquipmentReachabilityDoesNotSendForRejectedTarget(mode: ""empty"", expected: ""Сетевое имя не сохранено"")";Passed;;;Passed
+ET-23;"EquipmentFormTests.EquipmentReachabilityDoesNotSendForRejectedTarget(mode: ""forbidden"", expected: ""не входит в настроенную область диагностики"")";Passed;;;Passed
+ET-23;EquipmentFormTests.EquipmentReachabilityUsesSavedHostInsteadOfEditedValue;Passed;;;Passed
+ET-23;EquipmentFormTests.EquipmentValidation_ReportsEachMalformedMac;Passed;;;Passed
+ET-23;EquipmentFormTests.FinderTelAcknowledgesOnlyAnAppliedEquipmentPhone(changedLocation: False);Passed;;;Passed
+ET-23;EquipmentFormTests.FinderTelAcknowledgesOnlyAnAppliedEquipmentPhone(changedLocation: True);Passed;;;Passed
+ET-23;EquipmentFormTests.HistoricalPeriods_AllowEditingOnlyLastRow;Passed;;;Passed
+ET-23;EquipmentFormTests.InitialLoad_HidesEntireToolbarUntilModelReady;Passed;;;Passed
+ET-23;EquipmentFormTests.InterruptedPhoneSave_ReopensDurableCheckpointWithoutAcceptingBusinessMatch;Passed;;;Passed
+ET-23;EquipmentFormTests.LateTimeZoneResultFromPreviousLoad_DoesNotChangeCurrentEquipment;Passed;;;Passed
+ET-23;EquipmentFormTests.LateUpsLoadAfterIdChange_DoesNotOpenDialog;Passed;;;Passed
+ET-23;EquipmentFormTests.Layout_UsesFullWidthLegacyOrderAndChangedEmployeeName;Passed;;;Passed
+ET-23;EquipmentFormTests.LoadSqlFailure_ShowsRetryAndRecovers(batchError: False);Passed;;;Passed
+ET-23;EquipmentFormTests.LoadSqlFailure_ShowsRetryAndRecovers(batchError: True);Passed;;;Passed
+ET-23;EquipmentFormTests.LoadWrappedSqlFailure_ShowsOriginalMessage;Passed;;;Passed
+ET-23;EquipmentFormTests.LocationEdit_DisablesFixedPeriodFields;Passed;;;Passed
+ET-23;EquipmentFormTests.LocationEditorPresenceRequiresExistingPeriodAndLiveDialog(existing: False);Passed;;;Passed
+ET-23;EquipmentFormTests.LocationEditorPresenceRequiresExistingPeriodAndLiveDialog(existing: True);Passed;;;Passed
+ET-23;EquipmentFormTests.LocationNew_PreviousNoteRequiresConsent(copy: False, changedWhileOpen: False);Passed;;;Passed
+ET-23;EquipmentFormTests.LocationNew_PreviousNoteRequiresConsent(copy: True, changedWhileOpen: False);Passed;;;Passed
+ET-23;EquipmentFormTests.LocationNew_PreviousNoteRequiresConsent(copy: True, changedWhileOpen: True);Passed;;;Passed
+ET-23;EquipmentFormTests.MacCount_FollowsModelNetworkInterfaces(interfaces: 0, expected: 0);Passed;;;Passed
+ET-23;EquipmentFormTests.MacCount_FollowsModelNetworkInterfaces(interfaces: 1, expected: 1);Passed;;;Passed
+ET-23;EquipmentFormTests.MacCount_FollowsModelNetworkInterfaces(interfaces: 2, expected: 2);Passed;;;Passed
+ET-23;EquipmentFormTests.MacCount_FollowsModelNetworkInterfaces(interfaces: 3, expected: 3);Passed;;;Passed
+ET-23;EquipmentFormTests.MacCount_FollowsModelNetworkInterfaces(interfaces: 5, expected: 3);Passed;;;Passed
+ET-23;EquipmentFormTests.MainCancel_ContinueKeepsTypedInputWithoutReadingOrReplacing;Passed;;;Passed
+ET-23;"EquipmentFormTests.MainCancel_FailedFreshReadKeepsInputAndNeverCallsCas(failure: ""batch"")";Passed;;;Passed
+ET-23;"EquipmentFormTests.MainCancel_FailedFreshReadKeepsInputAndNeverCallsCas(failure: ""missing"")";Passed;;;Passed
+ET-23;"EquipmentFormTests.MainCancel_FailedFreshReadKeepsInputAndNeverCallsCas(failure: ""role"")";Passed;;;Passed
+ET-23;EquipmentFormTests.MainCancel_RawOnlyClosesWholeRegistrationAtExactRevisionWithoutResaving;Passed;;;Passed
+ET-23;EquipmentFormTests.MainCancel_ResetReadsFreshBeforeCasAndPublishesOnlyIfAccepted(acceptRevision: False);Passed;;;Passed
+ET-23;EquipmentFormTests.MainCancel_ResetReadsFreshBeforeCasAndPublishesOnlyIfAccepted(acceptRevision: True);Passed;;;Passed
+ET-23;EquipmentFormTests.MainCancel_TypedInputArrivingDuringFreshReadKeepsTheNewerValue;Passed;;;Passed
+ET-23;EquipmentFormTests.MainDispose_DetachesWithoutDeletingRamDraft;Passed;;;Passed
+ET-23;EquipmentFormTests.MainFieldChangeMarksOnlyEditedSerialAndClearsAfterRevert;Passed;;;Passed
+ET-23;EquipmentFormTests.MainNavigation_ClosesTheExactRegistrationBeforeAcceptingChange;Passed;;;Passed
+ET-23;EquipmentFormTests.MainOk_LeavesNestedInputAfterSuccessfulSave(rawOnly: False);Passed;;;Passed
+ET-23;EquipmentFormTests.MainOk_LeavesNestedInputAfterSuccessfulSave(rawOnly: True);Passed;;;Passed
+ET-23;EquipmentFormTests.MainOk_RetriesFailedCleanupOnSameHandleWithoutSavingTwice;Passed;;;Passed
+ET-23;EquipmentFormTests.MainRawRestore_BlocksBothSavePathsUntilScopedRetry(failed: False);Passed;;;Passed
+ET-23;EquipmentFormTests.MainRawRestore_BlocksBothSavePathsUntilScopedRetry(failed: True);Passed;;;Passed
+ET-23;EquipmentFormTests.ModelCharacteristics_RenderCompleteLegacyMetadata;Passed;;;Passed
+ET-23;EquipmentFormTests.ModelClearAndRestore_DoesNotKeepStaleVisibleState;Passed;;;Passed
+ET-23;EquipmentFormTests.ModelView_OpensNewTabWithoutClosingEquipmentForm;Passed;;;Passed
+ET-23;EquipmentFormTests.ModelWithoutType_SelectsTypeAndLoadsPhones;Passed;;;Passed
+ET-23;EquipmentFormTests.NavigationPendingSync_ConfirmsAndDoesNotCarryPendingToNewId;Passed;;;Passed
+ET-23;EquipmentFormTests.NetworkAttach_AfterReloadReturnsNull_DoesNotRunAttach;Passed;;;Passed
+ET-23;EquipmentFormTests.NetworkCommand_RequiresComputerTypeAndSupportRole;Passed;;;Passed
+ET-23;EquipmentFormTests.NetworkDetach_UsesLegacyConfirmationAndHonoursNo;Passed;;;Passed
+ET-23;EquipmentFormTests.NetworkDiagnostics_RenderWarningStarFilterAndSwitchHide;Passed;;;Passed
+ET-23;EquipmentFormTests.NetworkHistory_LoadsForNetworkEquipment;Passed;;;Passed
+ET-23;EquipmentFormTests.NetworkNameHistory_ClosedDialogIgnoresLateRows;Passed;;;Passed
+ET-23;EquipmentFormTests.NetworkNameHistory_DistinguishesReadFailureAndRetriesInDialog;Passed;;;Passed
+ET-23;EquipmentFormTests.NetworkNameHistory_EmptyReadUsesLegacyText;Passed;;;Passed
+ET-23;EquipmentFormTests.NetworkPortLink_OpensLegacyNetForm;Passed;;;Passed
+ET-23;"EquipmentFormTests.NewLocation_ReportsExactMissingField(field: ""date"", message: ""Не указана дата перемещения оборудования!"")";Passed;;;Passed
+ET-23;"EquipmentFormTests.NewLocation_ReportsExactMissingField(field: ""location"", message: ""Не указано расположение!"")";Passed;;;Passed
+ET-23;"EquipmentFormTests.NewLocation_ReportsExactMissingField(field: ""time"", message: ""Не указано время выдачи оборудования!"")";Passed;;;Passed
+ET-23;EquipmentFormTests.NonSimWriteOff_PreservesTimestampUnlessDateChanges(changeDate: False);Passed;;;Passed
+ET-23;EquipmentFormTests.NonSimWriteOff_PreservesTimestampUnlessDateChanges(changeDate: True);Passed;;;Passed
+ET-23;EquipmentFormTests.OnHandsLocationFromForm_RequiresAndSavesResponsible;Passed;;;Passed
+ET-23;EquipmentFormTests.OpenStalePhoneReturn_ShowsMissingPhone;Passed;;;Passed
+ET-23;EquipmentFormTests.OwnerChange_PreservesDocumentsAndShipper;Passed;;;Passed
+ET-23;EquipmentFormTests.OwnerChange_RecalculatesLicenseAccess;Passed;;;Passed
+ET-23;EquipmentFormTests.OwnerChanged_LateFaultFromA_DoesNotOverwriteB;Passed;;;Passed
+ET-23;EquipmentFormTests.PendingWriteOffActs_VisibleOnlyWithoutWriteoffDocument(count: 0, documentId: null, expected: False);Passed;;;Passed
+ET-23;EquipmentFormTests.PendingWriteOffActs_VisibleOnlyWithoutWriteoffDocument(count: 1, documentId: 9, expected: False);Passed;;;Passed
+ET-23;EquipmentFormTests.PendingWriteOffActs_VisibleOnlyWithoutWriteoffDocument(count: 2, documentId: null, expected: True);Passed;;;Passed
+ET-23;EquipmentFormTests.PeriodResetRetainsInputUnlessScopeAndServerRowMatch(responsible: False, acceptsRevision: False);Passed;;;Passed
+ET-23;EquipmentFormTests.PeriodResetRetainsInputUnlessScopeAndServerRowMatch(responsible: False, acceptsRevision: True);Passed;;;Passed
+ET-23;EquipmentFormTests.PeriodResetRetainsInputUnlessScopeAndServerRowMatch(responsible: True, acceptsRevision: False);Passed;;;Passed
+ET-23;EquipmentFormTests.PeriodResetRetainsInputUnlessScopeAndServerRowMatch(responsible: True, acceptsRevision: True);Passed;;;Passed
+ET-23;EquipmentFormTests.PhoneAddAndDelete_UsesAtomicDiffAndSynchronizes;Passed;;;Passed
+ET-23;EquipmentFormTests.PhoneConfigAccess_UsesRole102InsteadOfEditRole;Passed;;;Passed
+ET-23;EquipmentFormTests.PhoneConfigPreview_UsesLegacyBlockingMessages(dirty: False);Passed;;;Passed
+ET-23;EquipmentFormTests.PhoneConfigPreview_UsesLegacyBlockingMessages(dirty: True);Passed;;;Passed
+ET-23;EquipmentFormTests.PhoneFilters_FollowCurrentStateAndAddedNumbers;Passed;;;Passed
+ET-23;EquipmentFormTests.PhoneGrid_RestoresLegacyPresentation;Passed;;;Passed
+ET-23;EquipmentFormTests.PlanningError_RemainsPendingAndApplyDoesNotRepeatEquipmentWrite;Passed;;;Passed
+ET-23;EquipmentFormTests.QueryIdChange_LoadsNewEquipmentThroughRouter;Passed;;;Passed
+ET-23;EquipmentFormTests.RamRegistration_DoesNotListOrAdoptAClosedEditor;Passed;;;Passed
+ET-23;EquipmentFormTests.RamRegistration_KeyFailureDoesNotWrite;Passed;;;Passed
+ET-23;EquipmentFormTests.RefreshAccountingWithoutDraft_UpdatesOriginalSnapshot;Passed;;;Passed
+ET-23;EquipmentFormTests.RefreshAccounting_PreservesModifiedMainFields;Passed;;;Passed
+ET-23;EquipmentFormTests.RefreshPendingSync_PreservesRetryInCurrentCircuit;Passed;;;Passed
+ET-23;EquipmentFormTests.ResponsibleSqlException_KeepsDisplayedRowUnchanged;Passed;;;Passed
+ET-23;EquipmentFormTests.RestoreDraft_IndependentFreshChange_IsMerged;Passed;;;Passed
+ET-23;EquipmentFormTests.RestoreDraft_SameFieldConflict_PreservesBothAndResolvesSelectively;Passed;;;Passed
+ET-23;EquipmentFormTests.RestoringSameType_PreservesEditedPhoneList;Passed;;;Passed
+ET-23;EquipmentFormTests.SaveAccountingConnectivity_KeepsDraftAndDoesNotRefresh;Passed;;;Passed
+ET-23;EquipmentFormTests.SaveAccountingRefreshFailure_DoesNotRepeatWrite;Passed;;;Passed
+ET-23;EquipmentFormTests.SaveComputer_PendingScopeDoesNotDispatch;Passed;;;Passed
+ET-23;"EquipmentFormTests.SaveEquipment_RequiresReadinessOfAcceptedScope(scope: ""child:other:new:root"", failed: False, writes: True)";Passed;;;Passed
+ET-23;"EquipmentFormTests.SaveEquipment_RequiresReadinessOfAcceptedScope(scope: ""main"", failed: False, writes: False)";Passed;;;Passed
+ET-23;"EquipmentFormTests.SaveEquipment_RequiresReadinessOfAcceptedScope(scope: ""main"", failed: True, writes: False)";Passed;;;Passed
+ET-23;EquipmentFormTests.SaveOtherFieldPreservesWriteOffMilliseconds;Passed;;;Passed
+ET-23;EquipmentFormTests.SavePermissionRevoked_KeepsDraftWithoutSuccessCallbacks;Passed;;;Passed
+ET-23;EquipmentFormTests.SaveSqlException_KeepsInputAndSkipsSuccessCallbacks;Passed;;;Passed
+ET-23;EquipmentFormTests.SaveUpsConnectivity_DoesNotRunSuccessRefresh;Passed;;;Passed
+ET-23;"EquipmentFormTests.SimApplyUsesSavedVersionForNextAction(action: ""cancel"")";Passed;;;Passed
+ET-23;"EquipmentFormTests.SimApplyUsesSavedVersionForNextAction(action: ""decline-delete"")";Passed;;;Passed
+ET-23;"EquipmentFormTests.SimApplyUsesSavedVersionForNextAction(action: ""delete"")";Passed;;;Passed
+ET-23;"EquipmentFormTests.SimApplyUsesSavedVersionForNextAction(action: ""stale-delete"")";Passed;;;Passed
+ET-23;"EquipmentFormTests.SimApplyUsesSavedVersionForNextAction(action: ""update"")";Passed;;;Passed
+ET-23;EquipmentFormTests.SimDetail_Beeline_OpensExternalFormWithoutNavigation;Passed;;;Passed
+ET-23;EquipmentFormTests.SimFilters_LateFaultFromA_DoesNotOverwriteSuccessfulB;Passed;;;Passed
+ET-23;"EquipmentFormTests.SimResetKeepsSecretsLocalAndRequiresCurrentRevision(outcome: ""accepted"")";Passed;;;Passed
+ET-23;"EquipmentFormTests.SimResetKeepsSecretsLocalAndRequiresCurrentRevision(outcome: ""stale"")";Passed;;;Passed
+ET-23;"EquipmentFormTests.SimResetKeepsSecretsLocalAndRequiresCurrentRevision(outcome: ""unavailable"")";Passed;;;Passed
+ET-23;EquipmentFormTests.SimServices_RenderWarningsPlannedDatesAndTotals;Passed;;;Passed
+ET-23;"EquipmentFormTests.SimWithoutEdits_ClosesWithoutWriting(action: ""OK"", changedPin: False)";Passed;;;Passed
+ET-23;"EquipmentFormTests.SimWithoutEdits_ClosesWithoutWriting(action: ""OK"", changedPin: True)";Passed;;;Passed
+ET-23;"EquipmentFormTests.SimWithoutEdits_ClosesWithoutWriting(action: ""Отмена"", changedPin: False)";Passed;;;Passed
+ET-23;"EquipmentFormTests.SoftwareCancelUsesExplicitDecisionAndExactScope(scenario: ""close"")";Passed;;;Passed
+ET-23;"EquipmentFormTests.SoftwareCancelUsesExplicitDecisionAndExactScope(scenario: ""continue"")";Passed;;;Passed
+ET-23;"EquipmentFormTests.SoftwareCancelUsesExplicitDecisionAndExactScope(scenario: ""missing"")";Passed;;;Passed
+ET-23;"EquipmentFormTests.SoftwareCancelUsesExplicitDecisionAndExactScope(scenario: ""reset"")";Passed;;;Passed
+ET-23;"EquipmentFormTests.SoftwareCancelUsesExplicitDecisionAndExactScope(scenario: ""stale"")";Passed;;;Passed
+ET-23;EquipmentFormTests.SoftwareGrid_UsesComputerCharacteristicAndSoftwareId;Passed;;;Passed
+ET-23;EquipmentFormTests.SyncFailure_RetriesWithoutRepeatingDatabaseSave;Passed;;;Passed
+ET-23;EquipmentFormTests.SyncPartialFailure_RetryUsesOnlyFailedOperation;Passed;;;Passed
+ET-23;EquipmentFormTests.TypeChange_ClearsModelAndDependentSelection;Passed;;;Passed
+ET-23;EquipmentFormTests.TypeClearConfirmed_RemovesTypeModelAndSearchFilter;Passed;;;Passed
+ET-23;EquipmentFormTests.TypeSwitchAwayAndBack_PreservesUncommittedPhoneDiff;Passed;;;Passed
+ET-23;EquipmentFormTests.TypeSwitch_PreservesDirtyFeatureValues;Passed;;;Passed
+ET-23;EquipmentFormTests.UpsAggregateResetPublishesOneEnvelopeAndNextSaveUsesFreshBaseline(acceptsRevision: False);Passed;;;Passed
+ET-23;EquipmentFormTests.UpsAggregateResetPublishesOneEnvelopeAndNextSaveUsesFreshBaseline(acceptsRevision: True);Passed;;;Passed
+ET-23;EquipmentFormTests.UpsApplyAdoptsPersistedLinksAndTestId(cancelSecond: False);Passed;;;Passed
+ET-23;EquipmentFormTests.UpsApplyAdoptsPersistedLinksAndTestId(cancelSecond: True);Passed;;;Passed
+ET-23;EquipmentFormTests.UpsCommand_RequiresInventoryRoleForOwner;Passed;;;Passed
+ET-23;EquipmentFormTests.UpsDraftLegacyWithoutOriginalDoesNotDispatch;Passed;;;Passed
+ET-23;EquipmentFormTests.UpsDraftReopen_PreservesOriginalRowsForCompareAndSwap;Passed;;;Passed
+ET-23;EquipmentFormTests.UpsLinkResetUsesExactRevisionAndNeverCreatesLink(acceptsRevision: False);Passed;;;Passed
+ET-23;EquipmentFormTests.UpsLinkResetUsesExactRevisionAndNeverCreatesLink(acceptsRevision: True);Passed;;;Passed
+ET-23;EquipmentFormTests.UpsLoadRetryAfterRecovery_OpensDialog;Passed;;;Passed
+ET-23;EquipmentFormTests.UpsLoadSqlFailure_KeepsDraftAndDoesNotOpenDialog(failedRequest: 1);Passed;;;Passed
+ET-23;EquipmentFormTests.UpsLoadSqlFailure_KeepsDraftAndDoesNotOpenDialog(failedRequest: 2);Passed;;;Passed
+ET-23;EquipmentFormTests.UpsNestedTest_DraftRestoresBeforeOkAndClosesOnlyOwnScope(unknown: False, pending: False, accept: False);Passed;;;Passed
+ET-23;EquipmentFormTests.UpsNestedTest_DraftRestoresBeforeOkAndClosesOnlyOwnScope(unknown: False, pending: False, accept: True);Passed;;;Passed
+ET-23;EquipmentFormTests.UpsNestedTest_DraftRestoresBeforeOkAndClosesOnlyOwnScope(unknown: False, pending: True, accept: False);Passed;;;Passed
+ET-23;EquipmentFormTests.UpsNestedTest_DraftRestoresBeforeOkAndClosesOnlyOwnScope(unknown: True, pending: False, accept: False);Passed;;;Passed
+ET-23;EquipmentFormTests.UpsSave_UnchangedTimestamp_PreservesFractionalRawInstant;Passed;;;Passed
+ET-23;EquipmentFormTests.WithdrawEditor_UsesLegacyCurrentEmployeeAndCurrentEndDate;Passed;;;Passed
+ET-23;EquipmentFormTests.WriteOffConflictSurvivesSecondRestore(originalMissing: False, localMissing: False, freshMissing: False);Passed;;;Passed
+ET-23;EquipmentFormTests.WriteOffConflictSurvivesSecondRestore(originalMissing: False, localMissing: False, freshMissing: True);Passed;;;Passed
+ET-23;EquipmentFormTests.WriteOffConflictSurvivesSecondRestore(originalMissing: False, localMissing: True, freshMissing: False);Passed;;;Passed
+ET-23;EquipmentFormTests.WriteOffConflictSurvivesSecondRestore(originalMissing: True, localMissing: False, freshMissing: False);Passed;;;Passed
+ET-23;EquipmentFormTests.WriteOffTime_FollowsTypeSimCharacteristic(sim: False, expected: False);Passed;;;Passed
+ET-23;EquipmentFormTests.WriteOffTime_FollowsTypeSimCharacteristic(sim: True, expected: True);Passed;;;Passed
+ET-23;EquipmentFormTests.WriteOffValidation_EnforcesDocumentExceptForSim;Passed;;;Passed
+ET-22;EquipmentInsTests.AcceptedLocationChoiceRequestsAdvanceAfterBinding;Passed;;;Passed
+ET-22;EquipmentInsTests.AccountingAvailable_HidesDisabledPlaceholders;Passed;;;Passed
+ET-22;EquipmentInsTests.AccountingRequiresOwnerRoleAndAccountingFlag(rolePerson: 1, checksFlag: True);Passed;;;Passed
+ET-22;EquipmentInsTests.AccountingRequiresOwnerRoleAndAccountingFlag(rolePerson: 2, checksFlag: False);Passed;;;Passed
+ET-22;EquipmentInsTests.ApplyWithoutEditUrl_DoesNotCreate;Passed;;;Passed
+ET-22;EquipmentInsTests.BuildEditUrl_UsesConfiguredFormAndStaticId;Passed;;;Passed
+ET-22;"EquipmentInsTests.CancelRawOnlyEditorRespectsThreeWayChoice(choice: ""close"")";Passed;;;Passed
+ET-22;"EquipmentInsTests.CancelRawOnlyEditorRespectsThreeWayChoice(choice: ""continue"")";Passed;;;Passed
+ET-22;"EquipmentInsTests.CancelRawOnlyEditorRespectsThreeWayChoice(choice: ""reset"")";Passed;;;Passed
+ET-22;EquipmentInsTests.ConfirmedCreationPreservesOnlyLateChanges(rawOnly: False);Passed;;;Passed
+ET-22;EquipmentInsTests.ConfirmedCreationPreservesOnlyLateChanges(rawOnly: True);Passed;;;Passed
+ET-22;EquipmentInsTests.CopiedTenantUsesCustomerSourceWithoutChangingOwnerOrShipper(valid: False);Passed;;;Passed
+ET-22;EquipmentInsTests.CopiedTenantUsesCustomerSourceWithoutChangingOwnerOrShipper(valid: True);Passed;;;Passed
+ET-22;EquipmentInsTests.CopyAndOk_CreatesEquipmentAndClosesWindow;Passed;;;Passed
+ET-22;"EquipmentInsTests.CopyCancelResetReadsBeforeRevisionCas(mode: ""denied"")";Passed;;;Passed
+ET-22;"EquipmentInsTests.CopyCancelResetReadsBeforeRevisionCas(mode: ""late"")";Passed;;;Passed
+ET-22;"EquipmentInsTests.CopyCancelResetReadsBeforeRevisionCas(mode: ""missing"")";Passed;;;Passed
+ET-22;"EquipmentInsTests.CopyCancelResetReadsBeforeRevisionCas(mode: ""success"")";Passed;;;Passed
+ET-22;EquipmentInsTests.CopyIdChange_ReloadsSameComponentInstance;Passed;;;Passed
+ET-22;EquipmentInsTests.CopyQuery_MapsAllLegacyFields;Passed;;;Passed
+ET-22;EquipmentInsTests.CopyResetDoesNotReplacePreviousRouteAfterNewSourceOpens;Passed;;;Passed
+ET-22;EquipmentInsTests.CreateChecksTheSnapshotAcceptedBeforeIdentityRead;Passed;;;Passed
+ET-22;EquipmentInsTests.CreateDoesNotDispatchWhenCheckpointRefuses;Passed;;;Passed
+ET-22;EquipmentInsTests.CreatePublishesFailedCommandDetails(beforeInsert: False, number: 50000);Passed;;;Passed
+ET-22;EquipmentInsTests.CreatePublishesFailedCommandDetails(beforeInsert: False, number: 53);Passed;;;Passed
+ET-22;EquipmentInsTests.CreatePublishesFailedCommandDetails(beforeInsert: True, number: 207);Passed;;;Passed
+ET-22;EquipmentInsTests.CreateValidatesTenantAgainstTheCurrentCustomerScope(valid: False);Passed;;;Passed
+ET-22;EquipmentInsTests.CreateValidatesTenantAgainstTheCurrentCustomerScope(valid: True);Passed;;;Passed
+ET-22;"EquipmentInsTests.CreationFocusScopeMirrorsEditorReadiness(state: ""pending-raw"")";Passed;;;Passed
+ET-22;"EquipmentInsTests.CreationFocusScopeMirrorsEditorReadiness(state: ""read-only"")";Passed;;;Passed
+ET-22;"EquipmentInsTests.CreationFocusScopeMirrorsEditorReadiness(state: ""ready"")";Passed;;;Passed
+ET-22;EquipmentInsTests.CreationFormDoesNotRenderEmptyFooter;Passed;;;Passed
+ET-22;"EquipmentInsTests.CreationRawRetryUsesOnlyPendingFieldsAndKeepsLiveText(outcome: ""failure"")";Passed;;;Passed
+ET-22;"EquipmentInsTests.CreationRawRetryUsesOnlyPendingFieldsAndKeepsLiveText(outcome: ""pending"")";Passed;;;Passed
+ET-22;"EquipmentInsTests.CreationRawRetryUsesOnlyPendingFieldsAndKeepsLiveText(outcome: ""ready"")";Passed;;;Passed
+ET-22;EquipmentInsTests.CreationRechecksMainBeforeDispatch;Passed;;;Passed
+ET-22;EquipmentInsTests.CreationReportsInvalidMacAtEachField;Passed;;;Passed
+ET-22;EquipmentInsTests.CreationShowsLegacyValidationSummaryBeforeAnyWrite;Passed;;;Passed
+ET-22;EquipmentInsTests.CreationWithoutIdShowsLegacyFailureAndKeepsEditor;Passed;;;Passed
+ET-22;EquipmentInsTests.DatabaseAssignedIdAndPreviouslyCapturedRawPermitSuccessfulExit(close: False);Passed;;;Passed
+ET-22;EquipmentInsTests.DatabaseAssignedIdAndPreviouslyCapturedRawPermitSuccessfulExit(close: True);Passed;;;Passed
+ET-22;"EquipmentInsTests.DirectCreateRejectsInvalidMandatoryState(failure: ""date"")";Passed;;;Passed
+ET-22;"EquipmentInsTests.DirectCreateRejectsInvalidMandatoryState(failure: ""model"")";Passed;;;Passed
+ET-22;"EquipmentInsTests.DirectCreateRejectsInvalidMandatoryState(failure: ""responsible"")";Passed;;;Passed
+ET-22;"EquipmentInsTests.DirectCreateRejectsInvalidMandatoryState(failure: ""serial"")";Passed;;;Passed
+ET-22;"EquipmentInsTests.DirectCreateRejectsInvalidMandatoryState(failure: ""type"")";Passed;;;Passed
+ET-22;EquipmentInsTests.DirectCreateWithoutIdentityDoesNotDispatch;Passed;;;Passed
+ET-22;EquipmentInsTests.DisabledDraftsPreserveCorrectCreationOutcome(close: False, lateInput: False);Passed;;;Passed
+ET-22;EquipmentInsTests.DisabledDraftsPreserveCorrectCreationOutcome(close: False, lateInput: True);Passed;;;Passed
+ET-22;EquipmentInsTests.DisabledDraftsPreserveCorrectCreationOutcome(close: True, lateInput: False);Passed;;;Passed
+ET-22;EquipmentInsTests.DisposeDuringLoad_CancellationIsObserved;Passed;;;Passed
+ET-22;EquipmentInsTests.EditorDraftRoundTripsForNewAndCopy(copy: False);Passed;;;Passed
+ET-22;EquipmentInsTests.EditorDraftRoundTripsForNewAndCopy(copy: True);Passed;;;Passed
+ET-22;EquipmentInsTests.EscapeDuringOwnerAccountingRequest_RestoresAvailableAccounting;Passed;;;Passed
+ET-22;EquipmentInsTests.FreshCreateRejectsRevokedRoleOrChangedEmployee(freshId: 4);Passed;;;Passed
+ET-22;EquipmentInsTests.FreshCreateRejectsRevokedRoleOrChangedEmployee(freshId: 5);Passed;;;Passed
+ET-22;EquipmentInsTests.InsertParameters_MatchStoredProcedureContract;Passed;;;Passed
+ET-22;EquipmentInsTests.InsertParameters_NullStringsBecomeEmpty;Passed;;;Passed
+ET-22;EquipmentInsTests.LateCopyLoad_DoesNotPartiallyOverwriteNewCopy;Passed;;;Passed
+ET-22;EquipmentInsTests.LateDocumentShipper_DoesNotOverwriteManualSelection;Passed;;;Passed
+ET-22;EquipmentInsTests.LocationSearchAcknowledgesOnlyCurrentSelection(changeSelection: False);Passed;;;Passed
+ET-22;EquipmentInsTests.LocationSearchAcknowledgesOnlyCurrentSelection(changeSelection: True);Passed;;;Passed
+ET-22;EquipmentInsTests.MacAddress_NormalizesAndValidates;Passed;;;Passed
+ET-22;EquipmentInsTests.ModelAndLocationActionsUseOnlyConfiguredAliases(configureSearch: False);Passed;;;Passed
+ET-22;EquipmentInsTests.ModelAndLocationActionsUseOnlyConfiguredAliases(configureSearch: True);Passed;;;Passed
+ET-22;EquipmentInsTests.ModelChange_PreservesMacSupportedByNewModel;Passed;;;Passed
+ET-22;"EquipmentInsTests.ModelSearchAcknowledgesOnlyCurrentAuthorizedType(scenario: ""accepted"", expected: ""Accepted"")";Passed;;;Passed
+ET-22;"EquipmentInsTests.ModelSearchAcknowledgesOnlyCurrentAuthorizedType(scenario: ""revoked"", expected: ""Rejected"")";Passed;;;Passed
+ET-22;"EquipmentInsTests.ModelSearchAcknowledgesOnlyCurrentAuthorizedType(scenario: ""scope"", expected: ""Rejected"")";Passed;;;Passed
+ET-22;"EquipmentInsTests.ModelSearchAcknowledgesOnlyCurrentAuthorizedType(scenario: ""stale"", expected: ""Stale"")";Passed;;;Passed
+ET-22;EquipmentInsTests.NewModelOfSamePendingTypeDoesNotUseStaleRules;Passed;;;Passed
+ET-22;EquipmentInsTests.OwnerAccountingFromPreviousCopy_DoesNotOverwriteNewCopy;Passed;;;Passed
+ET-22;"EquipmentInsTests.ReopenedCreationUsesMainReadinessForNewAndCopy(copy: False, state: ""pending"")";Passed;;;Passed
+ET-22;"EquipmentInsTests.ReopenedCreationUsesMainReadinessForNewAndCopy(copy: True, state: ""failed"")";Passed;;;Passed
+ET-22;"EquipmentInsTests.ReopenedCreationUsesMainReadinessForNewAndCopy(copy: True, state: ""unrelated"")";Passed;;;Passed
+ET-22;EquipmentInsTests.ResolvedPreviousTypeDoesNotReplaceCurrentSelection;Passed;;;Passed
+ET-22;EquipmentInsTests.ResponsibleViewItem_OpensConfiguredEmployeeCard;Passed;;;Passed
+ET-22;EquipmentInsTests.RevokedRoleDoesNotRestoreEditableDraft;Passed;;;Passed
+ET-22;EquipmentInsTests.RouteChangeOpensANewFocusScope;Passed;;;Passed
+ET-22;EquipmentInsTests.SaveSqlException_KeepsFormOpenAndInput;Passed;;;Passed
+ET-22;EquipmentInsTests.SecondSaveAfterSuccessfulNavigationDoesNotDispatchOrCloseAgain;Passed;;;Passed
+ET-22;EquipmentInsTests.TemporaryNullAndEscape_PreserveDependentValues;Passed;;;Passed
+ET-22;EquipmentInsTests.UnavailableCopyCanRetryRawWithoutDiscardingItsSourceRecoveryPath;Passed;;;Passed
+ET-22;EquipmentInsTests.UntouchedNewForm_ClosesWithoutCreatingEquipment;Passed;;;Passed
+ET-22;EquipmentInsTests.ValidCreateDispatchesTheExistingProcedureAfterFreshChecks;Passed;;;Passed
+ET-02;"InventoryMenuTests.InternalCardLinkKeepsRootOrNestedApplication(basePath: ""/"", route: ""Equipment/PhoneTemplateForm"")";Passed;;;
+ET-02;"InventoryMenuTests.InternalCardLinkKeepsRootOrNestedApplication(basePath: ""/Inventory/"", route: ""Equipment/PhoneTemplateForm"")";Passed;;;
+ET-02;"InventoryNestedWindowNavigationTests.ModelPhoneTemplateUsesApplicationBase(basePath: ""/"")";Passed;;;Passed
+ET-02;"InventoryNestedWindowNavigationTests.ModelPhoneTemplateUsesApplicationBase(basePath: ""/Inventory/"")";Passed;;;Passed
+Вне замены;JuridicalFormR2Tests.Pe014RequisitesSavedDeleteOnlyRedelivers;Failed;Passed;;
+ET-03;LocationSocketWriteTests.LocalReturn_ValidatesRequestAndOrigin;Passed;;;
+ET-03;"LocationSocketWriteTests.ReturnLocation_AppliesWorkPlaceCondition(workPlace: 1, condition: ""1,2"", expected: True)";Passed;;;
+ET-03;"LocationSocketWriteTests.ReturnLocation_AppliesWorkPlaceCondition(workPlace: 3, condition: ""-1"", expected: True)";Passed;;;
+ET-03;"LocationSocketWriteTests.ReturnLocation_AppliesWorkPlaceCondition(workPlace: 3, condition: ""1,2"", expected: False)";Passed;;;
+ET-03;LocationSocketWriteTests.ReturnLocation_AppliesWorkPlaceCondition(workPlace: 3, condition: null, expected: True);Passed;;;
+ET-03;LocationSocketWriteTests.ReturnLocation_SpecialLocations_AreRejected(id: 55);Passed;;;
+ET-03;LocationSocketWriteTests.ReturnLocation_SpecialLocations_AreRejected(id: 86);Passed;;;
+ET-03;LocationSocketWriteTests.SocketName_AllowsDatabaseMaximum;Passed;;;
+ET-03;"LocationSocketWriteTests.SocketName_Invalid_IsRejected(name: """")";Passed;;;
+ET-03;"LocationSocketWriteTests.SocketName_Invalid_IsRejected(name: ""12345678901"")";Passed;;;
+ET-03;LocationSocketWriteTests.SocketName_Invalid_IsRejected(name: null);Passed;;;
+ET-03;LocationSocketWriteTests.SocketName_TrimsValidName;Passed;;;
+ET-03;LocationSocketWriteTests.UpdateSocket_NullAndEmptyNotesUseSameSnapshotValue;Passed;;;
+ET-19;LocationWriteTests.Move_WorkplaceRequiresSocket(workPlace: 0, socketCount: 0, allowed: True);Passed;;;
+ET-19;LocationWriteTests.Move_WorkplaceRequiresSocket(workPlace: 1, socketCount: 0, allowed: False);Passed;;;
+ET-19;LocationWriteTests.Move_WorkplaceRequiresSocket(workPlace: 1, socketCount: 1, allowed: True);Passed;;;
+ET-19;LocationWriteTests.Move_WorkplaceRequiresSocket(workPlace: 3, socketCount: 0, allowed: True);Passed;;;
+ET-19;"LocationWriteTests.Normalize_Empty_IsRejected(name: ""   "")";Passed;;;
+ET-19;"LocationWriteTests.Normalize_Empty_IsRejected(name: """")";Passed;;;
+ET-19;LocationWriteTests.Normalize_Empty_IsRejected(name: null);Passed;;;
+ET-19;LocationWriteTests.Normalize_EnforcesLegacyMaxLength;Passed;;;
+ET-19;LocationWriteTests.Normalize_TrimsValidName;Passed;;;
+ET-19;LocationWriteTests.ReorderSql_DoesNotConflictWithViewLockHints;Passed;;;
+ET-01;ModelEquipmentLayoutTests.Fields_UseSharedLeftLabelsAndRequiredMarkers;Passed;;;Passed
+ET-01;ModelEquipmentNtfTests.DuplicateNotice_IsScopedToTheCurrentNameAndPn;Passed;;;Passed
+ET-01;ModelEquipmentNtfTests.ModelValidation_ReportsBothMissingFields;Passed;;;Passed
+ET-01;"ModelEquipmentWriteBoundaryTests.DirectSave_InvalidModelDoesNotWrite(typeId: 0, name: """", pn: """", net: 0, netName: """")";Passed;;;Passed
+ET-01;"ModelEquipmentWriteBoundaryTests.DirectSave_InvalidModelDoesNotWrite(typeId: 1, name: ""Model"", pn: ""ab"", net: 0, netName: """")";Passed;;;Passed
+ET-01;"ModelEquipmentWriteBoundaryTests.DirectSave_InvalidModelDoesNotWrite(typeId: 2, name: ""Model"", pn: ""ab"", net: 0, netName: """")";Passed;;;Passed
+ET-01;"ModelEquipmentWriteBoundaryTests.DirectSave_InvalidModelDoesNotWrite(typeId: 5, name: ""Model"", pn: """", net: 1, netName: ""ab"")";Passed;;;Passed
+ET-01;ModelEquipmentWriteBoundaryTests.DirectSave_InvalidTypeOrDuplicateDoesNotWrite(duplicate: False);Passed;;;Passed
+ET-01;ModelEquipmentWriteBoundaryTests.DirectSave_InvalidTypeOrDuplicateDoesNotWrite(duplicate: True);Passed;;;Passed
+ET-01;"ModelEquipmentWriteBoundaryTests.DirectSave_RequiresFreshTrustedIdentity(mode: ""anonymous"")";Passed;;;Passed
+ET-01;"ModelEquipmentWriteBoundaryTests.DirectSave_RequiresFreshTrustedIdentity(mode: ""mismatch"")";Passed;;;Passed
+ET-01;"ModelEquipmentWriteBoundaryTests.DirectSave_RequiresFreshTrustedIdentity(mode: ""unavailable"")";Passed;;;Passed
+ET-01;ModelEquipmentWriteBoundaryTests.DirectSave_UnconfirmedUsedTypeChangeDoesNotWrite;Passed;;;Passed
+ET-01;ModelEquipmentWriteBoundaryTests.DirectSave_ValidActorAndModelWriteOnce(template: False);Passed;;;Passed
+ET-01;ModelEquipmentWriteBoundaryTests.DirectSave_ValidActorAndModelWriteOnce(template: True);Passed;;;Passed
+ET-01,ET-02;ModelEquipmentWriteBoundaryTests.DirectTemplateSave_ChangedTypeOrMissingModelDoesNotWrite(missing: False);Passed;;;Passed
+ET-01,ET-02;ModelEquipmentWriteBoundaryTests.DirectTemplateSave_ChangedTypeOrMissingModelDoesNotWrite(missing: True);Passed;;;Passed
+ET-01,ET-02;ModelEquipmentWriteBoundaryTests.DirectTemplateSave_WrongRoleDoesNotWrite;Passed;;;Passed
+ET-11;NetFormTests.Apply_ReloadsSavedTextAndLinks;Passed;;;Passed
+ET-11;NetFormTests.ChangedFooter_UsesLoadedEmployeeName;Passed;;;Passed
+ET-11;"NetFormTests.CompanyMismatch_UsesOrganizationNameIncludingZero(organizationId: 0, expected: ""Организация 0"")";Passed;;;Passed
+ET-11;"NetFormTests.CompanyMismatch_UsesOrganizationNameIncludingZero(organizationId: 1, expected: ""Организация 1"")";Passed;;;Passed
+ET-11;NetFormTests.ConfirmedSave_ReconcilesFieldsWithoutReplayingWrite(serverChanged: False, localChanged: False);Passed;;;Passed
+ET-11;NetFormTests.ConfirmedSave_ReconcilesFieldsWithoutReplayingWrite(serverChanged: False, localChanged: True);Passed;;;Passed
+ET-11;NetFormTests.ConfirmedSave_ReconcilesFieldsWithoutReplayingWrite(serverChanged: True, localChanged: False);Passed;;;Passed
+ET-11;NetFormTests.ConfirmedSave_RetriesReadWithoutReplayingWrite(confirmedEmployee: False);Passed;;;Passed
+ET-11;NetFormTests.ConfirmedSave_RetriesReadWithoutReplayingWrite(confirmedEmployee: True);Passed;;;Passed
+ET-11;NetFormTests.EmployeeAndSocketChanges_PreserveLegacyDependencies;Passed;;;Passed
+ET-11;NetFormTests.EmployeeResponseAfterIdChange_DoesNotChangeNewModel;Passed;;;Passed
+ET-11;NetFormTests.EntityForm_UsesFullAvailableWidth;Passed;;;Passed
+ET-11;NetFormTests.ExpiredReturnDateDoesNotBlockNormalSave;Passed;;;Passed
+ET-11;NetFormTests.FailedPhysicalCloseRetriesTheSameHandleAndRevisionWithoutDml;Passed;;;Passed
+ET-11;NetFormTests.Fields_UseSharedAboveLabelsAndRequiredMarker;Passed;;;Passed
+ET-11;NetFormTests.IdentityLostAfterLoad_DoesNotWrite;Passed;;;Passed
+ET-11;NetFormTests.InitialEmployeeResponseAfterRouteChange_DoesNotPublishOldOrganization;Passed;;;Passed
+ET-11;NetFormTests.InitialSqlError_ShowsRetryAndLoadsAfterRecovery;Passed;;;Passed
+ET-11;NetFormTests.InvalidId_ShowsNotFoundWithoutSql;Passed;;;Passed
+ET-11;NetFormTests.LateEmployeeOrganization_DoesNotOverwriteManualCustomer;Passed;;;Passed
+ET-11;NetFormTests.LateResolverAfterDispose_DoesNotApplyLinks;Passed;;;Passed
+ET-11;NetFormTests.LinkResolverError_PreservesLoadedText;Passed;;;Passed
+ET-11;NetFormTests.LoadErrorAfterIdChange_DoesNotShowPreviousModel;Passed;;;Passed
+ET-11;NetFormTests.Load_LinksStayIndependentAndOpenEquipmentWithoutNavigation(opened: False);Passed;;;Passed
+ET-11;NetFormTests.Load_LinksStayIndependentAndOpenEquipmentWithoutNavigation(opened: True);Passed;;;Passed
+ET-11;NetFormTests.MissingAfterIdChange_ShowsNotFoundWithoutPreviousModel;Passed;;;Passed
+ET-11;NetFormTests.MissingExpectedParentKeepsConfirmedSaveVisibleWithoutRepeat;Passed;;;Passed
+ET-11;"NetFormTests.NetAutomaticRetryAppliesOnlyPendingFieldsAndKeepsLiveInput(outcome: ""applied"")";Passed;;;Passed
+ET-11;"NetFormTests.NetAutomaticRetryAppliesOnlyPendingFieldsAndKeepsLiveInput(outcome: ""failure"")";Passed;;;Passed
+ET-11;"NetFormTests.NetAutomaticRetryAppliesOnlyPendingFieldsAndKeepsLiveInput(outcome: ""pending"")";Passed;;;Passed
+ET-11;"NetFormTests.NetCancelRawOnlyHandlesThreeChoices(choice: ""close"")";Passed;;;Passed
+ET-11;"NetFormTests.NetCancelRawOnlyHandlesThreeChoices(choice: ""continue"")";Passed;;;Passed
+ET-11;"NetFormTests.NetCancelRawOnlyHandlesThreeChoices(choice: ""reset"")";Passed;;;Passed
+ET-11;NetFormTests.NetCancelResetDropsDelayedFreshReadAfterRouteChange;Passed;;;Passed
+ET-11;"NetFormTests.NetCancelResetKeepsTypedInputUntilAcceptedFreshContext(mode: ""actor"")";Passed;;;Passed
+ET-11;"NetFormTests.NetCancelResetKeepsTypedInputUntilAcceptedFreshContext(mode: ""denied"")";Passed;;;Passed
+ET-11;"NetFormTests.NetCancelResetKeepsTypedInputUntilAcceptedFreshContext(mode: ""equipment"")";Passed;;;Passed
+ET-11;"NetFormTests.NetCancelResetKeepsTypedInputUntilAcceptedFreshContext(mode: ""late"")";Passed;;;Passed
+ET-11;"NetFormTests.NetCancelResetKeepsTypedInputUntilAcceptedFreshContext(mode: ""missing"")";Passed;;;Passed
+ET-11;NetFormTests.NetDescriptionChangeUsesAcceptedTextAndClearsOnRevert;Passed;;;Passed
+ET-11;NetFormTests.NetInputPersistsAndRestoresAgainstOriginalVersion(stale: False);Passed;;;Passed
+ET-11;NetFormTests.NetInputPersistsAndRestoresAgainstOriginalVersion(stale: True);Passed;;;Passed
+ET-11;NetFormTests.NetInternalNavigationUsesTheSameRawScopeGuard(discard: False);Passed;;;Passed
+ET-11;NetFormTests.NetInternalNavigationUsesTheSameRawScopeGuard(discard: True);Passed;;;Passed
+ET-11;NetFormTests.NetOkKeepsOpenWhenOnlyRawInputArrivesAfterDispatch;Passed;;;Passed
+ET-11;NetFormTests.NetPendingRawDisablesWriteCommands(failed: False);Passed;;;Passed
+ET-11;NetFormTests.NetPendingRawDisablesWriteCommands(failed: True);Passed;;;Passed
+ET-11;NetFormTests.NetPoeConfirmationRechecksNewPendingInputBeforeJournal;Passed;;;Passed
+ET-11;NetFormTests.NetRawOnlyInputAppliesToOwnedScopeAndKeepsSqlBlocked;Passed;;;Passed
+ET-11;NetFormTests.NetRechecksReadinessBeforeDispatch;Passed;;;Passed
+ET-11;NetFormTests.NetStaleDraftRebaseRequiresSameFreshVersionAndKeepsUnselectedRaw(keepLocal: False, freshChangedAgain: False, storageAccepts: False);Passed;;;Passed
+ET-11;NetFormTests.NetStaleDraftRebaseRequiresSameFreshVersionAndKeepsUnselectedRaw(keepLocal: False, freshChangedAgain: False, storageAccepts: True);Passed;;;Passed
+ET-11;NetFormTests.NetStaleDraftRebaseRequiresSameFreshVersionAndKeepsUnselectedRaw(keepLocal: False, freshChangedAgain: True, storageAccepts: True);Passed;;;Passed
+ET-11;NetFormTests.NetStaleDraftRebaseRequiresSameFreshVersionAndKeepsUnselectedRaw(keepLocal: True, freshChangedAgain: False, storageAccepts: True);Passed;;;Passed
+ET-11;NetFormTests.NetUnavailablePortDoesNotAttachPreviousRegistration(denied: False, verified: False);Passed;;;Passed
+ET-11;NetFormTests.NetUnavailablePortDoesNotAttachPreviousRegistration(denied: False, verified: True);Passed;;;Passed
+ET-11;NetFormTests.NetUnavailablePortDoesNotAttachPreviousRegistration(denied: True, verified: True);Passed;;;Passed
+ET-11;NetFormTests.OkWithoutChanges_ClosesWithoutSql;Passed;;;Passed
+ET-11;NetFormTests.PoeConfirmationAfterIdChange_DoesNotResetEitherPort;Passed;;;Passed
+ET-11;NetFormTests.PoeTimeoutShowsLegacyErrorWithoutClaimingKnownResult;Passed;;;Passed
+ET-11;NetFormTests.PortModes_AreMutuallyExclusive;Passed;;;Passed
+ET-11;NetFormTests.RefreshFailureAfterSuccessfulSave_CompletesSavedState(disconnected: False);Passed;;;Passed
+ET-11;NetFormTests.RefreshFailureAfterSuccessfulSave_CompletesSavedState(disconnected: True);Passed;;;Passed
+ET-11;NetFormTests.Refresh_ConfirmedReload_ReplacesDraftWithoutClosing;Passed;;;Passed
+ET-11;NetFormTests.ReturnDateCheckbox_ClearsDraftAndShowsLegacyWarning;Passed;;;Passed
+ET-11;NetFormTests.SaveWithoutCurrentIdentity_FailsClosed;Passed;;;Passed
+ET-11;NetFormTests.Save_DoesNotAcceptTextEnteredAfterDispatch(closeAfterSave: False, concurrentChange: False);Passed;;;Passed
+ET-11;NetFormTests.Save_DoesNotAcceptTextEnteredAfterDispatch(closeAfterSave: False, concurrentChange: True);Passed;;;Passed
+ET-11;NetFormTests.Save_DoesNotAcceptTextEnteredAfterDispatch(closeAfterSave: True, concurrentChange: False);Passed;;;Passed
+ET-11;NetFormTests.Save_InvalidInputShowsAllLegacyMessagesWithoutWrite;Passed;;;Passed
+ET-11;NetFormTests.SocketResponseAfterIdChange_DoesNotChangeNewModel;Passed;;;Passed
+ET-11;NetFormTests.SocketValidation_DoesNotWrite;Passed;;;Passed
+ET-11;NetFormTests.UnavailablePortClosesWithoutOpeningPriorRegistration;Passed;;;Passed
+ET-06;NumPoolHeaderCommandTests.ExistingUpdatePreservesOtherNullableAndEmptyFields;Passed;;;
+ET-06;NumPoolHeaderCommandTests.InsertDefaultsOnlyNullTextAndKeepsStringKey;Passed;;;
+ET-06;"NumPoolHeaderCommandTests.RelationOnlyEditDoesNotIssueHeaderUpdate(text: "" "")";Passed;;;
+ET-06;"NumPoolHeaderCommandTests.RelationOnlyEditDoesNotIssueHeaderUpdate(text: """")";Passed;;;
+ET-06;NumPoolHeaderCommandTests.RelationOnlyEditDoesNotIssueHeaderUpdate(text: null);Passed;;;
+ET-06;"NumPoolNtfTests.DeleteQuestionShowsLegacyTextAndButtons(button: ""Да"", accepted: True)";Passed;;;
+ET-06;"NumPoolNtfTests.DeleteQuestionShowsLegacyTextAndButtons(button: ""Нет"", accepted: False)";Passed;;;
+ET-06;NumPoolNtfTests.MissingHeaderDisplaysLegacyValidationSummary;Passed;;;
+ET-06;NumPoolNtfTests.RemoveLinkDispatchesOnlyTheSelectedId(kind: Connection);Passed;;;
+ET-06;NumPoolNtfTests.RemoveLinkDispatchesOnlyTheSelectedId(kind: Customer);Passed;;;
+ET-06;NumPoolNtfTests.RemoveLinkDispatchesOnlyTheSelectedId(kind: Employee);Passed;;;
+ET-06;NumPoolNtfTests.RemoveLinkDispatchesOnlyTheSelectedId(kind: Phone);Passed;;;
+ET-06;NumPoolTests.AnotherAddedLinkMakesTheOriginalAggregateStale;Passed;;;
+ET-06;NumPoolTests.ChangedNamesAndAuditDoNotCauseDeleteAndReinsert;Passed;;;
+ET-06;NumPoolTests.ChangingPrivateTouchesOnlyThatEmployee;Passed;;;
+ET-06;NumPoolTests.DirectWriteCannotProceedWithoutATrustedIdentity;Passed;;;
+ET-06;NumPoolTests.RejectsFractionalControlMissingCapacityAndOverlongText;Passed;;;
+ET-06;NumPoolTests.UsesOneStringKeyAndParameterizesEveryLink;Passed;;;
+ET-06;"NumPoolTests.UsesTheFullStringNumber(key: """", expected: False)";Passed;;;
+ET-06;"NumPoolTests.UsesTheFullStringNumber(key: ""0"", expected: False)";Passed;;;
+ET-06;"NumPoolTests.UsesTheFullStringNumber(key: ""0000"", expected: True)";Passed;;;
+ET-06;"NumPoolTests.UsesTheFullStringNumber(key: ""00018"", expected: True)";Passed;;;
+ET-06;"NumPoolTests.UsesTheFullStringNumber(key: ""012345678901234567890"", expected: False)";Passed;;;
+ET-06;NumPoolTests.ValidatesTheActualTinyintRange(control: -1, expected: False);Passed;;;
+ET-06;NumPoolTests.ValidatesTheActualTinyintRange(control: 0, expected: True);Passed;;;
+ET-06;NumPoolTests.ValidatesTheActualTinyintRange(control: 255, expected: True);Passed;;;
+ET-06;NumPoolTests.ValidatesTheActualTinyintRange(control: 256, expected: False);Passed;;;
+Вне замены;PersonLinkedSectionsTests.R22NewCardPeriodOverridesCancelledChoice;Failed;Passed;;
+ET-08;PhoneCodeEntityNtfTests.InvalidLengthRequestsLengthFocus;Passed;;;
+ET-08;PhoneCodeEntityNtfTests.MissingCodeWarnsAndCloseRefreshesOpener;Passed;;;
+ET-08;"PhoneCodeEntityNtfTests.ValidationSummaryAndDeleteQuestionUseLegacyText(answer: ""Да"", accepted: True)";Passed;;;
+ET-08;"PhoneCodeEntityNtfTests.ValidationSummaryAndDeleteQuestionUseLegacyText(answer: ""Нет"", accepted: False)";Passed;;;
+ET-08;"PhoneCodeEntityTests.AreaLengthRejectsFractionsAndOutOfRangeValues(value: ""-1"")";Passed;;;
+ET-08;"PhoneCodeEntityTests.AreaLengthRejectsFractionsAndOutOfRangeValues(value: ""0"")";Passed;;;
+ET-08;"PhoneCodeEntityTests.AreaLengthRejectsFractionsAndOutOfRangeValues(value: ""2,1"")";Passed;;;
+ET-08;"PhoneCodeEntityTests.AreaLengthRejectsFractionsAndOutOfRangeValues(value: ""2.1"")";Passed;;;
+ET-08;"PhoneCodeEntityTests.AreaLengthRejectsFractionsAndOutOfRangeValues(value: ""2147483648"")";Passed;;;
+ET-08;"PhoneCodeEntityTests.AreaLengthRejectsFractionsAndOutOfRangeValues(value: ""256"")";Passed;;;
+ET-08;PhoneCodeEntityTests.ExistingKeyCannotBeChangedBeforeAnyDatabaseOperation;Passed;;;
+ET-08;PhoneCodeEntityTests.MissingValuesUseLegacyTextWithoutRejectingZeroType;Passed;;;
+ET-08;PhoneCodeEntityTests.SearchKeepsDigitCodeSeparateFromNamesAndEscapesLiteralWildcards;Passed;;;
+ET-08;"PhoneCodeEntityTests.StringKeyAndZeroTypeAreAllowedAndUrlEncodesOnce(code: ""00+12%&"", length: 1)";Passed;;;
+ET-08;"PhoneCodeEntityTests.StringKeyAndZeroTypeAreAllowedAndUrlEncodesOnce(code: ""00123"", length: 255)";Passed;;;
+ET-05;PhonePoolAttributeTests.ApplyCanInsertEmptyValueWithoutASecondInsert;Passed;;;
+ET-05;PhonePoolAttributeTests.DeleteRunsOnlyAfterAffirmativeAnswer(accept: False);Passed;;;
+ET-05;PhonePoolAttributeTests.DeleteRunsOnlyAfterAffirmativeAnswer(accept: True);Passed;;;
+ET-05;PhonePoolAttributeTests.ExistingApplyUsesTheLatestValue;Passed;;;
+ET-05;"PhonePoolAttributeTests.FrameworkDecodesCompositeKeyOnce(encoded: ""1002%1F%25%2B"", type: ""%+"")";Passed;;;
+ET-05;"PhonePoolAttributeTests.FrameworkDecodesCompositeKeyOnce(encoded: ""1002%1FA%3AB"", type: ""A:B"")";Passed;;;
+ET-05;"PhonePoolAttributeTests.FrameworkDecodesCompositeKeyOnce(encoded: ""1002%3A%25%2B"", type: ""%+"")";Passed;;;
+ET-05;"PhonePoolAttributeTests.FrameworkDecodesCompositeKeyOnce(encoded: ""1002%3A%253A"", type: ""%3A"")";Passed;;;
+ET-05;"PhonePoolAttributeTests.InaccessibleParentNeverAttachesOrShowsPriorInput(failure: ""denied"")";Passed;;;
+ET-05;"PhonePoolAttributeTests.InaccessibleParentNeverAttachesOrShowsPriorInput(failure: ""pool"")";Passed;;;
+ET-05;"PhonePoolAttributeTests.InaccessibleParentNeverAttachesOrShowsPriorInput(failure: ""type"")";Passed;;;
+ET-05;"PhonePoolAttributeTests.InvalidKeyIsRejected(id: """")";Passed;;;
+ET-05;"PhonePoolAttributeTests.InvalidKeyIsRejected(id: ""0:a"")";Passed;;;
+ET-05;"PhonePoolAttributeTests.InvalidKeyIsRejected(id: ""1002"")";Passed;;;
+ET-05;"PhonePoolAttributeTests.InvalidKeyIsRejected(id: ""1002%3Aa"")";Passed;;;
+ET-05;"PhonePoolAttributeTests.InvalidKeyIsRejected(id: ""1002:"")";Passed;;;
+ET-05;"PhonePoolAttributeTests.InvalidKeyIsRejected(id: ""1002:a:b"")";Passed;;;
+ET-05;"PhonePoolAttributeTests.InvalidKeyIsRejected(id: ""1002:😀"")";Passed;;;
+ET-05;"PhonePoolAttributeTests.InvalidKeyIsRejected(id: ""pool:a"")";Passed;;;
+ET-05;PhonePoolAttributeTests.InvalidKeyIsRejected(id: null);Passed;;;
+ET-05;"PhonePoolAttributeTests.InvalidKeyOrIdentityDoesNotRegisterDraft(id: ""invalid"", authenticated: True)";Passed;;;
+ET-05;PhonePoolAttributeTests.InvalidKeyOrIdentityDoesNotRegisterDraft(id: null, authenticated: False);Passed;;;
+ET-05;PhonePoolAttributeTests.NewPoolAttributeResetKeepsCreationWithoutWriting;Passed;;;
+ET-05;PhonePoolAttributeTests.PoolAttributeRefreshUsesSharedFreshScopeReplacement;Passed;;;
+ET-05;PhonePoolAttributeTests.PoolAttributeResetIgnoresLateReadOfPreviousCompositeKey;Passed;;;
+ET-05;"PhonePoolAttributeTests.PoolAttributeResetKeepsInputUntilFreshEditableRowAndRevisionMatch(mode: ""denied"")";Passed;;;
+ET-05;"PhonePoolAttributeTests.PoolAttributeResetKeepsInputUntilFreshEditableRowAndRevisionMatch(mode: ""employee"")";Passed;;;
+ET-05;"PhonePoolAttributeTests.PoolAttributeResetKeepsInputUntilFreshEditableRowAndRevisionMatch(mode: ""late"")";Passed;;;
+ET-05;"PhonePoolAttributeTests.PoolAttributeResetKeepsInputUntilFreshEditableRowAndRevisionMatch(mode: ""removed"")";Passed;;;
+ET-05;"PhonePoolAttributeTests.PoolAttributeResetKeepsInputUntilFreshEditableRowAndRevisionMatch(mode: ""role"")";Passed;;;
+ET-05;"PhonePoolAttributeTests.PoolAttributeResetKeepsInputUntilFreshEditableRowAndRevisionMatch(mode: ""write-denied"")";Passed;;;
+ET-05;"PhonePoolAttributeTests.PoolAttributeUsesSharedThreeWayCancelForRawOnlyInput(choice: ""close"")";Passed;;;
+ET-05;"PhonePoolAttributeTests.PoolAttributeUsesSharedThreeWayCancelForRawOnlyInput(choice: ""continue"")";Passed;;;
+ET-05;"PhonePoolAttributeTests.PoolAttributeUsesSharedThreeWayCancelForRawOnlyInput(choice: ""reset"")";Passed;;;
+ET-05;PhonePoolAttributeTests.ReadOnlyPoolAttributeExitNeverTouchesPriorRaw;Passed;;;
+ET-05;PhonePoolAttributeTests.ReadOnlyRouteChangeNeverAttachesPreviousCompositeKey;Passed;;;
+ET-05;PhonePoolAttributeTests.RefreshLoadsReadOnlyPairWithoutAttachingPriorDraft;Passed;;;
+ET-05;PhonePoolAttributeTests.RejectedWriteShowsErrorAndKeepsEditor;Passed;;;
+ET-05;PhonePoolAttributeTests.ReturnOfAccessWithChangedRowPreservesLocalDraftAndBlocksWrite;Passed;;;
+ET-05;"PhonePoolAttributeTests.ServerRejectsStaleOrUnauthorizedCommand(condition: ""delete-missing"")";Passed;;;
+ET-05;"PhonePoolAttributeTests.ServerRejectsStaleOrUnauthorizedCommand(condition: ""insert-conflict"")";Passed;;;
+ET-05;"PhonePoolAttributeTests.ServerRejectsStaleOrUnauthorizedCommand(condition: ""revoked"")";Passed;;;
+ET-05;"PhonePoolAttributeTests.ServerRejectsStaleOrUnauthorizedCommand(condition: ""update-missing"")";Passed;;;
+ET-05;PhonePoolAttributeTests.UnknownTypeCannotBecomeNewValue;Passed;;;
+ET-05;PhonePoolAttributeTests.ValueValidationKeepsEmptyAndCyrillic;Passed;;;
+ET-05;PhonePoolAttributeTests.ZeroAffectedRowsCannotCommit(delete: False);Passed;;;
+ET-05;PhonePoolAttributeTests.ZeroAffectedRowsCannotCommit(delete: True);Passed;;;
+ET-14;ResourceAccessTests.AccountingRole(role: 43, expected: False);Passed;;;
+ET-14;ResourceAccessTests.AccountingRole(role: 65, expected: True);Passed;;;
+ET-14;ResourceAccessTests.AccountingRole(role: 66, expected: True);Passed;;;
+ET-14;ResourceAccessTests.AccountingRole(role: 68, expected: True);Passed;;;
+ET-14;ResourceAccessTests.EditAndDelegation(editable: 0, admin: False, inherited: False);Passed;;;
+ET-14;ResourceAccessTests.EditAndDelegation(editable: 1, admin: False, inherited: False);Passed;;;
+ET-14;ResourceAccessTests.EditAndDelegation(editable: 1, admin: True, inherited: True);Passed;;;
+ET-14,ET-15;ResourcePageTests.BrowseFilteredBranch;Passed;;;Passed
+ET-14,ET-15;ResourcePageTests.BuiltInClearRestoresRootLevel;Passed;;;Passed
+ET-14,ET-15;ResourcePageTests.CancelPeopleDialog;Passed;;;Passed
+ET-14,ET-15;ResourcePageTests.CardNullableTax(vat: 0);Passed;;;Passed
+ET-14,ET-15;ResourcePageTests.CardNullableTax(vat: 1);Passed;;;Passed
+ET-14,ET-15;ResourcePageTests.CardNullableTax(vat: null);Passed;;;Passed
+ET-14,ET-15;ResourcePageTests.CardRejectsInvalidInput;Passed;;;Passed
+ET-14,ET-15;"ResourcePageTests.CardReloadIsAtomic(outcome: ""fresh"")";Passed;;;Passed
+ET-14,ET-15;"ResourcePageTests.CardReloadIsAtomic(outcome: ""missing"")";Passed;;;Passed
+ET-14,ET-15;"ResourcePageTests.CardReloadIsAtomic(outcome: ""sql"")";Passed;;;Passed
+ET-14,ET-15;"ResourcePageTests.CardReloadIsAtomic(outcome: ""stay"")";Passed;;;Passed
+ET-14,ET-15;ResourcePageTests.CardRenameUpdatesTree;Passed;;;Passed
+ET-14,ET-15;ResourcePageTests.CardTabsKeepChanges;Passed;;;Passed
+ET-14,ET-15;ResourcePageTests.CardValidationCanBeDismissed;Passed;;;Passed
+ET-14,ET-15;ResourcePageTests.CardWindowRefresh(editHere: False);Passed;;;Passed
+ET-14,ET-15;ResourcePageTests.CardWindowRefresh(editHere: True);Passed;;;Passed
+ET-14,ET-15;ResourcePageTests.ClearUnitAndReset;Passed;;;Passed
+ET-14,ET-15;ResourcePageTests.ClosedPeopleEditorCannotSubmit;Passed;;;Passed
+ET-14,ET-15;ResourcePageTests.DeleteFailureKeepsDialogOpen;Passed;;;Passed
+ET-14,ET-15;ResourcePageTests.DeleteVerifiesResult(status: 0, stillExists: False, expected: True);Passed;;;Passed
+ET-14,ET-15;ResourcePageTests.DeleteVerifiesResult(status: 0, stillExists: True, expected: False);Passed;;;Passed
+ET-14,ET-15;ResourcePageTests.DeleteVerifiesResult(status: 1, stillExists: True, expected: False);Passed;;;Passed
+ET-14,ET-15;"ResourcePageTests.DuplicateDecision(command: ""Продолжить редактирование"", disappeared: False)";Passed;;;Passed
+ET-14,ET-15;"ResourcePageTests.DuplicateDecision(command: ""Ресурса нет в списке"", disappeared: False)";Passed;;;Passed
+ET-14,ET-15;"ResourcePageTests.DuplicateDecision(command: ""Это оно"", disappeared: False)";Passed;;;Passed
+ET-14,ET-15;"ResourcePageTests.DuplicateDecision(command: ""Это оно"", disappeared: True)";Passed;;;Passed
+ET-14,ET-15;ResourcePageTests.DuplicateLimits;Passed;;;Passed
+ET-14,ET-15;ResourcePageTests.EditSecondPageAndCancel;Passed;;;Passed
+ET-14,ET-15;ResourcePageTests.ExtraUnitAcceptKeepsStoragePrecision;Passed;;;Passed
+ET-14,ET-15;ResourcePageTests.ExtraUnitDeleteAndCancel;Passed;;;Passed
+ET-14,ET-15;ResourcePageTests.ExtraUnitRoundTrip;Passed;;;Passed
+ET-14,ET-15;ResourcePageTests.GrantChangesDoNotRemoveParent;Passed;;;Passed
+ET-14,ET-15;ResourcePageTests.InputRoundTripAndBlank;Passed;;;Passed
+ET-14,ET-15;ResourcePageTests.LazyAndEnter;Passed;;;Passed
+ET-14,ET-15;ResourcePageTests.LegacyNodeMenu(allowed: False, parent: 1);Passed;;;Passed
+ET-14,ET-15;ResourcePageTests.LegacyNodeMenu(allowed: True, parent: 1);Passed;;;Passed
+ET-14,ET-15;ResourcePageTests.LegacyNodeMenu(allowed: True, parent: null);Passed;;;Passed
+ET-14,ET-15;ResourcePageTests.MissingResourceConnection;Passed;;;Passed
+ET-14,ET-15;ResourcePageTests.MixedCategoriesProtectInheritedTypes;Passed;;;Passed
+ET-14,ET-15;ResourcePageTests.Movement(reorder: False, outcome: -1);Passed;;;Passed
+ET-14,ET-15;ResourcePageTests.Movement(reorder: False, outcome: 1);Passed;;;Passed
+ET-14,ET-15;ResourcePageTests.Movement(reorder: True, outcome: 0);Passed;;;Passed
+ET-14,ET-15;ResourcePageTests.Movement(reorder: True, outcome: 1);Passed;;;Passed
+ET-14,ET-15;ResourcePageTests.MvcSearchButtonUsesLegacyPayload(trusted: False);Passed;;;Passed
+ET-14,ET-15;ResourcePageTests.MvcSearchButtonUsesLegacyPayload(trusted: True);Passed;;;Passed
+ET-14,ET-15;"ResourcePageTests.NativeFilter(op: Contains, expected: ""%газ%"")";Passed;;;Passed
+ET-14,ET-15;"ResourcePageTests.NativeFilter(op: StartsWith, expected: ""газ%"")";Passed;;;Passed
+ET-14,ET-15;ResourcePageTests.NewCardCreatesSeparateRow(action: Child, parent: 7);Passed;;;Passed
+ET-14,ET-15;ResourcePageTests.NewCardCreatesSeparateRow(action: Copy, parent: 1);Passed;;;Passed
+ET-14,ET-15;ResourcePageTests.NewSearchWins;Passed;;;Passed
+ET-14,ET-15;ResourcePageTests.OldWindowCannotReloadAnotherTree;Passed;;;Passed
+ET-14,ET-15;"ResourcePageTests.OrganisationCommandInTree(query: """", locked: False)";Passed;;;Passed
+ET-14,ET-15;"ResourcePageTests.OrganisationCommandInTree(query: ""orgList=17"", locked: True)";Passed;;;Passed
+ET-14,ET-15;ResourcePageTests.PersonalAndBatchScalesAreIndependent;Passed;;;Passed
+ET-14,ET-15;ResourcePageTests.ReadOnlyGrantsInSearch;Passed;;;Passed
+ET-14,ET-15;ResourcePageTests.RefreshRestoresSelectedCardAndDropsMissing;Passed;;;Passed
+ET-14,ET-15;ResourcePageTests.ReplacementRequiresCompatibleUnit(missing: False);Passed;;;Passed
+ET-14,ET-15;ResourcePageTests.ReplacementRequiresCompatibleUnit(missing: True);Passed;;;Passed
+ET-14,ET-15;ResourcePageTests.RestoreSelectedBranchWithoutSiblings;Passed;;;Passed
+ET-14,ET-15;ResourcePageTests.RevokedAccessPreservesInput(offline: False);Passed;;;Passed
+ET-14,ET-15;ResourcePageTests.RevokedAccessPreservesInput(offline: True);Passed;;;Passed
+ET-14,ET-15;ResourcePageTests.RightsMissingFromProcedureAreNotLost;Passed;;;Passed
+ET-14,ET-15;ResourcePageTests.RightsOnlyDoNotUpdateCard;Passed;;;Passed
+ET-14,ET-15;ResourcePageTests.ScaleBatchConflictPreservesWork;Passed;;;Passed
+ET-14,ET-15;ResourcePageTests.SelectionDoesNotSurviveAnInputRoundTrip;Passed;;;Passed
+ET-14,ET-15;ResourcePageTests.SelectionIsLimitedToCurrentMatches;Passed;;;Passed
+ET-14,ET-15;ResourcePageTests.SeparateRightsHonorSourceAndIdentity(reverse: False);Passed;;;Passed
+ET-14,ET-15;ResourcePageTests.SeparateRightsHonorSourceAndIdentity(reverse: True);Passed;;;Passed
+ET-14,ET-15;ResourcePageTests.StaleDuplicateDecisionDoesNotWrite;Passed;;;Passed
+ET-14,ET-15;ResourcePageTests.StaleRightsAndScaleBatchFailClosed;Passed;;;Passed
+ET-14,ET-15;ResourcePageTests.StandardTreeDialog;Passed;;;Passed
+ET-14,ET-15;ResourcePageTests.TimeoutRequiresFreshCard;Passed;;;Passed
+ET-14,ET-15;ResourcePageTests.TypeChoicePersistsAndReloads;Passed;;;Passed
+ET-14,ET-15;"ResourcePageTests.UnitNumberRejectsOutOfRange(value: ""-1"")";Passed;;;Passed
+ET-14,ET-15;"ResourcePageTests.UnitNumberRejectsOutOfRange(value: ""0"")";Passed;;;Passed
+ET-14,ET-15;"ResourcePageTests.UnitNumberRejectsOutOfRange(value: ""1 000,01"")";Passed;;;Passed
+ET-14,ET-15;"ResourcePageTests.UnitNumberRejectsOutOfRange(value: ""1.234,56"")";Passed;;;Passed
+ET-14,ET-15;"ResourcePageTests.UnitNumberRejectsOutOfRange(value: ""1.23456"")";Passed;;;Passed
+ET-14,ET-15;"ResourcePageTests.UnitNumberRejectsOutOfRange(value: ""1000000000,01"")";Passed;;;Passed
+ET-14,ET-15;ResourcePageTests.UnitPatchKeepsStableKeys;Passed;;;Passed
+ET-14,ET-15;ResourcePageTests.UnsavedCriteriaPreventReturn(changeText: False);Passed;;;Passed
+ET-14,ET-15;ResourcePageTests.UnsavedCriteriaPreventReturn(changeText: True);Passed;;;Passed
+ET-14,ET-15;"ResourcePageTests.ValidateFinalInput(name: ""  "", latin: """", precision: ""0"")";Passed;;;Passed
+ET-14,ET-15;"ResourcePageTests.ValidateFinalInput(name: """", latin: """", precision: ""0"")";Passed;;;Passed
+ET-14,ET-15;"ResourcePageTests.ValidateFinalInput(name: ""Ёлка"", latin: """", precision: """")";Passed;;;Passed
+ET-14,ET-15;"ResourcePageTests.ValidateFinalInput(name: ""Ёлка"", latin: """", precision: ""-1"")";Passed;;;Passed
+ET-14,ET-15;"ResourcePageTests.ValidateFinalInput(name: ""Ёлка"", latin: """", precision: ""9"")";Passed;;;Passed
+ET-14,ET-15;"ResourcePageTests.ValidateFinalInput(name: ""Ёлка"", latin: ""Ё"", precision: ""0"")";Passed;;;Passed
+ET-14,ET-15;"ResourcePageTests.ValidateFinalInput(name: ""Ёлка"", latin: ""Газ"", precision: ""0"")";Passed;;;Passed
+ET-14,ET-15;ResourcePageTests.WordNormalizationBelongsToUsers(complete: False);Passed;;;Passed
+ET-14,ET-15;ResourcePageTests.WordNormalizationBelongsToUsers(complete: True);Passed;;;Passed
+ET-15;"ResourceWindowTests.CardRoutes(query: ""copyID=17,21&new=1"", action: Copy, source: 17, text: """")";Passed;;;
+ET-15;"ResourceWindowTests.CardRoutes(query: ""id=220&text=Иное"", action: Open, source: 220, text: """")";Passed;;;
+ET-15;"ResourceWindowTests.CardRoutes(query: ""new=1&&id="", action: New, source: 0, text: """")";Passed;;;
+ET-15;"ResourceWindowTests.CardRoutes(query: ""new=1&parentId=7&text=Труба"", action: Child, source: 7, text: ""Труба"")";Passed;;;
+ET-15;"ResourceWindowTests.CardRoutes(query: ""text=%2520"", action: New, source: 0, text: ""%20"")";Passed;;;
+ET-15;"ResourceWindowTests.CardRoutes(query: ""text=%D0%81%2B%26&parent=7,2"", action: New, source: 0, text: ""Ё+&"")";Passed;;;
+ET-15;ResourceWindowTests.InventoryCreateCarriesBothRoots;Passed;;;
+ET-15;ResourceWindowTests.NewRequiresParent;Passed;;;
+ET-15;ResourceWindowTests.ParentScopeDoesNotWiden;Passed;;;
+ET-15;"ResourceWindowTests.RejectsInvalidEntry(query: ""copyID=17,bad"")";Passed;;;
+ET-15;"ResourceWindowTests.RejectsInvalidEntry(query: ""id="")";Passed;;;
+ET-15;"ResourceWindowTests.RejectsInvalidEntry(query: ""id=0&parentID=-1"")";Passed;;;
+ET-15;"ResourceWindowTests.RejectsInvalidEntry(query: ""id=12&_resourceRoot=100,110"")";Passed;;;
+ET-15;"ResourceWindowTests.RejectsInvalidEntry(query: ""id=12&resourceRoot=100&_resourceRoot=110"")";Passed;;;
+ET-15;"ResourceWindowTests.RejectsInvalidEntry(query: ""id=12&resourceRoot=100,"")";Passed;;;
+ET-15;"ResourceWindowTests.RejectsInvalidEntry(query: ""id=12&root=100:16;3"")";Passed;;;
+ET-15;"ResourceWindowTests.RejectsInvalidEntry(query: ""id=2147483648"")";Passed;;;
+ET-15;"ResourceWindowTests.RejectsInvalidEntry(query: ""id=220&callbackUrl=http://localhost&control=x&retu""···)";Passed;;;
+ET-15;"ResourceWindowTests.RejectsInvalidEntry(query: ""id=220&copyID=3"")";Passed;;;
+ET-15;"ResourceWindowTests.RejectsInvalidEntry(query: ""id=220&id=1"")";Passed;;;
+ET-15;"ResourceWindowTests.RejectsInvalidEntry(query: ""id=220&new=1"")";Passed;;;
+ET-15;"ResourceWindowTests.RejectsInvalidEntry(query: ""id=220&requestId=bad"")";Passed;;;
+ET-15;"ResourceWindowTests.RejectsInvalidEntry(query: ""id=220&return=3&buh1s=7"")";Passed;;;
+ET-15;"ResourceWindowTests.RejectsInvalidEntry(query: ""id=bad"")";Passed;;;
+ET-15;"ResourceWindowTests.RejectsInvalidEntry(query: ""parentId=17&copyID=2"")";Passed;;;
+ET-15;"ResourceWindowTests.RejectsInvalidEntry(query: ""text=А&search=Б"")";Passed;;;
+ET-15;ResourceWindowTests.UnknownPageParameters;Passed;;;
+ET-18;"SimFmtnParentDiagnosticTests.CompletionRefreshesCompatibleOpener(outcome: ""delete"", parentContext: False)";Passed;;;
+ET-18;"SimFmtnParentDiagnosticTests.CompletionRefreshesCompatibleOpener(outcome: ""delete"", parentContext: True)";Passed;;;
+ET-18;"SimFmtnParentDiagnosticTests.CompletionRefreshesCompatibleOpener(outcome: ""rename"", parentContext: False)";Passed;;;
+ET-18;"SimFmtnParentDiagnosticTests.CompletionRefreshesCompatibleOpener(outcome: ""rename"", parentContext: True)";Passed;;;
+ET-18;"SimFmtnParentDiagnosticTests.CompletionRefreshesCompatibleOpener(outcome: ""save"", parentContext: False)";Passed;;;
+ET-18;"SimFmtnParentDiagnosticTests.CompletionRefreshesCompatibleOpener(outcome: ""save"", parentContext: True)";Passed;;;
+ET-18;SimFmtnParentDiagnosticTests.DeleteConfirmationDoesNotOutliveItsCard;Passed;;;
+ET-18;SimFmtnParentDiagnosticTests.LegacyParentWithoutRefreshCanStayOnTheResult;Passed;;;
+ET-18;"SimFmtnTests.DistinguishesInputFormatFromVerifiedWritePolicy(prefix: ""001(2)_"", shortNumber: ""5101"", allowed: False)";Passed;;;
+ET-18;"SimFmtnTests.DistinguishesInputFormatFromVerifiedWritePolicy(prefix: ""00123456789"", shortNumber: ""5001"", allowed: False)";Passed;;;
+ET-18;"SimFmtnTests.DistinguishesInputFormatFromVerifiedWritePolicy(prefix: ""00123456789"", shortNumber: ""5101"", allowed: True)";Passed;;;
+ET-18;"SimFmtnTests.DistinguishesInputFormatFromVerifiedWritePolicy(prefix: ""00123456789"", shortNumber: ""٥١٠١"", allowed: False)";Passed;;;
+ET-18;"SimFmtnTests.PreservesPrefixesAndLegacyShortNumbers(prefix: ""000"", shortNumber: ""٥١٠١"")";Passed;;;
+ET-18;"SimFmtnTests.PreservesPrefixesAndLegacyShortNumbers(prefix: ""001(2)_"", shortNumber: """")";Passed;;;
+ET-18;"SimFmtnTests.PreservesPrefixesAndLegacyShortNumbers(prefix: ""00123456789"", shortNumber: ""00123456789012345678"")";Passed;;;
+ET-18;SimFmtnTests.RejectsOverlongValuesAndInvalidShortNumber;Passed;;;
+ET-18;"SimFmtnTests.ValidatesLegacyPrefix(prefix: """", error: ""Необходимо указать префикс FMTN!"")";Passed;;;
+ET-18;"SimFmtnTests.ValidatesLegacyPrefix(prefix: ""0"", error: ""Необходимо указать префикс FMTN!"")";Passed;;;
+ET-18;"SimFmtnTests.ValidatesLegacyPrefix(prefix: ""001x"", error: ""Префикс FMTN может содержать только цифры, круглые""···)";Passed;;;
+ET-17;SlBlNtfTests.MissingSelectionUsesTheLegacyPromptsInOrder;Passed;;;Passed
+ET-17;SlBlNtfTests.OpenerRefreshFailure_StaysVisibleUntilAnswered(close: False);Passed;;;Passed
+ET-17;SlBlNtfTests.OpenerRefreshFailure_StaysVisibleUntilAnswered(close: True);Passed;;;Passed
+ET-17;SlBlSynchronizationTests.FailedPreflightNeverRequiresUnknownOutcome(failAuthorization: False);Passed;;;Passed
+ET-17;SlBlSynchronizationTests.FailedPreflightNeverRequiresUnknownOutcome(failAuthorization: True);Passed;;;Passed
+ET-17;SlBlSynchronizationTests.ReconciliationOnlyReadsTheSavedIntent(partial: False, expected: Verified);Passed;;;Passed
+ET-17;SlBlSynchronizationTests.ReconciliationOnlyReadsTheSavedIntent(partial: True, expected: Partial);Passed;;;Passed
+ET-17;SlBlSynchronizationTests.RevokedCapabilityImmediatelyBeforeDispatchIsAConfirmedRejection;Passed;;;Passed
+ET-17;"SlBlSynchronizationTests.VerifiesOneAuthorizedDispatch(allowed: False, current: ""old"", partial: False, timeout: False, expected: Rejected, calls: 0)";Passed;;;Passed
+ET-17;"SlBlSynchronizationTests.VerifiesOneAuthorizedDispatch(allowed: True, current: ""changed"", partial: False, timeout: False, expected: Rejected, calls: 0)";Passed;;;Passed
+ET-17;"SlBlSynchronizationTests.VerifiesOneAuthorizedDispatch(allowed: True, current: ""old"", partial: False, timeout: False, expected: Verified, calls: 1)";Passed;;;Passed
+ET-17;"SlBlSynchronizationTests.VerifiesOneAuthorizedDispatch(allowed: True, current: ""old"", partial: False, timeout: True, expected: Unknown, calls: 1)";Passed;;;Passed
+ET-17;"SlBlSynchronizationTests.VerifiesOneAuthorizedDispatch(allowed: True, current: ""old"", partial: True, timeout: False, expected: Partial, calls: 1)";Passed;;;Passed
+ET-17;SlBlTests.AllowsConfirmedSeparatorsAndChecksLengthWithoutTruncating;Passed;;;Passed
+ET-17;SlBlTests.DraftRootSelectorIsExplicitAndUniquePerForm;Passed;;;Passed
+ET-17;SlBlTests.EmptyReadAndSqlErrorRemainDifferent;Passed;;;Passed
+ET-17;"SlBlTests.KeepsTheLegacyInitialSelection(safe: """", blocked: """", kind: Blocked)";Passed;;;Passed
+ET-17;"SlBlTests.KeepsTheLegacyInitialSelection(safe: """", blocked: ""b"", kind: Blocked)";Passed;;;Passed
+ET-17;"SlBlTests.KeepsTheLegacyInitialSelection(safe: ""a"", blocked: """", kind: Safe)";Passed;;;Passed
+ET-17;"SlBlTests.KeepsTheLegacyInitialSelection(safe: ""a"", blocked: ""b"", kind: null)";Passed;;;Passed
+ET-17;"SlBlTests.PreservesTheDecodedMailboxKey(input: ""a+b%25@example.invalid:0"", address: ""a+b%25@example.invalid"", kind: Safe)";Passed;;;Passed
+ET-17;"SlBlTests.PreservesTheDecodedMailboxKey(input: ""a@example.invalid"", address: ""a@example.invalid"", kind: null)";Passed;;;Passed
+ET-17;"SlBlTests.PreservesTheDecodedMailboxKey(input: ""a@example.invalid\x1f1"", address: ""a@example.invalid"", kind: Blocked)";Passed;;;Passed
+ET-17;"SlBlTests.RejectsUnknownListKind(input: "":1"")";Passed;;;Passed
+ET-17;"SlBlTests.RejectsUnknownListKind(input: ""a@example.invalid:1:0"")";Passed;;;Passed
+ET-17;"SlBlTests.RejectsUnknownListKind(input: ""a@example.invalid:2"")";Passed;;;Passed
+ET-21;StorePlanPartyTests.Open(keeper: 71, manager: 72);Passed;;;
+ET-21;StorePlanPartyTests.Open(keeper: 71, manager: null);Passed;;;
+ET-21;StorePlanPartyTests.Open(keeper: null, manager: 72);Passed;;;
+ET-21;StorePlanPartyTests.Open(keeper: null, manager: null);Passed;;;
+ET-21;StorePlanPartyTests.Switch;Passed;;;
+ET-21;StoreSurfaceTests.Agreement;Passed;;;
+ET-21;StoreSurfaceTests.Plan;Passed;;;
+ET-21;StoreSurfaceTests.Print;Passed;;;
+ET-21;StoreUiLayoutTests.PlanLayout;Passed;;;
+ET-10;"TelAsyncStateTests.AtsAuthorizationDenied_DoesNotDispatchOrContinueMutation(path: ""delete"")";Passed;;;Passed
+ET-10;"TelAsyncStateTests.AtsAuthorizationDenied_DoesNotDispatchOrContinueMutation(path: ""retry"")";Passed;;;Passed
+ET-10;"TelAsyncStateTests.AtsAuthorizationDenied_DoesNotDispatchOrContinueMutation(path: ""save"")";Passed;;;Passed
+ET-10;TelAsyncStateTests.AtsDescriptionFailedReadLeavesExistingText;Passed;;;Passed
+ET-10;TelAsyncStateTests.AtsDescription_ManualEditWinsOverLateResponse;Passed;;;Passed
+ET-10;TelAsyncStateTests.BlockingPhoneNotificationRequestsFieldFocus;Passed;;;Passed
+ET-10;TelAsyncStateTests.BusinessDay_UsesConfirmedClientOffset;Passed;;;Passed
+ET-10;TelAsyncStateTests.CancelClose_PhysicallyClosesTheAcceptedRamRevision;Passed;;;Passed
+ET-10;"TelAsyncStateTests.CancelReset_FailurePreservesExistingDraft(cause: ""actor"")";Passed;;;Passed
+ET-10;"TelAsyncStateTests.CancelReset_FailurePreservesExistingDraft(cause: ""late"")";Passed;;;Passed
+ET-10;"TelAsyncStateTests.CancelReset_FailurePreservesExistingDraft(cause: ""read"")";Passed;;;Passed
+ET-10;"TelAsyncStateTests.CancelReset_FailurePreservesExistingDraft(cause: ""version"")";Passed;;;Passed
+ET-10;TelAsyncStateTests.CancelReset_LateTypedInputSurvivesKnownReplacement;Passed;;;Passed
+ET-10;TelAsyncStateTests.CancelReset_NewPhoneUsesCreationDefaults;Passed;;;Passed
+ET-10;TelAsyncStateTests.CancelReset_ReplacesExactParentRevisionWithFreshVersion;Passed;;;Passed
+ET-10;TelAsyncStateTests.Cancel_ConfirmationSeparatesDraftAndPending(draft: False, pendingSync: False);Passed;;;Passed
+ET-10;TelAsyncStateTests.Cancel_ConfirmationSeparatesDraftAndPending(draft: False, pendingSync: True);Passed;;;Passed
+ET-10;TelAsyncStateTests.Cancel_ConfirmationSeparatesDraftAndPending(draft: True, pendingSync: False);Passed;;;Passed
+ET-10;TelAsyncStateTests.Cancel_ConfirmationSeparatesDraftAndPending(draft: True, pendingSync: True);Passed;;;Passed
+ET-10;TelAsyncStateTests.CardActions_UseFormWindowService;Passed;;;Passed
+ET-10;TelAsyncStateTests.CompareAndSwapConflict_DoesNotDispatchPostOrCompensatingAts;Passed;;;Passed
+ET-10;TelAsyncStateTests.Delete_ConfirmationDoesNotApplyToReplacementModel;Passed;;;Passed
+ET-10;TelAsyncStateTests.Delete_MissingPersistedPhoneDoesNotSync;Passed;;;Passed
+ET-10;TelAsyncStateTests.Delete_ToolbarConfirmationAlwaysExplainsDeletion(draft: False, pendingSync: False);Passed;;;Passed
+ET-10;TelAsyncStateTests.Delete_ToolbarConfirmationAlwaysExplainsDeletion(draft: False, pendingSync: True);Passed;;;Passed
+ET-10;TelAsyncStateTests.Delete_ToolbarConfirmationAlwaysExplainsDeletion(draft: True, pendingSync: False);Passed;;;Passed
+ET-10;TelAsyncStateTests.Delete_ToolbarConfirmationAlwaysExplainsDeletion(draft: True, pendingSync: True);Passed;;;Passed
+ET-10;TelAsyncStateTests.Delete_ToolbarConfirmedDraftDeletesPhone;Passed;;;Passed
+ET-10;TelAsyncStateTests.Delete_UsesFreshPersistedEquipment;Passed;;;Passed
+ET-10;TelAsyncStateTests.DisabledDrafts_StillSaveTelephone;Passed;;;Passed
+ET-10;TelAsyncStateTests.Draft_CloseConfirmationKeepsOriginalMessage;Passed;;;Passed
+ET-10;TelAsyncStateTests.EditParallelCall_DeleteRequiresConfirmationAndOriginalRow(confirm: False, stale: False);Passed;;;Passed
+ET-10;TelAsyncStateTests.EditParallelCall_DeleteRequiresConfirmationAndOriginalRow(confirm: True, stale: False);Passed;;;Passed
+ET-10;TelAsyncStateTests.EditParallelCall_DeleteRequiresConfirmationAndOriginalRow(confirm: True, stale: True);Passed;;;Passed
+ET-10;TelAsyncStateTests.Employee_LatePreviousResponseIsIgnored;Passed;;;Passed
+ET-10;TelAsyncStateTests.Employee_ManualCustomerChangeWins;Passed;;;Passed
+ET-10;TelAsyncStateTests.FinderRetriesMissingCandidateAndAcknowledgesExactRelation(connectionId: 39);Passed;;;Passed
+ET-10;TelAsyncStateTests.FinderRetriesMissingCandidateAndAcknowledgesExactRelation(connectionId: null);Passed;;;Passed
+ET-10;TelAsyncStateTests.InitialCapabilities_LateResponseDoesNotOverwriteNewRoute;Passed;;;Passed
+ET-10;TelAsyncStateTests.InitialLookup_LateTypeDoesNotOverwriteNewRoute(fromCopy: False);Passed;;;Passed
+ET-10;TelAsyncStateTests.InitialLookup_LateTypeDoesNotOverwriteNewRoute(fromCopy: True);Passed;;;Passed
+ET-10;TelAsyncStateTests.InternalNavigation_ConfirmationSeparatesDraftAndPending(draft: False, pendingSync: False);Passed;;;Passed
+ET-10;TelAsyncStateTests.InternalNavigation_ConfirmationSeparatesDraftAndPending(draft: False, pendingSync: True);Passed;;;Passed
+ET-10;TelAsyncStateTests.InternalNavigation_ConfirmationSeparatesDraftAndPending(draft: True, pendingSync: False);Passed;;;Passed
+ET-10;TelAsyncStateTests.InternalNavigation_ConfirmationSeparatesDraftAndPending(draft: True, pendingSync: True);Passed;;;Passed
+ET-10;TelAsyncStateTests.InternalNavigation_ConfirmedDraftAndPendingNavigates;Passed;;;Passed
+ET-10;TelAsyncStateTests.PendingSync_CloseConfirmationExplainsSavedDataAndManualSync;Passed;;;Passed
+ET-10;TelAsyncStateTests.PhoneNotificationPreviewRendersBesideFieldsWithoutSaving;Passed;;;Passed
+ET-10;TelAsyncStateTests.PureSqlFailureAppearsOnceAndOnlyRejectedWriteCanBeRetried(commitStarted: False, number: 547);Passed;;;Passed
+ET-10;TelAsyncStateTests.PureSqlFailureAppearsOnceAndOnlyRejectedWriteCanBeRetried(commitStarted: True, number: 53);Passed;;;Passed
+ET-10;TelAsyncStateTests.ReadOnlyTelReceivesDatabaseViewWithoutOpeningDraft;Passed;;;Passed
+ET-10;TelAsyncStateTests.Refresh_PreservesDraftAndPending(draft: False, pendingSync: False);Passed;;;Passed
+ET-10;TelAsyncStateTests.Refresh_PreservesDraftAndPending(draft: False, pendingSync: True);Passed;;;Passed
+ET-10;TelAsyncStateTests.Refresh_PreservesDraftAndPending(draft: True, pendingSync: False);Passed;;;Passed
+ET-10;TelAsyncStateTests.Refresh_PreservesDraftAndPending(draft: True, pendingSync: True);Passed;;;Passed
+ET-10;TelAsyncStateTests.ReturnDate_UsesOneUtcDayAndNextEditCanRefreshIt;Passed;;;Passed
+ET-10;TelAsyncStateTests.Save_PublishesAllowedIssuesAsWarningAndInformation;Passed;;;Passed
+ET-10;TelAsyncStateTests.Save_RefreshesCapabilitiesBeforeNormalization;Passed;;;Passed
+ET-10;"TelAsyncStateTests.Save_ServerFullNumberChangeTriggersPostSync(stationId: 32, key: ""99/70"")";Passed;;;Passed
+ET-10;"TelAsyncStateTests.Save_ServerFullNumberChangeTriggersPostSync(stationId: 33, key: ""pbx"")";Passed;;;Passed
+ET-10;TelAsyncStateTests.Save_UnchangedServerFullNumberDoesNotSync;Passed;;;Passed
+ET-10;TelAsyncStateTests.Save_UsesBusinessDayCapturedBeforeAsyncRollover;Passed;;;Passed
+ET-10;TelAsyncStateTests.SqlUnknownAfterPreCleanup_NeverCompensates;Passed;;;Passed
+ET-10;"TelAsyncStateTests.StationChangeAnswerCannotMutateReplacementEditor(answer: ""Да"")";Passed;;;Passed
+ET-10;"TelAsyncStateTests.StationChangeAnswerCannotMutateReplacementEditor(answer: ""Нет"")";Passed;;;Passed
+ET-10;TelAsyncStateTests.StationChangeCancelUsesLegacyQuestionAndKeepsGroup;Passed;;;Passed
+ET-10;TelAsyncStateTests.TelChildLateRevision_NoScopeCleanupAndNoBusinessDispatch;Passed;;;Passed
+ET-10;TelAsyncStateTests.TelChildMissingEquipmentKey_DoesNotPublishToParent;Passed;;;Passed
+ET-10;TelAsyncStateTests.TelChildReset_ChecksFreshEquipmentLink(changed: False);Passed;;;Passed
+ET-10;TelAsyncStateTests.TelChildReset_ChecksFreshEquipmentLink(changed: True);Passed;;;Passed
+ET-10;TelAsyncStateTests.TelChildStaleEquipmentBaseline_DisablesAcceptance;Passed;;;Passed
+ET-10;TelAsyncStateTests.TelCloseWithLateInputKeepsTheRamOwner;Passed;;;Passed
+ET-10;TelAsyncStateTests.TelDraftApply_UsesFreshTimestampAfterCommitAndFinishesCleanup;Passed;;;Passed
+ET-10;TelAsyncStateTests.TelDraftReload_DoesNotReapplyConsumedRestore;Passed;;;Passed
+ET-10;TelAsyncStateTests.TelEquipmentReturn_EmptyOrTodayIsAcceptedInParentOnly(useToday: False);Passed;;;Passed
+ET-10;TelAsyncStateTests.TelEquipmentReturn_EmptyOrTodayIsAcceptedInParentOnly(useToday: True);Passed;;;Passed
+ET-10;TelAsyncStateTests.TelEquipmentReturn_PastDateKeepsChildOpenWithoutPublishing;Passed;;;Passed
+ET-10;TelAsyncStateTests.TelRawRetry_LateActorCannotRestoreIntoNextRoute;Failed;Passed;Passed;Passed
+ET-10;TelAsyncStateTests.TelRawRetry_UsesOnlyPendingAndRetainsNewerInput;Failed;Passed;Passed;Passed
+ET-10;TelAsyncStateTests.TelRawRetry_WhenActorChangedDoesNotApplyPending;Failed;Passed;Passed;Passed
+ET-10;TelAsyncStateTests.TelRawRetry_WhenRawAlreadyResolvedDoesNotRetryStorage;Passed;Passed;Passed;Passed
+ET-10;TelAsyncStateTests.TelTypedInputAfterDispatch_IsPersistedAndDoesNotClose;Passed;;;Passed
+ET-10;TelAsyncStateTests.Xorcom_BusinessValidationBlocksPreSync;Passed;;;Passed
+ET-10;TelAsyncStateTests.Xorcom_DeleteFailureBlocksOldStationRestore;Passed;;;Passed
+ET-10;TelAsyncStateTests.Xorcom_DeleteRunsBeforeSqlDelete;Passed;;;Passed
+ET-10;TelAsyncStateTests.Xorcom_PreSaveFailureBlocksSqlWrite;Passed;;;Passed
+ET-10;TelAsyncStateTests.Xorcom_SaveFailureBlocksOldStationRestore;Passed;;;Passed
+ET-10;TelAsyncStateTests.Xorcom_StationChangeRunsOldDeleteBeforeSaveAndNewSyncAfterSave;Passed;;;Passed
+ET-10;TelLayoutTests.Fields_UseLegacyLabelPlacementAndRequiredMarkers;Passed;;;
+ET-09;"TerritorialEntityNtfTests.DeleteQuestionUsesLegacyTitleAndText(answer: ""Да"", accepted: True)";Passed;;;
+ET-09;"TerritorialEntityNtfTests.DeleteQuestionUsesLegacyTitleAndText(answer: ""Нет"", accepted: False)";Passed;;;
+ET-09;TerritorialEntityNtfTests.ExportDialogHelpAndThemePreserveFrame;Passed;;;
+ET-09;TerritorialEntityNtfTests.RequiredTerritoryFieldsUseLegacySummary;Passed;;;
+ET-09;TerritorialEntityNtfTests.WriteRejectionDoesNotLookLikeAReadNotice;Passed;;;
+ET-09;"TerritorialEntityTests.ClassificationRemovesLegacySeparatorsWithoutParsingADecimal(text: """", expected: null)";Passed;;;
+ET-09;"TerritorialEntityTests.ClassificationRemovesLegacySeparatorsWithoutParsingADecimal(text: ""1,2.3"", expected: 123)";Passed;;;
+ET-09;"TerritorialEntityTests.ClassificationRemovesLegacySeparatorsWithoutParsingADecimal(text: ""1 234"", expected: 1234)";Passed;;;
+ET-09;TerritorialEntityTests.DraftRootSelectorIsExplicitAndUniquePerCard;Passed;;;
+ET-09;TerritorialEntityTests.GridLinksUseConfirmedFixedMetadataAndForcedContext;Passed;;;
+ET-09;"TerritorialEntityTests.InvalidClassificationRemainsAnError(text: ""-1"")";Passed;;;
+ET-09;"TerritorialEntityTests.InvalidClassificationRemainsAnError(text: ""."")";Passed;;;
+ET-09;"TerritorialEntityTests.InvalidClassificationRemainsAnError(text: ""0"")";Passed;;;
+ET-09;"TerritorialEntityTests.InvalidClassificationRemainsAnError(text: ""2147483648"")";Passed;;;
+ET-09;TerritorialEntityTests.PhoneFieldsUseSharedCompactTextControls;Passed;;;
+ET-09;TerritorialEntityTests.PhoneGridUsesParentDynamicContext;Passed;;;
+ET-09;TerritorialEntityTests.RootReadIsParameterizedAndDistinguishesSqlErrorFromAnEmptyLevel;Passed;;;
+ET-09;TerritorialEntityTests.RootScopeUsesSuppliedPriorityAndNeverWidensInvalidExplicitInput;Passed;;;
+ET-09;"TerritorialEntityTests.SelectionCallbackRequiresExactApplicationOrigin(origin: ""*"", expected: False)";Passed;;;
+ET-09;"TerritorialEntityTests.SelectionCallbackRequiresExactApplicationOrigin(origin: ""http://localhost:5650"", expected: True)";Passed;;;
+ET-09;"TerritorialEntityTests.SelectionCallbackRequiresExactApplicationOrigin(origin: ""http://localhost:5650/other"", expected: False)";Passed;;;
+ET-09;"TerritorialEntityTests.SelectionCallbackRequiresExactApplicationOrigin(origin: ""http://localhost:5651"", expected: False)";Passed;;;
+ET-08,ET-09;"TerritoryPostWriteParentTests.ParentResultControlsClosingAndOnlyNotificationCanBeRetried(card: ""phone"", deleting: False, outcome: ""acknowledged"")";Passed;;;Passed
+ET-08,ET-09;"TerritoryPostWriteParentTests.ParentResultControlsClosingAndOnlyNotificationCanBeRetried(card: ""phone"", deleting: False, outcome: ""late-error"")";Passed;;;Passed
+ET-08,ET-09;"TerritoryPostWriteParentTests.ParentResultControlsClosingAndOnlyNotificationCanBeRetried(card: ""phone"", deleting: False, outcome: ""refused"")";Passed;;;Passed
+ET-08,ET-09;"TerritoryPostWriteParentTests.ParentResultControlsClosingAndOnlyNotificationCanBeRetried(card: ""phone"", deleting: False, outcome: ""standalone"")";Passed;;;Passed
+ET-08,ET-09;"TerritoryPostWriteParentTests.ParentResultControlsClosingAndOnlyNotificationCanBeRetried(card: ""phone"", deleting: True, outcome: ""acknowledged"")";Passed;;;Passed
+ET-08,ET-09;"TerritoryPostWriteParentTests.ParentResultControlsClosingAndOnlyNotificationCanBeRetried(card: ""phone"", deleting: True, outcome: ""late-error"")";Passed;;;Passed
+ET-08,ET-09;"TerritoryPostWriteParentTests.ParentResultControlsClosingAndOnlyNotificationCanBeRetried(card: ""phone"", deleting: True, outcome: ""refused"")";Passed;;;Passed
+ET-08,ET-09;"TerritoryPostWriteParentTests.ParentResultControlsClosingAndOnlyNotificationCanBeRetried(card: ""territory"", deleting: False, outcome: ""acknowledged"")";Passed;;;Passed
+ET-08,ET-09;"TerritoryPostWriteParentTests.ParentResultControlsClosingAndOnlyNotificationCanBeRetried(card: ""territory"", deleting: False, outcome: ""late-error"")";Passed;;;Passed
+ET-08,ET-09;"TerritoryPostWriteParentTests.ParentResultControlsClosingAndOnlyNotificationCanBeRetried(card: ""territory"", deleting: False, outcome: ""refused"")";Passed;;;Passed
+ET-08,ET-09;"TerritoryPostWriteParentTests.ParentResultControlsClosingAndOnlyNotificationCanBeRetried(card: ""territory"", deleting: False, outcome: ""standalone"")";Passed;;;Passed
+ET-12;"UserFillingR2Tests.Pe028DirectUserFillingHonoursActorAccess(target: ""id=1"", access: 0, expectedId: -1)";Passed;;;
+ET-12;"UserFillingR2Tests.Pe028DirectUserFillingHonoursActorAccess(target: ""id=1"", access: 1, expectedId: 1)";Passed;;;
+ET-12;"UserFillingR2Tests.Pe028DirectUserFillingHonoursActorAccess(target: ""uid=42"", access: 0, expectedId: -1)";Passed;;;
+ET-12;"UserFillingR2Tests.Pe028DirectUserFillingHonoursActorAccess(target: ""uid=42"", access: 1, expectedId: 0)";Passed;;;
+ET-12;UserFillingR2Tests.Pe028PreviousReadApiRequiresReplacementAccess(access: 0, expectedFound: False);Passed;;;
+ET-12;UserFillingR2Tests.Pe028PreviousReadApiRequiresReplacementAccess(access: 1, expectedFound: True);Passed;;;
+ET-13;UsersPhotoFlowTests.ApplyRefreshesParentWithoutClosingEditor;Passed;;;Passed
+ET-13;UsersPhotoFlowTests.BadgeHttpContract(allowed: False);Passed;;;Passed
+ET-13;UsersPhotoFlowTests.BadgeHttpContract(allowed: True);Passed;;;Passed
+ET-13;UsersPhotoFlowTests.BadgeUsesEmployeeAndDeviceSettings;Passed;;;Passed
+ET-13;UsersPhotoFlowTests.EarlierPreflightCannotOverwriteNewFile;Passed;;;Passed
+ET-13;"UsersPhotoFlowTests.OriginalSelection(suffix: """", expected: 9)";Passed;;;Passed
+ET-13;"UsersPhotoFlowTests.OriginalSelection(suffix: ""&phId=100"", expected: 9)";Passed;;;Passed
+ET-13;"UsersPhotoFlowTests.OriginalSelection(suffix: ""&phId=6"", expected: 6)";Passed;;;Passed
+ET-13;UsersPhotoFlowTests.OrphanMiniIsNotDisplayed;Passed;;;Passed
+ET-13;UsersPhotoFlowTests.RefreshOneThumbnail;Passed;;;Passed
+ET-13;UsersPhotoFlowTests.SwitchingPhotoDropsSelection;Passed;;;Passed
+ET-13;UsersPhotoFlowTests.UploadCancelAfterConnectionFailure;Passed;;;Passed
+ET-13;UsersPhotoFlowTests.UploadCommitsOnlyOnSuccess(allowed: False);Passed;;;Passed
+ET-13;UsersPhotoFlowTests.UploadCommitsOnlyOnSuccess(allowed: True);Passed;;;Passed
+ET-13;UsersPhotoFlowTests.VirtualDirectoryKeepsEmployeeAndPhotoSeparate;Passed;;;Passed
+ET-20;WorkplaceFormP27Tests.FirstLoadUsesResolvedActor;Passed;;;Passed
+ET-20;WorkplaceP37Tests.ConfirmedSaveUsesExistingCommandAndHonorsResult(scalar: 0, expected: False);Passed;;;
+ET-20;WorkplaceP37Tests.ConfirmedSaveUsesExistingCommandAndHonorsResult(scalar: 1, expected: True);Passed;;;
+ET-20;WorkplaceP37Tests.MissingRoleBlocksReadAndSave;Passed;;;
+ET-20;WorkplaceP37Tests.ProtectedAndRejectedConfirmationDoNotWrite;Passed;;;
+ET-20;WorkplaceP37Tests.UnchangedAndMissingPlaceAreSafe;Passed;;;
