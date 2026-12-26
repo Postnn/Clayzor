@@ -839,3 +839,13 @@ tests/Clayzor.Lib.Web.Controls.Tests 8c7ce937663ce4e59a68bacfdc845692294a4816
 Release r62final 209/209 по NaturalPersonFormTests PersonLinkedSectionsTests PersonLinkFormTests JuridicalFormR2Tests ContactFormR2Tests PersonDossierP13 PersonDossierP12 PersonLookupSelectDataSourceTests ClaySelectTests PersonSelectionP09 PersonSearchP10 EmployeeSelect PersonSelectionP09Tests. Реальные bUnit события и имитаторы. PE-002 два разных транспорта и ОПФ, PE-003 Link→досье через ApplyAsync, PE-007 проверен SQL-предикат при фиктивном нулевом результате, PE-008 создание до JS и отмена, PE-009 смена владельца с тем же ID, двойной клик, ввод 017 вместо 009 блокирует старую запись и новая сохраняет 017. PE-062 история с игнорированием отмены, клавиатура и ID в ClaySelect трёх моделей. Реальная клавиатура, БД и межоконный JS не запускались.
 
 Следующий шаг — PE-030/046/055/059 для редакторов, PE-031/056/057 в Users. Затем общий Release и адресная сдача #157, #162.
+
+### H3 · #157 · PE-030 046 055 · 27.12.2026 01:45:36 МСК
+
+src/Kesco.App.Web.Persons 2f2dc6ecfac17e03712823994127d78b0767376e
+
+tests/Clayzor.Lib.Web.Controls.Tests df653c031cb79563d01fc8040379c26d428184fe
+
+Release r55final 61/61 по JuridicalFormR2 ContactFormR2 PersonPhoneDataTests PersonContactRulesTests RequisitesFormTests. Исходные r46, r55, r55extra. Фокус — до вызова JS, внешний справочник имитирован. Смена ручного БИК не допускает старый ответ. Код города без страны разделяется через нормализацию. Внешние окна не открывались.
+
+Следующий шаг — PE-031/056/057 в Users, PE-059 в редакторах, повторная приёмка и отчёты #157 и #162.
