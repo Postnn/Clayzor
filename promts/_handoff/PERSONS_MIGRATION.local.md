@@ -914,3 +914,10 @@ P и S — 61 IMPLEMENTED. Q01 и Q02 BLOCKED по внешним зависим
 - src/Clayzor.Lib.Entities 1fde9fb482b24535706e1ef12361795d74757c68
 - src/Kesco.App.Web.Persons 4f59278e2ffa3e9ee9939a70a5f6e5ae681f5317
 - tests/Clayzor.Lib.Web.Controls.Tests 2939b489cb43ce845c2f345cb194dd8dc96b8bee
+
+### Persons #164 · PE-070 and PE-071
+
+Все десять ID обработаны. Вызов синхронного клиента Styles через HandleAsync на синтетических источниках 8/8. Вход с неоднозначным амперсандом отклоняется до SQL. Модели границ GetInfo и строки Contact различают ошибку даты и эхо. Две намеренные подмены выполнялись только в изолированном каталоге для проверки чувствительности тестов и удалены до публикации. SOAP 111/111. Внешние SQL, WSDL и ключ версии остаются открыты. Следующий шаг — сверить полные регрессии, обновить матрицу и опубликовать статусы #157 и единую сдачу #164.
+- src/Clayzor.Lib.Entities 5cbc4a62ea845e92993d43071fff27fd119c14e4
+- src/Kesco.App.Web.Persons 51cdc89409cfa52a3f1b5e6479763865bdbde7bf
+- tests/Clayzor.Lib.Web.Controls.Tests 037b5cc80dcec6fd3ca306c284ec564dbd306813
