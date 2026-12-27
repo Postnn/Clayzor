@@ -1,0 +1,65 @@
+[
+  {
+    "step": "raw0",
+    "data": {
+      "entered": [
+        "31.02",
+        "false",
+        false
+      ],
+      "blur": [
+        "31.02",
+        "false",
+        false
+      ],
+      "after": [
+        "01.01.2025",
+        "false",
+        false
+      ],
+      "message": "Карточка обновлена."
+    }
+  },
+  {
+    "step": "raw80",
+    "data": {
+      "entered": [
+        "31.02",
+        "false",
+        false
+      ],
+      "blur": [
+        "31.02",
+        "true",
+        true
+      ],
+      "after": [
+        "01.01.2025",
+        "false",
+        false
+      ],
+      "message": "Карточка обновлена."
+    }
+  },
+  {
+    "step": "raw900",
+    "data": {
+      "entered": [
+        "31.02",
+        "false",
+        false
+      ],
+      "blur": [
+        "31.02",
+        "true",
+        true
+      ],
+      "after": [
+        "31.02",
+        "true",
+        true
+      ],
+      "message": "Уведомления обновлены. Ввод сохранён в форме."
+    }
+  }
+]

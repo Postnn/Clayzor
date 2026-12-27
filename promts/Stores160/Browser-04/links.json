@@ -1,0 +1,521 @@
+[
+  {
+    "step": "project-none",
+    "data": [
+      [
+        "Новое юридическое лицо",
+        false
+      ],
+      [
+        "Новое физическое лицо",
+        false
+      ],
+      [
+        "Поиск лица",
+        false
+      ],
+      [
+        "Документы",
+        true
+      ],
+      [
+        "Печать",
+        false
+      ]
+    ]
+  },
+  {
+    "step": "project-yes",
+    "data": [
+      [
+        "Новое юридическое лицо",
+        false
+      ],
+      [
+        "Новое физическое лицо",
+        false
+      ],
+      [
+        "Поиск лица",
+        false
+      ],
+      [
+        "Документы",
+        true
+      ],
+      [
+        "Печать",
+        false
+      ],
+      [
+        "Реквизиты",
+        false
+      ]
+    ]
+  },
+  {
+    "step": "dossier-open",
+    "data": {
+      "url": {
+        "path": "/StorePerson.aspx",
+        "query": [
+          [
+            "clid",
+            "75"
+          ],
+          [
+            "personId",
+            "7"
+          ]
+        ],
+        "name": "_storePerson7"
+      },
+      "windows": [
+        "/__menu",
+        "/StorePerson.aspx"
+      ],
+      "body": "Реквизиты — ООО «Северный вектор»\nПечать\nОчистить\nЯзык отчёта\nРусский\n \nEnglish\nВыберите реквизиты компании для отчёта\nНазвание\nИНН\nОГРН\nКПП\nЮридический адрес\nРасчётный счёт (руб.)\nСпециальный счёт (руб.)\nВалютный счёт\nПервая подпись"
+    }
+  },
+  {
+    "step": "report",
+    "data": {
+      "url": {
+        "path": "/__report",
+        "query": [
+          [
+            "/Persons/PersonRequisites",
+            ""
+          ],
+          [
+            "personId",
+            "7"
+          ],
+          [
+            "lang",
+            "ru"
+          ],
+          [
+            "rc:parameters",
+            "false"
+          ],
+          [
+            "rs:ClearSession",
+            "true"
+          ],
+          [
+            "isName",
+            "1"
+          ]
+        ],
+        "name": "store-requisites"
+      },
+      "calls": 6
+    }
+  },
+  {
+    "step": ".store-plan-keeper",
+    "data": {
+      "path": "/__party",
+      "query": [
+        [
+          "id",
+          "8"
+        ],
+        [
+          "clid",
+          "15"
+        ]
+      ],
+      "name": "persons-dossier-8"
+    }
+  },
+  {
+    "step": ".store-plan-manager",
+    "data": {
+      "path": "/__party",
+      "query": [
+        [
+          "id",
+          "7"
+        ],
+        [
+          "clid",
+          "16"
+        ]
+      ],
+      "name": "persons-dossier-7"
+    }
+  },
+  {
+    "step": ".store-person",
+    "data": {
+      "address": {
+        "path": "/__party",
+        "query": [
+          [
+            "id",
+            "8"
+          ],
+          [
+            "clid",
+            "15"
+          ]
+        ],
+        "name": "persons-dossier-8"
+      },
+      "focus": [
+        "BODY",
+        "",
+        "",
+        null,
+        "Приёмник карточки лица"
+      ],
+      "text": "Приёмник карточки лица"
+    }
+  },
+  {
+    "step": "parent-.store-person",
+    "data": {
+      "focus": [
+        "BUTTON",
+        "",
+        "mud-button-root mud-button mud-button-text mud-button-t",
+        null,
+        "Север"
+      ],
+      "searchDelta": 0,
+      "windows": [
+        "/Search.aspx"
+      ]
+    }
+  },
+  {
+    "step": ".store-edit",
+    "data": {
+      "address": {
+        "path": "/Store",
+        "query": [
+          [
+            "id",
+            "1"
+          ],
+          [
+            "clid",
+            "75"
+          ],
+          [
+            "returnFormat",
+            "items"
+          ],
+          [
+            "return",
+            "1"
+          ],
+          [
+            "returnAck",
+            "1"
+          ]
+        ],
+        "name": "clay-search-…"
+      },
+      "focus": [
+        "INPUT",
+        "clay-select-…",
+        "clay-select-…",
+        "Тип склада:*\n...",
+        ""
+      ],
+      "text": "OK\nПрименить\nЭкспорт в 1С\nОбновить\nОтмена\nУправление отчётами\nПрисутствует в отчётах:\nОстатки на складах\nПлан отчёта\nДвижение товаров\nДействует:\nс:\nпо:\nТип склада:*\n...\nНомер счёта:*\nНомер счёта неизвестен\nБанк:*\n...\nРаспорядитель:*\n...\nВалюта:*\n...\nФилиал:\nПримечание:"
+    }
+  },
+  {
+    "step": "clean-close",
+    "data": [
+      "/Search.aspx"
+    ]
+  },
+  {
+    "step": "parent-.store-edit",
+    "data": {
+      "focus": [
+        "BUTTON",
+        "",
+        "mud-button-root mud-icon-button mud-ripple mud-ripple-i",
+        null,
+        ""
+      ],
+      "searchDelta": 0,
+      "windows": [
+        "/Search.aspx"
+      ]
+    }
+  },
+  {
+    "step": ".clay-grid-service-add",
+    "data": {
+      "address": {
+        "path": "/Store",
+        "query": [
+          [
+            "id",
+            "0"
+          ],
+          [
+            "clid",
+            "75"
+          ],
+          [
+            "returnFormat",
+            "items"
+          ],
+          [
+            "return",
+            "1"
+          ],
+          [
+            "returnAck",
+            "1"
+          ]
+        ],
+        "name": "clay-search-…"
+      },
+      "focus": [
+        "INPUT",
+        "clay-select-…",
+        "clay-select-…",
+        "Тип склада:*\n...",
+        ""
+      ],
+      "text": "OK\nПрименить\nЭкспорт в 1С\nОбновить\nОтмена\nДействует:\nс:\nпо:\nТип склада:*\n...\nНазвание:*\nХранитель:*\n...\nРаспорядитель:*\n...\nРесурс:*\n...\nПримечание:"
+    }
+  },
+  {
+    "step": "dirty-cancel",
+    "data": [
+      "Несохранённые изменения\n\nИзменения ещё не сохранены. Выберите, что сделать с ними.\n\nПродолжить редактирование\nЗакрыть без сохранения\nВернуть исходные значения"
+    ]
+  },
+  {
+    "step": "parent-.clay-grid-service-add",
+    "data": {
+      "focus": [
+        "BODY",
+        "",
+        "",
+        null,
+        "Создать новый склад\nПоиск складов\n\nИсклю"
+      ],
+      "searchDelta": 0,
+      "windows": [
+        "/Search.aspx"
+      ]
+    }
+  },
+  {
+    "step": "mvc",
+    "data": {
+      "windows": [
+        "/Search.aspx",
+        "/__callback"
+      ],
+      "callback": [
+        {
+          "kind": "callback",
+          "escaped": "1",
+          "multi": "1",
+          "control": "field",
+          "value": "%5B%7B%22value%22%3A1%2C%22label%22%3A%22%u0421%u043A%u043B%u0430%u0434%20%u2116%2001%22%7D%5D"
+        }
+      ],
+      "idReceived": null
+    }
+  },
+  {
+    "step": "v4",
+    "data": {
+      "windows": [
+        "/Search.aspx"
+      ],
+      "callback": [
+        {
+          "kind": "callback",
+          "escaped": "1",
+          "multi": "1",
+          "control": "field",
+          "value": "%5B%7B%22value%22%3A1%2C%22label%22%3A%22%u0421%u043A%u043B%u0430%u0434%20%u2116%2001%22%7D%5D"
+        }
+      ],
+      "idReceived": 1
+    }
+  },
+  {
+    "step": "new-child",
+    "data": {
+      "path": "/Store",
+      "query": [
+        [
+          "id",
+          "0"
+        ],
+        [
+          "clid",
+          "75"
+        ],
+        [
+          "_StoreType",
+          "21"
+        ],
+        [
+          "_StoreStorage",
+          "3"
+        ],
+        [
+          "_StoreKeeper",
+          "8"
+        ],
+        [
+          "_StoreManager",
+          "7"
+        ],
+        [
+          "_StoreResource",
+          "4"
+        ],
+        [
+          "_StoreName",
+          "Seed"
+        ],
+        [
+          "returnFormat",
+          "items"
+        ],
+        [
+          "return",
+          "1"
+        ],
+        [
+          "returnAck",
+          "1"
+        ]
+      ],
+      "name": "clay-search-…"
+    }
+  },
+  {
+    "step": "created",
+    "data": {
+      "events": [
+        {
+          "kind": "down",
+          "slot": "cb9eaba0"
+        },
+        {
+          "kind": "up",
+          "slot": "1566012e"
+        },
+        {
+          "kind": "up",
+          "slot": "6faecd54"
+        },
+        {
+          "kind": "synthetic-save",
+          "number": 1
+        },
+        {
+          "kind": "card",
+          "actor": 54,
+          "id": 42
+        },
+        {
+          "kind": "card",
+          "actor": 54,
+          "id": 42
+        },
+        {
+          "kind": "search",
+          "actor": 54,
+          "group": false,
+          "delayed": false,
+          "iban": false,
+          "active": false,
+          "inverse": false,
+          "excluded": 0,
+          "start": 1,
+          "finish": 50,
+          "desc": false,
+          "count": 95,
+          "first": 1,
+          "hasManager": true
+        },
+        {
+          "kind": "down",
+          "slot": "6faecd54"
+        }
+      ],
+      "windows": [
+        "/Search.aspx"
+      ],
+      "rows": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50
+      ],
+      "focus": [
+        "BODY",
+        "",
+        "",
+        null,
+        "Настроить фильтр\nПоиск складов\nТип склад"
+      ],
+      "result": "Dock"
+    }
+  }
+]

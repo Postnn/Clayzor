@@ -1,0 +1,226 @@
+[
+  {
+    "step": "search",
+    "data": {
+      "initial": [
+        "INPUT",
+        "mud",
+        "mud-input-slot mud-input-root mud-input-root-outlined m",
+        null,
+        ""
+      ],
+      "state": {
+        "path": "/virtual/Search.aspx?clid=75&StoreManager=7&StoreExcept=91",
+        "base": "http://127.0.0.1:15261/virtual/",
+        "body": "Поиск складов\nРаспорядитель — Входит — #7\n\nИсключены склады с кодами: 91\n\nРаспорядитель (из адреса)\nПеретащите заголовок колонки сюда для фильтрации\n\t\n\nТип скла",
+        "blazor": "object",
+        "css": true,
+        "js": "object"
+      },
+      "reload": "/virtual/Search.aspx?clid=75&StoreManager=7&StoreExcept=91",
+      "focus": [
+        "INPUT",
+        "mud",
+        "mud-input-slot mud-input-root mud-input-root-outlined m",
+        null,
+        ""
+      ]
+    }
+  },
+  {
+    "step": "card",
+    "data": {
+      "initial": [
+        "INPUT",
+        "clay-select-…",
+        "clay-select-…",
+        "Тип склада:*\n...",
+        ""
+      ],
+      "state": {
+        "path": "/virtual/Store.aspx?id=42",
+        "base": "http://127.0.0.1:15261/virtual/",
+        "body": "OK\nПрименить\nЭкспорт в 1С\nОбновить\nОтмена\nУправление отчётами\nПрисутствует в отчётах:\nОстатки на складах\nПлан отчёта\nДвижение товаров\nДействует:\nс:\nпо:\nТип скла",
+        "blazor": "object",
+        "css": true,
+        "js": "object"
+      },
+      "reload": "/virtual/Store.aspx?id=42",
+      "focus": [
+        "INPUT",
+        "clay-select-…",
+        "clay-select-…",
+        "Тип склада:*\n...",
+        ""
+      ]
+    }
+  },
+  {
+    "step": "plan",
+    "data": {
+      "initial": [
+        "BODY",
+        "",
+        "",
+        null,
+        "OK\nПрименить\nОбновить\nОтмена\nЗакрыть\nПла"
+      ],
+      "state": {
+        "path": "/virtual/StoreOrder.aspx?id=1&selected=2,4,999",
+        "base": "http://127.0.0.1:15261/virtual/",
+        "body": "OK\nПрименить\nОбновить\nОтмена\nЗакрыть\nПланирование отчёта по складам\nТип отчёта:\nОстатки на складах\n\nДля записи требуется подтверждение прав на полный состав отч",
+        "blazor": "object",
+        "css": true,
+        "js": "object"
+      },
+      "reload": "/virtual/StoreOrder.aspx?id=1&selected=2,4,999",
+      "focus": [
+        "BODY",
+        "",
+        "",
+        null,
+        "OK\nПрименить\nОбновить\nОтмена\nЗакрыть\nПла"
+      ]
+    }
+  },
+  {
+    "step": "print",
+    "data": {
+      "initial": [
+        "BODY",
+        "",
+        "",
+        null,
+        "Реквизиты — ООО «Северный вектор»\nПечать"
+      ],
+      "state": {
+        "path": "/virtual/StorePerson.aspx?clid=75&personId=7",
+        "base": "http://127.0.0.1:15261/virtual/",
+        "body": "Реквизиты — ООО «Северный вектор»\nПечать\nОчистить\nЯзык отчёта\nРусский\n \nEnglish\nВыберите реквизиты компании для отчёта\nНазвание\n\nООО «Северный вектор»\n\nИНН\nОГРН",
+        "blazor": "object",
+        "css": true,
+        "js": "object"
+      },
+      "reload": "/virtual/StorePerson.aspx?clid=75&personId=7",
+      "focus": [
+        "BODY",
+        "",
+        "",
+        null,
+        "Реквизиты — ООО «Северный вектор»\nПечать"
+      ]
+    }
+  },
+  {
+    "step": "bank",
+    "data": {
+      "initial": [
+        "INPUT",
+        "clay-select-…",
+        "clay-select-…",
+        "Тип склада:*\n...",
+        ""
+      ],
+      "state": {
+        "path": "/virtual/Store.aspx?id=2",
+        "base": "http://127.0.0.1:15261/virtual/",
+        "body": "OK\nПрименить\nЭкспорт в 1С\nОбновить\nОтмена\nУправление отчётами\nПрисутствует в отчётах:\nОстатки на складах\nПлан отчёта\nДвижение товаров\nДействует:\nс:\nпо:\nТип скла",
+        "blazor": "object",
+        "css": true,
+        "js": "object"
+      },
+      "reload": "/virtual/Store.aspx?id=2",
+      "focus": [
+        "INPUT",
+        "clay-select-…",
+        "clay-select-…",
+        "Тип склада:*\n...",
+        ""
+      ]
+    }
+  },
+  {
+    "step": "new",
+    "data": {
+      "initial": [
+        "INPUT",
+        "clay-select-…",
+        "clay-select-…",
+        "Тип склада:*\n...",
+        ""
+      ],
+      "state": {
+        "path": "/virtual/Store.aspx?id=0&_StoreType=21",
+        "base": "http://127.0.0.1:15261/virtual/",
+        "body": "OK\nПрименить\nЭкспорт в 1С\nОбновить\nОтмена\nДействует:\nс:\nпо:\nТип склада:*\n...\nМесто хранения:*\n...\nНазвание:*\nХранитель:*\n...\nРаспорядитель:*\n...\nПодразделение р",
+        "blazor": "object",
+        "css": true,
+        "js": "object"
+      },
+      "reload": "/virtual/Store.aspx?id=0&_StoreType=21",
+      "focus": [
+        "INPUT",
+        "clay-select-…",
+        "clay-select-…",
+        "Тип склада:*\n...",
+        ""
+      ]
+    }
+  },
+  {
+    "step": "next",
+    "data": {
+      "initial": [
+        "INPUT",
+        "clay-select-…",
+        "clay-select-…",
+        "Тип склада:*\n...",
+        ""
+      ],
+      "state": {
+        "path": "/virtual/Store.aspx?id=43",
+        "base": "http://127.0.0.1:15261/virtual/",
+        "body": "OK\nПрименить\nЭкспорт в 1С\nОбновить\nОтмена\nДействует:\nс:\nпо:\nТип склада:*\n...\nМесто хранения:*\n...\nНазвание:*\nХранитель:*\n...\nРаспорядитель:*\n...\nПодразделение р",
+        "blazor": "object",
+        "css": true,
+        "js": "object"
+      },
+      "reload": "/virtual/Store.aspx?id=43",
+      "focus": [
+        "INPUT",
+        "clay-select-…",
+        "clay-select-…",
+        "Тип склада:*\n...",
+        ""
+      ]
+    }
+  },
+  {
+    "step": "denied",
+    "data": {
+      "initial": [
+        "BODY",
+        "",
+        "",
+        null,
+        "Склад отсутствует или недоступен."
+      ],
+      "state": {
+        "path": "/virtual/Store.aspx?id=44",
+        "base": "http://127.0.0.1:15261/virtual/",
+        "body": "Склад отсутствует или недоступен.",
+        "blazor": "object",
+        "css": true,
+        "js": "object"
+      },
+      "reload": "/virtual/Store.aspx?id=44",
+      "focus": [
+        "BODY",
+        "",
+        "",
+        null,
+        "Склад отсутствует или недоступен."
+      ]
+    }
+  }
+]

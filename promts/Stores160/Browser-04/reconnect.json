@@ -1,0 +1,175 @@
+[
+  {
+    "step": "A",
+    "data": {
+      "value": "A54",
+      "title": "Склад № 42 *",
+      "alerts": [],
+      "save": true
+    }
+  },
+  {
+    "step": "A2-initial",
+    "data": {
+      "value": "Склад готовой продукции",
+      "title": "Склад № 42",
+      "alerts": [],
+      "save": false
+    }
+  },
+  {
+    "step": "B-initial",
+    "data": {
+      "value": "Склад готовой продукции",
+      "title": "Склад № 42",
+      "alerts": [],
+      "save": false
+    }
+  },
+  {
+    "step": "A-before",
+    "data": {
+      "value": "A54",
+      "title": "Склад № 42 *",
+      "alerts": [],
+      "save": true
+    }
+  },
+  {
+    "step": "A2-before",
+    "data": {
+      "value": "C54",
+      "title": "Склад № 42 *",
+      "alerts": [],
+      "save": true
+    }
+  },
+  {
+    "step": "B-before",
+    "data": {
+      "value": "B87",
+      "title": "Склад № 42 *",
+      "alerts": [],
+      "save": true
+    }
+  },
+  {
+    "step": "before-cut",
+    "data": [
+      {
+        "kind": "up",
+        "slot": "761741a6"
+      },
+      {
+        "kind": "up",
+        "slot": "1a445179"
+      },
+      {
+        "kind": "up",
+        "slot": "8ea1fc9c"
+      }
+    ]
+  },
+  {
+    "step": "B-live",
+    "data": {
+      "value": "B87-live",
+      "title": "Склад № 42 *",
+      "alerts": [],
+      "save": true
+    }
+  },
+  {
+    "step": "A-after",
+    "data": {
+      "value": "A54",
+      "title": "Склад № 42 *",
+      "alerts": [],
+      "save": true
+    }
+  },
+  {
+    "step": "after-cut",
+    "data": [
+      {
+        "kind": "up",
+        "slot": "761741a6"
+      },
+      {
+        "kind": "up",
+        "slot": "1a445179"
+      },
+      {
+        "kind": "up",
+        "slot": "8ea1fc9c"
+      },
+      {
+        "kind": "test-disconnect"
+      },
+      {
+        "kind": "down",
+        "slot": "761741a6"
+      },
+      {
+        "kind": "up",
+        "slot": "761741a6"
+      }
+    ]
+  },
+  {
+    "step": "A-following",
+    "data": {
+      "value": "A54-live",
+      "title": "Склад № 42 *",
+      "alerts": [],
+      "save": true
+    }
+  },
+  {
+    "step": "A-reload",
+    "data": {
+      "value": "A54-live",
+      "title": "Склад № 42 *",
+      "alerts": [],
+      "save": true
+    }
+  },
+  {
+    "step": "A2-reload",
+    "data": {
+      "value": "C54",
+      "title": "Склад № 42 *",
+      "alerts": [],
+      "save": true
+    }
+  },
+  {
+    "step": "B-reload",
+    "data": {
+      "value": "B87-live",
+      "title": "Склад № 42 *",
+      "alerts": [],
+      "save": true
+    }
+  },
+  {
+    "step": "operators",
+    "data": [
+      54,
+      54,
+      54,
+      54,
+      87,
+      87,
+      54,
+      54,
+      87,
+      54,
+      54,
+      54,
+      54,
+      87,
+      87
+    ]
+  }
+]

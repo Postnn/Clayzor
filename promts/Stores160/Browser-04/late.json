@@ -1,0 +1,63 @@
+[
+  {
+    "step": "route43",
+    "data": {
+      "value": "Второй склад",
+      "title": "Склад № 43",
+      "alerts": [],
+      "save": false
+    }
+  },
+  {
+    "step": "route42",
+    "data": {
+      "value": "Склад готовой продукции",
+      "title": "Склад № 42",
+      "alerts": [],
+      "save": false
+    }
+  },
+  {
+    "step": "route45",
+    "data": {
+      "title": "Склад",
+      "alerts": [],
+      "save": false
+    }
+  },
+  {
+    "step": "while-pending",
+    "data": {
+      "title": "Склад",
+      "alerts": [],
+      "save": false
+    }
+  },
+  {
+    "step": "after-late",
+    "data": {
+      "value": "Второй склад",
+      "title": "Склад № 43",
+      "alerts": [],
+      "save": false
+    }
+  },
+  {
+    "step": "return42",
+    "data": {
+      "value": "Склад готовой продукции",
+      "title": "Склад № 42",
+      "alerts": [],
+      "save": false
+    }
+  },
+  {
+    "step": "next",
+    "data": {
+      "value": "A42-final",
+      "title": "Склад № 42 *",
+      "alerts": [],
+      "save": true
+    }
+  }
+]

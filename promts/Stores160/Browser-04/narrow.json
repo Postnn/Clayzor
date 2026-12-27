@@ -1,0 +1,578 @@
+[
+  {
+    "step": "ordinary",
+    "data": {
+      "dialog": [
+        [
+          "Фильтр: Название\n\nПоказать только те строки, значения которых:\n\nсодержит\nУсловие\nдобавить условие\nОтмена\nПрименить",
+          [
+            [
+              "",
+              null,
+              "добавить условие"
+            ],
+            [
+              "",
+              null,
+              "Отмена"
+            ],
+            [
+              "",
+              null,
+              "Применить"
+            ]
+          ],
+          444
+        ]
+      ],
+      "focus": [
+        "INPUT",
+        "mud",
+        "mud-input-slot mud-input-root mud-input-root-outlined m",
+        null,
+        ""
+      ]
+    }
+  },
+  {
+    "step": "single-result",
+    "data": {
+      "grid": {
+        "rows": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50
+        ],
+        "chips": [
+          "Распорядитель — Входит — #7",
+          "Название: содержит «01»"
+        ],
+        "manager": true,
+        "sql": [
+          {
+            "kind": "search",
+            "actor": 54,
+            "group": false,
+            "delayed": false,
+            "iban": false,
+            "active": false,
+            "inverse": false,
+            "excluded": 91,
+            "start": 1,
+            "finish": 50,
+            "desc": false,
+            "count": 94,
+            "first": 1,
+            "hasManager": true
+          },
+          {
+            "kind": "search",
+            "actor": 54,
+            "group": false,
+            "delayed": false,
+            "iban": false,
+            "active": false,
+            "inverse": false,
+            "excluded": 91,
+            "start": 1,
+            "finish": 50,
+            "desc": false,
+            "count": 94,
+            "first": 1,
+            "hasManager": true
+          }
+        ],
+        "focus": [
+          "BODY",
+          "",
+          "",
+          null,
+          "Поиск складов\nРаспорядитель — Входит — #"
+        ]
+      },
+      "dialog": []
+    }
+  },
+  {
+    "step": "cardclassic:light",
+    "data": {
+      "color": "rgb(5, 22, 77)",
+      "background": "rgb(255, 255, 255)",
+      "box": "rgb(5, 22, 77)",
+      "checked": "true",
+      "width": "4px",
+      "height": "7px"
+    }
+  },
+  {
+    "step": "cardclassic:dark",
+    "data": {
+      "color": "rgb(228, 231, 239)",
+      "background": "rgb(255, 255, 255)",
+      "box": "rgb(228, 231, 239)",
+      "checked": "true",
+      "width": "4px",
+      "height": "7px"
+    }
+  },
+  {
+    "step": "planclassic:light",
+    "data": {
+      "color": "rgb(5, 22, 77)",
+      "background": "rgb(255, 255, 255)",
+      "box": "rgb(5, 22, 77)",
+      "checked": "true",
+      "width": "4px",
+      "height": "7px"
+    }
+  },
+  {
+    "step": "planclassic:dark",
+    "data": {
+      "color": "rgb(228, 231, 239)",
+      "background": "rgb(255, 255, 255)",
+      "box": "rgb(228, 231, 239)",
+      "checked": "true",
+      "width": "4px",
+      "height": "7px"
+    }
+  },
+  {
+    "step": "printclassic:light",
+    "data": {
+      "color": "rgb(5, 22, 77)",
+      "background": "rgb(255, 255, 255)",
+      "box": "rgb(5, 22, 77)",
+      "checked": "true",
+      "width": "4px",
+      "height": "7px"
+    }
+  },
+  {
+    "step": "printclassic:dark",
+    "data": {
+      "color": "rgb(228, 231, 239)",
+      "background": "rgb(255, 255, 255)",
+      "box": "rgb(228, 231, 239)",
+      "checked": "true",
+      "width": "4px",
+      "height": "7px"
+    }
+  },
+  {
+    "step": "search-first",
+    "data": {
+      "rows": 1,
+      "scroll": [
+        [
+          "mud-table-container",
+          21397
+        ]
+      ],
+      "buttons": [
+        [
+          "Настройка колонок",
+          176,
+          152,
+          26,
+          26,
+          false
+        ],
+        [
+          "Группировать",
+          210,
+          152,
+          26,
+          26,
+          false
+        ],
+        [
+          "Скрыть фильтры",
+          244,
+          152,
+          26,
+          26,
+          false
+        ],
+        [
+          "Выбрать записи",
+          278,
+          152,
+          26,
+          26,
+          false
+        ],
+        [
+          "",
+          312,
+          152,
+          26,
+          26,
+          false
+        ]
+      ],
+      "focus": [
+        "INPUT",
+        "mud",
+        "mud-input-slot mud-input-root mud-input-root-outlined m",
+        null,
+        ""
+      ]
+    }
+  },
+  {
+    "step": "search-bottom",
+    "data": {
+      "result": [
+        21397,
+        null
+      ],
+      "full": 1
+    }
+  },
+  {
+    "step": "columns-360",
+    "data": [
+      [
+        "Настройка колонок\nКолонка\nТип склада\nМесто хранения\nОтделение/Филиал\nНазвание\nIBAN\nРесурс/Валюта\nХранитель\nРаспорядитель\nПодразделение распорядителя\nПримечание\nНачало действия\nКонец действия\nКод догов",
+        [
+          [
+            "",
+            null,
+            ""
+          ],
+          [
+            "",
+            null,
+            ""
+          ],
+          [
+            "",
+            null,
+            "Отмена"
+          ],
+          [
+            "",
+            null,
+            "Применить"
+          ]
+        ],
+        296
+      ]
+    ]
+  },
+  {
+    "step": "esc-columns",
+    "data": [
+      [
+        "Настройка колонок\nКолонка\nТип склада\nМесто хранения\nОтделение/Филиал\nНазвание\nIBAN\nРесурс/Валюта\nХранитель\nРаспорядитель\nПодразделение распорядителя\nПримечание\nНачало действия\nКонец действия\nКод догов",
+        [
+          [
+            "",
+            null,
+            ""
+          ],
+          [
+            "",
+            null,
+            ""
+          ],
+          [
+            "",
+            null,
+            "Отмена"
+          ],
+          [
+            "",
+            null,
+            "Применить"
+          ]
+        ],
+        296
+      ]
+    ]
+  },
+  {
+    "step": "card-first",
+    "data": {
+      "rows": 0,
+      "scroll": [
+        [
+          "clay-entity-form-content",
+          282
+        ]
+      ],
+      "buttons": [
+        [
+          "OK",
+          21,
+          1,
+          96,
+          33,
+          true
+        ],
+        [
+          "Применить",
+          21,
+          42,
+          133,
+          33,
+          true
+        ],
+        [
+          "Экспорт в 1С",
+          21,
+          82,
+          148,
+          33,
+          true
+        ],
+        [
+          "Обновить",
+          21,
+          123,
+          122,
+          33,
+          false
+        ],
+        [
+          "Отмена",
+          21,
+          163,
+          104,
+          33,
+          false
+        ]
+      ],
+      "focus": [
+        "INPUT",
+        "clay-select-…",
+        "clay-select-…",
+        "Тип склада:*\n...",
+        ""
+      ]
+    }
+  },
+  {
+    "step": "card-bottom",
+    "data": {
+      "result": [
+        282,
+        282
+      ],
+      "full": 0
+    }
+  },
+  {
+    "step": "plan-first",
+    "data": {
+      "rows": 0,
+      "scroll": [
+        [
+          "clay-entity-form-content",
+          339
+        ],
+        [
+          "mud-table-container",
+          8732
+        ]
+      ],
+      "buttons": [
+        [
+          "OK",
+          21,
+          1,
+          96,
+          33,
+          true
+        ],
+        [
+          "Применить",
+          21,
+          34,
+          133,
+          33,
+          true
+        ],
+        [
+          "Обновить",
+          21,
+          66,
+          122,
+          33,
+          false
+        ],
+        [
+          "Отмена",
+          21,
+          99,
+          104,
+          33,
+          false
+        ],
+        [
+          "Закрыть",
+          21,
+          131,
+          112,
+          33,
+          false
+        ],
+        [
+          "В начало",
+          21,
+          395,
+          89,
+          37,
+          false
+        ],
+        [
+          "Выше",
+          112,
+          395,
+          64,
+          37,
+          false
+        ],
+        [
+          "Ниже",
+          178,
+          395,
+          64,
+          37,
+          false
+        ],
+        [
+          "В конец",
+          244,
+          395,
+          80,
+          37,
+          false
+        ],
+        [
+          "Исключить",
+          21,
+          434,
+          106,
+          37,
+          false
+        ],
+        [
+          "Вставить после",
+          21,
+          514,
+          156,
+          37,
+          false
+        ]
+      ],
+      "focus": [
+        "BODY",
+        "",
+        "",
+        null,
+        "OK\nПрименить\nОбновить\nОтмена\nЗакрыть\nПла"
+      ]
+    }
+  },
+  {
+    "step": "plan-bottom",
+    "data": {
+      "result": [
+        8732,
+        339
+      ],
+      "full": 2
+    }
+  },
+  {
+    "step": "print-first",
+    "data": {
+      "rows": 0,
+      "scroll": [],
+      "buttons": [
+        [
+          "Печать",
+          21,
+          48,
+          73,
+          37,
+          false
+        ],
+        [
+          "Очистить",
+          94,
+          48,
+          90,
+          37,
+          false
+        ]
+      ],
+      "focus": [
+        "DIV",
+        "",
+        "clay-checkbox clay-checkbox--clickable ",
+        "Специальный счёт (руб.)\n40702810000000000008\nСчёт\n\n407028100",
+        "Специальный счёт (руб.)"
+      ]
+    }
+  },
+  {
+    "step": "print-bottom",
+    "data": {
+      "result": [
+        0,
+        0
+      ],
+      "full": 0
+    }
+  }
+]
