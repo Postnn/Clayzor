@@ -921,3 +921,14 @@ P и S — 61 IMPLEMENTED. Q01 и Q02 BLOCKED по внешним зависим
 - src/Clayzor.Lib.Entities 5cbc4a62ea845e92993d43071fff27fd119c14e4
 - src/Kesco.App.Web.Persons 51cdc89409cfa52a3f1b5e6479763865bdbde7bf
 - tests/Clayzor.Lib.Web.Controls.Tests 037b5cc80dcec6fd3ca306c284ec564dbd306813
+
+### Persons #164 · final delivery and evidence
+
+27.12.2026 МСК. Весь адресный список #164 обработан на f0075af47a7398c8f3542a6cd7a4eecee62e7e14. Последующий коммит только реестры, свидетельства и handoff. Результаты https://github.com/Postnn/Clayzor/issues/157#issuecomment-8120884120. Команды, отказ до правки, повторы и ограничения приведены в promts/Persons_Clayzor_Migration/evidence/Audit164.md. Изолированная часть PE-059 и PE-063–071 FIXED. Внешний ключ версии WhatDo=1 BLOCKED. На отдельном стенде нужны проверка SQL, WSDL и доставка между окнами.
+
+Release 0 ошибок, адресно 79/79, профиль 1050/1050, потребители 816 и пропуск Stores. В первом полном запуске 4568 успешных, один пропуск и отказ Tel на переходе /next. Отдельно 1/1, полный повтор 4569 успешных и пропуск Stores, без падений. UI Persons 114 и 14, Users 20 и 9, Node 54/54, SOAP 111 и синтетические контракты 16. verify.py и 6 тестов прошли. audit 1 по P30. Q01/Q02 BLOCKED. Ветки не переключались, merge и интеграционные конфликты не затрагивались. Рабочие данные, приложения и процессы не использовались для проверок. Ранее запущенные Persons и Users остаются без перезапуска на прежних версиях.
+
+Предшествующие 40 локальных путей UI в Entities, Controls, Menu.Queries, Persons и Controls.Tests сохранены отдельно от коммитов #164. Дополнительно собрана локальная версия с этими правками, профиль 1068/1068. Для независимой приёмки использовать точные опубликованные gitlink. Следующий шаг #149 — проверить только переданные ID по #153. Для P28-B получить от владельца процедуры надёжный ключ версии. Не открывать прежнюю смену автоматически.
+- src/Clayzor.Lib.Entities 5cbc4a62ea845e92993d43071fff27fd119c14e4
+- src/Kesco.App.Web.Persons 51cdc89409cfa52a3f1b5e6479763865bdbde7bf
+- tests/Clayzor.Lib.Web.Controls.Tests 037b5cc80dcec6fd3ca306c284ec564dbd306813
