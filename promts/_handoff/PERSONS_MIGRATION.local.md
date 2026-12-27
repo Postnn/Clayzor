@@ -932,3 +932,21 @@ Release 0 ошибок, адресно 79/79, профиль 1050/1050, потр
 - src/Clayzor.Lib.Entities 5cbc4a62ea845e92993d43071fff27fd119c14e4
 - src/Kesco.App.Web.Persons 51cdc89409cfa52a3f1b5e6479763865bdbde7bf
 - tests/Clayzor.Lib.Web.Controls.Tests 037b5cc80dcec6fd3ca306c284ec564dbd306813
+
+### Передача Kimi · Persons · 27.12.2026 МСК · интерфейс опубликован в kimi
+
+Копия C:\CLAYZOR-KIMI\Clayzor. Поверх [сданного #164](https://github.com/Postnn/Clayzor/issues/164#issuecomment-8120927259) на 6d670bbfbc847626d3bee6e8b427076582325957 по отдельному поручению владельца опубликованы все 40 локальных путей в пяти модулях. Состав закреплён gitlink коммита с этой записью. В Controls локальная ветка kimi привязана к существующей origin/kimi. Все пять SHA сверены с GitHub.
+
+- src/Clayzor.Lib.Entities c402e2b4637b6898b4c9c1ac585757754bcfd8d1
+- src/Clayzor.Lib.Web.Controls a197bf63b26e78a6c535ec342b9cf158943255e9
+- src/Clayzor.Lib.Web.Menu.Queries 24b49a73a79310bc8ced2a0bcd66873fa16b7325
+- src/Kesco.App.Web.Persons 7c323af29fa5107496afe4f52d79d77acf7ba355
+- tests/Clayzor.Lib.Web.Controls.Tests 025d9955bbdb9ef85ec4ef738037e5bd9bf80e12
+
+**Состав изменений.** Все редакторы Persons и досье, кроме поиска. Компактные подписи слева, адаптивность, заголовок в окне, главное меню ClayNavigationMenu по образцу Inventory с общей группой оформления, скрытие пустых разделов и редактирование данных лица. Проверка актуальности только при наличии контактов, сводка долга при настроенном DS_Buh. Для ЮЛ без страны при изменении периода сохранены прежние КПП и полное название. При правке связи передаётся ключ строки без параметров создания. Поиск, ClayGrid и ClayTree не менять. Общая отрисовка меню затрагивает также Inventory и Locations.
+
+**Проверки.** Release Clayzor.sln --no-restore, 255 предупреждений, 0 ошибок. На полном составе с интерфейсом dotnet test tests/Clayzor.Lib.Web.Controls.Tests -c Release --no-build --filter 'FullyQualifiedName!~Browser' дал 4588 успешных тестов и 0 падений. Единственный пропуск StoreSoapContractTests.Framework требует отдельной сборки legacy-клиента. Ранее профиль с UI прошёл 1068/1068. Проверки в браузере до #164 охватывали открытие и отмену редакторов лица, реквизитов, работников, ответственных и типов. Реальные записи не выполнялись.
+
+**Следующее действие Kimi** — после команды владельца сверить HEAD и origin/kimi, gitlink и статус модулей, прочитать AGENTS.md и применимые инструкции. Архив поверх копии не накатывать. Прежние GOAL и передачи H1–H4 не возобновлять. Для проверки итогового интерфейса нужны отдельные прогоны на разрешённом стенде, включая заполненные контакты, внешние счета, склады и свидетельства. Ограничения P28-B, P39, Q01/Q02, ASMX и независимая приёмка #149 остаются в силе. См. promts/Persons_Clayzor_Migration/evidence/Audit164.md и [результаты #157](https://github.com/Postnn/Clayzor/issues/157#issuecomment-8120884120).
+
+Persons 5024 и Users 5022 при подготовке передачи работали на прежних сборках. Перед запуском сверить статус, каталог и владельца через Launcher. При публикации в Git процессы не перезапускались. Не трогать main и чужую копию Stores.
