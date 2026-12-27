@@ -1,0 +1,10 @@
+[
+  { "wait": "document.querySelector('.persons-name-pair input')" },
+  { "fill": ".persons-name-pair input", "text": "Синтетическая" },
+  { "clickText": "Отмена" },
+  { "wait": "document.querySelector('.mud-dialog')" },
+  { "eval": "({ before: document.activeElement?.outerHTML.slice(0,500), dialog: !!document.querySelector('.mud-dialog') })" },
+  { "key": "Escape" },
+  { "eval": "new Promise(resolve => setTimeout(() => resolve({ after: document.activeElement?.outerHTML.slice(0,500), dialog: !!document.querySelector('.mud-dialog'), input: document.querySelector('.persons-name-pair input').value }), 2000))" },
+  { "shot": "after-one-escape" }
+]

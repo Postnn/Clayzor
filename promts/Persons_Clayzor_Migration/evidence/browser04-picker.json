@@ -1,0 +1,9 @@
+[
+  { "wait": "document.querySelector('#persons-search-grid button[aria-label=\"Выбрать\"]')" },
+  { "eval": "window.browser04Calls = { returned: [], opened: [], closed: 0 }; window.claySelectAdvancedSearch.returnValue = (id, value) => { window.browser04Calls.returned.push({ id, value }); return true; }; window.claySelectAdvancedSearch.close = () => { window.browser04Calls.closed++; }; window.clayFormWindow.open = (url, key) => { window.browser04Calls.opened.push({ url, key }); return true; }; true" },
+  { "click": "#persons-search-grid button[aria-label=\"Выбрать\"]" },
+  { "wait": "window.browser04Calls.returned.length === 1" },
+  { "eval": "window.browser04Calls" },
+  { "assert": "window.browser04Calls.returned.length === 1 && window.browser04Calls.returned[0].id === '0123456789abcdef0123456789abcdef' && window.browser04Calls.returned[0].value.length === 1 && window.browser04Calls.returned[0].value[0].value > 0 && window.browser04Calls.returned[0].value[0].label.length > 0 && window.browser04Calls.opened.length === 0" },
+  { "shot": "selected" }
+]

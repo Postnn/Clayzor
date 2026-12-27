@@ -1,0 +1,8 @@
+[
+  { "wait": "document.querySelector('.persons-editor')" },
+  { "click": ".persons-editor .mud-select" },
+  { "wait": "document.querySelector('.mud-popover-open')" },
+  { "eval": "({ selected: document.querySelector('.persons-editor .mud-select input')?.value ?? document.querySelector('.persons-editor .mud-select').innerText, options: Array.from(document.querySelectorAll('.mud-popover-open [role=\"option\"],.mud-popover-open .mud-list-item')).map(x => x.innerText), addressVisible: document.body.innerText.includes('Адрес:') })" },
+  { "shot": "types" },
+  { "key": "Escape" }
+]

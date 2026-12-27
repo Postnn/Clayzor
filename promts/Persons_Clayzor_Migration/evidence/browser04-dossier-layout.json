@@ -1,0 +1,14 @@
+[
+  { "wait": "document.querySelectorAll('.persons-section').length > 0" },
+  { "eval": "new Promise(resolve => setTimeout(() => resolve({ theme: document.documentElement.className, bodyClass: document.body.className, density: document.documentElement.getAttribute('data-clay-density') }), 2000))" },
+  { "shot": "1920" },
+  { "viewport": { "width": 1366, "height": 900 } },
+  { "eval": "({ width: innerWidth, documentWidth: document.documentElement.scrollWidth, sections: document.querySelectorAll('.persons-section').length })" },
+  { "shot": "1366" },
+  { "viewport": { "width": 1155, "height": 900 } },
+  { "eval": "({ width: innerWidth, documentWidth: document.documentElement.scrollWidth, sections: document.querySelectorAll('.persons-section').length })" },
+  { "shot": "1155" },
+  { "viewport": { "width": 360, "height": 800 } },
+  { "eval": "new Promise(resolve => setTimeout(() => resolve({ width: innerWidth, documentWidth: document.documentElement.scrollWidth, sections: document.querySelectorAll('.persons-section').length, overflow: Array.from(document.querySelectorAll('body *')).map(x => ({ x, r: x.getBoundingClientRect() })).filter(v => v.r.right > innerWidth + 1 && v.r.width > 0).slice(0,10).map(v => ({ tag: v.x.tagName, cls: v.x.className?.toString().slice(0,100), right: v.r.right })) }), 1000))" },
+  { "shot": "360" }
+]

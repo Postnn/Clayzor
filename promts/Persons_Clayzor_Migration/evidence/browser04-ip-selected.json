@@ -1,0 +1,17 @@
+[
+  { "wait": "document.querySelector('.persons-name-pair input')" },
+  { "click": ".persons-editor .mud-select" },
+  { "wait": "document.querySelector('.mud-popover-open')" },
+  { "clickText": "Индивидуальный предприниматель" },
+  { "wait": "!document.querySelector('.mud-popover-open')" },
+  { "fill": ".persons-name-pair input", "text": "Иванова" },
+  { "key": "Tab" },
+  { "eval": "document.querySelectorAll('.persons-editor .mud-select')[1].setAttribute('data-browser04-nickname', 'true'); true" },
+  { "click": "[data-browser04-nickname=\"true\"]" },
+  { "wait": "document.querySelector('.mud-popover-open')" },
+  { "eval": "Array.from(document.querySelectorAll('.mud-popover-open [role=\"option\"],.mud-popover-open .mud-list-item')).map(x => x.innerText)" },
+  { "shot": "nickname-options" },
+  { "key": "Escape" },
+  { "eval": "({ surname: document.querySelector('.persons-name-pair input').value, selects: Array.from(document.querySelectorAll('.persons-editor .mud-select')).map(x => x.innerText), registrationVisible: document.body.innerText.includes('ОКВЭД') })" },
+  { "shot": "ip-selected" }
+]

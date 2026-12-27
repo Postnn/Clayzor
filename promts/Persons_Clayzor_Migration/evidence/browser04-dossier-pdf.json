@@ -1,0 +1,7 @@
+[
+  { "wait": "document.querySelectorAll('.persons-section').length > 0" },
+  { "media": "print" },
+  { "eval": "Array.from(document.querySelectorAll('.clay-entity-form-layout,.persons-section,.clay-entity-form-content,.clay-filter-section__body')).map(x => ({ cls: x.className, display: getComputedStyle(x).display, visibility: getComputedStyle(x).visibility, height: x.getBoundingClientRect().height }))" },
+  { "shot": "print-css" },
+  { "pdf": "a4" }
+]

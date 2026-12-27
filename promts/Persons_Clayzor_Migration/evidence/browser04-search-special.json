@@ -1,0 +1,16 @@
+[
+  { "wait": "document.querySelector('input[placeholder*=\"Поиск по псевдониму\"]')" },
+  { "fill": "input[placeholder*='Поиск по псевдониму']", "text": "А Б" },
+  { "key": "Enter" },
+  { "wait": "document.querySelector('.clay-search-results').innerText.includes('Всего:') || document.body.innerText.includes('не найдены')" },
+  { "assert": "!document.body.innerText.includes('Подробности ошибки')" },
+  { "fill": "input[placeholder*='Поиск по псевдониму']", "text": "D'Arcy" },
+  { "key": "Enter" },
+  { "wait": "document.querySelector('.clay-search-results').innerText.includes('Всего:') || document.body.innerText.includes('не найдены')" },
+  { "assert": "document.querySelector('input[placeholder*=\"Поиск по псевдониму\"]').value === \"D'Arcy\" && !document.body.innerText.includes('Подробности ошибки')" },
+  { "fill": "input[placeholder*='Поиск по псевдониму']", "text": "A&B" },
+  { "key": "Enter" },
+  { "wait": "document.querySelector('.clay-search-results').innerText.includes('Всего:') || document.body.innerText.includes('не найдены')" },
+  { "assert": "document.querySelector('input[placeholder*=\"Поиск по псевдониму\"]').value === 'A&B' && !document.body.innerText.includes('Подробности ошибки')" },
+  { "shot": "special" }
+]

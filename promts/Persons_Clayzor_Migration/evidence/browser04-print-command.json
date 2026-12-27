@@ -1,0 +1,13 @@
+[
+  { "wait": "document.querySelectorAll('.persons-section').length > 0" },
+  { "eval": "new Promise(resolve => setTimeout(() => resolve(true), 2000))" },
+  { "eval": "document.querySelector('[title=\"Лицо\"]').focus(); document.activeElement === document.querySelector('[title=\"Лицо\"]')" },
+  { "key": "ArrowDown" },
+  { "wait": "Array.from(document.querySelectorAll('button,a')).some(x => x.innerText.trim() === 'Печать' && x.getBoundingClientRect().height > 0)" },
+  { "eval": "window.browser04PrintCalls = 0; window.print = () => { window.browser04PrintCalls++; }; true" },
+  { "clickText": "Печать" },
+  { "wait": "window.browser04PrintCalls === 1" },
+  { "eval": "new Promise(resolve => setTimeout(() => resolve({ printCalls: window.browser04PrintCalls, menuOpen: document.querySelector('[title=\"Лицо\"]').getAttribute('aria-expanded') }), 1000))" },
+  { "assert": "window.browser04PrintCalls === 1" },
+  { "shot": "print-command" }
+]

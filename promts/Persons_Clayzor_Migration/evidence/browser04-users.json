@@ -1,0 +1,5 @@
+[
+  { "wait": "document.body.innerText.includes('Открыть связанное физическое лицо')" },
+  { "clickContains": "Открыть связанное физическое лицо" },
+  { "expectPage": true }
+]

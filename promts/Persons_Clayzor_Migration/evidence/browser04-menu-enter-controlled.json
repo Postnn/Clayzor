@@ -1,0 +1,9 @@
+[
+  { "wait": "document.querySelectorAll('.persons-section').length > 0" },
+  { "eval": "new Promise(resolve => setTimeout(() => resolve(true), 2000))" },
+  { "eval": "document.querySelector('[title=\"Лицо\"]').focus(); ({ active: document.activeElement.outerHTML, expanded: document.activeElement.getAttribute('aria-expanded') })" },
+  { "key": "Enter" },
+  { "eval": "new Promise(resolve => setTimeout(() => resolve({ expanded: document.querySelector('[title=\"Лицо\"]').getAttribute('aria-expanded'), printVisible: Array.from(document.querySelectorAll('button,a')).some(x => x.innerText.trim() === 'Печать' && x.getBoundingClientRect().height > 0), panels: Array.from(document.querySelectorAll('[class*=\"panel\"]')).filter(x => x.getBoundingClientRect().height > 0).map(x => ({ cls: x.className, text: x.innerText })) }), 2000))" },
+  { "assert": "document.querySelector('[title=\"Лицо\"]').getAttribute('aria-expanded') === null && !Array.from(document.querySelectorAll('button,a')).some(x => x.innerText.trim() === 'Печать' && x.getBoundingClientRect().height > 0)" },
+  { "shot": "enter-controlled" }
+]

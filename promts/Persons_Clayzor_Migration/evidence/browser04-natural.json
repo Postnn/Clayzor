@@ -1,0 +1,23 @@
+[
+  { "wait": "document.querySelector('.persons-name-pair input')" },
+  { "eval": "Array.from(document.querySelectorAll('.clay-form-toolbar-button')).forEach(x => x.setAttribute('data-browser04', x.innerText.trim())); true" },
+  { "fill": ".persons-name-pair input", "text": "Синтетическая" },
+  { "fill": "#persons-natural-birthday", "text": "31.02.2026" },
+  { "key": "Tab" },
+  { "clickText": "Обновить" },
+  { "wait": "document.body.innerText.includes('дат') || document.querySelector('.mud-input-error')" },
+  { "assert": "document.querySelector('.persons-name-pair input').value === 'Синтетическая'" },
+  { "shot": "invalid-date" },
+  { "clickText": "Отмена" },
+  { "wait": "document.querySelector('.mud-dialog')" },
+  { "key": "Escape" },
+  { "eval": "({ dialogAfterEscape: !!document.querySelector('.mud-dialog'), active: document.activeElement ? document.activeElement.outerHTML.slice(0, 500) : null })" },
+  { "key": "Escape" },
+  { "wait": "!document.querySelector('.mud-dialog')" },
+  { "eval": "new Promise(resolve => setTimeout(() => resolve(true), 1000))" },
+  { "assert": "document.querySelector('.persons-name-pair input').value === 'Синтетическая'" },
+  { "viewport": { "width": 360, "height": 800 } },
+  { "eval": "({ width: innerWidth, documentWidth: document.documentElement.scrollWidth, inputs: document.querySelectorAll('input').length })" },
+  { "eval": "Array.from(document.querySelectorAll('body *')).map(x => ({ tag: x.tagName, cls: x.className && x.className.toString().slice(0, 160), rect: x.getBoundingClientRect() })).filter(x => x.rect.right > innerWidth + 1 && x.rect.width > 0).slice(0, 20).map(x => ({ tag: x.tag, cls: x.cls, left: x.rect.left, right: x.rect.right, width: x.rect.width }))" },
+  { "shot": "360" }
+]

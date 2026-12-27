@@ -1,0 +1,5 @@
+[
+  { "wait": "document.querySelector('button[aria-label=\"Изменить выбранную версию\"]')" },
+  { "click": "button[aria-label=\"Изменить выбранную версию\"]" },
+  { "expectPage": "/Requisites.aspx" }
+]

@@ -1,0 +1,21 @@
+[
+  { "wait": "document.querySelector('.persons-name-pair input')" },
+  { "fill": ".persons-name-pair input", "text": "Синтетическая" },
+  { "fill": "#persons-natural-birthday", "text": "31.02.2026" },
+  { "key": "Tab" },
+  { "clickText": "Обновить" },
+  { "wait": "document.body.innerText.includes('дат') || document.querySelector('.mud-input-error')" },
+  { "clickText": "Отмена" },
+  { "wait": "document.querySelector('.mud-dialog')" },
+  { "clickText": "Продолжить редактирование" },
+  { "wait": "!document.querySelector('.mud-dialog')" },
+  { "eval": "new Promise(resolve => setTimeout(() => resolve(true), 1000))" },
+  { "click": ".persons-name-pair input" },
+  { "eval": "new Promise(resolve => setTimeout(() => resolve({ active: document.activeElement?.outerHTML.slice(0,300), tooltips: Array.from(document.querySelectorAll('.mud-tooltip')).map(x => ({ cls: x.className, text: x.innerText, display: getComputedStyle(x).display, visibility: getComputedStyle(x).visibility, opacity: getComputedStyle(x).opacity, rect: x.getBoundingClientRect().toJSON() })) }), 1500))" },
+  { "eval": "new Promise(resolve => setTimeout(() => resolve({ active: document.activeElement?.outerHTML.slice(0,300), tooltips: Array.from(document.querySelectorAll('.mud-tooltip')).map(x => ({ cls: x.className, text: x.innerText, display: getComputedStyle(x).display, visibility: getComputedStyle(x).visibility, opacity: getComputedStyle(x).opacity, rect: x.getBoundingClientRect().toJSON() })) }), 15000))" },
+  { "shot": "tooltip-after-wait" },
+  { "assert": "document.querySelector('.persons-name-pair input').value === 'Синтетическая'" },
+  { "viewport": { "width": 360, "height": 800 } },
+  { "eval": "({ width: innerWidth, documentWidth: document.documentElement.scrollWidth, tooltip: !!document.querySelector('.mud-tooltip'), input: document.querySelector('.persons-name-pair input').value })" },
+  { "shot": "360-no-tooltip" }
+]

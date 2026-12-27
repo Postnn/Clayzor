@@ -1,0 +1,9 @@
+[
+  { "wait": "document.querySelector('input[placeholder*=\"Поиск по псевдониму\"]')" },
+  { "fill": "input[placeholder*='Поиск по псевдониму']", "text": "" },
+  { "key": "Enter" },
+  { "wait": "document.querySelectorAll('.clay-grid tbody tr').length > 0" },
+  { "viewport": { "width": 360, "height": 800 } },
+  { "eval": "new Promise(resolve => setTimeout(() => resolve({ width: innerWidth, documentWidth: document.documentElement.scrollWidth, details: (() => { const x = document.querySelector('.clay-tree-panel-details'); if (!x) return null; const r = x.getBoundingClientRect(); return { cls: x.className, top: r.top, bottom: r.bottom, height: r.height }; })(), filters: Array.from(document.querySelectorAll('.clay-filter-section')).map(x => { const r = x.getBoundingClientRect(); return { text: x.innerText.split('\\n')[0], top: r.top, bottom: r.bottom, height: r.height }; }), rows: Array.from(document.querySelectorAll('.clay-grid tbody tr')).slice(0,2).map(x => { const r = x.getBoundingClientRect(); return { top: r.top, bottom: r.bottom }; }) }), 1000))" },
+  { "shot": "mobile-controlled" }
+]
