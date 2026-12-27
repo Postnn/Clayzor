@@ -1,0 +1,219 @@
+{
+  "issue": 160,
+  "base": {
+    ".": "c46140bf7cc3f969bf0fd11982908cdb9e6fce65",
+    "src/Clayzor.App.Web.MedicalTests": "a0673cc50d408bac0e8a426dce9c343d992ce737",
+    "src/Clayzor.Lib.DALC": "786fed7a55d7fbf7d8515dac0b90c91a13ca1879",
+    "src/Clayzor.Lib.Entities": "1e49435243f8c512d32833d2118fc70bbd19b6c0",
+    "src/Clayzor.Lib.Web.Controls": "546096b0cfac1ce6ea2be316ffbd5161fb3f40e0",
+    "src/Clayzor.Lib.Web.DBSelect": "abf8807c0798e9315cbae2bf20045d6e41e19db1",
+    "src/Clayzor.Lib.Web.Menu.Queries": "24b49a73a79310bc8ced2a0bcd66873fa16b7325",
+    "src/Clayzor.Lib.Web.Settings": "80d8cd3c487654589560f85d86d91a570490414c",
+    "src/Kesco.App.Web.Inventory": "50dac4ad0886ef64825643e030543cbf8955b78f",
+    "src/Kesco.App.Web.Locations": "64ecd3978eb3e5bc72ed1c87ea833a30ee2f5988",
+    "src/Kesco.App.Web.Persons": "870007c1cc22ebb7c5c48ff42fad63a587bb33d9",
+    "src/Kesco.App.Web.Resources": "a0ce9173ddb88689ce0ae21eb5710ab6bff6ce62",
+    "src/Kesco.App.Web.Stores": "dc0d5e10cf2e2f7d8bde530d53168858870ccebe",
+    "src/Kesco.App.Web.Themes": "302772de0e18076a2a82dd3582766089e77d1250",
+    "src/Kesco.App.Web.Users": "4d7d386c9e6db22a8036c01bb16daf2fac9d0629",
+    "tests/Clayzor.Lib.Web.Controls.Tests": "8b2416e7d2267ba677e347ce4f0ba9d6b67162a3",
+    "tools/Clayzor.Launcher": "6e1894d9b4b82a0fc42e02d58e69f07e2879c137"
+  },
+  "published": {
+    "src/Kesco.App.Web.Stores": "52652f03273044fb4268287e3dd2f50447b4105a",
+    "tests/Clayzor.Lib.Web.Controls.Tests": "d98c591a557af9e5a4f1b0c81ee8de4ea2adc6d9"
+  },
+  "tested_blobs": {
+    "src/Kesco.App.Web.Stores/Components/Pages/StoreEditor.Actions.cs": "04eb3fd90a355513f7b8ef2a65d4ce65808690a0",
+    "src/Kesco.App.Web.Stores/Components/Pages/StoreEditor.razor": "e2e164236a7cea29a84a9a0f8055cd7373341d96",
+    "tests/Clayzor.Lib.Web.Controls.Tests/Stores160/StoreDossierTests.cs": "fce07d9cdd0af86e1ab6ac371a8d688efef9ff1d",
+    "tests/Clayzor.Lib.Web.Controls.Tests/Stores160/StoreDraftBoundary.test.mjs": "c2ec1eb70ef0c11bf42bddd0975db07f0332de62",
+    "tests/Clayzor.Lib.Web.Controls.Tests/Stores160/StoreDraftIsolationTests.cs": "73be137a20ff14640355080d308c7ac1ccc5de02",
+    "tests/Clayzor.Lib.Web.Controls.Tests/Stores160/StoreSettingsAfterMergeTests.cs": "469d3b40f76554e9e32de7cd3687ed60918d3153"
+  },
+  "DLL_SHA256_before_after": {
+    "Clayzor.Lib.Web.Controls.Tests.dll": [
+      "5d10eeca77d40b443e212826f06106ce027cf1f9b727df8fbfab27ee4cc9da84",
+      "5d10eeca77d40b443e212826f06106ce027cf1f9b727df8fbfab27ee4cc9da84"
+    ],
+    "Kesco.App.Web.Persons.dll": [
+      "4fb9323b9b6fbc0b1ea69cce3abdd62b620737c2826875e3f04d85906e3f5d3e",
+      "4fb9323b9b6fbc0b1ea69cce3abdd62b620737c2826875e3f04d85906e3f5d3e"
+    ],
+    "Clayzor.Lib.Web.Controls.dll": [
+      "d2501e537b0f663d7d34ef74579167dd28aa39c72353b5e4849725d39744b539",
+      "d2501e537b0f663d7d34ef74579167dd28aa39c72353b5e4849725d39744b539"
+    ],
+    "Clayzor.Lib.Entities.dll": [
+      "237f64411b1971e791f00ca2463cae9182881b7ca7f952a4aed84d765859335d",
+      "237f64411b1971e791f00ca2463cae9182881b7ca7f952a4aed84d765859335d"
+    ],
+    "Kesco.App.Web.Stores.dll": [
+      "d999f394462db08d9f5ed10f2a4d02cb9bb4ff66b76a2dfa0f8c5e94e4cefc19",
+      "a5393ce7eb528d07aa6f06d322d7738403091a4fd9b54d20787244a06498dfbf"
+    ]
+  },
+  "filters": {
+    "initial8": "FullyQualifiedName~P18DocumentMenu|FullyQualifiedName~P18ProjectChangesDuringRefresh|FullyQualifiedName~StoreDossierTests.Edit|FullyQualifiedName~StoreSurfaceTests.Print",
+    "original4": "FullyQualifiedName~StoreDraftIsolationTests|FullyQualifiedName~StoreDossierTests.Requisites|FullyQualifiedName~StoreSettingsAfterMergeTests",
+    "target4": "FullyQualifiedName~StoreDossierTests|FullyQualifiedName~PersonDossierP15Tests|FullyQualifiedName~P18DocumentMenu|FullyQualifiedName~P18ProjectChangesDuringRefresh|FullyQualifiedName~StoreDossierTests.Edit|FullyQualifiedName~StoreSurfaceTests.Print|FullyQualifiedName~StoreSettingsAfterMergeTests|FullyQualifiedName~StoreDraftIsolationTests|FullyQualifiedName~StorePresenceTests|FullyQualifiedName~StoreEditorTests|FullyQualifiedName~StoreGoalRepairTests|FullyQualifiedName~StoreGridTests|FullyQualifiedName~StoreSecondPassTests.DraftAfterCommit",
+    "profile4": "FullyQualifiedName~Tests.Store&FullyQualifiedName!~Browser"
+  },
+  "runs": {
+    "initial8": {
+      "counts": {
+        "Passed": 8
+      },
+      "trxSha256": "a9994e7c9c03b2a1d9928594c4cf1f0ef56369bef38525a50b93e7a7cd494ee7"
+    },
+    "original4": {
+      "counts": {
+        "Failed": 6,
+        "Passed": 12
+      },
+      "trxSha256": "e5108bcfe6a089adbd84b47ec8d5abefed812f90db5d4ff46e5362b85ae9af19"
+    },
+    "target4": {
+      "counts": {
+        "Passed": 84
+      },
+      "trxSha256": "59d6f907b161f01e75f3191c77df8d93f716668aa55499eddd85dfec0c4860fb"
+    },
+    "profile4": {
+      "counts": {
+        "Passed": 478
+      },
+      "trxSha256": "1fa07a5e9fc581da1e97ec800be691d25899e72a152e7731dfc1466c10e886cc"
+    }
+  },
+  "original4_to_target4": {
+    "StoreDossierTests.Requisites(scenario: \"denied\")": [
+      "Passed",
+      "Passed"
+    ],
+    "StoreDossierTests.Requisites(scenario: \"duplicate\")": [
+      "Passed",
+      "Passed"
+    ],
+    "StoreDossierTests.Requisites(scenario: \"lost-project\")": [
+      "Passed",
+      "Passed"
+    ],
+    "StoreDossierTests.Requisites(scenario: \"missing\")": [
+      "Passed",
+      "Passed"
+    ],
+    "StoreDossierTests.Requisites(scenario: \"none\")": [
+      "Passed",
+      "Passed"
+    ],
+    "StoreDossierTests.Requisites(scenario: \"print\")": [
+      "Passed",
+      "Passed"
+    ],
+    "StoreDossierTests.Requisites(scenario: \"project\")": [
+      "Passed",
+      "Passed"
+    ],
+    "StoreDraftIsolationTests.InputDuringRegistration": [
+      "Failed",
+      "Passed"
+    ],
+    "StoreDraftIsolationTests.StaleRegistration(back: False, failure: False)": [
+      "Passed",
+      "Passed"
+    ],
+    "StoreDraftIsolationTests.StaleRegistration(back: False, failure: True)": [
+      "Failed",
+      "Passed"
+    ],
+    "StoreDraftIsolationTests.StaleRegistration(back: True, failure: False)": [
+      "Passed",
+      "Passed"
+    ],
+    "StoreDraftIsolationTests.StaleRegistration(back: True, failure: True)": [
+      "Failed",
+      "Passed"
+    ],
+    "StoreDraftIsolationTests.StaleWrite(back: False)": [
+      "Failed",
+      "Passed"
+    ],
+    "StoreDraftIsolationTests.StaleWrite(back: True)": [
+      "Failed",
+      "Passed"
+    ],
+    "StoreDraftIsolationTests.TwoSessions(drafts: False)": [
+      "Passed",
+      "Passed"
+    ],
+    "StoreDraftIsolationTests.TwoSessions(drafts: True)": [
+      "Failed",
+      "Passed"
+    ],
+    "StoreSettingsAfterMergeTests.ColumnVisibility": [
+      "Passed",
+      "Passed"
+    ],
+    "StoreSettingsAfterMergeTests.CompositeCancel": [
+      "Passed",
+      "Passed"
+    ]
+  },
+  "profileClasses": {
+    "PersonDossierP15Tests": 1,
+    "Store146ProfileTests": 9,
+    "Store146QueryTests": 5,
+    "Store150AuthenticationTests": 2,
+    "Store150BankTests": 3,
+    "Store150FaceTests": 8,
+    "Store150RecoveryTests": 6,
+    "Store150RouteTests": 19,
+    "Store150Tests": 14,
+    "Store152MixedModes": 7,
+    "Store152MixedTests": 24,
+    "Store152Tests": 22,
+    "StoreActionTests": 3,
+    "StoreAdditionalTests": 9,
+    "StoreAtomicTests": 8,
+    "StoreCardTests": 5,
+    "StoreConditionsTests": 12,
+    "StoreDossierTests": 12,
+    "StoreDraftIsolationTests": 9,
+    "StoreEditorTests": 6,
+    "StoreEntryTests": 29,
+    "StoreExpandCompatibilityTests": 5,
+    "StoreG1PaginationTests": 2,
+    "StoreGoalRepairTests": 22,
+    "StoreGridTests": 7,
+    "StoreIssue145Tests": 10,
+    "StoreLimitsTests": 1,
+    "StoreLookupTests": 9,
+    "StoreOwnerTests": 9,
+    "StorePlanNumberTests": 2,
+    "StorePlanPartyTests": 5,
+    "StorePlanSaveTests": 9,
+    "StorePlanTests": 2,
+    "StorePreferencesTests": 5,
+    "StorePresenceTests": 1,
+    "StoreR2Commands": 11,
+    "StoreR2LookupTests": 7,
+    "StoreR3PagingTests": 3,
+    "StoreR3ProjectionTests": 1,
+    "StoreR5RelatedTests": 4,
+    "StoreRepairProfileTests": 3,
+    "StoreRepairTests": 26,
+    "StoreRequisiteTests": 5,
+    "StoreScopeCommands": 1,
+    "StoreSearchFormTests": 38,
+    "StoreSearchStageTests": 10,
+    "StoreSecondPassTests": 20,
+    "StoreSelectionTests": 5,
+    "StoreSettingsAfterMergeTests": 2,
+    "StoreSoapContractTests": 8,
+    "StoreSoapSearchTests": 2,
+    "StoreSurfaceTests": 3,
+    "StoreUiLayoutTests": 17,
+    "StoreWriteTests": 10
+  }
+}
