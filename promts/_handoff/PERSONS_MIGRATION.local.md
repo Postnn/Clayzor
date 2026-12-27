@@ -907,3 +907,10 @@ P и S — 61 IMPLEMENTED. Q01 и Q02 BLOCKED по внешним зависим
 - src/Clayzor.Lib.Entities 1fde9fb482b24535706e1ef12361795d74757c68
 - src/Kesco.App.Web.Persons 4da830c841aee63ca9a7d5bb6e26c8720a24aa93
 - tests/Clayzor.Lib.Web.Controls.Tests 5f205e092c611398063d4c22b27363162790f286
+
+### Persons #164 · PE-067 to PE-069
+
+Восемь ID обработаны. Исправление URL и приёма одного результата внешнего редактора, повтор чтения при занятости или ошибке, безопасный выход в досье после удаления связи без владельца. Адресно 145/145, включая один DML в модели настоящего StoreEditor, ответ через ApplyAsync, смену типа секции, потерю прав и отмену. Внешняя доставка и фактические службы не проверялись. Дальше PE-070–071, общие прогоны, реестры и сдача.
+- src/Clayzor.Lib.Entities 1fde9fb482b24535706e1ef12361795d74757c68
+- src/Kesco.App.Web.Persons 4f59278e2ffa3e9ee9939a70a5f6e5ae681f5317
+- tests/Clayzor.Lib.Web.Controls.Tests 2939b489cb43ce845c2f345cb194dd8dc96b8bee
