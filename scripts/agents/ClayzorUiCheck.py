@@ -303,7 +303,8 @@ METHODS = {
 }
 JS = """ClayDraftRam ClayEditorFocusScope ClayEditorScope ClayFieldChange ClayGridPrint
 ClaySelectAdvancedSearch ClaySelectDraftText ClayTooltipViewport ClayTransientSensitiveInputs
-ClayTreeKeyboard ClayTreePanel InventoryParentRefresh PhoneTemplateDraftStreams UsersPhotoCrop""".split()
+ClayTreeKeyboard ClayTreePanel InventoryParentRefresh PhoneTemplateDraftStreams UsersPhotoCrop
+personsDossierPrint""".split()
 
 
 def read_trx(trx, expected):
