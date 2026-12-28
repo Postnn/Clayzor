@@ -31,7 +31,7 @@ UI_PIN = {
     '.agents/skills/clayzor-ui-layout/references/persons.md': '6a0b79ffc2637a85d614791ca14af880d949dc39b9780b4fa34298333bb9105e',
     '.agents/skills/clayzor-ui-migration/SKILL.md': '9bd2f9fda3e10eca3822a1314e02d3c52706dcb4a3ce8f2ea7f131a0112afa5a',
     '.agents/skills/clayzor-ui-migration/references/map.md': 'ab0078c98942c1c32f39b943ed48bd8b1eae5083798a4fcb081508a2e66417a6',
-    '.agents/skills/clayzor-ui-validation/SKILL.md': 'f203e98e3fdabd2df627dbb4d248f8f7b173d109285725959f1458ed6fc787b7',
+    '.agents/skills/clayzor-ui-validation/SKILL.md': '6381fa062691be50f980ad1caa97b61898487e998cd856e4ea764eedf85fdba8',
     '.agents/skills/clayzor-ui-validation/references/PersonsSearchUiExample.cs.txt': '88a88989b31746f4305125416872c14c4dbd4c188c6ce351cd6745e28cdc533e',
     '.agents/skills/clayzor-ui-validation/references/budget.example.json': 'f67e05157d979b856a326a0c7a957878bdae91677d0890ad8cc355a943d202f8',
     '.agents/skills/clayzor-ui-validation/references/commands.md': '4ff76d539534f7e2bd6173b83964f5ed85cdfaf1b34cee5191d96cf0512cf2e1',
@@ -80,7 +80,7 @@ V11_ADDED = (".agents/skills/clayzor-ui-validation/references/stores.json",)
 
 EDITOR_DIR = ".agents/skills/clayzor-editor-conventions"
 EDITOR_PIN = {
-    ".agents/skills/clayzor-editor-conventions/SKILL.md": "a6a8d0803e7b27735e0d0799246f676d9e9031ce497287dc3e0df2e7fa82d6bd",
+    ".agents/skills/clayzor-editor-conventions/SKILL.md": "bc780104b5238db9587ed5838e05657051e35e1b6008a7341fd6af63cfcfd6f5",
     ".agents/skills/clayzor-editor-conventions/references/stores.md": "8421eb9d417fe854925814fd2d1d3c115b98371418fb0363969d89d460a2389a",
 }
 
@@ -128,6 +128,8 @@ def project(cwd):
     return None
 
 
+PRE_ERROR_EDITOR = "a6a8d0803e7b27735e0d0799246f676d9e9031ce497287dc3e0df2e7fa82d6bd"
+PRE_ERROR_VALIDATION = "f203e98e3fdabd2df627dbb4d248f8f7b173d109285725959f1458ed6fc787b7"
 PRE_DIALOG_EDITOR = "f16939740ea07a8b791104a9f0830066d16180d8aec1b5d068d6fc9dd44d2b3d"
 
 
@@ -145,9 +147,12 @@ def verified(root, *, version=CURRENT, legacy=False, previous_editor=False):
     require(rules.is_file() and regular(rules) and rules.resolve() == rules, "AGENTS.md")
     editor = EDITOR_DIR + "/SKILL.md" in pins
     if previous_editor:
-        require(editor and rules.stat().st_size <= 256 * 1024 and
-                b"ClayDialogActions" not in rules.read_bytes(), EDITOR_DIR)
-        pins = {**pins, EDITOR_DIR + "/SKILL.md": PRE_DIALOG_EDITOR}
+        require(rules.stat().st_size <= 256 * 1024, EDITOR_DIR)
+        instructions = rules.read_bytes()
+        require("ClayDialogActions и ошибок ClayErrorBar".encode() not in instructions, EDITOR_DIR)
+        pins = {**pins, ".agents/skills/clayzor-ui-validation/SKILL.md": PRE_ERROR_VALIDATION}
+        if editor:
+            pins[EDITOR_DIR + "/SKILL.md"] = PRE_ERROR_EDITOR if b"ClayDialogActions" in instructions else PRE_DIALOG_EDITOR
     if editor:
         require(not legacy and version == CURRENT, EDITOR_DIR)
     else:
@@ -223,11 +228,12 @@ def session_context(root, code):
         docs = verified(root)
     except ValueError as current_error:
         # Другая рабочая копия может оставаться на полном предыдущем профиле.
-        if os.path.lexists(root / EDITOR_DIR):
-            try:
-                return context(verified(root, previous_editor=True), code)
-            except (OSError, ValueError, RuntimeError):
-                raise current_error
+        if os.path.lexists(root / ".agents/skills/clayzor-ui-validation/SKILL.md"):
+            for legacy in (False, True):
+                try:
+                    return context(verified(root, previous_editor=True, legacy=legacy), code)
+                except (OSError, ValueError, RuntimeError):
+                    continue
         for version in (CURRENT, "1.1", "1"):
             try:
                 docs = verified(root, version=version, legacy=True)

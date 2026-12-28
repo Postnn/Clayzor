@@ -80,6 +80,9 @@ class UiSession(unittest.TestCase):
         self.assertIn("OK → Применить → Обновить → Отмена", body)
         self.assertIn("ClayDialogActions", body)
         self.assertIn("ClayToolbarButton", body)
+        self.assertIn("ClayErrorBar", desc)
+        self.assertIn("SQL 229/230", body)
+        self.assertIn("ровно один ClayErrorBar", docs["clayzor-ui-validation"][1])
         for client in session.CLIENTS:
             message = self.fire(client)
             self.assertIn("CZ135-" + client.upper(), message)
