@@ -1,0 +1,649 @@
+[
+  {
+    "step": "modal-shown",
+    "data": {
+      "open": true,
+      "focus": "INPUT",
+      "id": "store-name",
+      "inside": false,
+      "value": "ABC",
+      "title": "Несохранённые изменения",
+      "closeIcons": 0,
+      "actions": [
+        "Продолжить редактирование",
+        "Закрыть без сохранения",
+        "Отменить мои изменения и загрузить из БД"
+      ],
+      "header": [
+        600,
+        53
+      ],
+      "width": 600,
+      "scroll": 600
+    }
+  },
+  {
+    "step": "modal-after",
+    "data": {
+      "open": true,
+      "focus": "INPUT",
+      "id": "store-name",
+      "inside": false,
+      "value": "ABC",
+      "title": "Несохранённые изменения",
+      "closeIcons": 0,
+      "actions": [
+        "Продолжить редактирование",
+        "Закрыть без сохранения",
+        "Отменить мои изменения и загрузить из БД"
+      ],
+      "header": [
+        600,
+        53
+      ],
+      "width": 600,
+      "scroll": 600
+    }
+  },
+  {
+    "step": "modal-background",
+    "data": {
+      "open": true,
+      "focus": "INPUT",
+      "id": "store-name",
+      "inside": false,
+      "value": "ABCx",
+      "title": "Несохранённые изменения",
+      "closeIcons": 0,
+      "actions": [
+        "Продолжить редактирование",
+        "Закрыть без сохранения",
+        "Отменить мои изменения и загрузить из БД"
+      ],
+      "header": [
+        600,
+        53
+      ],
+      "width": 600,
+      "scroll": 600
+    }
+  },
+  {
+    "step": "continued",
+    "data": "ABCx"
+  },
+  {
+    "step": "modal-reopened",
+    "data": {
+      "open": true,
+      "focus": "BUTTON",
+      "id": "",
+      "inside": true,
+      "value": "",
+      "title": "Несохранённые изменения",
+      "closeIcons": 0,
+      "actions": [
+        "Продолжить редактирование",
+        "Закрыть без сохранения",
+        "Отменить мои изменения и загрузить из БД"
+      ],
+      "header": [
+        600,
+        53
+      ],
+      "width": 600,
+      "scroll": 600
+    }
+  },
+  {
+    "step": "dialogAfter",
+    "data": false
+  },
+  {
+    "step": "type2-initial",
+    "data": {
+      "values": [
+        "Склад",
+        "Терминал № 2",
+        "Север",
+        "Вектор",
+        "Логистика",
+        "Товары",
+        ""
+      ],
+      "list": [],
+      "canApply": false,
+      "heading": "Склад № 42"
+    }
+  },
+  {
+    "step": "type2-pending",
+    "data": {
+      "values": [
+        "Склад",
+        "Терминал № 2",
+        "",
+        "Вектор",
+        "Логистика",
+        "Товары",
+        ""
+      ],
+      "list": [],
+      "canApply": true,
+      "heading": "Склад № 42 *"
+    }
+  },
+  {
+    "step": "type2-esc",
+    "data": {
+      "values": [
+        "Склад",
+        "Терминал № 2",
+        "",
+        "Вектор",
+        "Логистика",
+        "Товары",
+        ""
+      ],
+      "list": [],
+      "canApply": true,
+      "heading": "Склад № 42 *"
+    }
+  },
+  {
+    "step": "type2-tab",
+    "data": {
+      "values": [
+        "Склад",
+        "Терминал № 2",
+        "",
+        "Вектор",
+        "Логистика",
+        "Товары",
+        ""
+      ],
+      "list": [],
+      "canApply": true,
+      "heading": "Склад № 42 *"
+    }
+  },
+  {
+    "step": "list2-initial",
+    "data": {
+      "values": [
+        "Склад",
+        "Терминал № 2",
+        "Север",
+        "Вектор",
+        "Логистика",
+        "Товары",
+        ""
+      ],
+      "list": [],
+      "canApply": false,
+      "heading": "Склад № 42"
+    }
+  },
+  {
+    "step": "list2-pending",
+    "data": {
+      "values": [
+        "Склад",
+        "Терминал № 2",
+        "Север",
+        "Вектор",
+        "Логистика",
+        "Товары",
+        ""
+      ],
+      "list": [
+        "Север",
+        "Вектор"
+      ],
+      "canApply": false,
+      "heading": "Склад № 42"
+    }
+  },
+  {
+    "step": "list2-esc",
+    "data": {
+      "values": [
+        "Склад",
+        "Терминал № 2",
+        "Север",
+        "Вектор",
+        "Логистика",
+        "Товары",
+        ""
+      ],
+      "list": [],
+      "canApply": false,
+      "heading": "Склад № 42"
+    }
+  },
+  {
+    "step": "list2-tab",
+    "data": {
+      "values": [
+        "Склад",
+        "Терминал № 2",
+        "Север",
+        "Вектор",
+        "Логистика",
+        "Товары",
+        ""
+      ],
+      "list": [],
+      "canApply": false,
+      "heading": "Склад № 42"
+    }
+  },
+  {
+    "step": "type3-initial",
+    "data": {
+      "values": [
+        "Склад",
+        "Терминал № 2",
+        "Север",
+        "Вектор",
+        "Логистика",
+        "Товары",
+        ""
+      ],
+      "list": [],
+      "canApply": false,
+      "heading": "Склад № 42"
+    }
+  },
+  {
+    "step": "type3-pending",
+    "data": {
+      "values": [
+        "Склад",
+        "Терминал № 2",
+        "Север",
+        "",
+        "Товары",
+        ""
+      ],
+      "list": [],
+      "canApply": true,
+      "heading": "Склад № 42 *"
+    }
+  },
+  {
+    "step": "type3-esc",
+    "data": {
+      "values": [
+        "Склад",
+        "Терминал № 2",
+        "Север",
+        "",
+        "Товары",
+        ""
+      ],
+      "list": [],
+      "canApply": true,
+      "heading": "Склад № 42 *"
+    }
+  },
+  {
+    "step": "type3-tab",
+    "data": {
+      "values": [
+        "Склад",
+        "Терминал № 2",
+        "Север",
+        "",
+        "Товары",
+        ""
+      ],
+      "list": [],
+      "canApply": true,
+      "heading": "Склад № 42 *"
+    }
+  },
+  {
+    "step": "list3-initial",
+    "data": {
+      "values": [
+        "Склад",
+        "Терминал № 2",
+        "Север",
+        "Вектор",
+        "Логистика",
+        "Товары",
+        ""
+      ],
+      "list": [],
+      "canApply": false,
+      "heading": "Склад № 42"
+    }
+  },
+  {
+    "step": "list3-pending",
+    "data": {
+      "values": [
+        "Склад",
+        "Терминал № 2",
+        "Север",
+        "Вектор",
+        "Логистика",
+        "Товары",
+        ""
+      ],
+      "list": [
+        "Север",
+        "Вектор"
+      ],
+      "canApply": false,
+      "heading": "Склад № 42"
+    }
+  },
+  {
+    "step": "list3-esc",
+    "data": {
+      "values": [
+        "Склад",
+        "Терминал № 2",
+        "Север",
+        "Вектор",
+        "Логистика",
+        "Товары",
+        ""
+      ],
+      "list": [],
+      "canApply": false,
+      "heading": "Склад № 42"
+    }
+  },
+  {
+    "step": "list3-tab",
+    "data": {
+      "values": [
+        "Склад",
+        "Терминал № 2",
+        "Север",
+        "Вектор",
+        "Логистика",
+        "Товары",
+        ""
+      ],
+      "list": [],
+      "canApply": false,
+      "heading": "Склад № 42"
+    }
+  },
+  {
+    "step": "cardclassic:light",
+    "data": {
+      "color": "rgb(5, 22, 77)",
+      "background": "rgb(255, 255, 255)",
+      "box": "rgb(5, 22, 77)",
+      "checked": "true",
+      "width": "4px",
+      "height": "7px"
+    }
+  },
+  {
+    "step": "cardclassic:dark",
+    "data": {
+      "color": "rgb(228, 231, 239)",
+      "background": "rgb(255, 255, 255)",
+      "box": "rgb(228, 231, 239)",
+      "checked": "true",
+      "width": "4px",
+      "height": "7px"
+    }
+  },
+  {
+    "step": "planclassic:light",
+    "data": {
+      "color": "rgb(5, 22, 77)",
+      "background": "rgb(255, 255, 255)",
+      "box": "rgb(5, 22, 77)",
+      "checked": "true",
+      "width": "4px",
+      "height": "7px"
+    }
+  },
+  {
+    "step": "planclassic:dark",
+    "data": {
+      "color": "rgb(228, 231, 239)",
+      "background": "rgb(255, 255, 255)",
+      "box": "rgb(228, 231, 239)",
+      "checked": "true",
+      "width": "4px",
+      "height": "7px"
+    }
+  },
+  {
+    "step": "printclassic:light",
+    "data": {
+      "color": "rgb(5, 22, 77)",
+      "background": "rgb(255, 255, 255)",
+      "box": "rgb(5, 22, 77)",
+      "checked": "true",
+      "width": "4px",
+      "height": "7px"
+    }
+  },
+  {
+    "step": "printclassic:dark",
+    "data": {
+      "color": "rgb(228, 231, 239)",
+      "background": "rgb(255, 255, 255)",
+      "box": "rgb(228, 231, 239)",
+      "checked": "true",
+      "width": "4px",
+      "height": "7px"
+    }
+  },
+  {
+    "step": "raw0",
+    "data": {
+      "entered": [
+        "31.02",
+        "false",
+        false
+      ],
+      "blur": [
+        "31.02",
+        "false",
+        false
+      ],
+      "after": [
+        "01.01.2025",
+        "false",
+        false
+      ],
+      "message": "Карточка обновлена."
+    }
+  },
+  {
+    "step": "raw80",
+    "data": {
+      "entered": [
+        "31.02",
+        "false",
+        false
+      ],
+      "blur": [
+        "31.02",
+        "true",
+        true
+      ],
+      "after": [
+        "01.01.2025",
+        "false",
+        false
+      ],
+      "message": "Карточка обновлена."
+    }
+  },
+  {
+    "step": "raw900",
+    "data": {
+      "entered": [
+        "31.02",
+        "false",
+        false
+      ],
+      "blur": [
+        "31.02",
+        "true",
+        true
+      ],
+      "after": [
+        "31.02",
+        "true",
+        true
+      ],
+      "message": "Уведомления обновлены. Ввод сохранён в форме."
+    }
+  },
+  {
+    "step": "plan",
+    "data": {
+      "focus": [
+        "BODY",
+        "",
+        "",
+        null,
+        "OK\nПрименить\nОбновить\nОтмена\nЗакрыть\nПла"
+      ],
+      "available": true
+    }
+  },
+  {
+    "step": "typed",
+    "data": ""
+  },
+  {
+    "step": "manual",
+    "data": "2"
+  },
+  {
+    "step": "modal",
+    "data": {
+      "width": 600,
+      "height": 182.390625,
+      "inside": false,
+      "active": "INPUT",
+      "activeName": "store-target",
+      "buttons": [
+        "Продолжить редактирование",
+        "Закрыть без сохранения",
+        "Отменить мои изменения и загрузить из БД"
+      ]
+    }
+  },
+  {
+    "step": "modal-esc",
+    "data": {
+      "width": 600,
+      "height": 182.390625,
+      "inside": false,
+      "active": "INPUT",
+      "activeName": "store-target",
+      "buttons": [
+        "Продолжить редактирование",
+        "Закрыть без сохранения",
+        "Отменить мои изменения и загрузить из БД"
+      ]
+    }
+  },
+  {
+    "step": "address",
+    "data": {
+      "path": "/Store",
+      "query": [
+        [
+          "id",
+          "0"
+        ],
+        [
+          "clid",
+          "75"
+        ],
+        [
+          "_StoreType",
+          "21"
+        ],
+        [
+          "_StoreStorage",
+          "3"
+        ],
+        [
+          "_StoreKeeper",
+          "8"
+        ],
+        [
+          "_StoreManager",
+          "7"
+        ],
+        [
+          "_StoreResource",
+          "4"
+        ],
+        [
+          "_StoreName",
+          "Seed"
+        ],
+        [
+          "returnFormat",
+          "items"
+        ],
+        [
+          "return",
+          "1"
+        ],
+        [
+          "returnAck",
+          "1"
+        ]
+      ],
+      "name": "clay-search-…"
+    }
+  },
+  {
+    "step": "return",
+    "data": {
+      "targets": [
+        "/Search.aspx"
+      ],
+      "focus": [
+        "BODY",
+        "",
+        "",
+        null,
+        "Настроить фильтр\nПоиск складов\nТип склад"
+      ],
+      "n": [
+        {
+          "kind": "synthetic-save",
+          "number": 1
+        },
+        {
+          "kind": "search",
+          "actor": 54,
+          "group": false,
+          "delayed": false,
+          "iban": false,
+          "active": false,
+          "inverse": false,
+          "excluded": 0,
+          "start": 1,
+          "finish": 50,
+          "desc": false,
+          "ordinary": false,
+          "count": 95,
+          "first": 1,
+          "hasManager": true
+        }
+      ],
+      "row": "Dock"
+    }
+  }
+]

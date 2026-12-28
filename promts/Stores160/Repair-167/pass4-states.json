@@ -1,0 +1,54 @@
+[
+  {
+    "step": "mixedclassic:dark",
+    "data": {
+      "state": "mixed",
+      "disabled": null,
+      "opacity": "1",
+      "background": "rgb(26, 31, 51)",
+      "border": "rgb(138, 147, 168)",
+      "mark": "rgb(228, 231, 239)"
+    }
+  },
+  {
+    "step": "disabledclassic:dark",
+    "data": {
+      "state": "false",
+      "disabled": "",
+      "opacity": "0.5",
+      "background": "rgb(26, 31, 51)",
+      "border": "rgb(138, 147, 168)",
+      "mark": null
+    }
+  },
+  {
+    "step": "028-states-classic:dark",
+    "data": "PASS"
+  },
+  {
+    "step": "mixedclassic:light",
+    "data": {
+      "state": "mixed",
+      "disabled": null,
+      "opacity": "1",
+      "background": "rgb(255, 255, 255)",
+      "border": "rgb(82, 98, 124)",
+      "mark": "rgb(5, 22, 77)"
+    }
+  },
+  {
+    "step": "disabledclassic:light",
+    "data": {
+      "state": "false",
+      "disabled": "",
+      "opacity": "0.5",
+      "background": "rgb(255, 255, 255)",
+      "border": "rgb(82, 98, 124)",
+      "mark": null
+    }
+  },
+  {
+    "step": "028-states-classic:light",
+    "data": "PASS"
+  }
+]

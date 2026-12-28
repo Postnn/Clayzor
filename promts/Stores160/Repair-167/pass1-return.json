@@ -1,0 +1,195 @@
+[
+  {
+    "step": "cancel",
+    "data": {
+      "before": {
+        "id": "",
+        "tag": "BUTTON",
+        "inside": false,
+        "focused": true,
+        "trigger": true,
+        "label": ""
+      },
+      "childSession": "/Store",
+      "left": [
+        "/Search.aspx"
+      ],
+      "after": {
+        "id": "",
+        "tag": "BUTTON",
+        "inside": false,
+        "focused": true,
+        "trigger": true,
+        "label": ""
+      },
+      "delta": []
+    }
+  },
+  {
+    "step": "031-cancel",
+    "data": "PASS"
+  },
+  {
+    "step": "close",
+    "data": {
+      "before": {
+        "id": "",
+        "tag": "BUTTON",
+        "inside": false,
+        "focused": true,
+        "trigger": true,
+        "label": ""
+      },
+      "childSession": "/Store",
+      "left": [
+        "/Search.aspx"
+      ],
+      "after": {
+        "id": "",
+        "tag": "BUTTON",
+        "inside": false,
+        "focused": true,
+        "trigger": true,
+        "label": ""
+      },
+      "delta": []
+    }
+  },
+  {
+    "step": "031-close",
+    "data": "PASS"
+  },
+  {
+    "step": "pencil",
+    "data": {
+      "before": {
+        "id": "",
+        "tag": "BUTTON",
+        "inside": false,
+        "focused": true,
+        "trigger": true,
+        "label": ""
+      },
+      "childSession": "/Store",
+      "left": [
+        "/Search.aspx"
+      ],
+      "after": {
+        "id": "",
+        "tag": "BUTTON",
+        "inside": false,
+        "focused": true,
+        "trigger": true,
+        "label": ""
+      },
+      "delta": [
+        {
+          "kind": "card",
+          "actor": 54,
+          "id": 1
+        },
+        {
+          "kind": "card",
+          "actor": 54,
+          "id": 1
+        }
+      ]
+    }
+  },
+  {
+    "step": "031-pencil",
+    "data": "PASS"
+  },
+  {
+    "step": "other",
+    "data": {
+      "before": {
+        "id": "",
+        "tag": "BUTTON",
+        "inside": false,
+        "focused": true,
+        "trigger": true,
+        "label": ""
+      },
+      "childSession": "/Store",
+      "left": [
+        "/Search.aspx"
+      ],
+      "after": {
+        "id": "",
+        "tag": "BUTTON",
+        "inside": false,
+        "focused": true,
+        "trigger": true,
+        "label": ""
+      },
+      "delta": []
+    }
+  },
+  {
+    "step": "031-other",
+    "data": "PASS"
+  },
+  {
+    "step": "ok",
+    "data": {
+      "before": {
+        "id": "",
+        "tag": "BUTTON",
+        "inside": false,
+        "focused": true,
+        "trigger": true,
+        "label": ""
+      },
+      "childSession": "/Store",
+      "left": [
+        "/Search.aspx"
+      ],
+      "after": {
+        "id": "",
+        "tag": "BUTTON",
+        "inside": false,
+        "focused": true,
+        "trigger": true,
+        "label": ""
+      },
+      "delta": [
+        {
+          "kind": "synthetic-save",
+          "number": 1
+        },
+        {
+          "kind": "card",
+          "actor": 54,
+          "id": 42
+        },
+        {
+          "kind": "card",
+          "actor": 54,
+          "id": 42
+        },
+        {
+          "kind": "search",
+          "actor": 54,
+          "group": false,
+          "delayed": false,
+          "iban": false,
+          "active": false,
+          "inverse": false,
+          "excluded": 0,
+          "start": 1,
+          "finish": 50,
+          "desc": false,
+          "ordinary": false,
+          "count": 95,
+          "first": 1,
+          "hasManager": true
+        }
+      ]
+    }
+  },
+  {
+    "step": "031-ok",
+    "data": "PASS"
+  }
+]

@@ -1,0 +1,44 @@
+[
+  {
+    "asset": "stores-window.js",
+    "code": 200,
+    "hash": "6EF0BA56DE4976150E00257D349D67611652746A5080AE6D58DB62AA72D2B87A",
+    "matches": true
+  },
+  {
+    "asset": "stores-search.css",
+    "code": 200,
+    "hash": "3A5D0D9BDC7C3E893C26ECA600B787D24F62738ABAE387ECD3BDF6773291E0C7",
+    "matches": true
+  },
+  {
+    "asset": "_content/Clayzor/js/claySelectAdvancedSearch.js",
+    "code": 200,
+    "hash": "905D73076A5050B548F58346001CB546FC73F92CA390339D1A3EBB7471843C46",
+    "matches": true
+  },
+  {
+    "asset": "_content/Clayzor/js/clayDraftStore.js",
+    "code": 200,
+    "hash": "6227CBE35181CE4E2459E8B12C2B423C74A79DDD50F0350D75A2CA0A1250EA77",
+    "matches": true
+  },
+  {
+    "asset": "_content/Clayzor/css/clay.css",
+    "code": 200,
+    "hash": "C57FF5F72BB39F4D3F7ABA44BDD4A97D640AE1D3D162A46D2BCE71C0A7E556FF",
+    "matches": true
+  },
+  {
+    "asset": "_content/Clayzor/js/clayEditorFocus.js",
+    "code": 200,
+    "hash": "BDB484E3BB553182D15B6CF4843E7E31F5748388EB7720891DC85F62A0640415",
+    "matches": true
+  },
+  {
+    "asset": "_framework/blazor.web.js",
+    "code": 200,
+    "hash": "765AC868F5C2B32EB8DADC5D1D9B804D0E90AC7ACE179DEB2997DC2E5444215B",
+    "matches": null
+  }
+]

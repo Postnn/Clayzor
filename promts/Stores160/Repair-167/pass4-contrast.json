@@ -1,0 +1,392 @@
+[
+  {
+    "step": "cardclassic:dark",
+    "data": [
+      {
+        "state": "true",
+        "disabled": null,
+        "bg": "rgb(26, 31, 51)",
+        "border": "rgb(228, 231, 239)",
+        "mark": "rgb(228, 231, 239)",
+        "ratio": 13.182645977468173
+      },
+      {
+        "state": "false",
+        "disabled": null,
+        "bg": "rgb(26, 31, 51)",
+        "border": "rgb(138, 147, 168)",
+        "mark": null,
+        "ratio": 5.295849424907912
+      }
+    ]
+  },
+  {
+    "step": "028-classic:darkcard",
+    "data": "PASS"
+  },
+  {
+    "step": "planclassic:dark",
+    "data": [
+      {
+        "state": "false",
+        "disabled": null,
+        "bg": "rgb(26, 31, 51)",
+        "border": "rgb(138, 147, 168)",
+        "mark": null,
+        "ratio": 5.295849424907912
+      },
+      {
+        "state": "true",
+        "disabled": null,
+        "bg": "rgb(26, 31, 51)",
+        "border": "rgb(228, 231, 239)",
+        "mark": "rgb(228, 231, 239)",
+        "ratio": 13.182645977468173
+      },
+      {
+        "state": "false",
+        "disabled": null,
+        "bg": "rgb(26, 31, 51)",
+        "border": "rgb(138, 147, 168)",
+        "mark": null,
+        "ratio": 5.295849424907912
+      },
+      {
+        "state": "true",
+        "disabled": null,
+        "bg": "rgb(26, 31, 51)",
+        "border": "rgb(228, 231, 239)",
+        "mark": "rgb(228, 231, 239)",
+        "ratio": 13.182645977468173
+      },
+      {
+        "state": "false",
+        "disabled": null,
+        "bg": "rgb(26, 31, 51)",
+        "border": "rgb(138, 147, 168)",
+        "mark": null,
+        "ratio": 5.295849424907912
+      },
+      {
+        "state": "false",
+        "disabled": null,
+        "bg": "rgb(26, 31, 51)",
+        "border": "rgb(138, 147, 168)",
+        "mark": null,
+        "ratio": 5.295849424907912
+      },
+      {
+        "state": "false",
+        "disabled": null,
+        "bg": "rgb(26, 31, 51)",
+        "border": "rgb(138, 147, 168)",
+        "mark": null,
+        "ratio": 5.295849424907912
+      },
+      {
+        "state": "false",
+        "disabled": null,
+        "bg": "rgb(26, 31, 51)",
+        "border": "rgb(138, 147, 168)",
+        "mark": null,
+        "ratio": 5.295849424907912
+      },
+      {
+        "state": "false",
+        "disabled": null,
+        "bg": "rgb(26, 31, 51)",
+        "border": "rgb(138, 147, 168)",
+        "mark": null,
+        "ratio": 5.295849424907912
+      },
+      {
+        "state": "false",
+        "disabled": null,
+        "bg": "rgb(26, 31, 51)",
+        "border": "rgb(138, 147, 168)",
+        "mark": null,
+        "ratio": 5.295849424907912
+      }
+    ]
+  },
+  {
+    "step": "028-classic:darkplan",
+    "data": "PASS"
+  },
+  {
+    "step": "printclassic:dark",
+    "data": [
+      {
+        "state": "true",
+        "disabled": null,
+        "bg": "rgb(26, 31, 51)",
+        "border": "rgb(228, 231, 239)",
+        "mark": "rgb(228, 231, 239)",
+        "ratio": 13.182645977468173
+      },
+      {
+        "state": "false",
+        "disabled": null,
+        "bg": "rgb(26, 31, 51)",
+        "border": "rgb(138, 147, 168)",
+        "mark": null,
+        "ratio": 5.295849424907912
+      },
+      {
+        "state": "false",
+        "disabled": null,
+        "bg": "rgb(26, 31, 51)",
+        "border": "rgb(138, 147, 168)",
+        "mark": null,
+        "ratio": 5.295849424907912
+      },
+      {
+        "state": "false",
+        "disabled": null,
+        "bg": "rgb(26, 31, 51)",
+        "border": "rgb(138, 147, 168)",
+        "mark": null,
+        "ratio": 5.295849424907912
+      },
+      {
+        "state": "false",
+        "disabled": null,
+        "bg": "rgb(26, 31, 51)",
+        "border": "rgb(138, 147, 168)",
+        "mark": null,
+        "ratio": 5.295849424907912
+      },
+      {
+        "state": "false",
+        "disabled": null,
+        "bg": "rgb(26, 31, 51)",
+        "border": "rgb(138, 147, 168)",
+        "mark": null,
+        "ratio": 5.295849424907912
+      },
+      {
+        "state": "true",
+        "disabled": null,
+        "bg": "rgb(26, 31, 51)",
+        "border": "rgb(228, 231, 239)",
+        "mark": "rgb(228, 231, 239)",
+        "ratio": 13.182645977468173
+      },
+      {
+        "state": "false",
+        "disabled": null,
+        "bg": "rgb(26, 31, 51)",
+        "border": "rgb(138, 147, 168)",
+        "mark": null,
+        "ratio": 5.295849424907912
+      },
+      {
+        "state": "false",
+        "disabled": null,
+        "bg": "rgb(26, 31, 51)",
+        "border": "rgb(138, 147, 168)",
+        "mark": null,
+        "ratio": 5.295849424907912
+      }
+    ]
+  },
+  {
+    "step": "028-classic:darkprint",
+    "data": "PASS"
+  },
+  {
+    "step": "cardclassic:light",
+    "data": [
+      {
+        "state": "true",
+        "disabled": null,
+        "bg": "rgb(255, 255, 255)",
+        "border": "rgb(5, 22, 77)",
+        "mark": "rgb(5, 22, 77)",
+        "ratio": 17.095671291570135
+      },
+      {
+        "state": "false",
+        "disabled": null,
+        "bg": "rgb(255, 255, 255)",
+        "border": "rgb(82, 98, 124)",
+        "mark": null,
+        "ratio": 6.182129273100746
+      }
+    ]
+  },
+  {
+    "step": "028-classic:lightcard",
+    "data": "PASS"
+  },
+  {
+    "step": "planclassic:light",
+    "data": [
+      {
+        "state": "false",
+        "disabled": null,
+        "bg": "rgb(255, 255, 255)",
+        "border": "rgb(82, 98, 124)",
+        "mark": null,
+        "ratio": 6.182129273100746
+      },
+      {
+        "state": "true",
+        "disabled": null,
+        "bg": "rgb(255, 255, 255)",
+        "border": "rgb(5, 22, 77)",
+        "mark": "rgb(5, 22, 77)",
+        "ratio": 17.095671291570135
+      },
+      {
+        "state": "false",
+        "disabled": null,
+        "bg": "rgb(255, 255, 255)",
+        "border": "rgb(82, 98, 124)",
+        "mark": null,
+        "ratio": 6.182129273100746
+      },
+      {
+        "state": "true",
+        "disabled": null,
+        "bg": "rgb(255, 255, 255)",
+        "border": "rgb(5, 22, 77)",
+        "mark": "rgb(5, 22, 77)",
+        "ratio": 17.095671291570135
+      },
+      {
+        "state": "false",
+        "disabled": null,
+        "bg": "rgb(255, 255, 255)",
+        "border": "rgb(82, 98, 124)",
+        "mark": null,
+        "ratio": 6.182129273100746
+      },
+      {
+        "state": "false",
+        "disabled": null,
+        "bg": "rgb(255, 255, 255)",
+        "border": "rgb(82, 98, 124)",
+        "mark": null,
+        "ratio": 6.182129273100746
+      },
+      {
+        "state": "false",
+        "disabled": null,
+        "bg": "rgb(255, 255, 255)",
+        "border": "rgb(82, 98, 124)",
+        "mark": null,
+        "ratio": 6.182129273100746
+      },
+      {
+        "state": "false",
+        "disabled": null,
+        "bg": "rgb(255, 255, 255)",
+        "border": "rgb(82, 98, 124)",
+        "mark": null,
+        "ratio": 6.182129273100746
+      },
+      {
+        "state": "false",
+        "disabled": null,
+        "bg": "rgb(255, 255, 255)",
+        "border": "rgb(82, 98, 124)",
+        "mark": null,
+        "ratio": 6.182129273100746
+      },
+      {
+        "state": "false",
+        "disabled": null,
+        "bg": "rgb(255, 255, 255)",
+        "border": "rgb(82, 98, 124)",
+        "mark": null,
+        "ratio": 6.182129273100746
+      }
+    ]
+  },
+  {
+    "step": "028-classic:lightplan",
+    "data": "PASS"
+  },
+  {
+    "step": "printclassic:light",
+    "data": [
+      {
+        "state": "true",
+        "disabled": null,
+        "bg": "rgb(255, 255, 255)",
+        "border": "rgb(5, 22, 77)",
+        "mark": "rgb(5, 22, 77)",
+        "ratio": 17.095671291570135
+      },
+      {
+        "state": "false",
+        "disabled": null,
+        "bg": "rgb(255, 255, 255)",
+        "border": "rgb(82, 98, 124)",
+        "mark": null,
+        "ratio": 6.182129273100746
+      },
+      {
+        "state": "false",
+        "disabled": null,
+        "bg": "rgb(255, 255, 255)",
+        "border": "rgb(82, 98, 124)",
+        "mark": null,
+        "ratio": 6.182129273100746
+      },
+      {
+        "state": "false",
+        "disabled": null,
+        "bg": "rgb(255, 255, 255)",
+        "border": "rgb(82, 98, 124)",
+        "mark": null,
+        "ratio": 6.182129273100746
+      },
+      {
+        "state": "false",
+        "disabled": null,
+        "bg": "rgb(255, 255, 255)",
+        "border": "rgb(82, 98, 124)",
+        "mark": null,
+        "ratio": 6.182129273100746
+      },
+      {
+        "state": "false",
+        "disabled": null,
+        "bg": "rgb(255, 255, 255)",
+        "border": "rgb(82, 98, 124)",
+        "mark": null,
+        "ratio": 6.182129273100746
+      },
+      {
+        "state": "true",
+        "disabled": null,
+        "bg": "rgb(255, 255, 255)",
+        "border": "rgb(5, 22, 77)",
+        "mark": "rgb(5, 22, 77)",
+        "ratio": 17.095671291570135
+      },
+      {
+        "state": "false",
+        "disabled": null,
+        "bg": "rgb(255, 255, 255)",
+        "border": "rgb(82, 98, 124)",
+        "mark": null,
+        "ratio": 6.182129273100746
+      },
+      {
+        "state": "false",
+        "disabled": null,
+        "bg": "rgb(255, 255, 255)",
+        "border": "rgb(82, 98, 124)",
+        "mark": null,
+        "ratio": 6.182129273100746
+      }
+    ]
+  },
+  {
+    "step": "028-classic:lightprint",
+    "data": "PASS"
+  }
+]

@@ -1,0 +1,53 @@
+[
+  {
+    "step": "insetscomfortable",
+    "data": [
+      14,
+      14,
+      14,
+      14,
+      14,
+      14,
+      14,
+      14
+    ]
+  },
+  {
+    "step": "inset-comfortable",
+    "data": "PASS"
+  },
+  {
+    "step": "insetscompact",
+    "data": [
+      14,
+      14,
+      14,
+      14,
+      14,
+      14,
+      14,
+      14
+    ]
+  },
+  {
+    "step": "inset-compact",
+    "data": "PASS"
+  },
+  {
+    "step": "insetsextra-compact",
+    "data": [
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7
+    ]
+  },
+  {
+    "step": "inset-extra-compact",
+    "data": "PASS"
+  }
+]
