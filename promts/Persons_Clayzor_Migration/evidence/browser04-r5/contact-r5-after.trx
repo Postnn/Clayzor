@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="e938a5ce-aff9-4496-bc15-b66d6525c55c" name="[account]@[machine] 2026-12-29 00:47:14" runUser="[machine]\[account]" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-29T00:47:14.6286211+03:00" queuing="2026-12-29T00:47:14.6286217+03:00" start="2026-12-29T00:47:12.6009843+03:00" finish="2026-12-29T00:47:14.6344389+03:00" />
+  <TestSettings name="default" id="fc061f24-ee05-40db-8dfc-af2e0e594355">
+    <Deployment runDeploymentRoot="[account]_[machine]_2026-12-29_00_47_14" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="f42f773c-0e30-4c68-bd04-8aed907b3968" testId="fc15a0eb-cce3-fa23-5658-808d8306c7ec" testName="Clayzor.Lib.Web.Controls.Tests.ContactFormR2Tests.B0403SamePhoneGroupRestoresOnlySelectedTypeDraft" computerName="[machine]" duration="00:00:00.0404918" startTime="2026-12-29T00:47:14.5290702+03:00" endTime="2026-12-29T00:47:14.5694436+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f42f773c-0e30-4c68-bd04-8aed907b3968" />
+    <UnitTestResult executionId="f082dca5-8def-4272-8477-b92f62bb9df2" testId="83223d43-da8a-4e4b-9876-fa09d19cda80" testName="Clayzor.Lib.Web.Controls.Tests.ContactFormR2Tests.Audit059Contact" computerName="[machine]" duration="00:00:00.7513661" startTime="2026-12-29T00:47:13.6960594+03:00" endTime="2026-12-29T00:47:14.4561521+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f082dca5-8def-4272-8477-b92f62bb9df2" />
+    <UnitTestResult executionId="33882e52-4e9b-4a56-9962-e0f4fd43e4d0" testId="6187ccc6-09dd-8f19-cfed-7112872f566c" testName="Clayzor.Lib.Web.Controls.Tests.ContactFormR2Tests.B0403SameTextGroupRestoresOnlySelectedTypeDraft" computerName="[machine]" duration="00:00:00.0700300" startTime="2026-12-29T00:47:14.4646182+03:00" endTime="2026-12-29T00:47:14.5284459+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="33882e52-4e9b-4a56-9962-e0f4fd43e4d0" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="Clayzor.Lib.Web.Controls.Tests.ContactFormR2Tests.B0403SamePhoneGroupRestoresOnlySelectedTypeDraft" storage="[workspace]\tests\clayzor.lib.web.controls.tests\bin\release\net10.0\clayzor.lib.web.controls.tests.dll" id="fc15a0eb-cce3-fa23-5658-808d8306c7ec">
+      <Execution id="f42f773c-0e30-4c68-bd04-8aed907b3968" />
+      <TestMethod codeBase="[workspace]\tests\Clayzor.Lib.Web.Controls.Tests\bin\Release\net10.0\Clayzor.Lib.Web.Controls.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Clayzor.Lib.Web.Controls.Tests.ContactFormR2Tests" name="B0403SamePhoneGroupRestoresOnlySelectedTypeDraft" />
+    </UnitTest>
+    <UnitTest name="Clayzor.Lib.Web.Controls.Tests.ContactFormR2Tests.Audit059Contact" storage="[workspace]\tests\clayzor.lib.web.controls.tests\bin\release\net10.0\clayzor.lib.web.controls.tests.dll" id="83223d43-da8a-4e4b-9876-fa09d19cda80">
+      <Execution id="f082dca5-8def-4272-8477-b92f62bb9df2" />
+      <TestMethod codeBase="[workspace]\tests\Clayzor.Lib.Web.Controls.Tests\bin\Release\net10.0\Clayzor.Lib.Web.Controls.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Clayzor.Lib.Web.Controls.Tests.ContactFormR2Tests" name="Audit059Contact" />
+    </UnitTest>
+    <UnitTest name="Clayzor.Lib.Web.Controls.Tests.ContactFormR2Tests.B0403SameTextGroupRestoresOnlySelectedTypeDraft" storage="[workspace]\tests\clayzor.lib.web.controls.tests\bin\release\net10.0\clayzor.lib.web.controls.tests.dll" id="6187ccc6-09dd-8f19-cfed-7112872f566c">
+      <Execution id="33882e52-4e9b-4a56-9962-e0f4fd43e4d0" />
+      <TestMethod codeBase="[workspace]\tests\Clayzor.Lib.Web.Controls.Tests\bin\Release\net10.0\Clayzor.Lib.Web.Controls.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Clayzor.Lib.Web.Controls.Tests.ContactFormR2Tests" name="B0403SameTextGroupRestoresOnlySelectedTypeDraft" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="fc15a0eb-cce3-fa23-5658-808d8306c7ec" executionId="f42f773c-0e30-4c68-bd04-8aed907b3968" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="83223d43-da8a-4e4b-9876-fa09d19cda80" executionId="f082dca5-8def-4272-8477-b92f62bb9df2" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="6187ccc6-09dd-8f19-cfed-7112872f566c" executionId="33882e52-4e9b-4a56-9962-e0f4fd43e4d0" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Список результатов" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="Все загруженные результаты" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="3" executed="3" passed="3" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.0.2+dd36e86129 (64-bit .NET 10.0.16)&#xD;
+[xUnit.net 00:00:00.29]   Discovering: Clayzor.Lib.Web.Controls.Tests&#xD;
+[xUnit.net 00:00:00.70]   Discovered:  Clayzor.Lib.Web.Controls.Tests&#xD;
+[xUnit.net 00:00:00.74]   Starting:    Clayzor.Lib.Web.Controls.Tests&#xD;
+[xUnit.net 00:00:01.64]   Finished:    Clayzor.Lib.Web.Controls.Tests&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

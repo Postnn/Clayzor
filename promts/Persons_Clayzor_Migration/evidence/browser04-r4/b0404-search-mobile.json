@@ -140,8 +140,8 @@
       "clickEvidence": {
         "opened": {
           "url": "http://127.0.0.1:15240/Dossier.aspx?id=1&clid=0",
-          "id": "2518FF7BA33843753D8C395C7459805C",
-          "webSocketDebuggerUrl": "ws://127.0.0.1:61885/devtools/page/2518FF7BA33843753D8C395C7459805C",
+          "id": "[token]",
+          "webSocketDebuggerUrl": "[cdp]",
           "render": {
             "url": "http://127.0.0.1:15240/Dossier.aspx?id=1&clid=0",
             "title": "1 Синтетическое досье 1",
@@ -220,8 +220,8 @@
       "clickEvidence": {
         "opened": {
           "url": "http://127.0.0.1:15240/Dossier.aspx?id=1&clid=0",
-          "id": "8C07F7916CD1A53407203ECB858BAD99",
-          "webSocketDebuggerUrl": "ws://127.0.0.1:61885/devtools/page/8C07F7916CD1A53407203ECB858BAD99",
+          "id": "[token]",
+          "webSocketDebuggerUrl": "[cdp]",
           "render": {
             "url": "http://127.0.0.1:15240/Dossier.aspx?id=1&clid=0",
             "title": "1 Синтетическое досье 1",
@@ -300,8 +300,8 @@
       "clickEvidence": {
         "opened": {
           "url": "http://127.0.0.1:15240/Dossier.aspx?id=1&clid=0",
-          "id": "D770DEFC02846708BD5609E55F0A6EAF",
-          "webSocketDebuggerUrl": "ws://127.0.0.1:61885/devtools/page/D770DEFC02846708BD5609E55F0A6EAF",
+          "id": "[token]",
+          "webSocketDebuggerUrl": "[cdp]",
           "render": {
             "url": "http://127.0.0.1:15240/Dossier.aspx?id=1&clid=0",
             "title": "1 Синтетическое досье 1",
@@ -380,8 +380,8 @@
       "clickEvidence": {
         "opened": {
           "url": "http://127.0.0.1:15240/Dossier.aspx?id=1&clid=0",
-          "id": "C28547E39448F304469D722B2C97EDAA",
-          "webSocketDebuggerUrl": "ws://127.0.0.1:61885/devtools/page/C28547E39448F304469D722B2C97EDAA",
+          "id": "[token]",
+          "webSocketDebuggerUrl": "[cdp]",
           "render": {
             "url": "http://127.0.0.1:15240/Dossier.aspx?id=1&clid=0",
             "title": "1 Синтетическое досье 1",
@@ -460,8 +460,8 @@
       "clickEvidence": {
         "opened": {
           "url": "http://127.0.0.1:15240/Dossier.aspx?id=1&clid=0",
-          "id": "565DD7182375A00C485FD777868BAA6C",
-          "webSocketDebuggerUrl": "ws://127.0.0.1:61885/devtools/page/565DD7182375A00C485FD777868BAA6C",
+          "id": "[token]",
+          "webSocketDebuggerUrl": "[cdp]",
           "render": {
             "url": "http://127.0.0.1:15240/Dossier.aspx?id=1&clid=0",
             "title": "1 Синтетическое досье 1",
@@ -540,8 +540,8 @@
       "clickEvidence": {
         "opened": {
           "url": "http://127.0.0.1:15240/Dossier.aspx?id=1&clid=0",
-          "id": "736D7BCF3A2D69A5950D3B5C6D26A6CB",
-          "webSocketDebuggerUrl": "ws://127.0.0.1:61885/devtools/page/736D7BCF3A2D69A5950D3B5C6D26A6CB",
+          "id": "[token]",
+          "webSocketDebuggerUrl": "[cdp]",
           "render": {
             "url": "http://127.0.0.1:15240/Dossier.aspx?id=1&clid=0",
             "title": "1 Синтетическое досье 1",
@@ -578,8 +578,8 @@
       "clickEvidence": {
         "opened": {
           "url": "http://127.0.0.1:15240/Dossier.aspx?id=1&clid=0",
-          "id": "971E8D5CD1F35F154CEFC313AE837E5C",
-          "webSocketDebuggerUrl": "ws://127.0.0.1:61885/devtools/page/971E8D5CD1F35F154CEFC313AE837E5C",
+          "id": "[token]",
+          "webSocketDebuggerUrl": "[cdp]",
           "render": {
             "url": "http://127.0.0.1:15240/Dossier.aspx?id=1&clid=0",
             "title": "1 Синтетическое досье 1",
@@ -611,8 +611,8 @@
       "clickEvidence": {
         "opened": {
           "url": "http://127.0.0.1:15240/Dossier.aspx?id=1&clid=0",
-          "id": "B5B3889714A3FDABDC5AAB85608CA426",
-          "webSocketDebuggerUrl": "ws://127.0.0.1:61885/devtools/page/B5B3889714A3FDABDC5AAB85608CA426",
+          "id": "[token]",
+          "webSocketDebuggerUrl": "[cdp]",
           "render": {
             "url": "http://127.0.0.1:15240/Dossier.aspx?id=1&clid=0",
             "title": "1 Синтетическое досье 1",
@@ -644,8 +644,8 @@
       "clickEvidence": {
         "opened": {
           "url": "http://127.0.0.1:15240/Dossier.aspx?id=1&clid=0",
-          "id": "F58729A7D637F964E3AE1922AE7DA28F",
-          "webSocketDebuggerUrl": "ws://127.0.0.1:61885/devtools/page/F58729A7D637F964E3AE1922AE7DA28F",
+          "id": "[token]",
+          "webSocketDebuggerUrl": "[cdp]",
           "render": {
             "url": "http://127.0.0.1:15240/Dossier.aspx?id=1&clid=0",
             "title": "1 Синтетическое досье 1",
@@ -677,8 +677,8 @@
       "clickEvidence": {
         "opened": {
           "url": "http://127.0.0.1:15240/Dossier.aspx?id=1&clid=0",
-          "id": "F1DC413896513096CC9107931D15D150",
-          "webSocketDebuggerUrl": "ws://127.0.0.1:61885/devtools/page/F1DC413896513096CC9107931D15D150",
+          "id": "[token]",
+          "webSocketDebuggerUrl": "[cdp]",
           "render": {
             "url": "http://127.0.0.1:15240/Dossier.aspx?id=1&clid=0",
             "title": "1 Синтетическое досье 1",
@@ -710,8 +710,8 @@
       "clickEvidence": {
         "opened": {
           "url": "http://127.0.0.1:15240/Dossier.aspx?id=1&clid=0",
-          "id": "A92AFD397F49CF4CA9885E8D078ABCBE",
-          "webSocketDebuggerUrl": "ws://127.0.0.1:61885/devtools/page/A92AFD397F49CF4CA9885E8D078ABCBE",
+          "id": "[token]",
+          "webSocketDebuggerUrl": "[cdp]",
           "render": {
             "url": "http://127.0.0.1:15240/Dossier.aspx?id=1&clid=0",
             "title": "1 Синтетическое досье 1",
@@ -743,8 +743,8 @@
       "clickEvidence": {
         "opened": {
           "url": "http://127.0.0.1:15240/Dossier.aspx?id=1&clid=0",
-          "id": "E6A1D28A69D746BBD849B904C28F38EC",
-          "webSocketDebuggerUrl": "ws://127.0.0.1:61885/devtools/page/E6A1D28A69D746BBD849B904C28F38EC",
+          "id": "[token]",
+          "webSocketDebuggerUrl": "[cdp]",
           "render": {
             "url": "http://127.0.0.1:15240/Dossier.aspx?id=1&clid=0",
             "title": "1 Синтетическое досье 1",
@@ -776,8 +776,8 @@
       "clickEvidence": {
         "opened": {
           "url": "http://127.0.0.1:15240/Dossier.aspx?id=1&clid=0",
-          "id": "A3A531F173EED446C2CF17A77229F4F8",
-          "webSocketDebuggerUrl": "ws://127.0.0.1:61885/devtools/page/A3A531F173EED446C2CF17A77229F4F8",
+          "id": "[token]",
+          "webSocketDebuggerUrl": "[cdp]",
           "render": {
             "url": "http://127.0.0.1:15240/Dossier.aspx?id=1&clid=0",
             "title": "1 Синтетическое досье 1",
@@ -809,8 +809,8 @@
       "clickEvidence": {
         "opened": {
           "url": "http://127.0.0.1:15240/Dossier.aspx?id=1&clid=0",
-          "id": "BF412C40D377DE59C88A8FBE7C861CE2",
-          "webSocketDebuggerUrl": "ws://127.0.0.1:61885/devtools/page/BF412C40D377DE59C88A8FBE7C861CE2",
+          "id": "[token]",
+          "webSocketDebuggerUrl": "[cdp]",
           "render": {
             "url": "http://127.0.0.1:15240/Dossier.aspx?id=1&clid=0",
             "title": "1 Синтетическое досье 1",
@@ -842,8 +842,8 @@
       "clickEvidence": {
         "opened": {
           "url": "http://127.0.0.1:15240/Dossier.aspx?id=1&clid=0",
-          "id": "267B80F6B26376D6EDDE8107201D89D0",
-          "webSocketDebuggerUrl": "ws://127.0.0.1:61885/devtools/page/267B80F6B26376D6EDDE8107201D89D0",
+          "id": "[token]",
+          "webSocketDebuggerUrl": "[cdp]",
           "render": {
             "url": "http://127.0.0.1:15240/Dossier.aspx?id=1&clid=0",
             "title": "1 Синтетическое досье 1",
@@ -875,8 +875,8 @@
       "clickEvidence": {
         "opened": {
           "url": "http://127.0.0.1:15240/Dossier.aspx?id=1&clid=0",
-          "id": "878D243CADF046774894EA4E52888C85",
-          "webSocketDebuggerUrl": "ws://127.0.0.1:61885/devtools/page/878D243CADF046774894EA4E52888C85",
+          "id": "[token]",
+          "webSocketDebuggerUrl": "[cdp]",
           "render": {
             "url": "http://127.0.0.1:15240/Dossier.aspx?id=1&clid=0",
             "title": "1 Синтетическое досье 1",
@@ -908,8 +908,8 @@
       "clickEvidence": {
         "opened": {
           "url": "http://127.0.0.1:15240/Dossier.aspx?id=1&clid=0",
-          "id": "05CD56FECF4EFDE5E30D7748BFC8DFD0",
-          "webSocketDebuggerUrl": "ws://127.0.0.1:61885/devtools/page/05CD56FECF4EFDE5E30D7748BFC8DFD0",
+          "id": "[token]",
+          "webSocketDebuggerUrl": "[cdp]",
           "render": {
             "url": "http://127.0.0.1:15240/Dossier.aspx?id=1&clid=0",
             "title": "1 Синтетическое досье 1",
@@ -933,7 +933,7 @@
       "result": "PASS"
     },
     {
-      "shot": "C:\\Users\\devadmin\\AppData\\Local\\Temp\\clayzor-persons-browser04-r4\\b0404-search-mobile-2fff98550e2b4ec298db308aab572bc3\\b0404-search-mobile-12-matrix-light-comfortable.png"
+      "shot": "[temp]\\clayzor-persons-browser04-r4\\b0404-search-mobile-[token]\\b0404-search-mobile-12-matrix-light-comfortable.png"
     },
     {
       "step": 12,
@@ -1016,8 +1016,8 @@
       "clickEvidence": {
         "opened": {
           "url": "http://127.0.0.1:15240/Dossier.aspx?id=1&clid=0",
-          "id": "71289FC032C30232AD0F6DEAFA5FB9FC",
-          "webSocketDebuggerUrl": "ws://127.0.0.1:61885/devtools/page/71289FC032C30232AD0F6DEAFA5FB9FC",
+          "id": "[token]",
+          "webSocketDebuggerUrl": "[cdp]",
           "render": {
             "url": "http://127.0.0.1:15240/Dossier.aspx?id=1&clid=0",
             "title": "1 Синтетическое досье 1",
@@ -1096,8 +1096,8 @@
       "clickEvidence": {
         "opened": {
           "url": "http://127.0.0.1:15240/Dossier.aspx?id=1&clid=0",
-          "id": "CDF9325F0895466F80C7E0B83B9B274B",
-          "webSocketDebuggerUrl": "ws://127.0.0.1:61885/devtools/page/CDF9325F0895466F80C7E0B83B9B274B",
+          "id": "[token]",
+          "webSocketDebuggerUrl": "[cdp]",
           "render": {
             "url": "http://127.0.0.1:15240/Dossier.aspx?id=1&clid=0",
             "title": "1 Синтетическое досье 1",
@@ -1176,8 +1176,8 @@
       "clickEvidence": {
         "opened": {
           "url": "http://127.0.0.1:15240/Dossier.aspx?id=1&clid=0",
-          "id": "8C174E8F5ADBF9318FC2E1E1DED07218",
-          "webSocketDebuggerUrl": "ws://127.0.0.1:61885/devtools/page/8C174E8F5ADBF9318FC2E1E1DED07218",
+          "id": "[token]",
+          "webSocketDebuggerUrl": "[cdp]",
           "render": {
             "url": "http://127.0.0.1:15240/Dossier.aspx?id=1&clid=0",
             "title": "1 Синтетическое досье 1",
@@ -1256,8 +1256,8 @@
       "clickEvidence": {
         "opened": {
           "url": "http://127.0.0.1:15240/Dossier.aspx?id=1&clid=0",
-          "id": "DD4438564EA2B337D3B15D78FD87DC67",
-          "webSocketDebuggerUrl": "ws://127.0.0.1:61885/devtools/page/DD4438564EA2B337D3B15D78FD87DC67",
+          "id": "[token]",
+          "webSocketDebuggerUrl": "[cdp]",
           "render": {
             "url": "http://127.0.0.1:15240/Dossier.aspx?id=1&clid=0",
             "title": "1 Синтетическое досье 1",
@@ -1336,8 +1336,8 @@
       "clickEvidence": {
         "opened": {
           "url": "http://127.0.0.1:15240/Dossier.aspx?id=1&clid=0",
-          "id": "9A67A571144F05D68C778F14BC86453A",
-          "webSocketDebuggerUrl": "ws://127.0.0.1:61885/devtools/page/9A67A571144F05D68C778F14BC86453A",
+          "id": "[token]",
+          "webSocketDebuggerUrl": "[cdp]",
           "render": {
             "url": "http://127.0.0.1:15240/Dossier.aspx?id=1&clid=0",
             "title": "1 Синтетическое досье 1",
@@ -1416,8 +1416,8 @@
       "clickEvidence": {
         "opened": {
           "url": "http://127.0.0.1:15240/Dossier.aspx?id=1&clid=0",
-          "id": "CFDE5107EB5C1DF1ED99D9C7EE6279E4",
-          "webSocketDebuggerUrl": "ws://127.0.0.1:61885/devtools/page/CFDE5107EB5C1DF1ED99D9C7EE6279E4",
+          "id": "[token]",
+          "webSocketDebuggerUrl": "[cdp]",
           "render": {
             "url": "http://127.0.0.1:15240/Dossier.aspx?id=1&clid=0",
             "title": "1 Синтетическое досье 1",
@@ -1454,8 +1454,8 @@
       "clickEvidence": {
         "opened": {
           "url": "http://127.0.0.1:15240/Dossier.aspx?id=1&clid=0",
-          "id": "C9627FA9A2AB09D786F7E135DE204E18",
-          "webSocketDebuggerUrl": "ws://127.0.0.1:61885/devtools/page/C9627FA9A2AB09D786F7E135DE204E18",
+          "id": "[token]",
+          "webSocketDebuggerUrl": "[cdp]",
           "render": {
             "url": "http://127.0.0.1:15240/Dossier.aspx?id=1&clid=0",
             "title": "1 Синтетическое досье 1",
@@ -1487,8 +1487,8 @@
       "clickEvidence": {
         "opened": {
           "url": "http://127.0.0.1:15240/Dossier.aspx?id=1&clid=0",
-          "id": "50AEB3F5EDC2B04CEBA39596DE53EA14",
-          "webSocketDebuggerUrl": "ws://127.0.0.1:61885/devtools/page/50AEB3F5EDC2B04CEBA39596DE53EA14",
+          "id": "[token]",
+          "webSocketDebuggerUrl": "[cdp]",
           "render": {
             "url": "http://127.0.0.1:15240/Dossier.aspx?id=1&clid=0",
             "title": "1 Синтетическое досье 1",
@@ -1520,8 +1520,8 @@
       "clickEvidence": {
         "opened": {
           "url": "http://127.0.0.1:15240/Dossier.aspx?id=1&clid=0",
-          "id": "68AF8086C75E641E4DD25D450D84C2BD",
-          "webSocketDebuggerUrl": "ws://127.0.0.1:61885/devtools/page/68AF8086C75E641E4DD25D450D84C2BD",
+          "id": "[token]",
+          "webSocketDebuggerUrl": "[cdp]",
           "render": {
             "url": "http://127.0.0.1:15240/Dossier.aspx?id=1&clid=0",
             "title": "1 Синтетическое досье 1",
@@ -1553,8 +1553,8 @@
       "clickEvidence": {
         "opened": {
           "url": "http://127.0.0.1:15240/Dossier.aspx?id=1&clid=0",
-          "id": "AC946830A3B811554239797C6856EED9",
-          "webSocketDebuggerUrl": "ws://127.0.0.1:61885/devtools/page/AC946830A3B811554239797C6856EED9",
+          "id": "[token]",
+          "webSocketDebuggerUrl": "[cdp]",
           "render": {
             "url": "http://127.0.0.1:15240/Dossier.aspx?id=1&clid=0",
             "title": "1 Синтетическое досье 1",
@@ -1586,8 +1586,8 @@
       "clickEvidence": {
         "opened": {
           "url": "http://127.0.0.1:15240/Dossier.aspx?id=1&clid=0",
-          "id": "5E7ED97250C68EDF6ABC744E676600B0",
-          "webSocketDebuggerUrl": "ws://127.0.0.1:61885/devtools/page/5E7ED97250C68EDF6ABC744E676600B0",
+          "id": "[token]",
+          "webSocketDebuggerUrl": "[cdp]",
           "render": {
             "url": "http://127.0.0.1:15240/Dossier.aspx?id=1&clid=0",
             "title": "1 Синтетическое досье 1",
@@ -1619,8 +1619,8 @@
       "clickEvidence": {
         "opened": {
           "url": "http://127.0.0.1:15240/Dossier.aspx?id=1&clid=0",
-          "id": "770867CEAAD685051B89E1A3E1E13890",
-          "webSocketDebuggerUrl": "ws://127.0.0.1:61885/devtools/page/770867CEAAD685051B89E1A3E1E13890",
+          "id": "[token]",
+          "webSocketDebuggerUrl": "[cdp]",
           "render": {
             "url": "http://127.0.0.1:15240/Dossier.aspx?id=1&clid=0",
             "title": "1 Синтетическое досье 1",
@@ -1652,8 +1652,8 @@
       "clickEvidence": {
         "opened": {
           "url": "http://127.0.0.1:15240/Dossier.aspx?id=1&clid=0",
-          "id": "559DDB0FC0669E08F330A751DB434FFF",
-          "webSocketDebuggerUrl": "ws://127.0.0.1:61885/devtools/page/559DDB0FC0669E08F330A751DB434FFF",
+          "id": "[token]",
+          "webSocketDebuggerUrl": "[cdp]",
           "render": {
             "url": "http://127.0.0.1:15240/Dossier.aspx?id=1&clid=0",
             "title": "1 Синтетическое досье 1",
@@ -1685,8 +1685,8 @@
       "clickEvidence": {
         "opened": {
           "url": "http://127.0.0.1:15240/Dossier.aspx?id=1&clid=0",
-          "id": "D5F0D5A0C79D4F6FE71C7745783005A9",
-          "webSocketDebuggerUrl": "ws://127.0.0.1:61885/devtools/page/D5F0D5A0C79D4F6FE71C7745783005A9",
+          "id": "[token]",
+          "webSocketDebuggerUrl": "[cdp]",
           "render": {
             "url": "http://127.0.0.1:15240/Dossier.aspx?id=1&clid=0",
             "title": "1 Синтетическое досье 1",
@@ -1718,8 +1718,8 @@
       "clickEvidence": {
         "opened": {
           "url": "http://127.0.0.1:15240/Dossier.aspx?id=1&clid=0",
-          "id": "E6CDDDC767103942A3730A7D08A1D901",
-          "webSocketDebuggerUrl": "ws://127.0.0.1:61885/devtools/page/E6CDDDC767103942A3730A7D08A1D901",
+          "id": "[token]",
+          "webSocketDebuggerUrl": "[cdp]",
           "render": {
             "url": "http://127.0.0.1:15240/Dossier.aspx?id=1&clid=0",
             "title": "1 Синтетическое досье 1",
@@ -1751,8 +1751,8 @@
       "clickEvidence": {
         "opened": {
           "url": "http://127.0.0.1:15240/Dossier.aspx?id=1&clid=0",
-          "id": "D5C78ABC3306223D8C783DC7127255B4",
-          "webSocketDebuggerUrl": "ws://127.0.0.1:61885/devtools/page/D5C78ABC3306223D8C783DC7127255B4",
+          "id": "[token]",
+          "webSocketDebuggerUrl": "[cdp]",
           "render": {
             "url": "http://127.0.0.1:15240/Dossier.aspx?id=1&clid=0",
             "title": "1 Синтетическое досье 1",
@@ -1784,8 +1784,8 @@
       "clickEvidence": {
         "opened": {
           "url": "http://127.0.0.1:15240/Dossier.aspx?id=1&clid=0",
-          "id": "E8C8FE81931604E53B485C484653AB21",
-          "webSocketDebuggerUrl": "ws://127.0.0.1:61885/devtools/page/E8C8FE81931604E53B485C484653AB21",
+          "id": "[token]",
+          "webSocketDebuggerUrl": "[cdp]",
           "render": {
             "url": "http://127.0.0.1:15240/Dossier.aspx?id=1&clid=0",
             "title": "1 Синтетическое досье 1",
@@ -1809,7 +1809,7 @@
       "result": "PASS"
     },
     {
-      "shot": "C:\\Users\\devadmin\\AppData\\Local\\Temp\\clayzor-persons-browser04-r4\\b0404-search-mobile-2fff98550e2b4ec298db308aab572bc3\\b0404-search-mobile-18-matrix-light-compact.png"
+      "shot": "[temp]\\clayzor-persons-browser04-r4\\b0404-search-mobile-[token]\\b0404-search-mobile-18-matrix-light-compact.png"
     },
     {
       "step": 18,
@@ -1892,8 +1892,8 @@
       "clickEvidence": {
         "opened": {
           "url": "http://127.0.0.1:15240/Dossier.aspx?id=1&clid=0",
-          "id": "5927304886EB847D094C2E7ABC05378A",
-          "webSocketDebuggerUrl": "ws://127.0.0.1:61885/devtools/page/5927304886EB847D094C2E7ABC05378A",
+          "id": "[token]",
+          "webSocketDebuggerUrl": "[cdp]",
           "render": {
             "url": "http://127.0.0.1:15240/Dossier.aspx?id=1&clid=0",
             "title": "1 Синтетическое досье 1",
@@ -1972,8 +1972,8 @@
       "clickEvidence": {
         "opened": {
           "url": "http://127.0.0.1:15240/Dossier.aspx?id=1&clid=0",
-          "id": "017E33E55A56F99F6A71376FCA0F85A3",
-          "webSocketDebuggerUrl": "ws://127.0.0.1:61885/devtools/page/017E33E55A56F99F6A71376FCA0F85A3",
+          "id": "[token]",
+          "webSocketDebuggerUrl": "[cdp]",
           "render": {
             "url": "http://127.0.0.1:15240/Dossier.aspx?id=1&clid=0",
             "title": "1 Синтетическое досье 1",
@@ -2052,8 +2052,8 @@
       "clickEvidence": {
         "opened": {
           "url": "http://127.0.0.1:15240/Dossier.aspx?id=1&clid=0",
-          "id": "C4CB7A5E02AF5E8BB22D8650A9E85DA8",
-          "webSocketDebuggerUrl": "ws://127.0.0.1:61885/devtools/page/C4CB7A5E02AF5E8BB22D8650A9E85DA8",
+          "id": "[token]",
+          "webSocketDebuggerUrl": "[cdp]",
           "render": {
             "url": "http://127.0.0.1:15240/Dossier.aspx?id=1&clid=0",
             "title": "1 Синтетическое досье 1",
@@ -2132,8 +2132,8 @@
       "clickEvidence": {
         "opened": {
           "url": "http://127.0.0.1:15240/Dossier.aspx?id=1&clid=0",
-          "id": "515AA305989BFA1BFDA5412175217515",
-          "webSocketDebuggerUrl": "ws://127.0.0.1:61885/devtools/page/515AA305989BFA1BFDA5412175217515",
+          "id": "[token]",
+          "webSocketDebuggerUrl": "[cdp]",
           "render": {
             "url": "http://127.0.0.1:15240/Dossier.aspx?id=1&clid=0",
             "title": "1 Синтетическое досье 1",
@@ -2212,8 +2212,8 @@
       "clickEvidence": {
         "opened": {
           "url": "http://127.0.0.1:15240/Dossier.aspx?id=1&clid=0",
-          "id": "209FCF17DF640D5D2CD217F9D9650ABA",
-          "webSocketDebuggerUrl": "ws://127.0.0.1:61885/devtools/page/209FCF17DF640D5D2CD217F9D9650ABA",
+          "id": "[token]",
+          "webSocketDebuggerUrl": "[cdp]",
           "render": {
             "url": "http://127.0.0.1:15240/Dossier.aspx?id=1&clid=0",
             "title": "1 Синтетическое досье 1",
@@ -2292,8 +2292,8 @@
       "clickEvidence": {
         "opened": {
           "url": "http://127.0.0.1:15240/Dossier.aspx?id=1&clid=0",
-          "id": "82D05191C72F398798C732C3F0B9A7E9",
-          "webSocketDebuggerUrl": "ws://127.0.0.1:61885/devtools/page/82D05191C72F398798C732C3F0B9A7E9",
+          "id": "[token]",
+          "webSocketDebuggerUrl": "[cdp]",
           "render": {
             "url": "http://127.0.0.1:15240/Dossier.aspx?id=1&clid=0",
             "title": "1 Синтетическое досье 1",
@@ -2330,8 +2330,8 @@
       "clickEvidence": {
         "opened": {
           "url": "http://127.0.0.1:15240/Dossier.aspx?id=1&clid=0",
-          "id": "2CA106FC25C0B8403160D0AA1828DE5E",
-          "webSocketDebuggerUrl": "ws://127.0.0.1:61885/devtools/page/2CA106FC25C0B8403160D0AA1828DE5E",
+          "id": "[token]",
+          "webSocketDebuggerUrl": "[cdp]",
           "render": {
             "url": "http://127.0.0.1:15240/Dossier.aspx?id=1&clid=0",
             "title": "1 Синтетическое досье 1",
@@ -2363,8 +2363,8 @@
       "clickEvidence": {
         "opened": {
           "url": "http://127.0.0.1:15240/Dossier.aspx?id=1&clid=0",
-          "id": "8FF6E0BAC17DF28FB178F26D21D63F71",
-          "webSocketDebuggerUrl": "ws://127.0.0.1:61885/devtools/page/8FF6E0BAC17DF28FB178F26D21D63F71",
+          "id": "[token]",
+          "webSocketDebuggerUrl": "[cdp]",
           "render": {
             "url": "http://127.0.0.1:15240/Dossier.aspx?id=1&clid=0",
             "title": "1 Синтетическое досье 1",
@@ -2396,8 +2396,8 @@
       "clickEvidence": {
         "opened": {
           "url": "http://127.0.0.1:15240/Dossier.aspx?id=1&clid=0",
-          "id": "10A2CC26E9DB0AE41E276875BF08A0AF",
-          "webSocketDebuggerUrl": "ws://127.0.0.1:61885/devtools/page/10A2CC26E9DB0AE41E276875BF08A0AF",
+          "id": "[token]",
+          "webSocketDebuggerUrl": "[cdp]",
           "render": {
             "url": "http://127.0.0.1:15240/Dossier.aspx?id=1&clid=0",
             "title": "1 Синтетическое досье 1",
@@ -2429,8 +2429,8 @@
       "clickEvidence": {
         "opened": {
           "url": "http://127.0.0.1:15240/Dossier.aspx?id=1&clid=0",
-          "id": "556351F6037DAAADD41854534617E1FA",
-          "webSocketDebuggerUrl": "ws://127.0.0.1:61885/devtools/page/556351F6037DAAADD41854534617E1FA",
+          "id": "[token]",
+          "webSocketDebuggerUrl": "[cdp]",
           "render": {
             "url": "http://127.0.0.1:15240/Dossier.aspx?id=1&clid=0",
             "title": "1 Синтетическое досье 1",
@@ -2462,8 +2462,8 @@
       "clickEvidence": {
         "opened": {
           "url": "http://127.0.0.1:15240/Dossier.aspx?id=1&clid=0",
-          "id": "91646E981D9767750F87A7F468AAE926",
-          "webSocketDebuggerUrl": "ws://127.0.0.1:61885/devtools/page/91646E981D9767750F87A7F468AAE926",
+          "id": "[token]",
+          "webSocketDebuggerUrl": "[cdp]",
           "render": {
             "url": "http://127.0.0.1:15240/Dossier.aspx?id=1&clid=0",
             "title": "1 Синтетическое досье 1",
@@ -2495,8 +2495,8 @@
       "clickEvidence": {
         "opened": {
           "url": "http://127.0.0.1:15240/Dossier.aspx?id=1&clid=0",
-          "id": "6084587CF070F101772F54B82E30B07C",
-          "webSocketDebuggerUrl": "ws://127.0.0.1:61885/devtools/page/6084587CF070F101772F54B82E30B07C",
+          "id": "[token]",
+          "webSocketDebuggerUrl": "[cdp]",
           "render": {
             "url": "http://127.0.0.1:15240/Dossier.aspx?id=1&clid=0",
             "title": "1 Синтетическое досье 1",
@@ -2528,8 +2528,8 @@
       "clickEvidence": {
         "opened": {
           "url": "http://127.0.0.1:15240/Dossier.aspx?id=1&clid=0",
-          "id": "FE00C96A6F30E5D1EE3490F5968544B7",
-          "webSocketDebuggerUrl": "ws://127.0.0.1:61885/devtools/page/FE00C96A6F30E5D1EE3490F5968544B7",
+          "id": "[token]",
+          "webSocketDebuggerUrl": "[cdp]",
           "render": {
             "url": "http://127.0.0.1:15240/Dossier.aspx?id=1&clid=0",
             "title": "1 Синтетическое досье 1",
@@ -2561,8 +2561,8 @@
       "clickEvidence": {
         "opened": {
           "url": "http://127.0.0.1:15240/Dossier.aspx?id=1&clid=0",
-          "id": "14B50B4F3C3E9E71541E6D689A0B7595",
-          "webSocketDebuggerUrl": "ws://127.0.0.1:61885/devtools/page/14B50B4F3C3E9E71541E6D689A0B7595",
+          "id": "[token]",
+          "webSocketDebuggerUrl": "[cdp]",
           "render": {
             "url": "http://127.0.0.1:15240/Dossier.aspx?id=1&clid=0",
             "title": "1 Синтетическое досье 1",
@@ -2594,8 +2594,8 @@
       "clickEvidence": {
         "opened": {
           "url": "http://127.0.0.1:15240/Dossier.aspx?id=1&clid=0",
-          "id": "80C210349704BAB84D7DA6B223895EF7",
-          "webSocketDebuggerUrl": "ws://127.0.0.1:61885/devtools/page/80C210349704BAB84D7DA6B223895EF7",
+          "id": "[token]",
+          "webSocketDebuggerUrl": "[cdp]",
           "render": {
             "url": "http://127.0.0.1:15240/Dossier.aspx?id=1&clid=0",
             "title": "1 Синтетическое досье 1",
@@ -2627,8 +2627,8 @@
       "clickEvidence": {
         "opened": {
           "url": "http://127.0.0.1:15240/Dossier.aspx?id=1&clid=0",
-          "id": "E7C48EE5829E60D97C56B665237CA660",
-          "webSocketDebuggerUrl": "ws://127.0.0.1:61885/devtools/page/E7C48EE5829E60D97C56B665237CA660",
+          "id": "[token]",
+          "webSocketDebuggerUrl": "[cdp]",
           "render": {
             "url": "http://127.0.0.1:15240/Dossier.aspx?id=1&clid=0",
             "title": "1 Синтетическое досье 1",
@@ -2660,8 +2660,8 @@
       "clickEvidence": {
         "opened": {
           "url": "http://127.0.0.1:15240/Dossier.aspx?id=1&clid=0",
-          "id": "7817064D84354C9256068BF5E01E4B13",
-          "webSocketDebuggerUrl": "ws://127.0.0.1:61885/devtools/page/7817064D84354C9256068BF5E01E4B13",
+          "id": "[token]",
+          "webSocketDebuggerUrl": "[cdp]",
           "render": {
             "url": "http://127.0.0.1:15240/Dossier.aspx?id=1&clid=0",
             "title": "1 Синтетическое досье 1",
@@ -2685,7 +2685,7 @@
       "result": "PASS"
     },
     {
-      "shot": "C:\\Users\\devadmin\\AppData\\Local\\Temp\\clayzor-persons-browser04-r4\\b0404-search-mobile-2fff98550e2b4ec298db308aab572bc3\\b0404-search-mobile-24-matrix-dark-comfortable.png"
+      "shot": "[temp]\\clayzor-persons-browser04-r4\\b0404-search-mobile-[token]\\b0404-search-mobile-24-matrix-dark-comfortable.png"
     },
     {
       "step": 24,
@@ -2768,8 +2768,8 @@
       "clickEvidence": {
         "opened": {
           "url": "http://127.0.0.1:15240/Dossier.aspx?id=1&clid=0",
-          "id": "18945A262B8997A3A73984AB6D500C27",
-          "webSocketDebuggerUrl": "ws://127.0.0.1:61885/devtools/page/18945A262B8997A3A73984AB6D500C27",
+          "id": "[token]",
+          "webSocketDebuggerUrl": "[cdp]",
           "render": {
             "url": "http://127.0.0.1:15240/Dossier.aspx?id=1&clid=0",
             "title": "1 Синтетическое досье 1",
@@ -2848,8 +2848,8 @@
       "clickEvidence": {
         "opened": {
           "url": "http://127.0.0.1:15240/Dossier.aspx?id=1&clid=0",
-          "id": "FD171979045AA5C9478057A95DA6A152",
-          "webSocketDebuggerUrl": "ws://127.0.0.1:61885/devtools/page/FD171979045AA5C9478057A95DA6A152",
+          "id": "[token]",
+          "webSocketDebuggerUrl": "[cdp]",
           "render": {
             "url": "http://127.0.0.1:15240/Dossier.aspx?id=1&clid=0",
             "title": "1 Синтетическое досье 1",
@@ -2928,8 +2928,8 @@
       "clickEvidence": {
         "opened": {
           "url": "http://127.0.0.1:15240/Dossier.aspx?id=1&clid=0",
-          "id": "8E53CE31D8DE19AA13F10C5A2D14D83E",
-          "webSocketDebuggerUrl": "ws://127.0.0.1:61885/devtools/page/8E53CE31D8DE19AA13F10C5A2D14D83E",
+          "id": "[token]",
+          "webSocketDebuggerUrl": "[cdp]",
           "render": {
             "url": "http://127.0.0.1:15240/Dossier.aspx?id=1&clid=0",
             "title": "1 Синтетическое досье 1",
@@ -3008,8 +3008,8 @@
       "clickEvidence": {
         "opened": {
           "url": "http://127.0.0.1:15240/Dossier.aspx?id=1&clid=0",
-          "id": "85556A81E76512478A26514C125622DA",
-          "webSocketDebuggerUrl": "ws://127.0.0.1:61885/devtools/page/85556A81E76512478A26514C125622DA",
+          "id": "[token]",
+          "webSocketDebuggerUrl": "[cdp]",
           "render": {
             "url": "http://127.0.0.1:15240/Dossier.aspx?id=1&clid=0",
             "title": "1 Синтетическое досье 1",
@@ -3088,8 +3088,8 @@
       "clickEvidence": {
         "opened": {
           "url": "http://127.0.0.1:15240/Dossier.aspx?id=1&clid=0",
-          "id": "8B7EE1A4F10CA72FFD8A69DBED250CBF",
-          "webSocketDebuggerUrl": "ws://127.0.0.1:61885/devtools/page/8B7EE1A4F10CA72FFD8A69DBED250CBF",
+          "id": "[token]",
+          "webSocketDebuggerUrl": "[cdp]",
           "render": {
             "url": "http://127.0.0.1:15240/Dossier.aspx?id=1&clid=0",
             "title": "1 Синтетическое досье 1",
@@ -3168,8 +3168,8 @@
       "clickEvidence": {
         "opened": {
           "url": "http://127.0.0.1:15240/Dossier.aspx?id=1&clid=0",
-          "id": "39116697ED0EB1328F4DD40C996A2C33",
-          "webSocketDebuggerUrl": "ws://127.0.0.1:61885/devtools/page/39116697ED0EB1328F4DD40C996A2C33",
+          "id": "[token]",
+          "webSocketDebuggerUrl": "[cdp]",
           "render": {
             "url": "http://127.0.0.1:15240/Dossier.aspx?id=1&clid=0",
             "title": "1 Синтетическое досье 1",
@@ -3206,8 +3206,8 @@
       "clickEvidence": {
         "opened": {
           "url": "http://127.0.0.1:15240/Dossier.aspx?id=1&clid=0",
-          "id": "2D451F49A133AAE64C5EBCE643D63144",
-          "webSocketDebuggerUrl": "ws://127.0.0.1:61885/devtools/page/2D451F49A133AAE64C5EBCE643D63144",
+          "id": "[token]",
+          "webSocketDebuggerUrl": "[cdp]",
           "render": {
             "url": "http://127.0.0.1:15240/Dossier.aspx?id=1&clid=0",
             "title": "1 Синтетическое досье 1",
@@ -3239,8 +3239,8 @@
       "clickEvidence": {
         "opened": {
           "url": "http://127.0.0.1:15240/Dossier.aspx?id=1&clid=0",
-          "id": "D4203D3DD8AA13169227BC4902F59FA4",
-          "webSocketDebuggerUrl": "ws://127.0.0.1:61885/devtools/page/D4203D3DD8AA13169227BC4902F59FA4",
+          "id": "[token]",
+          "webSocketDebuggerUrl": "[cdp]",
           "render": {
             "url": "http://127.0.0.1:15240/Dossier.aspx?id=1&clid=0",
             "title": "1 Синтетическое досье 1",
@@ -3272,8 +3272,8 @@
       "clickEvidence": {
         "opened": {
           "url": "http://127.0.0.1:15240/Dossier.aspx?id=1&clid=0",
-          "id": "33A4EBB01B57CEF8DD3F9E5FB7D59472",
-          "webSocketDebuggerUrl": "ws://127.0.0.1:61885/devtools/page/33A4EBB01B57CEF8DD3F9E5FB7D59472",
+          "id": "[token]",
+          "webSocketDebuggerUrl": "[cdp]",
           "render": {
             "url": "http://127.0.0.1:15240/Dossier.aspx?id=1&clid=0",
             "title": "1 Синтетическое досье 1",
@@ -3305,8 +3305,8 @@
       "clickEvidence": {
         "opened": {
           "url": "http://127.0.0.1:15240/Dossier.aspx?id=1&clid=0",
-          "id": "43710A73EEFB485E0E459990F37AB992",
-          "webSocketDebuggerUrl": "ws://127.0.0.1:61885/devtools/page/43710A73EEFB485E0E459990F37AB992",
+          "id": "[token]",
+          "webSocketDebuggerUrl": "[cdp]",
           "render": {
             "url": "http://127.0.0.1:15240/Dossier.aspx?id=1&clid=0",
             "title": "1 Синтетическое досье 1",
@@ -3338,8 +3338,8 @@
       "clickEvidence": {
         "opened": {
           "url": "http://127.0.0.1:15240/Dossier.aspx?id=1&clid=0",
-          "id": "9015D5440D89E9510312682408977A14",
-          "webSocketDebuggerUrl": "ws://127.0.0.1:61885/devtools/page/9015D5440D89E9510312682408977A14",
+          "id": "[token]",
+          "webSocketDebuggerUrl": "[cdp]",
           "render": {
             "url": "http://127.0.0.1:15240/Dossier.aspx?id=1&clid=0",
             "title": "1 Синтетическое досье 1",
@@ -3371,8 +3371,8 @@
       "clickEvidence": {
         "opened": {
           "url": "http://127.0.0.1:15240/Dossier.aspx?id=1&clid=0",
-          "id": "08650040849F48595CC8EE54445771DC",
-          "webSocketDebuggerUrl": "ws://127.0.0.1:61885/devtools/page/08650040849F48595CC8EE54445771DC",
+          "id": "[token]",
+          "webSocketDebuggerUrl": "[cdp]",
           "render": {
             "url": "http://127.0.0.1:15240/Dossier.aspx?id=1&clid=0",
             "title": "1 Синтетическое досье 1",
@@ -3404,8 +3404,8 @@
       "clickEvidence": {
         "opened": {
           "url": "http://127.0.0.1:15240/Dossier.aspx?id=1&clid=0",
-          "id": "A906CF1EB56A57AB7C9EA6EBF16B93D3",
-          "webSocketDebuggerUrl": "ws://127.0.0.1:61885/devtools/page/A906CF1EB56A57AB7C9EA6EBF16B93D3",
+          "id": "[token]",
+          "webSocketDebuggerUrl": "[cdp]",
           "render": {
             "url": "http://127.0.0.1:15240/Dossier.aspx?id=1&clid=0",
             "title": "1 Синтетическое досье 1",
@@ -3437,8 +3437,8 @@
       "clickEvidence": {
         "opened": {
           "url": "http://127.0.0.1:15240/Dossier.aspx?id=1&clid=0",
-          "id": "41A49D2157EA2645303BA31DD430D855",
-          "webSocketDebuggerUrl": "ws://127.0.0.1:61885/devtools/page/41A49D2157EA2645303BA31DD430D855",
+          "id": "[token]",
+          "webSocketDebuggerUrl": "[cdp]",
           "render": {
             "url": "http://127.0.0.1:15240/Dossier.aspx?id=1&clid=0",
             "title": "1 Синтетическое досье 1",
@@ -3470,8 +3470,8 @@
       "clickEvidence": {
         "opened": {
           "url": "http://127.0.0.1:15240/Dossier.aspx?id=1&clid=0",
-          "id": "18C13D05B46DDA1496E9BDFAC3B2E515",
-          "webSocketDebuggerUrl": "ws://127.0.0.1:61885/devtools/page/18C13D05B46DDA1496E9BDFAC3B2E515",
+          "id": "[token]",
+          "webSocketDebuggerUrl": "[cdp]",
           "render": {
             "url": "http://127.0.0.1:15240/Dossier.aspx?id=1&clid=0",
             "title": "1 Синтетическое досье 1",
@@ -3503,8 +3503,8 @@
       "clickEvidence": {
         "opened": {
           "url": "http://127.0.0.1:15240/Dossier.aspx?id=1&clid=0",
-          "id": "D2B810D7BE5FB95D433D002F221C9266",
-          "webSocketDebuggerUrl": "ws://127.0.0.1:61885/devtools/page/D2B810D7BE5FB95D433D002F221C9266",
+          "id": "[token]",
+          "webSocketDebuggerUrl": "[cdp]",
           "render": {
             "url": "http://127.0.0.1:15240/Dossier.aspx?id=1&clid=0",
             "title": "1 Синтетическое досье 1",
@@ -3536,8 +3536,8 @@
       "clickEvidence": {
         "opened": {
           "url": "http://127.0.0.1:15240/Dossier.aspx?id=1&clid=0",
-          "id": "C9373AB057F4F4DD8BB1AD203BA343F4",
-          "webSocketDebuggerUrl": "ws://127.0.0.1:61885/devtools/page/C9373AB057F4F4DD8BB1AD203BA343F4",
+          "id": "[token]",
+          "webSocketDebuggerUrl": "[cdp]",
           "render": {
             "url": "http://127.0.0.1:15240/Dossier.aspx?id=1&clid=0",
             "title": "1 Синтетическое досье 1",
@@ -3561,7 +3561,7 @@
       "result": "PASS"
     },
     {
-      "shot": "C:\\Users\\devadmin\\AppData\\Local\\Temp\\clayzor-persons-browser04-r4\\b0404-search-mobile-2fff98550e2b4ec298db308aab572bc3\\b0404-search-mobile-30-matrix-dark-compact.png"
+      "shot": "[temp]\\clayzor-persons-browser04-r4\\b0404-search-mobile-[token]\\b0404-search-mobile-30-matrix-dark-compact.png"
     },
     {
       "step": 30,
@@ -3589,7 +3589,7 @@
       "result": "PASS"
     },
     {
-      "shot": "C:\\Users\\devadmin\\AppData\\Local\\Temp\\clayzor-persons-browser04-r4\\b0404-search-mobile-2fff98550e2b4ec298db308aab572bc3\\b0404-search-mobile-35-matrix-empty-dark-compact.png"
+      "shot": "[temp]\\clayzor-persons-browser04-r4\\b0404-search-mobile-[token]\\b0404-search-mobile-35-matrix-empty-dark-compact.png"
     },
     {
       "step": 35,

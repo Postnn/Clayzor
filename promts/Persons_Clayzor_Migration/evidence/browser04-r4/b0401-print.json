@@ -72,7 +72,7 @@
       "result": "PASS"
     },
     {
-      "shot": "C:\\Users\\devadmin\\AppData\\Local\\Temp\\clayzor-persons-browser04-r4\\b0401-print-5ac48abb02ee4d0f85d39a6dd5142399\\b0401-print-12-long-print-before-pdf.png"
+      "shot": "[temp]\\clayzor-persons-browser04-r4\\b0401-print-[token]\\b0401-print-12-long-print-before-pdf.png"
     },
     {
       "step": 12,
@@ -80,7 +80,7 @@
       "result": "PASS"
     },
     {
-      "pdf": "C:\\Users\\devadmin\\AppData\\Local\\Temp\\clayzor-persons-browser04-r4\\b0401-print-5ac48abb02ee4d0f85d39a6dd5142399\\b0401-print-13-long-a4.pdf",
+      "pdf": "[temp]\\clayzor-persons-browser04-r4\\b0401-print-[token]\\b0401-print-13-long-a4.pdf",
       "pages": [
         {
           "page": 1,

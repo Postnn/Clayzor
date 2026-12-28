@@ -58,7 +58,7 @@
       "result": "PASS"
     },
     {
-      "pdf": "C:\\Users\\devadmin\\AppData\\Local\\Temp\\clayzor-persons-browser04-r4\\b0401-print-short-7a21143335fa43b9b7be71877a9fad2f\\b0401-print-short-10-short-a4.pdf",
+      "pdf": "[temp]\\clayzor-persons-browser04-r4\\b0401-print-short-[token]\\b0401-print-short-10-short-a4.pdf",
       "pages": [
         {
           "page": 1,
@@ -92,7 +92,7 @@
       "result": "PASS"
     },
     {
-      "shot": "C:\\Users\\devadmin\\AppData\\Local\\Temp\\clayzor-persons-browser04-r4\\b0401-print-short-7a21143335fa43b9b7be71877a9fad2f\\b0401-print-short-15-short-screen.png"
+      "shot": "[temp]\\clayzor-persons-browser04-r4\\b0401-print-short-[token]\\b0401-print-short-15-short-screen.png"
     },
     {
       "step": 15,

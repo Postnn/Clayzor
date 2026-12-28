@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="be637d59-f605-4ce4-a10c-edaf21d8cdad" name="[account]@[machine] 2026-12-29 00:50:09" runUser="[machine]\[account]" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-29T00:50:09.3233263+03:00" queuing="2026-12-29T00:50:09.3233270+03:00" start="2026-12-29T00:50:07.6299635+03:00" finish="2026-12-29T00:50:09.3293571+03:00" />
+  <TestSettings name="default" id="a113cef3-4559-4c78-ba7f-85c83fe1ad4b">
+    <Deployment runDeploymentRoot="[account]_[machine]_2026-12-29_00_50_09" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="b2ac21c5-56c3-4235-bb55-2667595b6464" testId="b844b898-0684-e618-f785-dc3108cb15b8" testName="Clayzor.Lib.Web.Controls.Tests.PersonDossierP12Tests.DisposeCancelsActivePrintSession" computerName="[machine]" duration="00:00:00.4193640" startTime="2026-12-29T00:50:08.7754578+03:00" endTime="2026-12-29T00:50:09.2045835+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b2ac21c5-56c3-4235-bb55-2667595b6464" />
+    <UnitTestResult executionId="4de5323e-c13c-48c5-8132-a89ed8685d5e" testId="5b8fe2b0-21e8-d5b0-fe12-aad4443fde0d" testName="Clayzor.Lib.Web.Controls.Tests.PersonDossierP12Tests.PrintOmitsHiddenCaptionInLinks" computerName="[machine]" duration="00:00:00.0382861" startTime="2026-12-29T00:50:09.2261455+03:00" endTime="2026-12-29T00:50:09.2453416+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4de5323e-c13c-48c5-8132-a89ed8685d5e" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="Clayzor.Lib.Web.Controls.Tests.PersonDossierP12Tests.DisposeCancelsActivePrintSession" storage="[workspace]\tests\clayzor.lib.web.controls.tests\bin\release\net10.0\clayzor.lib.web.controls.tests.dll" id="b844b898-0684-e618-f785-dc3108cb15b8">
+      <Execution id="b2ac21c5-56c3-4235-bb55-2667595b6464" />
+      <TestMethod codeBase="[workspace]\tests\Clayzor.Lib.Web.Controls.Tests\bin\Release\net10.0\Clayzor.Lib.Web.Controls.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Clayzor.Lib.Web.Controls.Tests.PersonDossierP12Tests" name="DisposeCancelsActivePrintSession" />
+    </UnitTest>
+    <UnitTest name="Clayzor.Lib.Web.Controls.Tests.PersonDossierP12Tests.PrintOmitsHiddenCaptionInLinks" storage="[workspace]\tests\clayzor.lib.web.controls.tests\bin\release\net10.0\clayzor.lib.web.controls.tests.dll" id="5b8fe2b0-21e8-d5b0-fe12-aad4443fde0d">
+      <Execution id="4de5323e-c13c-48c5-8132-a89ed8685d5e" />
+      <TestMethod codeBase="[workspace]\tests\Clayzor.Lib.Web.Controls.Tests\bin\Release\net10.0\Clayzor.Lib.Web.Controls.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Clayzor.Lib.Web.Controls.Tests.PersonDossierP12Tests" name="PrintOmitsHiddenCaptionInLinks" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="b844b898-0684-e618-f785-dc3108cb15b8" executionId="b2ac21c5-56c3-4235-bb55-2667595b6464" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="5b8fe2b0-21e8-d5b0-fe12-aad4443fde0d" executionId="4de5323e-c13c-48c5-8132-a89ed8685d5e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Список результатов" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="Все загруженные результаты" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="2" executed="2" passed="2" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.0.2+dd36e86129 (64-bit .NET 10.0.16)&#xD;
+[xUnit.net 00:00:00.29]   Discovering: Clayzor.Lib.Web.Controls.Tests&#xD;
+[xUnit.net 00:00:00.73]   Discovered:  Clayzor.Lib.Web.Controls.Tests&#xD;
+[xUnit.net 00:00:00.76]   Starting:    Clayzor.Lib.Web.Controls.Tests&#xD;
+[xUnit.net 00:00:01.26]   Finished:    Clayzor.Lib.Web.Controls.Tests&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

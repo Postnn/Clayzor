@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="fe3ba52e-2b3b-4ed9-b4eb-2e606ecf46a4" name="[account]@[machine] 2026-12-29 00:49:16" runUser="[machine]\[account]" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-29T00:49:16.3689219+03:00" queuing="2026-12-29T00:49:16.3689221+03:00" start="2026-12-29T00:49:14.7658004+03:00" finish="2026-12-29T00:49:16.3769896+03:00" />
+  <TestSettings name="default" id="d535c52c-49f5-4b6c-97b3-f3980da1088a">
+    <Deployment runDeploymentRoot="[account]_[machine]_2026-12-29_00_49_16" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="8e9575a6-eefe-44cc-8c3a-5942ff8f7d0b" testId="5b8fe2b0-21e8-d5b0-fe12-aad4443fde0d" testName="Clayzor.Lib.Web.Controls.Tests.PersonDossierP12Tests.PrintOmitsHiddenCaptionInLinks" computerName="[machine]" duration="00:00:00.0377158" startTime="2026-12-29T00:49:16.2788415+03:00" endTime="2026-12-29T00:49:16.2938800+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="8e9575a6-eefe-44cc-8c3a-5942ff8f7d0b">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.DoesNotContain() Failure: Sub-string found&#xD;
+                                ↓ (pos 83)&#xD;
+String: ···"s="persons-row"&gt;&lt;dt&gt;Скрытая подпись&lt;/dt&gt;&lt;"···&#xD;
+Found:  "Скрытая подпись"</Message>
+          <StackTrace>   at Clayzor.Lib.Web.Controls.Tests.PersonDossierP12Tests.PrintOmitsHiddenCaptionInLinks() in [workspace]\tests\Clayzor.Lib.Web.Controls.Tests\PersonDossierP12Tests.cs:line 419&#xD;
+   at Clayzor.Lib.Web.Controls.Tests.PersonDossierP12Tests.PrintOmitsHiddenCaptionInLinks() in [workspace]\tests\Clayzor.Lib.Web.Controls.Tests\PersonDossierP12Tests.cs:line 419&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="3c5a0996-1efa-4cdb-8776-1d32ab634077" testId="b844b898-0684-e618-f785-dc3108cb15b8" testName="Clayzor.Lib.Web.Controls.Tests.PersonDossierP12Tests.DisposeCancelsActivePrintSession" computerName="[machine]" duration="00:00:00.4121437" startTime="2026-12-29T00:49:15.8251773+03:00" endTime="2026-12-29T00:49:16.2535567+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3c5a0996-1efa-4cdb-8776-1d32ab634077">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Single() Failure: The collection was empty</Message>
+          <StackTrace>   at Clayzor.Lib.Web.Controls.Tests.PersonDossierP12Tests.DisposeCancelsActivePrintSession() in [workspace]\tests\Clayzor.Lib.Web.Controls.Tests\PersonDossierP12Tests.cs:line 432&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="Clayzor.Lib.Web.Controls.Tests.PersonDossierP12Tests.DisposeCancelsActivePrintSession" storage="[workspace]\tests\clayzor.lib.web.controls.tests\bin\release\net10.0\clayzor.lib.web.controls.tests.dll" id="b844b898-0684-e618-f785-dc3108cb15b8">
+      <Execution id="3c5a0996-1efa-4cdb-8776-1d32ab634077" />
+      <TestMethod codeBase="[workspace]\tests\Clayzor.Lib.Web.Controls.Tests\bin\Release\net10.0\Clayzor.Lib.Web.Controls.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Clayzor.Lib.Web.Controls.Tests.PersonDossierP12Tests" name="DisposeCancelsActivePrintSession" />
+    </UnitTest>
+    <UnitTest name="Clayzor.Lib.Web.Controls.Tests.PersonDossierP12Tests.PrintOmitsHiddenCaptionInLinks" storage="[workspace]\tests\clayzor.lib.web.controls.tests\bin\release\net10.0\clayzor.lib.web.controls.tests.dll" id="5b8fe2b0-21e8-d5b0-fe12-aad4443fde0d">
+      <Execution id="8e9575a6-eefe-44cc-8c3a-5942ff8f7d0b" />
+      <TestMethod codeBase="[workspace]\tests\Clayzor.Lib.Web.Controls.Tests\bin\Release\net10.0\Clayzor.Lib.Web.Controls.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Clayzor.Lib.Web.Controls.Tests.PersonDossierP12Tests" name="PrintOmitsHiddenCaptionInLinks" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="5b8fe2b0-21e8-d5b0-fe12-aad4443fde0d" executionId="8e9575a6-eefe-44cc-8c3a-5942ff8f7d0b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b844b898-0684-e618-f785-dc3108cb15b8" executionId="3c5a0996-1efa-4cdb-8776-1d32ab634077" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Список результатов" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="Все загруженные результаты" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Failed">
+    <Counters total="2" executed="2" passed="0" failed="2" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.0.2+dd36e86129 (64-bit .NET 10.0.16)&#xD;
+[xUnit.net 00:00:00.20]   Discovering: Clayzor.Lib.Web.Controls.Tests&#xD;
+[xUnit.net 00:00:00.62]   Discovered:  Clayzor.Lib.Web.Controls.Tests&#xD;
+[xUnit.net 00:00:00.64]   Starting:    Clayzor.Lib.Web.Controls.Tests&#xD;
+[xUnit.net 00:00:01.09]       Assert.Single() Failure: The collection was empty&#xD;
+[xUnit.net 00:00:01.09]       Stack Trace:&#xD;
+[xUnit.net 00:00:01.09]         [workspace]\tests\Clayzor.Lib.Web.Controls.Tests\PersonDossierP12Tests.cs(432,0): at Clayzor.Lib.Web.Controls.Tests.PersonDossierP12Tests.DisposeCancelsActivePrintSession()&#xD;
+[xUnit.net 00:00:01.09]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:01.12]       Assert.DoesNotContain() Failure: Sub-string found&#xD;
+[xUnit.net 00:00:01.12]                                       ↓ (pos 83)&#xD;
+[xUnit.net 00:00:01.12]       String: ···"s="persons-row"&gt;&lt;dt&gt;Скрытая подпись&lt;/dt&gt;&lt;"···&#xD;
+[xUnit.net 00:00:01.12]       Found:  "Скрытая подпись"&#xD;
+[xUnit.net 00:00:01.12]       Stack Trace:&#xD;
+[xUnit.net 00:00:01.12]         [workspace]\tests\Clayzor.Lib.Web.Controls.Tests\PersonDossierP12Tests.cs(419,0): at Clayzor.Lib.Web.Controls.Tests.PersonDossierP12Tests.PrintOmitsHiddenCaptionInLinks()&#xD;
+[xUnit.net 00:00:01.12]         [workspace]\tests\Clayzor.Lib.Web.Controls.Tests\PersonDossierP12Tests.cs(419,0): at Clayzor.Lib.Web.Controls.Tests.PersonDossierP12Tests.PrintOmitsHiddenCaptionInLinks()&#xD;
+[xUnit.net 00:00:01.12]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:01.13]   Finished:    Clayzor.Lib.Web.Controls.Tests&#xD;
+</StdOut>
+    </Output>
+    <RunInfos>
+      <RunInfo computerName="[machine]" outcome="Error" timestamp="2026-12-29T00:49:16.2575282+03:00">
+        <Text>[xUnit.net 00:00:01.09]     Clayzor.Lib.Web.Controls.Tests.PersonDossierP12Tests.DisposeCancelsActivePrintSession [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="[machine]" outcome="Error" timestamp="2026-12-29T00:49:16.2944698+03:00">
+        <Text>[xUnit.net 00:00:01.12]     Clayzor.Lib.Web.Controls.Tests.PersonDossierP12Tests.PrintOmitsHiddenCaptionInLinks [FAIL]</Text>
+      </RunInfo>
+    </RunInfos>
+  </ResultSummary>
+</TestRun>

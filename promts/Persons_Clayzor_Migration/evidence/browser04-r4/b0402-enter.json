@@ -122,7 +122,7 @@
             "defaultPrevented": false
           }
         ],
-        "html": "<button id=\"clay-nav-891f3e63e8e84999bb722eaf6d687cfc-item-0\" type=\"button\" role=\"menuitem\" class=\"clay-navigation-menu__root-button\" aria-haspopup=\"true\" aria-controls=\"clay-nav-891f3e63e8e84999bb722eaf6d687cfc-panel-0\" title=\"Лицо\" aria-expanded=\"\"><!--!--><span class=\"clay-navigation-menu__icon\" aria-hidden=\"true\"></span><!--!-->\n<span class=\"clay-navigation-menu__text\">Лицо</span><!--!--><span class=\"clay-navigation-menu__arrow\" aria-hidden=\"true\">›</span></button>",
+        "html": "<button id=\"clay-nav-[token]-item-0\" type=\"button\" role=\"menuitem\" class=\"clay-navigation-menu__root-button\" aria-haspopup=\"true\" aria-controls=\"clay-nav-[token]-panel-0\" title=\"Лицо\" aria-expanded=\"\"><!--!--><span class=\"clay-navigation-menu__icon\" aria-hidden=\"true\"></span><!--!-->\n<span class=\"clay-navigation-menu__text\">Лицо</span><!--!--><span class=\"clay-navigation-menu__arrow\" aria-hidden=\"true\">›</span></button>",
         "expanded": ""
       }
     },
@@ -227,7 +227,7 @@
             "defaultPrevented": false
           }
         ],
-        "active": "<button id=\"clay-nav-891f3e63e8e84999bb722eaf6d687cfc-item-0\" type=\"button\" role=\"menuitem\" class=\"clay-navigation-menu__root-button\" aria-haspopup=\"true\" aria-controls=\"clay-nav-891f3e63e8e84999bb722eaf6d687cfc-panel-0\" title=\"Лицо\" aria-expanded=\"\"><!--!--><span class=\"clay-navigation-menu__icon\" aria-hidden=\"true\"></span><!--!-->\n<span class=\"clay-navigation-menu__text\">Лицо</span><!--!--><span class=\"clay-navigation-menu__arrow\" aria-hidden=\"true\">›</span></button>"
+        "active": "<button id=\"clay-nav-[token]-item-0\" type=\"button\" role=\"menuitem\" class=\"clay-navigation-menu__root-button\" aria-haspopup=\"true\" aria-controls=\"clay-nav-[token]-panel-0\" title=\"Лицо\" aria-expanded=\"\"><!--!--><span class=\"clay-navigation-menu__icon\" aria-hidden=\"true\"></span><!--!-->\n<span class=\"clay-navigation-menu__text\">Лицо</span><!--!--><span class=\"clay-navigation-menu__arrow\" aria-hidden=\"true\">›</span></button>"
       }
     },
     {
@@ -290,7 +290,7 @@
       "result": "PASS"
     },
     {
-      "shot": "C:\\Users\\devadmin\\AppData\\Local\\Temp\\clayzor-persons-browser04-r4\\b0402-enter-0dc35b1734de498ca4394671a37c06ec\\b0402-enter-36-enter-final.png"
+      "shot": "[temp]\\clayzor-persons-browser04-r4\\b0402-enter-[token]\\b0402-enter-36-enter-final.png"
     },
     {
       "step": 36,
