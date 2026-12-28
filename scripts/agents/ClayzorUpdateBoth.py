@@ -20,8 +20,8 @@ KIMI = Path(r"C:\CLAYZOR-KIMI\Clayzor")
 AUTO = "scripts/agents/ClayzorAuto.py"
 HOOK = "scripts/agents/ClayzorSession135.py"
 HASHES = {
-    AUTO: "3e30171def711cc8dcff6402f386f728d39ca5a6f46b0572e0a2276b7eb63817",
-    HOOK: "b2b246fd5f05dcd0212e856764e6383bcf3b4cc84d294ccf68b92cd8a64f66aa",
+    AUTO: "bc7969c125772e7e97b7d27b4dc492b5c3ea62de7e6f87e9e6c300438770044e",
+    HOOK: "6465083e9ea093da45049630cec0c611290342432296be18a9ef0f50a2162a59",
 }
 SKILLS = ("clayzor-delegation", "clayzor-editor-conventions")
 

@@ -19,7 +19,7 @@ PIN = {
     '.agents/skills/clayzor-acceptance/scripts/test_check.py': '6584095d50f936c062bc5a7d942b036e3debe89e28091ef875f55e841bec5b25',
     '.agents/skills/clayzor-architecture/SKILL.md': '2881f5abed8a532571754ef1a904088b6f55fa88e1a7dcecfec251f99f2dbc04',
     '.agents/skills/clayzor-goal/SKILL.md': '390924117b5712e75f6cf7e9ea513a22553a8d9dc1dfc40f356453aaf767e751',
-    '.agents/skills/clayzor-implementation/SKILL.md': '3d37a9dee9b23018957db56705022b5543d18b05298e50a0a03b466a8d96a203',
+    '.agents/skills/clayzor-implementation/SKILL.md': '8dc7210b3e82463f905dc35bd6aa1eeea6dfac782e2dd4827b5018f89d07b6f3',
     '.agents/skills/clayzor-legacy-audit/SKILL.md': 'b0699cc5902ec7affcbdbaa8fadabfee9564dac9ee0aef2218ea7d6f70591406',
     '.agents/skills/clayzor-review/SKILL.md': '963c317b75bcc41ae241d780b77f8217e7d46c171582ee50d7df7375619249f8',
 }
@@ -128,12 +128,13 @@ def project(cwd):
     return None
 
 
+PRE_TABLE_IMPLEMENTATION = "3d37a9dee9b23018957db56705022b5543d18b05298e50a0a03b466a8d96a203"
 PRE_ERROR_EDITOR = "a6a8d0803e7b27735e0d0799246f676d9e9031ce497287dc3e0df2e7fa82d6bd"
 PRE_ERROR_VALIDATION = "f203e98e3fdabd2df627dbb4d248f8f7b173d109285725959f1458ed6fc787b7"
 PRE_DIALOG_EDITOR = "f16939740ea07a8b791104a9f0830066d16180d8aec1b5d068d6fc9dd44d2b3d"
 
 
-def verified(root, *, version=CURRENT, legacy=False, previous_editor=False):
+def verified(root, *, version=CURRENT, legacy=False, previous_editor=False, previous_table=False):
     pins = active_pins(root)
     require(version in (CURRENT, "1.1", "1"), "Unknown release")
     if version != CURRENT:
@@ -145,6 +146,9 @@ def verified(root, *, version=CURRENT, legacy=False, previous_editor=False):
     require(not os.path.lexists(root / "AGENTS.override.md"), "AGENTS.override.md")
     rules = root / "AGENTS.md"
     require(rules.is_file() and regular(rules) and rules.resolve() == rules, "AGENTS.md")
+    if previous_table:
+        require(rules.stat().st_size <= 256 * 1024 and b"TablePermissions" not in rules.read_bytes(), "AGENTS.md")
+        pins = {**pins, ".agents/skills/clayzor-implementation/SKILL.md": PRE_TABLE_IMPLEMENTATION}
     editor = EDITOR_DIR + "/SKILL.md" in pins
     if previous_editor:
         require(rules.stat().st_size <= 256 * 1024, EDITOR_DIR)
@@ -228,15 +232,22 @@ def session_context(root, code):
         docs = verified(root)
     except ValueError as current_error:
         # Другая рабочая копия может оставаться на полном предыдущем профиле.
+        try:
+            return context(verified(root, previous_table=True), code)
+        except (OSError, ValueError, RuntimeError):
+            pass
         if os.path.lexists(root / ".agents/skills/clayzor-ui-validation/SKILL.md"):
             for legacy in (False, True):
                 try:
-                    return context(verified(root, previous_editor=True, legacy=legacy), code)
+                    return context(verified(root, previous_editor=True, legacy=legacy, previous_table=True), code)
                 except (OSError, ValueError, RuntimeError):
                     continue
         for version in (CURRENT, "1.1", "1"):
             try:
-                docs = verified(root, version=version, legacy=True)
+                try:
+                    docs = verified(root, version=version, legacy=True)
+                except ValueError:
+                    docs = verified(root, version=version, legacy=True, previous_table=True)
             except (OSError, ValueError, RuntimeError):
                 continue
             return context(docs, code, version=version)

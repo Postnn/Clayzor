@@ -75,6 +75,7 @@ class UiSession(unittest.TestCase):
         docs = session.verified(self.root)
         self.assertEqual(len(docs), 11)
         self.assertEqual(len(session.active_pins(self.root)), 32)
+        self.assertIn("TablePermissions", docs["clayzor-implementation"][1])
         desc, body = docs["clayzor-editor-conventions"]
         self.assertIn("вспомогательных диалогов редактирования", desc)
         self.assertIn("OK → Применить → Обновить → Отмена", body)
