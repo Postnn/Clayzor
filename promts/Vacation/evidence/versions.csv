@@ -1,0 +1,25 @@
+repository,commit,context
+KescoDev/Kesco.App.Web.V4.Docs.Vacation,4730eae443e714d7957beb03bdf085400517844a,исходная форма
+KescoDev/Kesco.Lib.BaseExtention,0477ea1761113a9aa110fbbc90ebb3aee86e5a0f,gitlink Vacation
+KescoDev/Kesco.Lib.Localization,6249acedf9c8b0dcb6cc0387c27afbd37eee8317,gitlink Vacation
+KescoDev/Kesco.Lib.Web.Controls.V4,0ac108d786aa8415464239e1027fbce8bfc15971,gitlink Vacation
+KescoDev/Styles,fddc5a2157cf906402c50731e84cfa537abd7dba,самостоятельная сверка main
+KescoDev/Kesco.Lib.Entities,7049398ee10b8412932b38b2e1a9549197aa2f77,gitlink Vacation
+KescoDev/Kesco.Lib.Web.DBSelect.V4,78dac69f24ce2595c528c6991729a8448b4bc49a,gitlink Vacation
+Postnn/Clayzor,21d26a3c5756bf01f2d778ede64883b08714b5e9,суперпроект
+Postnn/Clayzor.Lib.Entities,ac340d6889caae797a64651c55702c864c6fafb2,gitlink Clayzor
+Postnn/Clayzor.Lib.DALC,786fed7a55d7fbf7d8515dac0b90c91a13ca1879,gitlink Clayzor
+Postnn/Clayzor.Lib.Web.Controls,f6ca53481f94c370f38bcfe374b8c9b912276332,gitlink Clayzor
+Postnn/Clayzor.Lib.Web.DBSelect,abf8807c0798e9315cbae2bf20045d6e41e19db1,gitlink Clayzor
+Postnn/Kesco.App.Web.Inventory,59d962fc1b5db44d9625bb8747870a2e667ee3a4,gitlink Clayzor
+Postnn/Kesco.App.Web.Residences,9b16964fe77ea21bdb4057c588a50bc9e685a2a8,gitlink Clayzor
+Postnn/Clayzor.Launcher,f36201fb85f069bf316fc72264048e376b2dc9fd,gitlink Clayzor
+Postnn/Clayzor.Lib.Web.Controls.Tests,202a421dda08057919e7a1f6cd842e46ddf7f89d,gitlink Clayzor
+Postnn/Clayzor.Launcher,88afb0ec8d1987036497f70ef4bce4a345aa00a7,"main, BProjects занимает 5028"
+Postnn/Clayzor,96e2c16ea4e4f5ec4aac62fbe53b2b13fa12cdca,сверка #171 после #170
+Postnn/Clayzor.Lib.Entities,6be4633848d1ac94e4a2a78db29e6db6872c1bce,сверка #171 после #170
+Postnn/Clayzor.Lib.Web.Controls,cbd1e3ede85aa6c43ac192ce3225ffb988979b86,сверка #171 после #170
+Postnn/Clayzor.Lib.Web.DBSelect,f74260db07339d3711420fa85f9626f438a0b89c,сверка #171 после #170
+Postnn/Kesco.App.Web.Inventory,0f2c20d6a64f96f8e5086f59c024fc1cbd0b0f9c,сверка #171 после #170
+Postnn/Kesco.App.Web.Residences,f9f187513bb8963875d9f59d855f7913c742bacc,сверка #171 после #170
+Postnn/Clayzor.Lib.Web.Controls.Tests,79c4c5e41475eccc77d9fba4d0bc8306eaf91d8a,сверка #171 после #170
