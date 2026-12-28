@@ -1,0 +1,86 @@
+[
+  {
+    "port": 5027,
+    "count": 123,
+    "drag": 0,
+    "values": [
+      "false",
+      "true",
+      "false",
+      "true",
+      "false"
+    ],
+    "same": true,
+    "tab": 1,
+    "buttons": [
+      "OK",
+      "Отмена"
+    ]
+  },
+  {
+    "port": 5023,
+    "count": 6,
+    "drag": 0,
+    "values": [
+      "false",
+      "true",
+      "false",
+      "true",
+      "false"
+    ],
+    "same": true,
+    "tab": 2,
+    "buttons": [
+      "OK",
+      "Отмена"
+    ]
+  },
+  {
+    "port": 5025,
+    "count": 27,
+    "drag": 0,
+    "values": [
+      "false",
+      "true",
+      "false",
+      "true",
+      "false"
+    ],
+    "same": true,
+    "tab": 1,
+    "buttons": []
+  },
+  {
+    "port": 5030,
+    "count": 9,
+    "drag": 0,
+    "values": [
+      "false",
+      "true",
+      "false",
+      "true",
+      "false"
+    ],
+    "same": true,
+    "tab": 2,
+    "buttons": [
+      "OK",
+      "Отмена"
+    ]
+  },
+  {
+    "port": 5021,
+    "count": 34,
+    "drag": 0,
+    "values": [
+      "false",
+      "true",
+      "false",
+      "true",
+      "false"
+    ],
+    "same": true,
+    "tab": 1,
+    "buttons": []
+  }
+]
