@@ -1,0 +1,29 @@
+{
+  "sdk": "11.0.101",
+  "base": {
+    "sha": "05a36062bf3aba292f670df808f6752c4fa537f3",
+    "releaseErrors": 0,
+    "releaseWarnings": 367,
+    "testResults": { "passed": 4815, "failed": 11, "notExecuted": 3, "total": 4829 },
+    "warningOccurrences": { "BL0005": 110, "CA1416": 14, "CS0108": 6, "CS0162": 12, "CS0169": 4, "CS0219": 2, "CS0414": 12, "CS0618": 20, "CS8321": 6, "CS8602": 134, "CS8603": 4, "CS8604": 14, "CS8619": 4, "CS8620": 14, "CS8629": 8, "CS8764": 2, "CS8765": 42, "CS9113": 2, "CS9124": 2, "MUD0002": 4, "MUD0010": 6, "MUD0012": 34, "NU1902": 30, "NU1903": 166, "xUnit1031": 2, "xUnit2012": 2, "xUnit2013": 6, "xUnit2029": 30, "xUnit2031": 42 }
+  },
+  "final": {
+    "sha": "ba5d65a0bb733a6624255f80a60da0d026a7cf91",
+    "releaseErrors": 0,
+    "releaseWarnings": 365,
+    "testResults": { "passed": 4831, "failed": 11, "notExecuted": 3, "total": 4845 },
+    "warningOccurrences": { "BL0005": 110, "CA1416": 14, "CS0108": 6, "CS0162": 2, "CS0169": 4, "CS0219": 2, "CS0414": 12, "CS0618": 20, "CS8321": 6, "CS8602": 138, "CS8603": 4, "CS8604": 14, "CS8619": 4, "CS8620": 14, "CS8629": 8, "CS8764": 2, "CS8765": 44, "CS9113": 2, "CS9124": 2, "MUD0002": 4, "MUD0010": 6, "MUD0012": 34, "NU1902": 30, "NU1903": 166, "xUnit1031": 2, "xUnit2012": 2, "xUnit2013": 6, "xUnit2029": 30, "xUnit2031": 42 }
+  },
+  "comparison": {
+    "sameFailedNames": true,
+    "newFailedNames": [],
+    "sameSkippedCount": true,
+    "failedFamily": "PersonLinkFormTests, PersonLinkedSectionsTests, NaturalPersonFormTests",
+    "previouslyUnstablePassedInBoth": [
+      "ClayDynamicGridPrintNtfTests.PrintAll_ReadFailureDoesNotInvokeBrowserPrint(sqlError: 53)",
+      "ClayDynamicGridPrintNtfTests.PrintAll_ReadFailureDoesNotInvokeBrowserPrint(sqlError: 208)",
+      "NetFormTests.ExpiredReturnDateDoesNotBlockNormalSave",
+      "Store146QueryTests.PredicatesAndPages"
+    ]
+  }
+}

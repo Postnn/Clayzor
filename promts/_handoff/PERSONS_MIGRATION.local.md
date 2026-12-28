@@ -1050,3 +1050,16 @@ B04-01: Props при Link=42 не раскрывает LinkText в DOM/PDF; по
 Обезличенные доказательства и Security-сводка: `promts/Persons_Clayzor_Migration/evidence/browser04-r4/`, отчёт `evidence/Browser-04.md`, `SHA256SUMS` по canonical staged bytes. Исходники модулей сначала опубликованы в `kimi`, затем в суперпроекте закрепляются gitlink, сценарии R4, UI runner, отчёт и эта запись.
 
 Собственные хосты и Chrome остановлены. `tools/Clayzor.Launcher` и неотслеживаемый `src/Kesco.App.Web.Docs.Vacation/` — посторонние изменения, в публикацию не входят. Реальные БД/записи, физическая печать, IIS, R6, merge и развёртывание не выполнялись. VERIFIED остаётся за независимой приёмкой. Следующий шаг — опубликовать итог в #157/#168 и ожидать приёмку по опубликованным SHA.
+
+
+### Persons #168 R5 · Browser 04 R5 · Kimi · 29.12.2026 МСК
+
+Goal R5 выполнен на R4 `e55cda6ec189ade418521e87cdcf5c1f3aee6797`, самостоятельный merge не выполнялся. Опубликованы модули в `kimi`: Persons `b459c77fe62f8e2a53f0db53fef19bd25638e110`, Controls `aeaa3a2abb4fa34990286c2bc6f150772df9db15`, Controls.Tests `a116bd50ba439f6f4d1a3a8d03f2b02eed9bb526`, затем Clayzor `ba5d65a0bb733a6624255f80a60da0d026a7cf91` с gitlink, сценариями и доказательствами.
+
+Оба P1 B04-03 исправлены: черновики по конкретному типу, сброс после успешного чтения, preview по ContactTypeId команды. До 3 FAIL → после 3/3. UPDATE для 40/41 и 20/21 проверен отдельно, временная ошибка сохраняет скрытый ввод, успешный сброс не возвращает его. Печать получила cancel/DisposeAsync, очистку Caption Links/LinksEmpls и SPA A→B без A в DOM/PDF; до 2 FAIL → после 2/2, Node 7/7. Общий CSS R4 удалён, фокус находится только в Persons, Persons JS отделён от shared. B04-02 сохранён.
+
+Изоляция: DI 10/10, process-stub 5/5, fail-closed инвентаризация и проверка PID/профиля перед kill, полное отслеживание HTTP+Execute* с Release. Один /postflight, строгие условия на последнем poll. Финальные 10/10 Chrome: 4625=0, 4740=0, cache/stop/postflight/pending подтверждены 10/10, процессов R5 нет. R4 материалы обезличены новым коммитом, включая найденный старый b0401-print-failure.json; история не переписана, старые версии остаются до e55cda6. R5 материалы обезличены тем же sanitizer.
+
+Чистые сборки по отдельным worktree и gitlink: 05a36062 — Release 0/367, 4815/11/3; ba5d65a — Release 0/365, 4831/11/3. Имена 11 прежних падений Link/Natural совпадают, новых нет, пропуски 3, ранее нестабильные тесты PASS в обеих. Targeted 91/91, isolation+preview 12/12, Persons 66/66, shared 54/54, UI .NET 14/14, verify 63/219/1003, verify_tests 6/6. Три read-only ревью учтены.
+
+Обезличенные доказательства: `promts/Persons_Clayzor_Migration/evidence/browser04-r5/`, R4 SHA256SUMS обновлён 29, R5 36. Проверка GitHub raw: R4 29/29, R5 36/36, исходники модулей 14/14. `tools/Clayzor.Launcher` и `src/Kesco.App.Web.Docs.Vacation/` сохранены вне публикации. Собственные хосты и Chrome остановлены. Merge, R6, IIS и развёртывание не выполнялись. Следующий шаг — итоговая сдача в #157/#168 и ожидание независимой приёмки.
