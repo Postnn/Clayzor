@@ -1,0 +1,82 @@
+[
+  {
+    "wait": "document.activeElement && document.activeElement.placeholder && document.activeElement.placeholder.includes('Поиск по псевдониму')"
+  },
+  {
+    "assert": "document.activeElement && document.activeElement.placeholder && document.activeElement.placeholder.includes('Поиск по псевдониму')"
+  },
+  {
+    "fill": "input[placeholder*='Поиск по псевдониму']",
+    "text": "__нет_такого_лица_04__"
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "wait": "document.body.innerText.includes('По данному критерию лица не найдены')"
+  },
+  {
+    "assert": "!document.querySelector('.clay-grid tbody tr td a')"
+  },
+  {
+    "shot": "empty"
+  },
+  {
+    "fill": "input[placeholder*='Поиск по псевдониму']",
+    "text": ""
+  },
+  {
+    "key": "Enter"
+  },
+  {
+    "wait": "document.querySelectorAll('.clay-grid tbody tr').length > 0"
+  },
+  {
+    "eval": "({ rows: document.querySelectorAll('.clay-grid tbody tr').length, text: document.querySelector('.clay-search-results').innerText.slice(-1000), controls: Array.from(document.querySelectorAll('.clay-grid button')).map(x => ({ text: x.innerText, label: x.getAttribute('aria-label'), title: x.title, disabled: x.disabled })) })"
+  },
+  {
+    "shot": "results"
+  },
+  {
+    "eval": "window.browser04First = document.querySelector('.clay-grid tbody a').href; true"
+  },
+  {
+    "click": "div[data-col-sql='Nickname']"
+  },
+  {
+    "wait": "document.querySelector('[data-col-sql=Nickname]').innerText.includes('↑')"
+  },
+  {
+    "click": "div[data-col-sql='Nickname']"
+  },
+  {
+    "wait": "document.querySelector('.clay-grid tbody a') && document.querySelector('.clay-grid tbody a').href !== window.browser04First"
+  },
+  {
+    "eval": "document.querySelectorAll('.clay-grid button')[5].setAttribute('data-browser04', 'next'); true"
+  },
+  {
+    "click": "[data-browser04='next']"
+  },
+  {
+    "wait": "document.querySelector('.clay-search-results').innerText.includes('Стр. 2 из')"
+  },
+  {
+    "viewport": { "width": 1366, "height": 900 }
+  },
+  {
+    "eval": "({ width: innerWidth, documentWidth: document.documentElement.scrollWidth, rows: document.querySelectorAll('.clay-grid tbody tr').length, page: document.querySelector('.clay-search-results').innerText.match(/Стр\\. [^\\n]+/)?.[0] })"
+  },
+  {
+    "shot": "1366"
+  },
+  {
+    "viewport": { "width": 360, "height": 800 }
+  },
+  {
+    "eval": "({ width: innerWidth, documentWidth: document.documentElement.scrollWidth, rows: document.querySelectorAll('.clay-grid tbody tr').length, page: document.querySelector('.clay-search-results').innerText.match(/Стр\\. [^\\n]+/)?.[0] })"
+  },
+  {
+    "shot": "360"
+  }
+]

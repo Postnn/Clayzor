@@ -1,0 +1,13 @@
+[
+  { "wait": "document.querySelectorAll('.persons-period input').length === 2" },
+  { "eval": "window.browser04Calls = { returned: 0, closed: 0 }; window.claySelectAdvancedSearch.returnValue = () => { window.browser04Calls.returned++; return true; }; window.claySelectAdvancedSearch.close = () => { window.browser04Calls.closed++; }; true" },
+  { "fill": ".persons-period input", "text": "02.02.2026" },
+  { "eval": "const inputs = document.querySelectorAll('.persons-period input'); inputs[1].scrollIntoView(); true" },
+  { "eval": "(() => { const x = document.querySelectorAll('.persons-period input')[1]; x.focus(); return true; })()" },
+  { "eval": "(() => { const x = document.querySelectorAll('.persons-period input')[1]; x.value = '01.02.2026'; x.dispatchEvent(new Event('input', { bubbles: true })); x.dispatchEvent(new Event('change', { bubbles: true })); return true; })()" },
+  { "clickText": "Создать" },
+  { "wait": "document.body.innerText.includes('Дата начала не может быть больше даты окончания')" },
+  { "eval": "({ values: Array.from(document.querySelectorAll('.persons-period input')).map(x => x.value), calls: window.browser04Calls })" },
+  { "assert": "window.browser04Calls.returned === 0" },
+  { "shot": "invalid-period" }
+]

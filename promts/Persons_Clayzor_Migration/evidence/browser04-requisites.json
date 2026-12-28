@@ -1,0 +1,11 @@
+[
+  { "wait": "document.querySelectorAll('.clay-entity-form-content input').length > 0", "timeout": 60000 },
+  { "eval": "({ title: document.title, inputCount: document.querySelectorAll('.clay-entity-form-content input').length, error: document.querySelector('.mud-alert')?.innerText || null, inputs: Array.from(document.querySelectorAll('.clay-entity-form-content input')).map(x => ({ label: x.getAttribute('aria-label'), value: x.value, disabled: x.disabled })) })" },
+  { "shot": "1920" },
+  { "viewport": { "width": 1155, "height": 900 } },
+  { "eval": "({ width: innerWidth, documentWidth: document.documentElement.scrollWidth })" },
+  { "shot": "1155" },
+  { "viewport": { "width": 360, "height": 800 } },
+  { "eval": "({ width: innerWidth, documentWidth: document.documentElement.scrollWidth })" },
+  { "shot": "360" }
+]

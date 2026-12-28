@@ -1,0 +1,5 @@
+[
+  { "wait": "document.querySelectorAll('.persons-section').length > 0" },
+  { "eval": "({ url: location.href, title: document.title, sections: document.querySelectorAll('.persons-section').length })" },
+  { "shot": "employee-entry" }
+]

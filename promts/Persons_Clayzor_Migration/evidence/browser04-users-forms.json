@@ -1,0 +1,18 @@
+[
+  { "wait": "document.body.innerText.includes('Рабочее место') && document.body.innerText.includes('Замещения сотрудника')" },
+  { "eval": "Array.from(document.querySelectorAll('a')).filter(x => ['Рабочее место','Замещения сотрудника'].includes(x.innerText.trim())).map(x => ({ text: x.innerText, href: x.href }))" },
+  { "clickText": "Рабочее место" },
+  { "wait": "document.title.includes('Рабочее место') && document.querySelector('input')" },
+  { "eval": "({ url: location.href, title: document.title, inputs: document.querySelectorAll('input').length })" },
+  { "shot": "workplace" },
+  { "navigate": "/user?id=4" },
+  { "wait": "document.body.innerText.includes('Замещения сотрудника')" },
+  { "clickText": "Замещения сотрудника" },
+  { "wait": "document.body.innerText.includes('Новое замещение')" },
+  { "eval": "({ url: location.href, title: document.title, sections: Array.from(document.querySelectorAll('h6')).map(x => x.innerText) })" },
+  { "shot": "replacements" },
+  { "clickText": "Новое замещение" },
+  { "wait": "document.body.innerText.includes('Замещаемый сотрудник') && document.querySelector('input')" },
+  { "eval": "({ url: location.href, title: document.title, inputs: document.querySelectorAll('input').length })" },
+  { "shot": "replacement-new" }
+]

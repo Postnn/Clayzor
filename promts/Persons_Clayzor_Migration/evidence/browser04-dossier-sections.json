@@ -1,0 +1,19 @@
+[
+  { "wait": "document.querySelectorAll('.persons-section').length > 0" },
+  { "eval": "new Promise(resolve => setTimeout(() => resolve({ sections: Array.from(document.querySelectorAll('.persons-section')).map(x => ({ title: x.querySelector('.persons-section-title')?.innerText, expanded: x.querySelector('.persons-section-title')?.getAttribute('aria-expanded'), height: x.getBoundingClientRect().height })), buttons: Array.from(document.querySelectorAll('.clay-entity-form-actions button, .mud-appbar button')).map(x => ({ text: x.innerText, title: x.title, label: x.getAttribute('aria-label') })) }), 2000))" },
+  { "click": ".persons-section-title" },
+  { "eval": "new Promise(resolve => setTimeout(() => resolve({ firstHeight: document.querySelector('.persons-section').getBoundingClientRect().height, firstText: document.querySelector('.persons-section').innerText }), 1000))" },
+  { "click": ".persons-section-title" },
+  { "wait": "document.querySelector('.persons-section').getBoundingClientRect().height > 50" },
+  { "eval": "document.querySelector('[title=\"Вид\"]').focus(); true" },
+  { "key": "ArrowDown" },
+  { "wait": "document.querySelector('[title=\"Вид\"]').getAttribute('aria-expanded') !== null" },
+  { "eval": "Array.from(document.querySelectorAll('.clay-navigation-menu__panel')).filter(x => x.getBoundingClientRect().height > 0).map(x => x.innerText)" },
+  { "shot": "view-menu" },
+  { "key": "Escape" },
+  { "eval": "document.querySelector('[title=\"Добавить к лицу\"]').focus(); true" },
+  { "key": "ArrowDown" },
+  { "wait": "document.querySelector('[title=\"Добавить к лицу\"]').getAttribute('aria-expanded') !== null" },
+  { "eval": "Array.from(document.querySelectorAll('.clay-navigation-menu__panel')).filter(x => x.getBoundingClientRect().height > 0).map(x => x.innerText)" },
+  { "shot": "add-menu" }
+]

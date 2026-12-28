@@ -1,0 +1,6 @@
+[
+  { "wait": "document.querySelector('#persons-search-grid tbody a')" },
+  { "eval": "window.browser04Expected = document.querySelector('#persons-search-grid tbody a').href; true" },
+  { "click": "#persons-search-grid tbody a" },
+  { "expectPage": "/Dossier.aspx?id=" }
+]
