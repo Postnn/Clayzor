@@ -96,3 +96,54 @@
 | `users-forms.json` | `81f00386a37917993dd9b62441cc797423164c17f7b0bcc043c009dbff4b9c7e` |
 | `requisites-final.json` | `d6b9a0f9de27ff29d1b25b8dfa57f36230f01d531d7fcbd82c5b3cb65b0471e8` |
 | `ip-options.json` | `f8c046b855358b92afd941c45dd6e223861a77b16b24b27a79faec6862fb6460` |
+
+
+# Browser 04 R2 · исправление B04-01–B04-04 · #168
+
+Дата: 28.12.2026. База после пятого merge: Clayzor `9ab5f810050cd1ec149812e253fca7edce0e2e31`. Опубликованные исходники: Persons `7907813428390eae88dc93c4f650fb287f49bc24`; Controls.Tests `77b5452e500436de8595319f0a1c77ca47ecd75b`. Controls остаётся на общей ревизии `56c8f4f2761cc90b064fc6725ac47945cb7878b2` и не изменялся.
+
+Все шесть браузерных сценариев выполняются на настоящих страницах Persons в Chrome через CDP, но на обезличенном `ScriptedConnection`. Для каждого экземпляра создана собственная фикстура; реальные SQL-подключения, получатели, журналы и сохранение темы/плотности отключены. Настройки темы и плотности хранятся только в памяти. Preflight и postflight после остановки Chrome требуют `realSqlConnections=0`, `realRecipientCalls=0`, `serverSettings=in-memory`, `unknownCommands=[]`. Отдельный тест `PersonsBrowser04IsolationTests` проводит запись настройки и вызов независимого `DbManager` строго через фиктивный транспорт.
+
+| ID | Подтверждённая исходная проблема | Исправление и регрессия | Браузерный результат R2 |
+|---|---|---|---|
+| B04-01 | Печать скрывала форму и давала пустой PDF. Дополнительные ревью выявили сырые служебные значения и печать во время обновления секции. | Persons формирует печатный HTML из всех доступных строк, включая свёрнутые секции; использует экранные `DisplayText`, `LocalizedInfoCaption`, `CardDate`, `ContactText`; запрещает печать при `Loading`. Production JS создаёт print root, один раз вызывает нативную печать и очищает root по `afterprint`. Регрессии: `PersonDossierP12Tests.Print*`, `P18DocumentMenu`, три ChromeFixture. | Длинное досье: 2 непустые страницы A4, все `ROW-001..040`; короткое: 1 страница A4; тёмная тема и свёрнутая секция: 2 страницы, тёмный текст на белом. Нативная печать вызвана один раз без HTML-аргумента, root и класс удалены после `afterprint`. PASS |
+| B04-02 | Прежняя эмуляция не воспроизводила полноценный нативный Enter; продуктовый дефект после корректной эмуляции не подтверждён. | Исправлен тестовый runner: CDP `Input.dispatchKeyEvent` с `keyDown`, `text`, `keyUp`; проверяются `keydown`, `keypress`, `click`, `keyup`, `defaultPrevented` и одно открытие. Продуктовый Enter и общий `ClayNavigationMenu` не изменялись. | Нативная кнопка и меню «Лицо» получили полную цепочку событий; меню открылось ровно один раз; повтор и Tab работают. PASS |
+| B04-03 | Пустой/недоступный справочник приводил к типу 0 и адресным полям; первый выбор типа мог потерять `personcontacttext`. | Тип ограничен фактическим справочником 1..54; ошибки и пустой справочник блокируют запись/preview; тип 0 не показывает адрес; первый выбор сохраняет прежние реквизиты. Независимый `DbManager` изолирован DI-фабрикой, production fallback прежний. Регрессии `ContactFormR2Tests.B0403*`. | Пустой справочник показывает причину, не создаёт адрес и не разрешает сохранение. Сохранность `personcontacttext`, прежних реквизитов и поздних ответов проверена компонентными тестами. PASS |
+| B04-04 | На 360 px фильтры перекрывались результатами. | Локальная `.persons-search-filters-scroll` в Persons получает собственную прокрутку; общие CSS/ClayTree/ClayGrid не изменялись. | На 360 px проверены границы, отсутствие перекрытия, реальный `scrollTop`, `elementFromPoint`, CDP-клик по нижнему фильтру, Tab, resize, 45/0 строк, темы и плотность. PASS |
+
+## Проверки R2
+
+- Адресный Release-набор: **29/29 PASS**, включая шесть Chrome/CDP-сценариев, B04-03, изоляцию, P18 и совместимость `window.print(string)` со Stores160. TRX: `browser04-r2/browser04-r2-final.trx`.
+- `dotnet build Clayzor.sln -c Release --no-restore -m:1`: **0 ошибок**, 63 существующих/NuGet-предупреждения. Первый параллельный запуск прервался рабочим узлом MSBuild; последовательный повтор успешен.
+- Persons UI: contract **114/114**, Node **54/54**, .NET **14/14**. Скан семи изменённых UI-файлов: `errors=0`, `review=12` (`UI12/UI26/UI24/UI04/UI15`); это статические сигналы, браузерные и профильные проверки перечислены отдельно.
+- `verify.py`: 63 задания, 219 критериев, 1003 ссылки; `verify_tests.py`: **6/6 PASS**. `check.py audit`: один прежний REVIEW P30 `КонтактыАктуальность`, статусы не менялись.
+- Два независимых read-only ревью субагентов подтвердили закрытие всех найденных блокеров после последних исправлений. Merge, R6, IIS и развёртывание не выполнялись.
+
+## Обезличенные свидетельства R2 · SHA-256
+
+Файлы находятся в `evidence/browser04-r2/`; JSON содержат только синтетические данные и манифесты изоляции.
+
+| Файл | SHA-256 |
+|---|---|
+| `b0401-print-10-long-print-before-pdf.png` | `e0b51b89688774a8569a8f8c75750b3aa534d42863fd351e474d0e74e130e423` |
+| `b0401-print-11-long-a4.pdf` | `07bbf076efe3393d0102e35b35217a62ddaea97476eca619458a027bfd0a5686` |
+| `b0401-print-collapsed-12-collapsed-dark-print.png` | `2ba13c5be22c39d1ad517972cdbbd7b8b574e8c98a1fd62bc201ffb18f1bd8a0` |
+| `b0401-print-collapsed-13-collapsed-dark-a4.pdf` | `121919b15ff0619486b6f75a1b64da29f545a7732424898ddaf3301144270d6f` |
+| `b0401-print-collapsed.json` | `0288f4cbc64aae3c6251eebf1fb62a67dff5800672af8601c200971a35feaf59` |
+| `b0401-print-short-10-short-a4.pdf` | `8b17678de8b60daaa27a4cbd5b6b66392829bc72ef08a12591b4d1ad4ceac53e` |
+| `b0401-print-short-15-short-screen.png` | `3d5f92c7fc47a32cb7fc086f6a6587a61b4d55cfb7613ee44d09b049b69e824f` |
+| `b0401-print-short.json` | `6bb3d700a5a47952b5232f98d600f9a9df14c963e2c5dcb3d89cd802bbdc4a11` |
+| `b0401-print.json` | `10ffe3ef717fe56af2a15e51c53afa82051ca0c5872d3acac166d9a707a06db0` |
+| `b0402-enter-35-enter-final.png` | `0e15a8d02c8d04fdfcc7c7a72225317b327918b3ae92d24304d87a912e51876c` |
+| `b0402-enter.json` | `402b6485f4433ced7efc690266b2a496df26c1ddf4e05a668dd6b0e3390e0466` |
+| `b0403-contact-empty-10-contact-empty.png` | `e7fe5e092b0f210dba9f957e43d123a9610e4a968a336fe85d9befb8cd314430` |
+| `b0403-contact-empty.json` | `4533df7277f8f8884b02eb825cba2f0cad13fc80d3a02fe52e425b83826e6bb7` |
+| `b0404-search-mobile-25-mobile-dark-compact.png` | `c4afc3cd5755c1eba62f7ae2370da40526f5b73a02b63a2a2bee896793ee37b7` |
+| `b0404-search-mobile-43-mobile-empty-dark-compact.png` | `5d811d4c86984002460c8c40d0375c5761c657e63e861f741705ee5cea586f9b` |
+| `b0404-search-mobile.json` | `85c4c310c96007931d047b3cc57e54047016c62431cf03eb35cfd890d50d9926` |
+| `browser04-r2-final.trx` | `7e119e86af2d67decc92d832c9d1c00fcd5c9608a26b6aa844086021159cf801` |
+
+
+## Общий небраузерный набор на опубликованном коде
+
+`dotnet test ... -c Release --no-build --filter 'FullyQualifiedName!~PersonsBrowser04Tests'`: **4716 passed, 11 failed, 5 skipped**. Обе новые печатные регрессии входят в passed. Все 11 падений относятся к прежним `PersonLinkFormTests`, `PersonLinkedSectionsTests.Pe003LinkDelivery` и `NaturalPersonFormTests`: после обновления общей базы `ClayChanged` запрашивает авторов через `EmployeeSearchData`, а старые очереди `ScriptedConnection` не содержат этих ответов. Тот же результат был воспроизведён до финальных исправлений печати; новых групп сбоев нет. Посторонние фикстуры и общие компоненты в рамках #168 не изменялись. TRX: `%TEMP%/clayzor-browser04-r2-published/nonbrowser-published.trx`.

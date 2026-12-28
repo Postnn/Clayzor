@@ -13,20 +13,25 @@ if (!token) throw new Error('CLAYZOR_ISOLATION_TOKEN не задан: сцена
 const output = process.env.CLAYZOR_BROWSER_OUTPUT || join(tmpdir(), 'clayzor-persons-browser04-r2');
 await mkdir(output, { recursive: true });
 const origin = new URL(address).origin;
+function validateIsolation(manifest) {
+  if (manifest.isolated !== true || manifest.transport !== 'ScriptedConnection' ||
+      manifest.realRecipientCalls !== 0 || manifest.realSqlConnections !== 0 ||
+      manifest.serverSettings !== 'in-memory' || manifest.backgroundOperations !== 'ScriptedConnection' ||
+      manifest.logging !== 'console-only' || manifest.unknownCommands.length !== 0) {
+    throw new Error(`Изоляция не доказана: ${JSON.stringify(manifest)}`);
+  }
+}
 const preflightResponse = await fetch(`${origin}/__browser04/isolation?token=${encodeURIComponent(token)}`);
 if (!preflightResponse.ok) throw new Error(`Серверный preflight изоляции отклонён: HTTP ${preflightResponse.status}.`);
 const preflight = await preflightResponse.json();
-if (preflight.isolated !== true || preflight.transport !== 'ScriptedConnection' ||
-    preflight.realRecipientCalls !== 0 || preflight.realSqlConnections !== 0 ||
-    preflight.serverSettings !== 'in-memory' || preflight.backgroundOperations !== 'ScriptedConnection' ||
-    preflight.logging !== 'console-only') {
-  throw new Error(`Изоляция не доказана: ${JSON.stringify(preflight)}`);
-}
+validateIsolation(preflight);
+let finalIsolation;
 
 const profile = await mkdtemp(join(tmpdir(), 'clayzor-browser04-r2-profile-'));
-const runState = { steps: [], responses: [], exceptions: [] };
+const runState = { steps: [], responses: [], exceptions: [], networkFailures: [] };
 let browser;
 let socket;
+let scenarioError;
 const deadline = Date.now() + 30000;
 try {
   browser = spawn(chrome, [
@@ -50,6 +55,7 @@ try {
     pages = await (await fetch(`http://127.0.0.1:${port}/json/list`)).json();
     if (!pages.some(page => page.type === 'page')) await new Promise(resolve => setTimeout(resolve, 50));
   } while (!pages.some(page => page.type === 'page'));
+  if (Date.now() > deadline) throw new Error('Chrome page target timeout');
   socket = new WebSocket(pages.find(item => item.type === 'page').webSocketDebuggerUrl);
   await new Promise((resolve, reject) => {
     socket.addEventListener('open', resolve, { once: true });
@@ -65,6 +71,7 @@ try {
     if (message.method === 'Network.responseReceived') responses.push({
       url: message.params.response.url, status: message.params.response.status, mime: message.params.response.mimeType
     });
+    if (message.method === 'Network.loadingFailed') runState.networkFailures.push(message.params);
     if (message.method === 'Runtime.exceptionThrown') exceptions.push(message.params.exceptionDetails);
     if (message.method === 'Log.entryAdded') exceptions.push(message.params.entry);
     if (message.id) {
@@ -84,7 +91,14 @@ try {
   function send(method, params = {}) {
     const id = ++nextId;
     return new Promise((resolve, reject) => {
-      pending.set(id, { resolve, reject });
+      const timer = setTimeout(() => {
+        pending.delete(id);
+        reject(new Error(`CDP timeout: ${method}`));
+      }, 30000);
+      pending.set(id, {
+        resolve: value => { clearTimeout(timer); resolve(value); },
+        reject: error => { clearTimeout(timer); reject(error); }
+      });
       socket.send(JSON.stringify({ id, method, params }));
     });
   }
@@ -98,6 +112,17 @@ try {
   await send('Runtime.enable');
   await send('Network.enable');
   await send('Log.enable');
+  await send('Page.addScriptToEvaluateOnNewDocument', { source: `
+    window.__nativePrintCalls = 0;
+    window.__nativePrintArguments = [];
+    window.print = (...args) => {
+      window.__nativePrintCalls++;
+      window.__nativePrintArguments = args;
+      return true;
+    };
+  ` });
+  const browserVersion = await send('Browser.getVersion');
+  if (!browserVersion.product.includes('Chrome')) throw new Error(`Ожидался Google Chrome: ${browserVersion.product}`);
   await send('Emulation.setDeviceMetricsOverride', { width: 1920, height: 1080, deviceScaleFactor: 1, mobile: false });
   const loaded = waitEvent('Page.loadEventFired');
   await send('Page.navigate', { url: address });
@@ -156,9 +181,11 @@ try {
     const start = Date.now();
     while (Date.now() - start < 15000) {
       const targets = await (await fetch(`http://127.0.0.1:${port}/json/list`)).json();
-      const other = targets.find(item => item.type === 'page' && item.url !== previousUrl &&
-        item.url !== 'about:blank' && item.url.length > 0 && item.url.includes(expected));
-      if (other) return { url: other.url, id: other.id };
+      const matches = targets.filter(item => item.type === 'page' && item.url !== previousUrl &&
+        item.url !== 'about:blank' && item.url.length > 0 && item.url.includes(expected) &&
+        new URL(item.url).origin === origin);
+      if (matches.length > 1) throw new Error(`Открыто несколько подходящих вкладок: ${matches.length}`);
+      if (matches.length === 1) return { url: matches[0].url, id: matches[0].id };
       await new Promise(resolve => setTimeout(resolve, 50));
     }
     throw new Error('Новая вкладка не открыта');
@@ -192,6 +219,15 @@ try {
         if (!found) throw new Error(`Команда не найдена: ${wanted}`);
         await click(`[${marker}]`);
       } else if (step.fill) await fill(step.fill, step.text || '');
+      else if (step.wheel) {
+        const point = await evaluate(`(() => { const element=document.querySelector(${JSON.stringify(step.wheel.selector)});
+          if(!element)return null; const rect=element.getBoundingClientRect();
+          return {x:rect.left+rect.width/2,y:rect.top+rect.height/2}; })()`);
+        if (!point) throw new Error(`Область прокрутки не найдена: ${step.wheel.selector}`);
+        await send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: point.x, y: point.y });
+        await send('Input.dispatchMouseEvent', { type: 'mouseWheel', x: point.x, y: point.y,
+          deltaX: 0, deltaY: step.wheel.deltaY });
+      }
       else if (step.key) await key(step.key, step.legacy === true);
       else if (step.focus) {
         const focused = await evaluate(`(() => { const x = document.querySelector(${JSON.stringify(step.focus)});
@@ -200,19 +236,36 @@ try {
       } else if (step.assert) {
         const value = await evaluate(step.assert);
         if (!value) throw new Error(`Проверка не пройдена: ${step.assert}`);
-      } else if (step.media) await send('Emulation.setEmulatedMedia', { media: step.media });
+      } else if (step.afterprint) await evaluate(`window.dispatchEvent(new Event('afterprint'))`);
+      else if (step.media) await send('Emulation.setEmulatedMedia', { media: step.media });
       else if (step.viewport) await send('Emulation.setDeviceMetricsOverride', {
-        width: step.viewport.width, height: step.viewport.height, deviceScaleFactor: 1, mobile: false
+        width: step.viewport.width, height: step.viewport.height, deviceScaleFactor: 1, mobile: step.viewport.width <= 650
       });
       else if (step.navigate) {
         const loadedStep = waitEvent('Page.loadEventFired');
         await send('Page.navigate', { url: new URL(step.navigate, address).href });
         await loadedStep;
+      } else if (step.preferences) {
+        const query = new URLSearchParams({ token, ...step.preferences });
+        const response = await fetch(`${origin}/__browser04/preferences?${query}`);
+        if (!response.ok) throw new Error(`Не удалось задать фикстуру оформления: HTTP ${response.status}`);
       } else if (step.eval) steps.push({ eval: step.eval, value: await evaluate(step.eval) });
       else if (step.expectPage) steps.push({ expectPage: await waitNewPage(address, step.expectPage === true ? '' : step.expectPage) });
+      else if (step.closePage) {
+        const opened = steps.findLast(item => item.expectPage)?.expectPage;
+        if (!opened) throw new Error('Нет вкладки для закрытия');
+        const response = await fetch(`http://127.0.0.1:${port}/json/close/${opened.id}`);
+        if (!response.ok) throw new Error(`Не удалось закрыть вкладку: HTTP ${response.status}`);
+        for (let attempt = 0; attempt < 100; attempt++) {
+          const targets = await (await fetch(`http://127.0.0.1:${port}/json/list`)).json();
+          if (!targets.some(item => item.id === opened.id)) break;
+          if (attempt === 99) throw new Error('Вкладка не закрылась');
+          await new Promise(resolve => setTimeout(resolve, 50));
+        }
+      }
       else if (step.pdf) {
         const pdf = await send('Page.printToPDF', {
-          printBackground: true, paperWidth: 8.27, paperHeight: 11.69,
+          printBackground: step.printBackground !== false, paperWidth: 8.27, paperHeight: 11.69,
           marginTop: 0.4, marginBottom: 0.4, marginLeft: 0.4, marginRight: 0.4
         });
         const file = join(output, `${name}-${index + 1}-${step.pdf}.pdf`);
@@ -220,15 +273,34 @@ try {
         const extracted = spawnSync('pdftotext', ['-layout', file, '-'], { encoding: 'utf8', maxBuffer: 16 * 1024 * 1024 });
         if (extracted.status !== 0) throw new Error(`pdftotext: ${extracted.stderr}`);
         const pages = extracted.stdout.split('\f');
-        if (pages.at(-1) === '') pages.pop();
+        while (pages.length && pages.at(-1).trim() === '') pages.pop();
         const texts = pages.map(text => text.trim());
         if (step.expect) {
           if (step.expect.pages !== undefined && pages.length !== step.expect.pages)
             throw new Error(`PDF: страниц ${pages.length}, ожидалось ${step.expect.pages}`);
           if (step.expect.minPages !== undefined && pages.length < step.expect.minPages)
             throw new Error(`PDF: страниц ${pages.length}, минимум ${step.expect.minPages}`);
+          if (step.expect.a4) {
+            const raw = await readFile(file);
+            const source = raw.toString('latin1');
+            const boxes = [...source.matchAll(/MediaBox\s*\[\s*0\s+0\s+([\d.]+)\s+([\d.]+)\s*\]/g)];
+            if (!boxes.length || boxes.some(match => {
+              const width = Number(match[1]), height = Number(match[2]);
+              const portrait = Math.abs(width - 595.92) > 2 || Math.abs(height - 841.92) > 2;
+              const landscape = Math.abs(width - 841.92) > 2 || Math.abs(height - 595.92) > 2;
+              return portrait && landscape;
+            })) throw new Error('PDF: MediaBox не соответствует A4');
+
+          }
           for (const [number, text] of texts.entries()) {
             if (!text) throw new Error(`PDF: пустой лист ${number + 1}`);
+          }
+          if (step.expect.allRows) {
+            const { prefix, from, to } = step.expect.allRows;
+            for (let index = from; index <= to; index++) {
+              const marker = `${prefix}${String(index).padStart(3, '0')}`;
+              if (!texts.some(text => text.includes(marker))) throw new Error(`PDF: отсутствует строка ${marker}`);
+            }
           }
           const all = texts.join('\n');
           for (const wanted of step.expect.contains || [])
@@ -251,25 +323,40 @@ try {
       throw error;
     }
   }
+  const pageErrors = await evaluate(`({blazor:!!document.querySelector('#blazor-error-ui') && getComputedStyle(document.querySelector('#blazor-error-ui')).display!=='none'})`);
+  const navigationDisconnects = runState.exceptions.filter(item =>
+    JSON.stringify(item).includes("Cannot send data if the connection is not in the 'Connected' State."));
+  const unexpectedExceptions = runState.exceptions.filter(item =>
+    !JSON.stringify(item).includes("Cannot send data if the connection is not in the 'Connected' State."));
+  if (pageErrors.blazor || unexpectedExceptions.length || runState.networkFailures.length ||
+      responses.some(item => item.status >= 400) || responses.some(item => new URL(item.url).origin !== origin))
+    throw new Error(`Ошибки страницы/сети: ${JSON.stringify({ pageErrors, exceptions: unexpectedExceptions, failures: runState.networkFailures, responses })}`);
+  runState.navigationDisconnects = navigationDisconnects;
   const postflightResponse = await fetch(`${origin}/__browser04/isolation?token=${encodeURIComponent(token)}`);
-  const postflight = await postflightResponse.json();
-  if (postflight.realRecipientCalls !== 0 || postflight.realSqlConnections !== 0)
-    throw new Error(`Обнаружен реальный получатель: ${JSON.stringify(postflight)}`);
+  if (!postflightResponse.ok) throw new Error(`Postflight изоляции: HTTP ${postflightResponse.status}`);
+  finalIsolation = await postflightResponse.json();
+  validateIsolation(finalIsolation);
   const snapshot = await evaluate(`({ url: location.href, title: document.title,
     text: document.body.innerText.slice(0, 8000), viewport: { width: innerWidth, height: innerHeight, dpr: devicePixelRatio },
     active: document.activeElement ? { tag: document.activeElement.tagName, text: document.activeElement.value || document.activeElement.textContent } : null })`);
   snapshot.steps = steps;
   snapshot.responses = responses;
   snapshot.exceptions = exceptions;
-  snapshot.isolation = { preflight, postflight };
+  snapshot.networkFailures = runState.networkFailures;
+  snapshot.navigationDisconnects = runState.navigationDisconnects || [];
+  snapshot.isolation = { preflight, postflight: finalIsolation };
   const json = join(output, `${name}.json`);
   await writeFile(json, JSON.stringify(snapshot, null, 2));
   console.log(JSON.stringify({ url: snapshot.url, title: snapshot.title, steps, json,
     responses: responses.length, exceptions: exceptions.length }, null, 2));
 } catch (error) {
+  scenarioError = error;
   const failure = join(output, `${name}-failure.json`);
+  const failureIsolationResponse = await fetch(`${origin}/__browser04/isolation?token=${encodeURIComponent(token)}`);
+  const failureIsolation = await failureIsolationResponse.json();
   await writeFile(failure, JSON.stringify({ error: String(error), steps: runState.steps,
-    responses: runState.responses, exceptions: runState.exceptions, isolation: { preflight } }, null, 2));
+    responses: runState.responses, exceptions: runState.exceptions,
+    networkFailures: runState.networkFailures, isolation: { preflight, postflight: failureIsolation } }, null, 2));
   console.error(`Свидетельство сбоя: ${failure}`);
   throw error;
 } finally {
@@ -284,6 +371,17 @@ try {
       if (error.code !== 'EBUSY') throw error;
       if (attempt === 9) console.warn(`Временный профиль ожидает очистки: ${profile}`);
       await new Promise(resolve => setTimeout(resolve, 100));
+    }
+  }
+  if (!finalIsolation) {
+    try {
+      const response = await fetch(`${origin}/__browser04/isolation?token=${encodeURIComponent(token)}`);
+      if (!response.ok) throw new Error(`Postflight изоляции: HTTP ${response.status}`);
+      finalIsolation = await response.json();
+      validateIsolation(finalIsolation);
+    } catch (error) {
+      if (!scenarioError) throw error;
+      console.error(`Ошибка postflight после остановки Chrome: ${error}`);
     }
   }
 }
