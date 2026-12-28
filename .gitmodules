@@ -46,3 +46,6 @@
 [submodule "src/Kesco.App.Web.Stores"]
 	path = src/Kesco.App.Web.Stores
 	url = https://github.com/Postnn/Kesco.App.Web.Stores.git
+[submodule "src/Kesco.App.Web.Residences"]
+	path = src/Kesco.App.Web.Residences
+	url = https://github.com/Postnn/Kesco.App.Web.Residences.git
