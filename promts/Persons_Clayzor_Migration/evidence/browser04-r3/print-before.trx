@@ -1,0 +1,180 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="0a7f47bd-c0e2-4a4c-81df-08a0caf791a3" name="devadmin@OTR-AGENT-W-DEV 2026-12-28 21:47:50" runUser="OTR-AGENT-W-DEV\devadmin" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-28T21:47:50.1288502+03:00" queuing="2026-12-28T21:47:50.1288506+03:00" start="2026-12-28T21:47:47.3880402+03:00" finish="2026-12-28T21:47:50.1384751+03:00" />
+  <TestSettings name="default" id="e94c4e3d-8465-4ffa-b444-eb6e98cf9f00">
+    <Deployment runDeploymentRoot="devadmin_OTR-AGENT-W-DEV_2026-12-28_21_47_50" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="cef58c9d-1899-48c0-b75f-4c61dac72003" testId="586d328f-9d23-d17b-b5c1-ade6871e9fb7" testName="Clayzor.Lib.Web.Controls.Tests.PersonDossierP12Tests.PrintUsesDisplayFormattingForContactsDatesAndHtml" computerName="OTR-AGENT-W-DEV" duration="00:00:00.0310616" startTime="2026-12-28T21:47:50.0260262+03:00" endTime="2026-12-28T21:47:50.0575425+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="cef58c9d-1899-48c0-b75f-4c61dac72003">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.DoesNotContain() Failure: Sub-string found&#xD;
+                                ↓ (pos 236)&#xD;
+String: ···"s="persons-row"&gt;&lt;dt&gt;Дата@&lt;/dt&gt;&lt;dd&gt;С 01.01"···&#xD;
+Found:  "Дата@"</Message>
+          <StackTrace>   at Clayzor.Lib.Web.Controls.Tests.PersonDossierP12Tests.PrintUsesDisplayFormattingForContactsDatesAndHtml() in C:\CLAYZOR-KIMI\Clayzor\tests\Clayzor.Lib.Web.Controls.Tests\PersonDossierP12Tests.cs:line 351&#xD;
+   at Clayzor.Lib.Web.Controls.Tests.PersonDossierP12Tests.PrintUsesDisplayFormattingForContactsDatesAndHtml() in C:\CLAYZOR-KIMI\Clayzor\tests\Clayzor.Lib.Web.Controls.Tests\PersonDossierP12Tests.cs:line 356&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="593a14ab-a8d8-44e4-a5d3-4b385db14282" testId="491a1d94-33a8-7a0d-e17f-28f348a3fb7c" testName="Clayzor.Lib.Web.Controls.Tests.PersonDossierP12Tests.PrintOmitsHiddenLinksAndUnavailableSection" computerName="OTR-AGENT-W-DEV" duration="00:00:00.0162425" startTime="2026-12-28T21:47:49.9687566+03:00" endTime="2026-12-28T21:47:49.9941952+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="593a14ab-a8d8-44e4-a5d3-4b385db14282">
+      <Output>
+        <ErrorInfo>
+          <Message>System.InvalidOperationException : Cannot provide a value for property 'PersonsDb' on type 'Kesco.App.Web.Persons.Components.PersonInfoHint'. There is no registered service of type 'Clayzor.Lib.DALC.DbManager'.</Message>
+          <StackTrace>   at Microsoft.AspNetCore.Components.ComponentFactory.&lt;&gt;c__DisplayClass11_0.&lt;CreatePropertyInjector&gt;g__Initialize|1(IServiceProvider serviceProvider, IComponent component)&#xD;
+   at Microsoft.AspNetCore.Components.ComponentFactory.InstantiateComponent(IServiceProvider serviceProvider, Type componentType, IComponentRenderMode callerSpecifiedRenderMode, Nullable`1 parentComponentId)&#xD;
+   at Microsoft.AspNetCore.Components.RenderTree.Renderer.InstantiateChildComponentOnFrame(RenderTreeFrame[] frames, Int32 frameIndex, Int32 parentComponentId)&#xD;
+   at Microsoft.AspNetCore.Components.RenderTree.RenderTreeDiffBuilder.InitializeNewComponentFrame(DiffContext&amp; diffContext, Int32 frameIndex)&#xD;
+   at Microsoft.AspNetCore.Components.RenderTree.RenderTreeDiffBuilder.InitializeNewSubtree(DiffContext&amp; diffContext, Int32 frameIndex)&#xD;
+   at Microsoft.AspNetCore.Components.RenderTree.RenderTreeDiffBuilder.InsertNewFrame(DiffContext&amp; diffContext, Int32 newFrameIndex)&#xD;
+   at Microsoft.AspNetCore.Components.RenderTree.RenderTreeDiffBuilder.AppendDiffEntriesForRange(DiffContext&amp; diffContext, Int32 oldStartIndex, Int32 oldEndIndexExcl, Int32 newStartIndex, Int32 newEndIndexExcl)&#xD;
+   at Microsoft.AspNetCore.Components.RenderTree.RenderTreeDiffBuilder.ComputeDiff(Renderer renderer, RenderBatchBuilder batchBuilder, Int32 componentId, ArrayRange`1 oldTree, ArrayRange`1 newTree)&#xD;
+   at Microsoft.AspNetCore.Components.Rendering.ComponentState.RenderIntoBatch(RenderBatchBuilder batchBuilder, RenderFragment renderFragment, Exception&amp; renderFragmentException)&#xD;
+   at Microsoft.AspNetCore.Components.RenderTree.Renderer.ProcessRenderQueue()&#xD;
+--- End of stack trace from previous location ---&#xD;
+   at Bunit.Rendering.BunitRenderer.AssertNoUnhandledExceptions() in /_/src/bunit/Rendering/BunitRenderer.cs:line 756&#xD;
+   at Bunit.Rendering.BunitRenderer.Render(RenderFragment renderFragment) in /_/src/bunit/Rendering/BunitRenderer.cs:line 646&#xD;
+   at Bunit.Rendering.BunitRenderer.RenderFragment(RenderFragment renderFragment) in /_/src/bunit/Rendering/BunitRenderer.cs:line 203&#xD;
+   at Bunit.BunitContext.RenderInsideRenderTree(RenderFragment renderFragment) in /_/src/bunit/BunitContext.cs:line 247&#xD;
+   at Bunit.BunitContext.RenderInsideRenderTree[TComponent](RenderFragment renderFragment) in /_/src/bunit/BunitContext.cs:line 231&#xD;
+   at Bunit.BunitContext.Render[TComponent](RenderFragment renderFragment) in /_/src/bunit/BunitContext.cs:line 169&#xD;
+   at Bunit.BunitContext.Render[TComponent](Action`1 parameterBuilder) in /_/src/bunit/BunitContext.cs:line 152&#xD;
+   at Clayzor.Lib.Web.Controls.Tests.PersonDossierP12Tests.Render(IRenderedComponent`1&amp; page, ScriptedConnection&amp; connection, PersonEditorPreferences preferences, Int32 clid, Int32 personType, Boolean showMainMenu, ScriptEntry[] scripts) in C:\CLAYZOR-KIMI\Clayzor\tests\Clayzor.Lib.Web.Controls.Tests\PersonDossierP12Tests.cs:line 473&#xD;
+   at Clayzor.Lib.Web.Controls.Tests.PersonDossierP12Tests.RenderWithMenu(IRenderedComponent`1&amp; page, ScriptedConnection&amp; connection, ScriptEntry[] scripts) in C:\CLAYZOR-KIMI\Clayzor\tests\Clayzor.Lib.Web.Controls.Tests\PersonDossierP12Tests.cs:line 446&#xD;
+   at Clayzor.Lib.Web.Controls.Tests.PersonDossierP12Tests.PrintOmitsHiddenLinksAndUnavailableSection() in C:\CLAYZOR-KIMI\Clayzor\tests\Clayzor.Lib.Web.Controls.Tests\PersonDossierP12Tests.cs:line 363&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="27cd24f5-e654-48fe-a3a2-5b56869c13d7" testId="ffb44a3b-da8b-5726-55cb-06671bf46555" testName="Clayzor.Lib.Web.Controls.Tests.PersonDossierP12Tests.PrintSkipsEmptyDossier" computerName="OTR-AGENT-W-DEV" duration="00:00:01.1907342" startTime="2026-12-28T21:47:48.6145006+03:00" endTime="2026-12-28T21:47:49.8269268+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="27cd24f5-e654-48fe-a3a2-5b56869c13d7">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Empty() Failure: Collection was not empty&#xD;
+Collection: [Bunit.JSRuntimeInvocation]</Message>
+          <StackTrace>   at Clayzor.Lib.Web.Controls.Tests.PersonDossierP12Tests.PrintSkipsEmptyDossier() in C:\CLAYZOR-KIMI\Clayzor\tests\Clayzor.Lib.Web.Controls.Tests\PersonDossierP12Tests.cs:line 393&#xD;
+   at Clayzor.Lib.Web.Controls.Tests.PersonDossierP12Tests.PrintSkipsEmptyDossier() in C:\CLAYZOR-KIMI\Clayzor\tests\Clayzor.Lib.Web.Controls.Tests\PersonDossierP12Tests.cs:line 393&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="000ccd2c-f44d-428a-87df-79c4aa9c65aa" testId="73c0fab5-8a81-c850-a3cb-cda322991eec" testName="Clayzor.Lib.Web.Controls.Tests.PersonDossierP12Tests.UnknownViewNameIsSafeText" computerName="OTR-AGENT-W-DEV" duration="00:00:00.0302382" startTime="2026-12-28T21:47:49.9984749+03:00" endTime="2026-12-28T21:47:50.0253398+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="000ccd2c-f44d-428a-87df-79c4aa9c65aa">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.DoesNotContain() Failure: Sub-string found&#xD;
+                                ↓ (pos 96)&#xD;
+String: ···"w"&gt;&lt;dt&gt;Поле&lt;/dt&gt;&lt;dd&gt;неизвестное&lt;/dd&gt;&lt;/div"···&#xD;
+Found:  "неизвестное"</Message>
+          <StackTrace>   at Clayzor.Lib.Web.Controls.Tests.PersonDossierP12Tests.UnknownViewNameIsSafeText() in C:\CLAYZOR-KIMI\Clayzor\tests\Clayzor.Lib.Web.Controls.Tests\PersonDossierP12Tests.cs:line 71&#xD;
+   at Clayzor.Lib.Web.Controls.Tests.PersonDossierP12Tests.UnknownViewNameIsSafeText() in C:\CLAYZOR-KIMI\Clayzor\tests\Clayzor.Lib.Web.Controls.Tests\PersonDossierP12Tests.cs:line 73&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="31e35869-1e1a-416f-9781-1aaa60e5207b" testId="19fc1ee4-fc19-e55c-6640-73f852ee421b" testName="Clayzor.Lib.Web.Controls.Tests.PersonDossierP12Tests.PrintWaitsForSectionRefresh" computerName="OTR-AGENT-W-DEV" duration="00:00:00.1376202" startTime="2026-12-28T21:47:49.8561050+03:00" endTime="2026-12-28T21:47:49.9674635+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="31e35869-1e1a-416f-9781-1aaa60e5207b" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="Clayzor.Lib.Web.Controls.Tests.PersonDossierP12Tests.PrintUsesDisplayFormattingForContactsDatesAndHtml" storage="c:\clayzor-kimi\clayzor\tests\clayzor.lib.web.controls.tests\bin\release\net10.0\clayzor.lib.web.controls.tests.dll" id="586d328f-9d23-d17b-b5c1-ade6871e9fb7">
+      <Execution id="cef58c9d-1899-48c0-b75f-4c61dac72003" />
+      <TestMethod codeBase="C:\CLAYZOR-KIMI\Clayzor\tests\Clayzor.Lib.Web.Controls.Tests\bin\Release\net10.0\Clayzor.Lib.Web.Controls.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Clayzor.Lib.Web.Controls.Tests.PersonDossierP12Tests" name="PrintUsesDisplayFormattingForContactsDatesAndHtml" />
+    </UnitTest>
+    <UnitTest name="Clayzor.Lib.Web.Controls.Tests.PersonDossierP12Tests.UnknownViewNameIsSafeText" storage="c:\clayzor-kimi\clayzor\tests\clayzor.lib.web.controls.tests\bin\release\net10.0\clayzor.lib.web.controls.tests.dll" id="73c0fab5-8a81-c850-a3cb-cda322991eec">
+      <Execution id="000ccd2c-f44d-428a-87df-79c4aa9c65aa" />
+      <TestMethod codeBase="C:\CLAYZOR-KIMI\Clayzor\tests\Clayzor.Lib.Web.Controls.Tests\bin\Release\net10.0\Clayzor.Lib.Web.Controls.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Clayzor.Lib.Web.Controls.Tests.PersonDossierP12Tests" name="UnknownViewNameIsSafeText" />
+    </UnitTest>
+    <UnitTest name="Clayzor.Lib.Web.Controls.Tests.PersonDossierP12Tests.PrintOmitsHiddenLinksAndUnavailableSection" storage="c:\clayzor-kimi\clayzor\tests\clayzor.lib.web.controls.tests\bin\release\net10.0\clayzor.lib.web.controls.tests.dll" id="491a1d94-33a8-7a0d-e17f-28f348a3fb7c">
+      <Execution id="593a14ab-a8d8-44e4-a5d3-4b385db14282" />
+      <TestMethod codeBase="C:\CLAYZOR-KIMI\Clayzor\tests\Clayzor.Lib.Web.Controls.Tests\bin\Release\net10.0\Clayzor.Lib.Web.Controls.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Clayzor.Lib.Web.Controls.Tests.PersonDossierP12Tests" name="PrintOmitsHiddenLinksAndUnavailableSection" />
+    </UnitTest>
+    <UnitTest name="Clayzor.Lib.Web.Controls.Tests.PersonDossierP12Tests.PrintWaitsForSectionRefresh" storage="c:\clayzor-kimi\clayzor\tests\clayzor.lib.web.controls.tests\bin\release\net10.0\clayzor.lib.web.controls.tests.dll" id="19fc1ee4-fc19-e55c-6640-73f852ee421b">
+      <Execution id="31e35869-1e1a-416f-9781-1aaa60e5207b" />
+      <TestMethod codeBase="C:\CLAYZOR-KIMI\Clayzor\tests\Clayzor.Lib.Web.Controls.Tests\bin\Release\net10.0\Clayzor.Lib.Web.Controls.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Clayzor.Lib.Web.Controls.Tests.PersonDossierP12Tests" name="PrintWaitsForSectionRefresh" />
+    </UnitTest>
+    <UnitTest name="Clayzor.Lib.Web.Controls.Tests.PersonDossierP12Tests.PrintSkipsEmptyDossier" storage="c:\clayzor-kimi\clayzor\tests\clayzor.lib.web.controls.tests\bin\release\net10.0\clayzor.lib.web.controls.tests.dll" id="ffb44a3b-da8b-5726-55cb-06671bf46555">
+      <Execution id="27cd24f5-e654-48fe-a3a2-5b56869c13d7" />
+      <TestMethod codeBase="C:\CLAYZOR-KIMI\Clayzor\tests\Clayzor.Lib.Web.Controls.Tests\bin\Release\net10.0\Clayzor.Lib.Web.Controls.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Clayzor.Lib.Web.Controls.Tests.PersonDossierP12Tests" name="PrintSkipsEmptyDossier" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="586d328f-9d23-d17b-b5c1-ade6871e9fb7" executionId="cef58c9d-1899-48c0-b75f-4c61dac72003" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="491a1d94-33a8-7a0d-e17f-28f348a3fb7c" executionId="593a14ab-a8d8-44e4-a5d3-4b385db14282" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ffb44a3b-da8b-5726-55cb-06671bf46555" executionId="27cd24f5-e654-48fe-a3a2-5b56869c13d7" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="73c0fab5-8a81-c850-a3cb-cda322991eec" executionId="000ccd2c-f44d-428a-87df-79c4aa9c65aa" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="19fc1ee4-fc19-e55c-6640-73f852ee421b" executionId="31e35869-1e1a-416f-9781-1aaa60e5207b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Список результатов" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="Все загруженные результаты" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Failed">
+    <Counters total="5" executed="5" passed="1" failed="4" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.0.2+dd36e86129 (64-bit .NET 10.0.16)&#xD;
+[xUnit.net 00:00:00.22]   Discovering: Clayzor.Lib.Web.Controls.Tests&#xD;
+[xUnit.net 00:00:00.75]   Discovered:  Clayzor.Lib.Web.Controls.Tests&#xD;
+[xUnit.net 00:00:00.78]   Starting:    Clayzor.Lib.Web.Controls.Tests&#xD;
+[xUnit.net 00:00:02.01]       Assert.Empty() Failure: Collection was not empty&#xD;
+[xUnit.net 00:00:02.01]       Collection: [Bunit.JSRuntimeInvocation]&#xD;
+[xUnit.net 00:00:02.01]       Stack Trace:&#xD;
+[xUnit.net 00:00:02.01]         C:\CLAYZOR-KIMI\Clayzor\tests\Clayzor.Lib.Web.Controls.Tests\PersonDossierP12Tests.cs(393,0): at Clayzor.Lib.Web.Controls.Tests.PersonDossierP12Tests.PrintSkipsEmptyDossier()&#xD;
+[xUnit.net 00:00:02.01]         C:\CLAYZOR-KIMI\Clayzor\tests\Clayzor.Lib.Web.Controls.Tests\PersonDossierP12Tests.cs(393,0): at Clayzor.Lib.Web.Controls.Tests.PersonDossierP12Tests.PrintSkipsEmptyDossier()&#xD;
+[xUnit.net 00:00:02.01]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:02.17]       System.InvalidOperationException : Cannot provide a value for property 'PersonsDb' on type 'Kesco.App.Web.Persons.Components.PersonInfoHint'. There is no registered service of type 'Clayzor.Lib.DALC.DbManager'.&#xD;
+[xUnit.net 00:00:02.17]       Stack Trace:&#xD;
+[xUnit.net 00:00:02.17]            at Microsoft.AspNetCore.Components.ComponentFactory.&lt;&gt;c__DisplayClass11_0.&lt;CreatePropertyInjector&gt;g__Initialize|1(IServiceProvider serviceProvider, IComponent component)&#xD;
+[xUnit.net 00:00:02.17]            at Microsoft.AspNetCore.Components.ComponentFactory.InstantiateComponent(IServiceProvider serviceProvider, Type componentType, IComponentRenderMode callerSpecifiedRenderMode, Nullable`1 parentComponentId)&#xD;
+[xUnit.net 00:00:02.17]            at Microsoft.AspNetCore.Components.RenderTree.Renderer.InstantiateChildComponentOnFrame(RenderTreeFrame[] frames, Int32 frameIndex, Int32 parentComponentId)&#xD;
+[xUnit.net 00:00:02.17]            at Microsoft.AspNetCore.Components.RenderTree.RenderTreeDiffBuilder.InitializeNewComponentFrame(DiffContext&amp; diffContext, Int32 frameIndex)&#xD;
+[xUnit.net 00:00:02.17]            at Microsoft.AspNetCore.Components.RenderTree.RenderTreeDiffBuilder.InitializeNewSubtree(DiffContext&amp; diffContext, Int32 frameIndex)&#xD;
+[xUnit.net 00:00:02.17]            at Microsoft.AspNetCore.Components.RenderTree.RenderTreeDiffBuilder.InsertNewFrame(DiffContext&amp; diffContext, Int32 newFrameIndex)&#xD;
+[xUnit.net 00:00:02.17]            at Microsoft.AspNetCore.Components.RenderTree.RenderTreeDiffBuilder.AppendDiffEntriesForRange(DiffContext&amp; diffContext, Int32 oldStartIndex, Int32 oldEndIndexExcl, Int32 newStartIndex, Int32 newEndIndexExcl)&#xD;
+[xUnit.net 00:00:02.17]            at Microsoft.AspNetCore.Components.RenderTree.RenderTreeDiffBuilder.ComputeDiff(Renderer renderer, RenderBatchBuilder batchBuilder, Int32 componentId, ArrayRange`1 oldTree, ArrayRange`1 newTree)&#xD;
+[xUnit.net 00:00:02.17]            at Microsoft.AspNetCore.Components.Rendering.ComponentState.RenderIntoBatch(RenderBatchBuilder batchBuilder, RenderFragment renderFragment, Exception&amp; renderFragmentException)&#xD;
+[xUnit.net 00:00:02.17]            at Microsoft.AspNetCore.Components.RenderTree.Renderer.ProcessRenderQueue()&#xD;
+[xUnit.net 00:00:02.17]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:02.17]         /_/src/bunit/Rendering/BunitRenderer.cs(756,0): at Bunit.Rendering.BunitRenderer.AssertNoUnhandledExceptions()&#xD;
+[xUnit.net 00:00:02.17]         /_/src/bunit/Rendering/BunitRenderer.cs(646,0): at Bunit.Rendering.BunitRenderer.Render(RenderFragment renderFragment)&#xD;
+[xUnit.net 00:00:02.17]         /_/src/bunit/Rendering/BunitRenderer.cs(203,0): at Bunit.Rendering.BunitRenderer.RenderFragment(RenderFragment renderFragment)&#xD;
+[xUnit.net 00:00:02.17]         /_/src/bunit/BunitContext.cs(247,0): at Bunit.BunitContext.RenderInsideRenderTree(RenderFragment renderFragment)&#xD;
+[xUnit.net 00:00:02.17]         /_/src/bunit/BunitContext.cs(231,0): at Bunit.BunitContext.RenderInsideRenderTree[TComponent](RenderFragment renderFragment)&#xD;
+[xUnit.net 00:00:02.17]         /_/src/bunit/BunitContext.cs(169,0): at Bunit.BunitContext.Render[TComponent](RenderFragment renderFragment)&#xD;
+[xUnit.net 00:00:02.17]         /_/src/bunit/BunitContext.cs(152,0): at Bunit.BunitContext.Render[TComponent](Action`1 parameterBuilder)&#xD;
+[xUnit.net 00:00:02.17]         C:\CLAYZOR-KIMI\Clayzor\tests\Clayzor.Lib.Web.Controls.Tests\PersonDossierP12Tests.cs(473,0): at Clayzor.Lib.Web.Controls.Tests.PersonDossierP12Tests.Render(IRenderedComponent`1&amp; page, ScriptedConnection&amp; connection, PersonEditorPreferences preferences, Int32 clid, Int32 personType, Boolean showMainMenu, ScriptEntry[] scripts)&#xD;
+[xUnit.net 00:00:02.17]         C:\CLAYZOR-KIMI\Clayzor\tests\Clayzor.Lib.Web.Controls.Tests\PersonDossierP12Tests.cs(446,0): at Clayzor.Lib.Web.Controls.Tests.PersonDossierP12Tests.RenderWithMenu(IRenderedComponent`1&amp; page, ScriptedConnection&amp; connection, ScriptEntry[] scripts)&#xD;
+[xUnit.net 00:00:02.17]         C:\CLAYZOR-KIMI\Clayzor\tests\Clayzor.Lib.Web.Controls.Tests\PersonDossierP12Tests.cs(363,0): at Clayzor.Lib.Web.Controls.Tests.PersonDossierP12Tests.PrintOmitsHiddenLinksAndUnavailableSection()&#xD;
+[xUnit.net 00:00:02.17]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:02.20]       Assert.DoesNotContain() Failure: Sub-string found&#xD;
+[xUnit.net 00:00:02.20]                                       ↓ (pos 96)&#xD;
+[xUnit.net 00:00:02.20]       String: ···"w"&gt;&lt;dt&gt;Поле&lt;/dt&gt;&lt;dd&gt;неизвестное&lt;/dd&gt;&lt;/div"···&#xD;
+[xUnit.net 00:00:02.20]       Found:  "неизвестное"&#xD;
+[xUnit.net 00:00:02.20]       Stack Trace:&#xD;
+[xUnit.net 00:00:02.20]         C:\CLAYZOR-KIMI\Clayzor\tests\Clayzor.Lib.Web.Controls.Tests\PersonDossierP12Tests.cs(71,0): at Clayzor.Lib.Web.Controls.Tests.PersonDossierP12Tests.UnknownViewNameIsSafeText()&#xD;
+[xUnit.net 00:00:02.20]         C:\CLAYZOR-KIMI\Clayzor\tests\Clayzor.Lib.Web.Controls.Tests\PersonDossierP12Tests.cs(73,0): at Clayzor.Lib.Web.Controls.Tests.PersonDossierP12Tests.UnknownViewNameIsSafeText()&#xD;
+[xUnit.net 00:00:02.20]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:02.24]       Assert.DoesNotContain() Failure: Sub-string found&#xD;
+[xUnit.net 00:00:02.24]                                       ↓ (pos 236)&#xD;
+[xUnit.net 00:00:02.24]       String: ···"s="persons-row"&gt;&lt;dt&gt;Дата@&lt;/dt&gt;&lt;dd&gt;С 01.01"···&#xD;
+[xUnit.net 00:00:02.24]       Found:  "Дата@"&#xD;
+[xUnit.net 00:00:02.24]       Stack Trace:&#xD;
+[xUnit.net 00:00:02.24]         C:\CLAYZOR-KIMI\Clayzor\tests\Clayzor.Lib.Web.Controls.Tests\PersonDossierP12Tests.cs(351,0): at Clayzor.Lib.Web.Controls.Tests.PersonDossierP12Tests.PrintUsesDisplayFormattingForContactsDatesAndHtml()&#xD;
+[xUnit.net 00:00:02.24]         C:\CLAYZOR-KIMI\Clayzor\tests\Clayzor.Lib.Web.Controls.Tests\PersonDossierP12Tests.cs(356,0): at Clayzor.Lib.Web.Controls.Tests.PersonDossierP12Tests.PrintUsesDisplayFormattingForContactsDatesAndHtml()&#xD;
+[xUnit.net 00:00:02.24]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:02.24]   Finished:    Clayzor.Lib.Web.Controls.Tests&#xD;
+</StdOut>
+    </Output>
+    <RunInfos>
+      <RunInfo computerName="OTR-AGENT-W-DEV" outcome="Error" timestamp="2026-12-28T21:47:49.8301481+03:00">
+        <Text>[xUnit.net 00:00:02.01]     Clayzor.Lib.Web.Controls.Tests.PersonDossierP12Tests.PrintSkipsEmptyDossier [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="OTR-AGENT-W-DEV" outcome="Error" timestamp="2026-12-28T21:47:49.9947781+03:00">
+        <Text>[xUnit.net 00:00:02.17]     Clayzor.Lib.Web.Controls.Tests.PersonDossierP12Tests.PrintOmitsHiddenLinksAndUnavailableSection [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="OTR-AGENT-W-DEV" outcome="Error" timestamp="2026-12-28T21:47:50.0258635+03:00">
+        <Text>[xUnit.net 00:00:02.20]     Clayzor.Lib.Web.Controls.Tests.PersonDossierP12Tests.UnknownViewNameIsSafeText [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="OTR-AGENT-W-DEV" outcome="Error" timestamp="2026-12-28T21:47:50.0580184+03:00">
+        <Text>[xUnit.net 00:00:02.24]     Clayzor.Lib.Web.Controls.Tests.PersonDossierP12Tests.PrintUsesDisplayFormattingForContactsDatesAndHtml [FAIL]</Text>
+      </RunInfo>
+    </RunInfos>
+  </ResultSummary>
+</TestRun>

@@ -1,0 +1,124 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="f6c155d1-fb2d-4c14-b2af-56943f4d1b2b" name="devadmin@OTR-AGENT-W-DEV 2026-12-28 21:49:43" runUser="OTR-AGENT-W-DEV\devadmin" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-28T21:49:43.0243554+03:00" queuing="2026-12-28T21:49:43.0243559+03:00" start="2026-12-28T21:49:40.8671606+03:00" finish="2026-12-28T21:49:43.3230438+03:00" />
+  <TestSettings name="default" id="89cceb99-8ea9-4e0a-a620-2169a3ffe993">
+    <Deployment runDeploymentRoot="devadmin_OTR-AGENT-W-DEV_2026-12-28_21_49_43" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="511019d6-6b22-48a1-b984-b05c6c84fc93" testId="586d328f-9d23-d17b-b5c1-ade6871e9fb7" testName="Clayzor.Lib.Web.Controls.Tests.PersonDossierP12Tests.PrintUsesDisplayFormattingForContactsDatesAndHtml" computerName="OTR-AGENT-W-DEV" duration="00:00:00.0334934" startTime="2026-12-28T21:49:43.0192295+03:00" endTime="2026-12-28T21:49:43.0533509+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="511019d6-6b22-48a1-b984-b05c6c84fc93" />
+    <UnitTestResult executionId="1999a4d7-7564-4ec1-8223-4d6be7237344" testId="73c0fab5-8a81-c850-a3cb-cda322991eec" testName="Clayzor.Lib.Web.Controls.Tests.PersonDossierP12Tests.UnknownViewNameIsSafeText" computerName="OTR-AGENT-W-DEV" duration="00:00:00.0212627" startTime="2026-12-28T21:49:43.0083197+03:00" endTime="2026-12-28T21:49:43.0190811+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="1999a4d7-7564-4ec1-8223-4d6be7237344" />
+    <UnitTestResult executionId="8012157e-2dad-49d0-875c-e5fa26a15f00" testId="2c5bfc9a-a398-4582-8613-3e8bc6c759d8" testName="Clayzor.Lib.Web.Controls.Tests.PersonDossierP13Tests.P18DocumentMenu(command: &quot;Реквизиты&quot;, project: False)" computerName="OTR-AGENT-W-DEV" duration="00:00:00.0208797" startTime="2026-12-28T21:49:42.9758114+03:00" endTime="2026-12-28T21:49:42.9971512+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="8012157e-2dad-49d0-875c-e5fa26a15f00" />
+    <UnitTestResult executionId="f4536c01-20a9-40b9-90c7-5e7533a7c6ee" testId="d0fee461-a1d0-7131-b7e7-cb84c251850b" testName="Clayzor.Lib.Web.Controls.Tests.StoreDossierTests.Requisites(scenario: &quot;duplicate&quot;)" computerName="OTR-AGENT-W-DEV" duration="00:00:00.8011254" startTime="2026-12-28T21:49:42.1121802+03:00" endTime="2026-12-28T21:49:42.9275727+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f4536c01-20a9-40b9-90c7-5e7533a7c6ee" />
+    <UnitTestResult executionId="161ef73c-a6ad-42d0-aa8a-aa889b46ac31" testId="491a1d94-33a8-7a0d-e17f-28f348a3fb7c" testName="Clayzor.Lib.Web.Controls.Tests.PersonDossierP12Tests.PrintOmitsHiddenLinksAndUnavailableSection" computerName="OTR-AGENT-W-DEV" duration="00:00:00.0357947" startTime="2026-12-28T21:49:42.9610737+03:00" endTime="2026-12-28T21:49:42.9973869+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="161ef73c-a6ad-42d0-aa8a-aa889b46ac31" />
+    <UnitTestResult executionId="08a3bf10-baea-411d-a35c-636815dacecb" testId="764e83ae-a1a3-a9e9-011b-416ee8cad70b" testName="Clayzor.Lib.Web.Controls.Tests.PersonDossierP13Tests.P18DocumentMenu(command: &quot;Печать&quot;, project: True)" computerName="OTR-AGENT-W-DEV" duration="00:00:00.0211072" startTime="2026-12-28T21:49:42.9541251+03:00" endTime="2026-12-28T21:49:42.9756766+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="08a3bf10-baea-411d-a35c-636815dacecb" />
+    <UnitTestResult executionId="7e6c6cbf-c9f2-40e5-8588-78fba60d33f1" testId="ffb44a3b-da8b-5726-55cb-06671bf46555" testName="Clayzor.Lib.Web.Controls.Tests.PersonDossierP12Tests.PrintSkipsEmptyDossier" computerName="OTR-AGENT-W-DEV" duration="00:00:00.7913321" startTime="2026-12-28T21:49:42.1121576+03:00" endTime="2026-12-28T21:49:42.9104131+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="7e6c6cbf-c9f2-40e5-8588-78fba60d33f1" />
+    <UnitTestResult executionId="9882ba6a-15a1-4f9a-ac52-87b173236576" testId="b6b418a3-d9b5-6fd3-ec62-8436e7cc38d6" testName="Clayzor.Lib.Web.Controls.Tests.StoreDossierTests.Requisites(scenario: &quot;print&quot;)" computerName="OTR-AGENT-W-DEV" duration="00:00:00.0206092" startTime="2026-12-28T21:49:43.2372940+03:00" endTime="2026-12-28T21:49:43.2583960+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9882ba6a-15a1-4f9a-ac52-87b173236576" />
+    <UnitTestResult executionId="3bab05ce-a652-4b39-b98b-f16570c294c1" testId="e751a65a-b10c-70c2-7375-ff1bb3a3d50e" testName="Clayzor.Lib.Web.Controls.Tests.StoreDossierTests.Requisites(scenario: &quot;lost-project&quot;)" computerName="OTR-AGENT-W-DEV" duration="00:00:00.0106716" startTime="2026-12-28T21:49:43.2130538+03:00" endTime="2026-12-28T21:49:43.2236565+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3bab05ce-a652-4b39-b98b-f16570c294c1" />
+    <UnitTestResult executionId="3295bc69-5f34-4647-aa15-51c0d46894db" testId="c99be81c-bb06-9112-1d21-0b304da365ae" testName="Clayzor.Lib.Web.Controls.Tests.StoreDossierTests.Requisites(scenario: &quot;missing&quot;)" computerName="OTR-AGENT-W-DEV" duration="00:00:00.0135169" startTime="2026-12-28T21:49:43.2261644+03:00" endTime="2026-12-28T21:49:43.2371942+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3295bc69-5f34-4647-aa15-51c0d46894db" />
+    <UnitTestResult executionId="55d1970d-ab9a-4a53-a863-b48bd2c3f05f" testId="03fdcd03-2833-ee1c-2300-c86a0b3b7032" testName="Clayzor.Lib.Web.Controls.Tests.StoreDossierTests.Requisites(scenario: &quot;denied&quot;)" computerName="OTR-AGENT-W-DEV" duration="00:00:00.0125980" startTime="2026-12-28T21:49:43.2002304+03:00" endTime="2026-12-28T21:49:43.2128752+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="55d1970d-ab9a-4a53-a863-b48bd2c3f05f" />
+    <UnitTestResult executionId="06aea7f6-5441-4411-841c-0817fe7c6c6e" testId="148e6c8e-6519-682b-6675-7b43c9bade77" testName="Clayzor.Lib.Web.Controls.Tests.StoreDossierTests.Requisites(scenario: &quot;none&quot;)" computerName="OTR-AGENT-W-DEV" duration="00:00:00.0131745" startTime="2026-12-28T21:49:43.1869259+03:00" endTime="2026-12-28T21:49:43.2001183+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="06aea7f6-5441-4411-841c-0817fe7c6c6e" />
+    <UnitTestResult executionId="5522c9c5-3e24-4944-adf0-e78ca793a87b" testId="19fc1ee4-fc19-e55c-6640-73f852ee421b" testName="Clayzor.Lib.Web.Controls.Tests.PersonDossierP12Tests.PrintWaitsForSectionRefresh" computerName="OTR-AGENT-W-DEV" duration="00:00:00.0482662" startTime="2026-12-28T21:49:42.9275132+03:00" endTime="2026-12-28T21:49:42.9596077+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5522c9c5-3e24-4944-adf0-e78ca793a87b" />
+    <UnitTestResult executionId="85d33678-65d0-4380-bc2c-fdd4fea45e8d" testId="bcf23d13-e572-f113-3237-8cb08c02b5bd" testName="Clayzor.Lib.Web.Controls.Tests.StoreDossierTests.Requisites(scenario: &quot;project&quot;)" computerName="OTR-AGENT-W-DEV" duration="00:00:00.2668407" startTime="2026-12-28T21:49:42.9286362+03:00" endTime="2026-12-28T21:49:43.1868055+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="85d33678-65d0-4380-bc2c-fdd4fea45e8d" />
+    <UnitTestResult executionId="219806d7-7d5e-4aa5-b3a1-ffc68c60c9f3" testId="c60dcd21-42b9-07d2-4600-b3c84725335e" testName="Clayzor.Lib.Web.Controls.Tests.PersonDossierP13Tests.P18DocumentMenu(command: &quot;Документы&quot;, project: True)" computerName="OTR-AGENT-W-DEV" duration="00:00:00.0230235" startTime="2026-12-28T21:49:42.9973522+03:00" endTime="2026-12-28T21:49:43.0206159+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="219806d7-7d5e-4aa5-b3a1-ffc68c60c9f3" />
+    <UnitTestResult executionId="5e6dfe6c-c517-41b7-8dfd-ac3b33e17755" testId="8b25f319-56b2-7098-3b65-789aad84703c" testName="Clayzor.Lib.Web.Controls.Tests.PersonDossierP13Tests.P18DocumentMenu(command: &quot;Реквизиты&quot;, project: True)" computerName="OTR-AGENT-W-DEV" duration="00:00:00.8344607" startTime="2026-12-28T21:49:42.1109968+03:00" endTime="2026-12-28T21:49:42.9533491+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5e6dfe6c-c517-41b7-8dfd-ac3b33e17755" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="Clayzor.Lib.Web.Controls.Tests.StoreDossierTests.Requisites(scenario: &quot;denied&quot;)" storage="c:\clayzor-kimi\clayzor\tests\clayzor.lib.web.controls.tests\bin\release\net10.0\clayzor.lib.web.controls.tests.dll" id="03fdcd03-2833-ee1c-2300-c86a0b3b7032">
+      <Execution id="55d1970d-ab9a-4a53-a863-b48bd2c3f05f" />
+      <TestMethod codeBase="C:\CLAYZOR-KIMI\Clayzor\tests\Clayzor.Lib.Web.Controls.Tests\bin\Release\net10.0\Clayzor.Lib.Web.Controls.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Clayzor.Lib.Web.Controls.Tests.StoreDossierTests" name="Requisites" />
+    </UnitTest>
+    <UnitTest name="Clayzor.Lib.Web.Controls.Tests.PersonDossierP13Tests.P18DocumentMenu(command: &quot;Реквизиты&quot;, project: True)" storage="c:\clayzor-kimi\clayzor\tests\clayzor.lib.web.controls.tests\bin\release\net10.0\clayzor.lib.web.controls.tests.dll" id="8b25f319-56b2-7098-3b65-789aad84703c">
+      <Execution id="5e6dfe6c-c517-41b7-8dfd-ac3b33e17755" />
+      <TestMethod codeBase="C:\CLAYZOR-KIMI\Clayzor\tests\Clayzor.Lib.Web.Controls.Tests\bin\Release\net10.0\Clayzor.Lib.Web.Controls.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Clayzor.Lib.Web.Controls.Tests.PersonDossierP13Tests" name="P18DocumentMenu" />
+    </UnitTest>
+    <UnitTest name="Clayzor.Lib.Web.Controls.Tests.PersonDossierP12Tests.PrintUsesDisplayFormattingForContactsDatesAndHtml" storage="c:\clayzor-kimi\clayzor\tests\clayzor.lib.web.controls.tests\bin\release\net10.0\clayzor.lib.web.controls.tests.dll" id="586d328f-9d23-d17b-b5c1-ade6871e9fb7">
+      <Execution id="511019d6-6b22-48a1-b984-b05c6c84fc93" />
+      <TestMethod codeBase="C:\CLAYZOR-KIMI\Clayzor\tests\Clayzor.Lib.Web.Controls.Tests\bin\Release\net10.0\Clayzor.Lib.Web.Controls.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Clayzor.Lib.Web.Controls.Tests.PersonDossierP12Tests" name="PrintUsesDisplayFormattingForContactsDatesAndHtml" />
+    </UnitTest>
+    <UnitTest name="Clayzor.Lib.Web.Controls.Tests.PersonDossierP12Tests.UnknownViewNameIsSafeText" storage="c:\clayzor-kimi\clayzor\tests\clayzor.lib.web.controls.tests\bin\release\net10.0\clayzor.lib.web.controls.tests.dll" id="73c0fab5-8a81-c850-a3cb-cda322991eec">
+      <Execution id="1999a4d7-7564-4ec1-8223-4d6be7237344" />
+      <TestMethod codeBase="C:\CLAYZOR-KIMI\Clayzor\tests\Clayzor.Lib.Web.Controls.Tests\bin\Release\net10.0\Clayzor.Lib.Web.Controls.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Clayzor.Lib.Web.Controls.Tests.PersonDossierP12Tests" name="UnknownViewNameIsSafeText" />
+    </UnitTest>
+    <UnitTest name="Clayzor.Lib.Web.Controls.Tests.PersonDossierP13Tests.P18DocumentMenu(command: &quot;Реквизиты&quot;, project: False)" storage="c:\clayzor-kimi\clayzor\tests\clayzor.lib.web.controls.tests\bin\release\net10.0\clayzor.lib.web.controls.tests.dll" id="2c5bfc9a-a398-4582-8613-3e8bc6c759d8">
+      <Execution id="8012157e-2dad-49d0-875c-e5fa26a15f00" />
+      <TestMethod codeBase="C:\CLAYZOR-KIMI\Clayzor\tests\Clayzor.Lib.Web.Controls.Tests\bin\Release\net10.0\Clayzor.Lib.Web.Controls.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Clayzor.Lib.Web.Controls.Tests.PersonDossierP13Tests" name="P18DocumentMenu" />
+    </UnitTest>
+    <UnitTest name="Clayzor.Lib.Web.Controls.Tests.StoreDossierTests.Requisites(scenario: &quot;duplicate&quot;)" storage="c:\clayzor-kimi\clayzor\tests\clayzor.lib.web.controls.tests\bin\release\net10.0\clayzor.lib.web.controls.tests.dll" id="d0fee461-a1d0-7131-b7e7-cb84c251850b">
+      <Execution id="f4536c01-20a9-40b9-90c7-5e7533a7c6ee" />
+      <TestMethod codeBase="C:\CLAYZOR-KIMI\Clayzor\tests\Clayzor.Lib.Web.Controls.Tests\bin\Release\net10.0\Clayzor.Lib.Web.Controls.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Clayzor.Lib.Web.Controls.Tests.StoreDossierTests" name="Requisites" />
+    </UnitTest>
+    <UnitTest name="Clayzor.Lib.Web.Controls.Tests.StoreDossierTests.Requisites(scenario: &quot;print&quot;)" storage="c:\clayzor-kimi\clayzor\tests\clayzor.lib.web.controls.tests\bin\release\net10.0\clayzor.lib.web.controls.tests.dll" id="b6b418a3-d9b5-6fd3-ec62-8436e7cc38d6">
+      <Execution id="9882ba6a-15a1-4f9a-ac52-87b173236576" />
+      <TestMethod codeBase="C:\CLAYZOR-KIMI\Clayzor\tests\Clayzor.Lib.Web.Controls.Tests\bin\Release\net10.0\Clayzor.Lib.Web.Controls.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Clayzor.Lib.Web.Controls.Tests.StoreDossierTests" name="Requisites" />
+    </UnitTest>
+    <UnitTest name="Clayzor.Lib.Web.Controls.Tests.StoreDossierTests.Requisites(scenario: &quot;lost-project&quot;)" storage="c:\clayzor-kimi\clayzor\tests\clayzor.lib.web.controls.tests\bin\release\net10.0\clayzor.lib.web.controls.tests.dll" id="e751a65a-b10c-70c2-7375-ff1bb3a3d50e">
+      <Execution id="3bab05ce-a652-4b39-b98b-f16570c294c1" />
+      <TestMethod codeBase="C:\CLAYZOR-KIMI\Clayzor\tests\Clayzor.Lib.Web.Controls.Tests\bin\Release\net10.0\Clayzor.Lib.Web.Controls.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Clayzor.Lib.Web.Controls.Tests.StoreDossierTests" name="Requisites" />
+    </UnitTest>
+    <UnitTest name="Clayzor.Lib.Web.Controls.Tests.StoreDossierTests.Requisites(scenario: &quot;project&quot;)" storage="c:\clayzor-kimi\clayzor\tests\clayzor.lib.web.controls.tests\bin\release\net10.0\clayzor.lib.web.controls.tests.dll" id="bcf23d13-e572-f113-3237-8cb08c02b5bd">
+      <Execution id="85d33678-65d0-4380-bc2c-fdd4fea45e8d" />
+      <TestMethod codeBase="C:\CLAYZOR-KIMI\Clayzor\tests\Clayzor.Lib.Web.Controls.Tests\bin\Release\net10.0\Clayzor.Lib.Web.Controls.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Clayzor.Lib.Web.Controls.Tests.StoreDossierTests" name="Requisites" />
+    </UnitTest>
+    <UnitTest name="Clayzor.Lib.Web.Controls.Tests.PersonDossierP13Tests.P18DocumentMenu(command: &quot;Печать&quot;, project: True)" storage="c:\clayzor-kimi\clayzor\tests\clayzor.lib.web.controls.tests\bin\release\net10.0\clayzor.lib.web.controls.tests.dll" id="764e83ae-a1a3-a9e9-011b-416ee8cad70b">
+      <Execution id="08a3bf10-baea-411d-a35c-636815dacecb" />
+      <TestMethod codeBase="C:\CLAYZOR-KIMI\Clayzor\tests\Clayzor.Lib.Web.Controls.Tests\bin\Release\net10.0\Clayzor.Lib.Web.Controls.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Clayzor.Lib.Web.Controls.Tests.PersonDossierP13Tests" name="P18DocumentMenu" />
+    </UnitTest>
+    <UnitTest name="Clayzor.Lib.Web.Controls.Tests.StoreDossierTests.Requisites(scenario: &quot;missing&quot;)" storage="c:\clayzor-kimi\clayzor\tests\clayzor.lib.web.controls.tests\bin\release\net10.0\clayzor.lib.web.controls.tests.dll" id="c99be81c-bb06-9112-1d21-0b304da365ae">
+      <Execution id="3295bc69-5f34-4647-aa15-51c0d46894db" />
+      <TestMethod codeBase="C:\CLAYZOR-KIMI\Clayzor\tests\Clayzor.Lib.Web.Controls.Tests\bin\Release\net10.0\Clayzor.Lib.Web.Controls.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Clayzor.Lib.Web.Controls.Tests.StoreDossierTests" name="Requisites" />
+    </UnitTest>
+    <UnitTest name="Clayzor.Lib.Web.Controls.Tests.PersonDossierP12Tests.PrintOmitsHiddenLinksAndUnavailableSection" storage="c:\clayzor-kimi\clayzor\tests\clayzor.lib.web.controls.tests\bin\release\net10.0\clayzor.lib.web.controls.tests.dll" id="491a1d94-33a8-7a0d-e17f-28f348a3fb7c">
+      <Execution id="161ef73c-a6ad-42d0-aa8a-aa889b46ac31" />
+      <TestMethod codeBase="C:\CLAYZOR-KIMI\Clayzor\tests\Clayzor.Lib.Web.Controls.Tests\bin\Release\net10.0\Clayzor.Lib.Web.Controls.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Clayzor.Lib.Web.Controls.Tests.PersonDossierP12Tests" name="PrintOmitsHiddenLinksAndUnavailableSection" />
+    </UnitTest>
+    <UnitTest name="Clayzor.Lib.Web.Controls.Tests.StoreDossierTests.Requisites(scenario: &quot;none&quot;)" storage="c:\clayzor-kimi\clayzor\tests\clayzor.lib.web.controls.tests\bin\release\net10.0\clayzor.lib.web.controls.tests.dll" id="148e6c8e-6519-682b-6675-7b43c9bade77">
+      <Execution id="06aea7f6-5441-4411-841c-0817fe7c6c6e" />
+      <TestMethod codeBase="C:\CLAYZOR-KIMI\Clayzor\tests\Clayzor.Lib.Web.Controls.Tests\bin\Release\net10.0\Clayzor.Lib.Web.Controls.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Clayzor.Lib.Web.Controls.Tests.StoreDossierTests" name="Requisites" />
+    </UnitTest>
+    <UnitTest name="Clayzor.Lib.Web.Controls.Tests.PersonDossierP12Tests.PrintWaitsForSectionRefresh" storage="c:\clayzor-kimi\clayzor\tests\clayzor.lib.web.controls.tests\bin\release\net10.0\clayzor.lib.web.controls.tests.dll" id="19fc1ee4-fc19-e55c-6640-73f852ee421b">
+      <Execution id="5522c9c5-3e24-4944-adf0-e78ca793a87b" />
+      <TestMethod codeBase="C:\CLAYZOR-KIMI\Clayzor\tests\Clayzor.Lib.Web.Controls.Tests\bin\Release\net10.0\Clayzor.Lib.Web.Controls.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Clayzor.Lib.Web.Controls.Tests.PersonDossierP12Tests" name="PrintWaitsForSectionRefresh" />
+    </UnitTest>
+    <UnitTest name="Clayzor.Lib.Web.Controls.Tests.PersonDossierP12Tests.PrintSkipsEmptyDossier" storage="c:\clayzor-kimi\clayzor\tests\clayzor.lib.web.controls.tests\bin\release\net10.0\clayzor.lib.web.controls.tests.dll" id="ffb44a3b-da8b-5726-55cb-06671bf46555">
+      <Execution id="7e6c6cbf-c9f2-40e5-8588-78fba60d33f1" />
+      <TestMethod codeBase="C:\CLAYZOR-KIMI\Clayzor\tests\Clayzor.Lib.Web.Controls.Tests\bin\Release\net10.0\Clayzor.Lib.Web.Controls.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Clayzor.Lib.Web.Controls.Tests.PersonDossierP12Tests" name="PrintSkipsEmptyDossier" />
+    </UnitTest>
+    <UnitTest name="Clayzor.Lib.Web.Controls.Tests.PersonDossierP13Tests.P18DocumentMenu(command: &quot;Документы&quot;, project: True)" storage="c:\clayzor-kimi\clayzor\tests\clayzor.lib.web.controls.tests\bin\release\net10.0\clayzor.lib.web.controls.tests.dll" id="c60dcd21-42b9-07d2-4600-b3c84725335e">
+      <Execution id="219806d7-7d5e-4aa5-b3a1-ffc68c60c9f3" />
+      <TestMethod codeBase="C:\CLAYZOR-KIMI\Clayzor\tests\Clayzor.Lib.Web.Controls.Tests\bin\Release\net10.0\Clayzor.Lib.Web.Controls.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Clayzor.Lib.Web.Controls.Tests.PersonDossierP13Tests" name="P18DocumentMenu" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="586d328f-9d23-d17b-b5c1-ade6871e9fb7" executionId="511019d6-6b22-48a1-b984-b05c6c84fc93" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="73c0fab5-8a81-c850-a3cb-cda322991eec" executionId="1999a4d7-7564-4ec1-8223-4d6be7237344" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="2c5bfc9a-a398-4582-8613-3e8bc6c759d8" executionId="8012157e-2dad-49d0-875c-e5fa26a15f00" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d0fee461-a1d0-7131-b7e7-cb84c251850b" executionId="f4536c01-20a9-40b9-90c7-5e7533a7c6ee" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="491a1d94-33a8-7a0d-e17f-28f348a3fb7c" executionId="161ef73c-a6ad-42d0-aa8a-aa889b46ac31" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="764e83ae-a1a3-a9e9-011b-416ee8cad70b" executionId="08a3bf10-baea-411d-a35c-636815dacecb" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ffb44a3b-da8b-5726-55cb-06671bf46555" executionId="7e6c6cbf-c9f2-40e5-8588-78fba60d33f1" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b6b418a3-d9b5-6fd3-ec62-8436e7cc38d6" executionId="9882ba6a-15a1-4f9a-ac52-87b173236576" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e751a65a-b10c-70c2-7375-ff1bb3a3d50e" executionId="3bab05ce-a652-4b39-b98b-f16570c294c1" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c99be81c-bb06-9112-1d21-0b304da365ae" executionId="3295bc69-5f34-4647-aa15-51c0d46894db" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="03fdcd03-2833-ee1c-2300-c86a0b3b7032" executionId="55d1970d-ab9a-4a53-a863-b48bd2c3f05f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="148e6c8e-6519-682b-6675-7b43c9bade77" executionId="06aea7f6-5441-4411-841c-0817fe7c6c6e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="19fc1ee4-fc19-e55c-6640-73f852ee421b" executionId="5522c9c5-3e24-4944-adf0-e78ca793a87b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="bcf23d13-e572-f113-3237-8cb08c02b5bd" executionId="85d33678-65d0-4380-bc2c-fdd4fea45e8d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c60dcd21-42b9-07d2-4600-b3c84725335e" executionId="219806d7-7d5e-4aa5-b3a1-ffc68c60c9f3" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="8b25f319-56b2-7098-3b65-789aad84703c" executionId="5e6dfe6c-c517-41b7-8dfd-ac3b33e17755" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Список результатов" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="Все загруженные результаты" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="16" executed="16" passed="16" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.0.2+dd36e86129 (64-bit .NET 10.0.16)&#xD;
+[xUnit.net 00:00:00.29]   Discovering: Clayzor.Lib.Web.Controls.Tests&#xD;
+[xUnit.net 00:00:00.81]   Discovered:  Clayzor.Lib.Web.Controls.Tests&#xD;
+[xUnit.net 00:00:00.85]   Starting:    Clayzor.Lib.Web.Controls.Tests&#xD;
+[xUnit.net 00:00:02.02]   Finished:    Clayzor.Lib.Web.Controls.Tests&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

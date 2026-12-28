@@ -1,0 +1,121 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="9c59ba81-0172-479a-a2a0-ec581172ed05" name="devadmin@OTR-AGENT-W-DEV 2026-12-28 21:50:54" runUser="OTR-AGENT-W-DEV\devadmin" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-28T21:50:54.5943587+03:00" queuing="2026-12-28T21:50:54.5943588+03:00" start="2026-12-28T21:50:52.4162097+03:00" finish="2026-12-28T21:50:54.6021060+03:00" />
+  <TestSettings name="default" id="e44af5ad-3e5f-4ff7-93ed-8163a065d77f">
+    <Deployment runDeploymentRoot="devadmin_OTR-AGENT-W-DEV_2026-12-28_21_50_54" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="e0d23965-1d54-4264-a0e3-0877f0b3caea" testId="e39a57d6-afd1-754e-38c2-565500ac489b" testName="Clayzor.Lib.Web.Controls.Tests.ContactFormR2Tests.B0403RefreshWithoutTypeSkipsHiddenAddressValidation" computerName="OTR-AGENT-W-DEV" duration="00:00:00.7794311" startTime="2026-12-28T21:50:53.6178632+03:00" endTime="2026-12-28T21:50:54.4126953+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e0d23965-1d54-4264-a0e3-0877f0b3caea">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.DoesNotContain() Failure: Sub-string found&#xD;
+                                       ↓ (pos 30)&#xD;
+String: ···"жите тип контакта. Укажите страну адреса."&#xD;
+Found:  "страну"</Message>
+          <StackTrace>   at Clayzor.Lib.Web.Controls.Tests.ContactFormR2Tests.B0403RefreshWithoutTypeSkipsHiddenAddressValidation() in C:\CLAYZOR-KIMI\Clayzor\tests\Clayzor.Lib.Web.Controls.Tests\ContactFormR2Tests.cs:line 432&#xD;
+   at Clayzor.Lib.Web.Controls.Tests.ContactFormR2Tests.B0403RefreshWithoutTypeSkipsHiddenAddressValidation() in C:\CLAYZOR-KIMI\Clayzor\tests\Clayzor.Lib.Web.Controls.Tests\ContactFormR2Tests.cs:line 435&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="3f680cda-2b04-4d88-827f-9adb0a58243b" testId="28319189-9ec6-39e3-d34b-1de945f6a921" testName="Clayzor.Lib.Web.Controls.Tests.ContactFormR2Tests.B0403AddressChangeDoesNotWritePreviousTypeValue(target: 54, label: &quot;Другой контакт&quot;)" computerName="OTR-AGENT-W-DEV" duration="00:00:00.0622601" startTime="2026-12-28T21:50:54.4251662+03:00" endTime="2026-12-28T21:50:54.4777297+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3f680cda-2b04-4d88-827f-9adb0a58243b">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Strings differ&#xD;
+Expected: ""&#xD;
+Actual:   "A"&#xD;
+           ↑ (pos 0)</Message>
+          <StackTrace>   at Clayzor.Lib.Web.Controls.Tests.ContactFormR2Tests.B0403AddressChangeDoesNotWritePreviousTypeValue(Int32 target, String label) in C:\CLAYZOR-KIMI\Clayzor\tests\Clayzor.Lib.Web.Controls.Tests\ContactFormR2Tests.cs:line 403&#xD;
+   at Clayzor.Lib.Web.Controls.Tests.ContactFormR2Tests.B0403AddressChangeDoesNotWritePreviousTypeValue(Int32 target, String label) in C:\CLAYZOR-KIMI\Clayzor\tests\Clayzor.Lib.Web.Controls.Tests\ContactFormR2Tests.cs:line 417&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="81655273-3522-4f00-9e7e-96a8dd71df8b" testId="a4be10c3-1322-c25f-49c1-604188c1c99f" testName="Clayzor.Lib.Web.Controls.Tests.ContactFormR2Tests.B0403AddressChangeDoesNotWritePreviousTypeValue(target: 41, label: &quot;Текст контакта&quot;)" computerName="OTR-AGENT-W-DEV" duration="00:00:00.0220553" startTime="2026-12-28T21:50:54.4792659+03:00" endTime="2026-12-28T21:50:54.5012327+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="81655273-3522-4f00-9e7e-96a8dd71df8b">
+      <Output>
+        <ErrorInfo>
+          <Message>System.InvalidOperationException : Sequence contains no matching element</Message>
+          <StackTrace>   at System.Linq.ThrowHelper.ThrowNoMatchException()&#xD;
+   at System.Linq.Enumerable.Single[TSource](IEnumerable`1 source, Func`2 predicate)&#xD;
+   at Clayzor.Lib.Web.Controls.Tests.ContactFormR2Tests.B0403AddressChangeDoesNotWritePreviousTypeValue(Int32 target, String label) in C:\CLAYZOR-KIMI\Clayzor\tests\Clayzor.Lib.Web.Controls.Tests\ContactFormR2Tests.cs:line 406&#xD;
+   at Clayzor.Lib.Web.Controls.Tests.ContactFormR2Tests.B0403AddressChangeDoesNotWritePreviousTypeValue(Int32 target, String label) in C:\CLAYZOR-KIMI\Clayzor\tests\Clayzor.Lib.Web.Controls.Tests\ContactFormR2Tests.cs:line 417&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="e3155335-b934-4179-bf77-d630d2d55044" testId="b4aa91f8-13f1-5873-4671-1adfb4e786ae" testName="Clayzor.Lib.Web.Controls.Tests.ContactFormR2Tests.B0403TypeAndCategoryFiltersReachSql" computerName="OTR-AGENT-W-DEV" duration="00:00:00.0290441" startTime="2026-12-28T21:50:54.5017969+03:00" endTime="2026-12-28T21:50:54.5311353+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e3155335-b934-4179-bf77-d630d2d55044" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="Clayzor.Lib.Web.Controls.Tests.ContactFormR2Tests.B0403TypeAndCategoryFiltersReachSql" storage="c:\clayzor-kimi\clayzor\tests\clayzor.lib.web.controls.tests\bin\release\net10.0\clayzor.lib.web.controls.tests.dll" id="b4aa91f8-13f1-5873-4671-1adfb4e786ae">
+      <Execution id="e3155335-b934-4179-bf77-d630d2d55044" />
+      <TestMethod codeBase="C:\CLAYZOR-KIMI\Clayzor\tests\Clayzor.Lib.Web.Controls.Tests\bin\Release\net10.0\Clayzor.Lib.Web.Controls.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Clayzor.Lib.Web.Controls.Tests.ContactFormR2Tests" name="B0403TypeAndCategoryFiltersReachSql" />
+    </UnitTest>
+    <UnitTest name="Clayzor.Lib.Web.Controls.Tests.ContactFormR2Tests.B0403RefreshWithoutTypeSkipsHiddenAddressValidation" storage="c:\clayzor-kimi\clayzor\tests\clayzor.lib.web.controls.tests\bin\release\net10.0\clayzor.lib.web.controls.tests.dll" id="e39a57d6-afd1-754e-38c2-565500ac489b">
+      <Execution id="e0d23965-1d54-4264-a0e3-0877f0b3caea" />
+      <TestMethod codeBase="C:\CLAYZOR-KIMI\Clayzor\tests\Clayzor.Lib.Web.Controls.Tests\bin\Release\net10.0\Clayzor.Lib.Web.Controls.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Clayzor.Lib.Web.Controls.Tests.ContactFormR2Tests" name="B0403RefreshWithoutTypeSkipsHiddenAddressValidation" />
+    </UnitTest>
+    <UnitTest name="Clayzor.Lib.Web.Controls.Tests.ContactFormR2Tests.B0403AddressChangeDoesNotWritePreviousTypeValue(target: 41, label: &quot;Текст контакта&quot;)" storage="c:\clayzor-kimi\clayzor\tests\clayzor.lib.web.controls.tests\bin\release\net10.0\clayzor.lib.web.controls.tests.dll" id="a4be10c3-1322-c25f-49c1-604188c1c99f">
+      <Execution id="81655273-3522-4f00-9e7e-96a8dd71df8b" />
+      <TestMethod codeBase="C:\CLAYZOR-KIMI\Clayzor\tests\Clayzor.Lib.Web.Controls.Tests\bin\Release\net10.0\Clayzor.Lib.Web.Controls.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Clayzor.Lib.Web.Controls.Tests.ContactFormR2Tests" name="B0403AddressChangeDoesNotWritePreviousTypeValue" />
+    </UnitTest>
+    <UnitTest name="Clayzor.Lib.Web.Controls.Tests.ContactFormR2Tests.B0403AddressChangeDoesNotWritePreviousTypeValue(target: 54, label: &quot;Другой контакт&quot;)" storage="c:\clayzor-kimi\clayzor\tests\clayzor.lib.web.controls.tests\bin\release\net10.0\clayzor.lib.web.controls.tests.dll" id="28319189-9ec6-39e3-d34b-1de945f6a921">
+      <Execution id="3f680cda-2b04-4d88-827f-9adb0a58243b" />
+      <TestMethod codeBase="C:\CLAYZOR-KIMI\Clayzor\tests\Clayzor.Lib.Web.Controls.Tests\bin\Release\net10.0\Clayzor.Lib.Web.Controls.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Clayzor.Lib.Web.Controls.Tests.ContactFormR2Tests" name="B0403AddressChangeDoesNotWritePreviousTypeValue" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="e39a57d6-afd1-754e-38c2-565500ac489b" executionId="e0d23965-1d54-4264-a0e3-0877f0b3caea" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="28319189-9ec6-39e3-d34b-1de945f6a921" executionId="3f680cda-2b04-4d88-827f-9adb0a58243b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a4be10c3-1322-c25f-49c1-604188c1c99f" executionId="81655273-3522-4f00-9e7e-96a8dd71df8b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b4aa91f8-13f1-5873-4671-1adfb4e786ae" executionId="e3155335-b934-4179-bf77-d630d2d55044" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Список результатов" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="Все загруженные результаты" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Failed">
+    <Counters total="4" executed="4" passed="1" failed="3" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.0.2+dd36e86129 (64-bit .NET 10.0.16)&#xD;
+[xUnit.net 00:00:00.24]   Discovering: Clayzor.Lib.Web.Controls.Tests&#xD;
+[xUnit.net 00:00:00.75]   Discovered:  Clayzor.Lib.Web.Controls.Tests&#xD;
+[xUnit.net 00:00:00.78]   Starting:    Clayzor.Lib.Web.Controls.Tests&#xD;
+[xUnit.net 00:00:01.60]       Assert.DoesNotContain() Failure: Sub-string found&#xD;
+[xUnit.net 00:00:01.60]                                              ↓ (pos 30)&#xD;
+[xUnit.net 00:00:01.60]       String: ···"жите тип контакта. Укажите страну адреса."&#xD;
+[xUnit.net 00:00:01.60]       Found:  "страну"&#xD;
+[xUnit.net 00:00:01.60]       Stack Trace:&#xD;
+[xUnit.net 00:00:01.60]         C:\CLAYZOR-KIMI\Clayzor\tests\Clayzor.Lib.Web.Controls.Tests\ContactFormR2Tests.cs(432,0): at Clayzor.Lib.Web.Controls.Tests.ContactFormR2Tests.B0403RefreshWithoutTypeSkipsHiddenAddressValidation()&#xD;
+[xUnit.net 00:00:01.60]         C:\CLAYZOR-KIMI\Clayzor\tests\Clayzor.Lib.Web.Controls.Tests\ContactFormR2Tests.cs(435,0): at Clayzor.Lib.Web.Controls.Tests.ContactFormR2Tests.B0403RefreshWithoutTypeSkipsHiddenAddressValidation()&#xD;
+[xUnit.net 00:00:01.60]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:01.66]       Assert.Equal() Failure: Strings differ&#xD;
+[xUnit.net 00:00:01.66]       Expected: ""&#xD;
+[xUnit.net 00:00:01.66]       Actual:   "A"&#xD;
+[xUnit.net 00:00:01.66]                  ↑ (pos 0)&#xD;
+[xUnit.net 00:00:01.66]       Stack Trace:&#xD;
+[xUnit.net 00:00:01.66]         C:\CLAYZOR-KIMI\Clayzor\tests\Clayzor.Lib.Web.Controls.Tests\ContactFormR2Tests.cs(403,0): at Clayzor.Lib.Web.Controls.Tests.ContactFormR2Tests.B0403AddressChangeDoesNotWritePreviousTypeValue(Int32 target, String label)&#xD;
+[xUnit.net 00:00:01.66]         C:\CLAYZOR-KIMI\Clayzor\tests\Clayzor.Lib.Web.Controls.Tests\ContactFormR2Tests.cs(417,0): at Clayzor.Lib.Web.Controls.Tests.ContactFormR2Tests.B0403AddressChangeDoesNotWritePreviousTypeValue(Int32 target, String label)&#xD;
+[xUnit.net 00:00:01.66]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:01.68]       System.InvalidOperationException : Sequence contains no matching element&#xD;
+[xUnit.net 00:00:01.68]       Stack Trace:&#xD;
+[xUnit.net 00:00:01.68]            at System.Linq.ThrowHelper.ThrowNoMatchException()&#xD;
+[xUnit.net 00:00:01.68]            at System.Linq.Enumerable.Single[TSource](IEnumerable`1 source, Func`2 predicate)&#xD;
+[xUnit.net 00:00:01.68]         C:\CLAYZOR-KIMI\Clayzor\tests\Clayzor.Lib.Web.Controls.Tests\ContactFormR2Tests.cs(406,0): at Clayzor.Lib.Web.Controls.Tests.ContactFormR2Tests.B0403AddressChangeDoesNotWritePreviousTypeValue(Int32 target, String label)&#xD;
+[xUnit.net 00:00:01.68]         C:\CLAYZOR-KIMI\Clayzor\tests\Clayzor.Lib.Web.Controls.Tests\ContactFormR2Tests.cs(417,0): at Clayzor.Lib.Web.Controls.Tests.ContactFormR2Tests.B0403AddressChangeDoesNotWritePreviousTypeValue(Int32 target, String label)&#xD;
+[xUnit.net 00:00:01.68]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:01.72]   Finished:    Clayzor.Lib.Web.Controls.Tests&#xD;
+</StdOut>
+    </Output>
+    <RunInfos>
+      <RunInfo computerName="OTR-AGENT-W-DEV" outcome="Error" timestamp="2026-12-28T21:50:54.4157509+03:00">
+        <Text>[xUnit.net 00:00:01.60]     Clayzor.Lib.Web.Controls.Tests.ContactFormR2Tests.B0403RefreshWithoutTypeSkipsHiddenAddressValidation [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="OTR-AGENT-W-DEV" outcome="Error" timestamp="2026-12-28T21:50:54.4782991+03:00">
+        <Text>[xUnit.net 00:00:01.66]     Clayzor.Lib.Web.Controls.Tests.ContactFormR2Tests.B0403AddressChangeDoesNotWritePreviousTypeValue(target: 54, label: "Другой контакт") [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="OTR-AGENT-W-DEV" outcome="Error" timestamp="2026-12-28T21:50:54.5017160+03:00">
+        <Text>[xUnit.net 00:00:01.68]     Clayzor.Lib.Web.Controls.Tests.ContactFormR2Tests.B0403AddressChangeDoesNotWritePreviousTypeValue(target: 41, label: "Текст контакта") [FAIL]</Text>
+      </RunInfo>
+    </RunInfos>
+  </ResultSummary>
+</TestRun>
