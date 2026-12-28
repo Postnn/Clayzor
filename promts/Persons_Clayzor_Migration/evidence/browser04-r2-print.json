@@ -1,0 +1,16 @@
+[
+  { "wait": "document.querySelectorAll('.persons-section .persons-row').length === 40 && document.querySelector('[title=\"Лицо\"]')" },
+  { "eval": "window.__printCalls=0; window.print=()=>{window.__printCalls++}; true" },
+  { "click": "[title=\"Лицо\"]" },
+  { "wait": "Array.from(document.querySelectorAll('.clay-navigation-menu__panel')).some(x=>x.innerText.includes('Печать')&&x.getBoundingClientRect().height>0)" },
+  { "clickText": "Печать" },
+  { "wait": "window.__printCalls===1" },
+  { "assert": "window.__printCalls===1" },
+  { "media": "print" },
+  { "assert": "getComputedStyle(document.querySelector('.clay-entity-form-layout')).display!=='none' && Array.from(document.querySelectorAll('.persons-section-title')).every(x=>getComputedStyle(x).display!=='none')" },
+  { "eval": "Array.from(document.querySelectorAll('.persons-section')).map(s=>({text:s.querySelector('.persons-section-title')?.innerText,headerDisplay:getComputedStyle(s.querySelector('.clay-filter-section__header')).display,titleDisplay:getComputedStyle(s.querySelector('.persons-section-title')).display,headerRect:s.querySelector('.clay-filter-section__header').getBoundingClientRect().toJSON(),titleRect:s.querySelector('.persons-section-title').getBoundingClientRect().toJSON()}))" },
+  { "shot": "long-print-before-pdf" },
+  { "pdf": "long-a4", "expect": { "minPages": 2, "contains": ["SECTION-PRINT", "ROW-001", "ROW-040"], "first": "ROW-001", "last": "ROW-040", "forbidden": ["Печать"] } },
+  { "media": "" },
+  { "assert": "getComputedStyle(document.querySelector('.clay-entity-form-layout')).display!=='none' && !!document.querySelector('[title=\"Лицо\"]')" }
+]
