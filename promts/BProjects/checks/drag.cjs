@@ -1,0 +1,19 @@
+// Только для нового хоста fixture.py на loopback 5038. Выполнять на чистой модели.
+// Запуск из каталога, где доступен playwright-core и установлен Chrome.
+const {chromium}=require('playwright-core');
+(async()=>{
+ const browser=await chromium.launch({channel:'chrome',headless:true,args:['--auth-server-allowlist=localhost']});
+ try {
+ const p=await browser.newPage();
+ await p.goto('http://localhost:5038/test-receiver');
+ await p.locator('#picked').waitFor({state:'attached',timeout:8000});
+ p.setDefaultTimeout(7500);await p.goto('http://localhost:5038/Search.aspx?id=100');await p.locator('.clay-tree-node-row').first().waitFor();await p.waitForTimeout(1400);const nodes=()=>p.locator('[data-clay-tree-caption]').allTextContents(),row=id=>p.locator('.clay-tree-node-row').filter({hasText:'('+id+')'}).first(); console.log(await nodes(),await p.locator('[draggable=true]').count());async function drag(a,z,ratio,accept=true){
+ const s=await row(a).boundingBox(),t=await row(z).boundingBox();let x=s.x+s.width*.45,y=s.y+s.height*.5;
+ await p.mouse.move(x,y);await p.mouse.down();await p.mouse.move(x+15,y+1,{steps:5});await p.waitForTimeout(140);await p.mouse.move(t.x+t.width*.5,t.y+t.height*ratio,{steps:2});await p.waitForTimeout(350);await p.mouse.move(t.x+t.width*.5+1,t.y+t.height*ratio);await p.waitForTimeout(1000);console.log('marker',await row(z).getAttribute('class'));await p.mouse.up();await p.waitForTimeout(650);
+ let dialog=p.locator('.mud-dialog');if(await dialog.count()){console.log(await dialog.innerText());await dialog.getByRole('button',{name:accept?'Да':'Отмена',exact:true}).click();await p.waitForTimeout(1300)}console.log(await nodes())};for(let [x,y,z,expected] of [[30,20,.08,'10,30,20'],[30,20,.91,'10,20,30'],[30,10,.08,'30,10,20'],[30,20,.91,'10,20,30'],[10,30,.91,'20,30,10'],[10,20,.08,'10,20,30']]){await drag(x,y,z);await p.reload();await row(100).waitFor();await p.waitForTimeout(500);let ids=(await nodes()).map(x=>Number(x.match(/\d+/)?.[0])).filter(x=>[10,20,30].includes(x)).join(','); console.log('actual,expected',ids,expected);if(ids!==expected)throw Error('Неверный порядок')};await drag(10,2,.50);await p.reload();await row(100).waitFor();await drag(2,100,.5);await drag(10,1,.50,false);await drag(10,1,.50);await p.reload();await row(100).waitFor();console.log(await nodes());
+ ;await drag(30,2,.5);await p.reload();await row(100).waitFor();await drag(20,2,.5);await p.reload();await row(100).waitFor();
+let owner=await browser.newPage();await owner.goto('http://localhost:5038/test-receiver');await owner.waitForTimeout(1500);await owner.locator('.clay-select-button').first().click();let [q]=await Promise.all([owner.waitForEvent('popup'),owner.locator('.clay-select-advanced').first().click()]);q.setDefaultTimeout(7500);let input=q.locator('.projects-search input');const pick=async (text,id)=>{await input.fill(text);await input.press('Enter');await q.waitForTimeout(1200);await q.locator('[data-clay-tree-node="'+id+'"]').first().press('Space');await q.waitForTimeout(550);console.log(await q.locator('.clay-tree-panel-details').innerText())};await pick('Дальний',100);await drag(2,1,.08);await p.reload();await row(100).waitFor();console.log(await nodes());await pick('Европа',2);console.log("hidden",await q.locator('[data-clay-tree-node="100"]').count());await q.getByRole('button',{name:'OK',exact:true}).click();await owner.waitForTimeout(900);console.log(q.isClosed(),await owner.locator('#picked span').evaluateAll(a=>a.map(x=>[x.dataset.id,x.innerText])))
+ const codes=await owner.locator('#picked span').evaluateAll(a=>a.map(x=>+x.dataset.id).sort((a,b)=>a-b));
+ if(!q.isClosed()||codes.join(',')!=='2,100')throw Error('Приёмник не получил оба проекта');
+ } finally {await browser.close()}
+})().catch(err=>{console.error(err);process.exitCode=1});

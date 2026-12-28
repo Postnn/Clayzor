@@ -1,0 +1,46 @@
+@page "/test-receiver"
+@inject ClaySelectAdvancedSearchService Windows
+@inject NavigationManager Nav
+@inject ProjectDirectory Data
+@using System.Text.Json
+
+<ClaySearchPage Title="Тест выбора проектов">
+    <ClaySelect TItem="BusinessProject" TValue="int?" Options="_options" DataSource="_source"
+        ValueSelector="@(x=>(int?)x.Id)" TextSelector="@(x=>x.Name)" AdvancedSearch="Open" />
+    <div id="picked">
+        @foreach (var row in _rows)
+        {
+            <span data-id="@row.Id">@row.Name</span>
+        }
+    </div>
+</ClaySearchPage>
+
+@code {
+    private readonly ClaySelectOptions _options = new(){ Label="Проекты", AlwaysShowAdvancedSearch=true };
+    private Clayzor.Lib.Web.DBSelect.Persons.ProjectParentSource _source=null!;
+    private List<BusinessProject> _rows=[];
+    private int _version;
+
+    /// <inheritdoc />
+    protected override void OnInitialized() => _source=new(Data,1,ProjectArea.Full,0);
+
+    private async Task<ClaySelectExternalResult<BusinessProject,int?>?> Open(ClaySelectAdvancedSearchContext context)
+    {
+        var version=++_version;
+        var address=Nav.ToAbsoluteUri("Search?returnFormat=items&selectedids="+string.Join(",",_rows.Select(x=>x.Id))).AbsoluteUri;
+        await Windows.OpenRecoverableAsync(address,true,Guid.NewGuid().ToString("N"),
+            ct=>Task.FromResult(version==_version),(_,_)=>Task.CompletedTask,async (value,ct)=>
+            {
+                if(version!=_version || ct.IsCancellationRequested) return ClaySelectReturnDecision.Stale;
+                if(value.ValueKind!=JsonValueKind.Array) return ClaySelectReturnDecision.Rejected;
+                var items=value.EnumerateArray().Select(x=>new BusinessProject{Id=x.GetProperty("value").GetInt32(),
+                    Name=x.GetProperty("label").GetString()??""}).ToList();
+                if(items.Any(x=>x.Id<=0 || x.Name=="") || items.Select(x=>x.Id).Distinct().Count()!=items.Count)
+                    return ClaySelectReturnDecision.Rejected;
+                _rows=items;
+                await InvokeAsync(StateHasChanged);
+                return ClaySelectReturnDecision.Accepted;
+            });
+        return null;
+    }
+}

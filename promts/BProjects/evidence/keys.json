@@ -1,0 +1,38 @@
+[
+  {
+    "port": 5023,
+    "count": 6,
+    "drag": 0,
+    "values": [
+      "false",
+      "true",
+      "false",
+      "true",
+      "false"
+    ],
+    "same": true,
+    "tab": 2,
+    "buttons": [
+      "OK",
+      "Отмена"
+    ]
+  },
+  {
+    "port": 5028,
+    "count": 5,
+    "drag": 0,
+    "values": [
+      "false",
+      "true",
+      "false",
+      "true",
+      "false"
+    ],
+    "same": true,
+    "tab": 2,
+    "buttons": [
+      "OK",
+      "Отмена"
+    ]
+  }
+]

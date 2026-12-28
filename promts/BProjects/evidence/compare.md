@@ -1,0 +1,10 @@
+|Модуль|База|Сдача|Изменения|
+|---|---|---|---|
+|Clayzor.Lib.Entities|ac340d6889caae797a64651c55702c864c6fafb2|114f3dc1a171863115967509f9800c240d7ca004|[compare](https://github.com/Postnn/Clayzor.Lib.Entities/compare/ac340d6889caae797a64651c55702c864c6fafb2...114f3dc1a171863115967509f9800c240d7ca004)|
+|Clayzor.Lib.Web.DBSelect|abf8807c0798e9315cbae2bf20045d6e41e19db1|f74260db07339d3711420fa85f9626f438a0b89c|[compare](https://github.com/Postnn/Clayzor.Lib.Web.DBSelect/compare/abf8807c0798e9315cbae2bf20045d6e41e19db1...f74260db07339d3711420fa85f9626f438a0b89c)|
+|Kesco.App.Web.BProjects|dd454ad815ff3aae046702382cff4452e7114ff6|90a12336440432090c29ed70051c5ddd734afb8d|[compare](https://github.com/Postnn/Kesco.App.Web.BProjects/compare/dd454ad815ff3aae046702382cff4452e7114ff6...90a12336440432090c29ed70051c5ddd734afb8d)|
+|Kesco.App.Web.Residences|9b16964fe77ea21bdb4057c588a50bc9e685a2a8|3295918166ee969ee645dd600f5fdf1f4ab652af|[compare](https://github.com/Postnn/Kesco.App.Web.Residences/compare/9b16964fe77ea21bdb4057c588a50bc9e685a2a8...3295918166ee969ee645dd600f5fdf1f4ab652af)|
+|Kesco.App.Web.Persons|85c83538f31f48c167f622cdb921924e4f0f3757|7b4296fcdebad93868f3f4d159aedacd8213c6d6|[compare](https://github.com/Postnn/Kesco.App.Web.Persons/compare/85c83538f31f48c167f622cdb921924e4f0f3757...7b4296fcdebad93868f3f4d159aedacd8213c6d6)|
+|Clayzor.Lib.Web.Controls.Tests|202a421dda08057919e7a1f6cd842e46ddf7f89d|fee3782bb7b6036fde58702dbb44753e00921bd5|[compare](https://github.com/Postnn/Clayzor.Lib.Web.Controls.Tests/compare/202a421dda08057919e7a1f6cd842e46ddf7f89d...fee3782bb7b6036fde58702dbb44753e00921bd5)|
+|Clayzor.Launcher|f36201fb85f069bf316fc72264048e376b2dc9fd|88afb0ec8d1987036497f70ef4bce4a345aa00a7|[compare](https://github.com/Postnn/Clayzor.Launcher/compare/f36201fb85f069bf316fc72264048e376b2dc9fd...88afb0ec8d1987036497f70ef4bce4a345aa00a7)|
+|Kesco.App.Web.BProjects|90a12336440432090c29ed70051c5ddd734afb8d|a2bf4c3ec185a8360b61d730d363ccd280f1f2c3|[compare](https://github.com/Postnn/Kesco.App.Web.BProjects/compare/90a12336440432090c29ed70051c5ddd734afb8d...a2bf4c3ec185a8360b61d730d363ccd280f1f2c3)|

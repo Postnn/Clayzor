@@ -1,0 +1,76 @@
+[
+  {
+    "port": 5023,
+    "first": [
+      1,
+      1,
+      2,
+      true
+    ],
+    "empty": [
+      1,
+      1,
+      0,
+      true
+    ],
+    "emptyClosed": true,
+    "cancel": [
+      0,
+      0,
+      null,
+      null
+    ],
+    "cancelClosed": true,
+    "retry": [
+      2,
+      1,
+      2,
+      true
+    ],
+    "retryClosed": true,
+    "one": [
+      1,
+      1,
+      1,
+      true
+    ],
+    "oneClosed": true
+  },
+  {
+    "port": 5028,
+    "first": [
+      1,
+      1,
+      2,
+      true
+    ],
+    "empty": [
+      1,
+      1,
+      0,
+      true
+    ],
+    "emptyClosed": true,
+    "cancel": [
+      0,
+      0,
+      null,
+      null
+    ],
+    "cancelClosed": true,
+    "retry": [
+      2,
+      1,
+      2,
+      true
+    ],
+    "retryClosed": true,
+    "one": [
+      1,
+      1,
+      1,
+      true
+    ],
+    "oneClosed": true
+  }
+]
