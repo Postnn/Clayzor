@@ -1,0 +1,13 @@
+Тест с ошибкой;c5622dd;5a11347
+Clayzor.Lib.Web.Controls.Tests.NaturalPersonFormTests.Audit059Natural;FAIL;FAIL
+Clayzor.Lib.Web.Controls.Tests.NaturalPersonFormTests.EditPersonDoesNotRewriteAssignments;FAIL;FAIL
+Clayzor.Lib.Web.Controls.Tests.PersonLinkFormTests.Audit059Link;FAIL;FAIL
+Clayzor.Lib.Web.Controls.Tests.PersonLinkFormTests.Audit069Exit;FAIL;FAIL
+Clayzor.Lib.Web.Controls.Tests.PersonLinkFormTests.Pe033DeleteCannotFollowNavigation;FAIL;FAIL
+Clayzor.Lib.Web.Controls.Tests.PersonLinkFormTests.Pe059CreateAndEditLink;FAIL;FAIL
+Clayzor.Lib.Web.Controls.Tests.PersonLinkFormTests.Pe059Link;FAIL;FAIL
+Clayzor.Lib.Web.Controls.Tests.PersonLinkFormTests.R28CommitRollbackFailureBlocksLinkRetry(delete: True);FAIL;FAIL
+Clayzor.Lib.Web.Controls.Tests.PersonLinkFormTests.R28DeleteRetriesOnlyDelivery;FAIL;FAIL
+Clayzor.Lib.Web.Controls.Tests.PersonLinkFormTests.R28EditRetriesOnlyDeliveryAndRealConflictDoesNotWrite;FAIL;FAIL
+Clayzor.Lib.Web.Controls.Tests.PersonLinkedSectionsTests.Pe003LinkDelivery;FAIL;FAIL
+Clayzor.Lib.Web.Controls.Tests.TelAsyncStateTests.InternalNavigation_ConfirmedDraftAndPendingNavigates;FAIL;
