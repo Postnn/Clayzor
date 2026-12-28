@@ -29,7 +29,7 @@
 | Длинная задача | `$clayzor-goal` | `/skill:clayzor-goal` |
 | Сопоставление интерфейса с legacy | `$clayzor-ui-migration` | `/skill:clayzor-ui-migration` |
 | Компоновка форм Clayzor | `$clayzor-ui-layout` | `/skill:clayzor-ui-layout` |
-| Карточки, поиск и команды | `$clayzor-editor-conventions` | `/skill:clayzor-editor-conventions` |
+| Карточки, поиск, вспомогательные диалоги и команды | `$clayzor-editor-conventions` | `/skill:clayzor-editor-conventions` |
 | Проверка интерфейса без браузера | `$clayzor-ui-validation` | `/skill:clayzor-ui-validation` |
 
 Для задач по интерфейсу используйте [порядок применения UI v1.2](ui.md) и [каталог проверенных фрагментов](../../.agents/skills/clayzor-ui-layout/references/patterns.md).

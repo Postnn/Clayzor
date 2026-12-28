@@ -76,6 +76,10 @@ class UiSession(unittest.TestCase):
         self.assertEqual(len(docs), 11)
         self.assertEqual(len(session.active_pins(self.root)), 32)
         desc, body = docs["clayzor-editor-conventions"]
+        self.assertIn("вспомогательных диалогов редактирования", desc)
+        self.assertIn("OK → Применить → Обновить → Отмена", body)
+        self.assertIn("ClayDialogActions", body)
+        self.assertIn("ClayToolbarButton", body)
         for client in session.CLIENTS:
             message = self.fire(client)
             self.assertIn("CZ135-" + client.upper(), message)

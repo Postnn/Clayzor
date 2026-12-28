@@ -80,7 +80,7 @@ V11_ADDED = (".agents/skills/clayzor-ui-validation/references/stores.json",)
 
 EDITOR_DIR = ".agents/skills/clayzor-editor-conventions"
 EDITOR_PIN = {
-    ".agents/skills/clayzor-editor-conventions/SKILL.md": "f16939740ea07a8b791104a9f0830066d16180d8aec1b5d068d6fc9dd44d2b3d",
+    ".agents/skills/clayzor-editor-conventions/SKILL.md": "a6a8d0803e7b27735e0d0799246f676d9e9031ce497287dc3e0df2e7fa82d6bd",
     ".agents/skills/clayzor-editor-conventions/references/stores.md": "8421eb9d417fe854925814fd2d1d3c115b98371418fb0363969d89d460a2389a",
 }
 
@@ -128,7 +128,10 @@ def project(cwd):
     return None
 
 
-def verified(root, *, version=CURRENT, legacy=False):
+PRE_DIALOG_EDITOR = "f16939740ea07a8b791104a9f0830066d16180d8aec1b5d068d6fc9dd44d2b3d"
+
+
+def verified(root, *, version=CURRENT, legacy=False, previous_editor=False):
     pins = active_pins(root)
     require(version in (CURRENT, "1.1", "1"), "Unknown release")
     if version != CURRENT:
@@ -141,6 +144,10 @@ def verified(root, *, version=CURRENT, legacy=False):
     rules = root / "AGENTS.md"
     require(rules.is_file() and regular(rules) and rules.resolve() == rules, "AGENTS.md")
     editor = EDITOR_DIR + "/SKILL.md" in pins
+    if previous_editor:
+        require(editor and rules.stat().st_size <= 256 * 1024 and
+                b"ClayDialogActions" not in rules.read_bytes(), EDITOR_DIR)
+        pins = {**pins, EDITOR_DIR + "/SKILL.md": PRE_DIALOG_EDITOR}
     if editor:
         require(not legacy and version == CURRENT, EDITOR_DIR)
     else:
@@ -215,6 +222,12 @@ def session_context(root, code):
     try:
         docs = verified(root)
     except ValueError as current_error:
+        # Другая рабочая копия может оставаться на полном предыдущем профиле.
+        if os.path.lexists(root / EDITOR_DIR):
+            try:
+                return context(verified(root, previous_editor=True), code)
+            except (OSError, ValueError, RuntimeError):
+                raise current_error
         for version in (CURRENT, "1.1", "1"):
             try:
                 docs = verified(root, version=version, legacy=True)

@@ -25,6 +25,7 @@ END = "# <<< Clayzor SessionStart 135 <<<"
 
 # Previous stand-alone releases, normalized to LF. Never replace a local fork.
 PREVIOUS = {
+    "032074df3db5fd72fa9a195ffe21c9633e209ab3bb6362b3f7371e5aa6356dac",  # UI 1.2 before dialog conventions
     "4b4d7687c30531e3aa6e55a8b667d2cf8fa1b948a6513f5759f8db77df741d89",  # UI 1.2 with delegation, before editor conventions
     "9bcecc921efc878b46707c64ff2e0bfd4c757d0ed06b7ed1aec2e8fd466c70ce",  # UI 1.2 before delegation
     "3dae5f7ce069f433979bb621d96936d2588687d5f3e4d6b9be14e56fd4a9ca59",  # UI 1.1 at 66d0228
