@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="24fa19e5-d535-4cb7-b626-a243bb8b1237" name="[account]@[machine] 2026-12-29 09:19:32" runUser="[machine]\[account]" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-29T09:19:32.2163721+03:00" queuing="2026-12-29T09:19:32.2163724+03:00" start="2026-12-29T09:19:30.3961109+03:00" finish="2026-12-29T09:19:32.2215412+03:00" />
+  <TestSettings name="default" id="57eb0c5c-bee5-4b27-a6d4-1aa09a2e5445">
+    <Deployment runDeploymentRoot="[account]_[machine]_2026-12-29_09_19_32" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="97c8bdc6-7255-4333-a9ce-b7741dc79b41" testId="4ed681c3-3108-42c2-532b-b4f8d5c6a038" testName="Clayzor.Lib.Web.Controls.Tests.ContactFormR2Tests.B0403PhoneType21PreviewUsesPhoneFormatting" computerName="[machine]" duration="00:00:00.6463333" startTime="2026-12-29T09:19:31.4681862+03:00" endTime="2026-12-29T09:19:32.1302060+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="97c8bdc6-7255-4333-a9ce-b7741dc79b41">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Strings differ&#xD;
+           ↓ (pos 0)&#xD;
+Expected: "74950012345"&#xD;
+Actual:   ""</Message>
+          <StackTrace>   at Clayzor.Lib.Web.Controls.Tests.ContactFormR2Tests.B0403PhoneType21PreviewUsesPhoneFormatting() in [workspace]\tests\Clayzor.Lib.Web.Controls.Tests\ContactFormR2Tests.cs:line 730&#xD;
+   at Clayzor.Lib.Web.Controls.Tests.ContactFormR2Tests.B0403PhoneType21PreviewUsesPhoneFormatting() in [workspace]\tests\Clayzor.Lib.Web.Controls.Tests\ContactFormR2Tests.cs:line 732&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="Clayzor.Lib.Web.Controls.Tests.ContactFormR2Tests.B0403PhoneType21PreviewUsesPhoneFormatting" storage="[workspace]\tests\clayzor.lib.web.controls.tests\bin\release\net10.0\clayzor.lib.web.controls.tests.dll" id="4ed681c3-3108-42c2-532b-b4f8d5c6a038">
+      <Execution id="97c8bdc6-7255-4333-a9ce-b7741dc79b41" />
+      <TestMethod codeBase="[workspace]\tests\Clayzor.Lib.Web.Controls.Tests\bin\Release\net10.0\Clayzor.Lib.Web.Controls.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Clayzor.Lib.Web.Controls.Tests.ContactFormR2Tests" name="B0403PhoneType21PreviewUsesPhoneFormatting" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="4ed681c3-3108-42c2-532b-b4f8d5c6a038" executionId="97c8bdc6-7255-4333-a9ce-b7741dc79b41" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Список результатов" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="Все загруженные результаты" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Failed">
+    <Counters total="1" executed="1" passed="0" failed="1" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.0.2+dd36e86129 (64-bit .NET 10.0.16)&#xD;
+[xUnit.net 00:00:00.22]   Discovering: Clayzor.Lib.Web.Controls.Tests&#xD;
+[xUnit.net 00:00:00.66]   Discovered:  Clayzor.Lib.Web.Controls.Tests&#xD;
+[xUnit.net 00:00:00.68]   Starting:    Clayzor.Lib.Web.Controls.Tests&#xD;
+[xUnit.net 00:00:01.37]       Assert.Equal() Failure: Strings differ&#xD;
+[xUnit.net 00:00:01.37]                  ↓ (pos 0)&#xD;
+[xUnit.net 00:00:01.37]       Expected: "74950012345"&#xD;
+[xUnit.net 00:00:01.37]       Actual:   ""&#xD;
+[xUnit.net 00:00:01.37]       Stack Trace:&#xD;
+[xUnit.net 00:00:01.37]         [workspace]\tests\Clayzor.Lib.Web.Controls.Tests\ContactFormR2Tests.cs(730,0): at Clayzor.Lib.Web.Controls.Tests.ContactFormR2Tests.B0403PhoneType21PreviewUsesPhoneFormatting()&#xD;
+[xUnit.net 00:00:01.37]         [workspace]\tests\Clayzor.Lib.Web.Controls.Tests\ContactFormR2Tests.cs(732,0): at Clayzor.Lib.Web.Controls.Tests.ContactFormR2Tests.B0403PhoneType21PreviewUsesPhoneFormatting()&#xD;
+[xUnit.net 00:00:01.37]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:01.38]   Finished:    Clayzor.Lib.Web.Controls.Tests&#xD;
+</StdOut>
+    </Output>
+    <RunInfos>
+      <RunInfo computerName="[machine]" outcome="Error" timestamp="2026-12-29T09:19:32.1333825+03:00">
+        <Text>[xUnit.net 00:00:01.37]     Clayzor.Lib.Web.Controls.Tests.ContactFormR2Tests.B0403PhoneType21PreviewUsesPhoneFormatting [FAIL]</Text>
+      </RunInfo>
+    </RunInfos>
+  </ResultSummary>
+</TestRun>

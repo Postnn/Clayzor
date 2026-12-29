@@ -1,0 +1,27 @@
+{
+  "kind": "Browser04 R8 primary failures before fixes",
+  "processStub": {
+    "command": "node --test browser04Process.test.mjs",
+    "result": { "total": 21, "passed": 19, "failed": 2 },
+    "failedCases": [
+      "Chrome exit 255 is a failure even with two empty inventories",
+      "Browser.close exception is a failure even with exit 0 and empty inventories"
+    ]
+  },
+  "printModel": {
+    "base": "R7 personsDossierPrint.js read from the Persons HEAD before the R8 change",
+    "sequence": "print(A) -> personsDossierPrint.cancel() -> print(B) -> afterprint A",
+    "expected": { "children": 1, "classes": 1, "listeners": 1 },
+    "actual": { "children": 0, "classes": 0, "listeners": 0 }
+  },
+  "browserRun": {
+    "command": "dotnet test tests/Clayzor.Lib.Web.Controls.Tests -c Release --no-build --filter FullyQualifiedName~PersonsBrowser04Tests",
+    "result": { "total": 10, "passed": 8, "failed": 2 },
+    "failedMethods": [
+      "B0404MobileFiltersDoNotOverlapResults",
+      "B0401PersonChangeCancelsActivePrintBeforeNextPrint"
+    ],
+    "reason": "Shift+Tab used a computed DOM sibling instead of the actual next focus target; PDF target creation through HTTP allowed the main document to be replaced"
+  },
+  "sanitization": "sanitize-browser04.py applied to text evidence; primary files remain separate from the successful R8 package"
+}

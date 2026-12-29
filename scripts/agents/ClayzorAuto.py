@@ -25,6 +25,7 @@ END = "# <<< Clayzor SessionStart 135 <<<"
 
 # Previous stand-alone releases, normalized to LF. Never replace a local fork.
 PREVIOUS = {
+    "dce75fcfc9e9af1f7bccad911565282c205dc2f73289a6c8c2f1eaf559b447ac",  # document forms before Persons UI support
     "6465083e9ea093da45049630cec0c611290342432296be18a9ef0f50a2162a59",  # UI 1.2 before document forms
     "b2b246fd5f05dcd0212e856764e6383bcf3b4cc84d294ccf68b92cd8a64f66aa",  # UI 1.2 before direct table permissions
     "ed37aa89dc08725af988b0da038ecadf269bdc2794b6f851c6511b64b1cb36db",  # UI 1.2 with first dialog conventions

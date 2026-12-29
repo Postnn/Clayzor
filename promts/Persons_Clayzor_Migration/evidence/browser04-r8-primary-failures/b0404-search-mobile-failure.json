@@ -1,0 +1,3512 @@
+{
+  "runId": "04ccdd2c-9c7d-413b-84a7-ef2b3134634a",
+  "scenario": "b0404-search-mobile",
+  "stage": "step",
+  "error": "Error: Проверка не пройдена: window.__forcedBackward.start && window.__forcedBackward.direction==='Shift+Tab' && window.__targetFocusMatches(window.__forcedBackward.state,window.__forcedCommandIndex) && window.__forcedBackward.state.forcedColors && window.__forcedBackward.state.outlineWidth==='2px' && window.__forcedBackward.state.outlineStyle==='solid' && window.__forcedBackward.state.outlineColor===window.__forcedBackward.state.systemHighlight",
+  "message": "Проверка не пройдена: window.__forcedBackward.start && window.__forcedBackward.direction==='Shift+Tab' && window.__targetFocusMatches(window.__forcedBackward.state,window.__forcedCommandIndex) && window.__forcedBackward.state.forcedColors && window.__forcedBackward.state.outlineWidth==='2px' && window.__forcedBackward.state.outlineStyle==='solid' && window.__forcedBackward.state.outlineColor===window.__forcedBackward.state.systemHighlight",
+  "stack": "Error: Проверка не пройдена: window.__forcedBackward.start && window.__forcedBackward.direction==='Shift+Tab' && window.__targetFocusMatches(window.__forcedBackward.state,window.__forcedCommandIndex) && window.__forcedBackward.state.forcedColors && window.__forcedBackward.state.outlineWidth==='2px' && window.__forcedBackward.state.outlineStyle==='solid' && window.__forcedBackward.state.outlineColor===window.__forcedBackward.state.systemHighlight\n    at file:///[workspace]/promts/Persons_Clayzor_Migration/evidence/browser04-r8.mjs:643:27",
+  "recordedAt": "2026-12-29T10:24:26.452Z",
+  "step": 11,
+  "action": "assert",
+  "execution": {
+    "runId": "04ccdd2c-9c7d-413b-84a7-ef2b3134634a",
+    "scenario": "b0404-search-mobile",
+    "scenarioSha256": "187ebfe8430bbd81ccb0e658b3dde8f1a3317c9cef626203036c9d9ff4afe2d6",
+    "startedAt": "2026-12-29T10:24:25.467Z",
+    "finishedAt": "2026-12-29T10:24:31.667Z"
+  },
+  "steps": [
+    {
+      "step": 1,
+      "action": "viewport",
+      "result": "PASS"
+    },
+    {
+      "step": 2,
+      "action": "wait",
+      "result": "PASS"
+    },
+    {
+      "step": 3,
+      "action": "forcedColors",
+      "result": "PASS"
+    },
+    {
+      "eval": "window.__targetCommand=Array.from(document.querySelectorAll('.clay-search-page .clay-page-bar__commands button')).find(x=>x.innerText.includes('Создание физического лица')); window.__transitionPrevious=window.__focusSibling(window.__targetCommand,-1); window.__transitionPrevious.focus(); window.__transitionStart=window.__focusState(window.__transitionPrevious); true",
+      "value": true
+    },
+    {
+      "step": 4,
+      "action": "eval",
+      "result": "PASS"
+    },
+    {
+      "step": 5,
+      "action": "key",
+      "result": "PASS"
+    },
+    {
+      "eval": "window.__forcedForward={start:window.__transitionStart,direction:'Tab',state:window.__focusState(document.activeElement)}; window.__forcedCommandIndex=window.__forcedForward.state.commandIndex; window.__forcedForward",
+      "value": {
+        "start": {
+          "tag": "BUTTON",
+          "id": "",
+          "text": "Создание юридического лица",
+          "visible": true,
+          "focusVisible": false,
+          "outlineStyle": "none",
+          "outlineWidth": "0px",
+          "outlineColor": "rgb(255, 255, 255)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "boxShadow": "none",
+          "inCommands": true,
+          "commandIndex": 0,
+          "forcedColors": true,
+          "systemHighlight": "rgba(0, 230, 255, 0.8)",
+          "themeFocus": "rgb(255, 255, 255)"
+        },
+        "direction": "Tab",
+        "state": {
+          "tag": "BUTTON",
+          "id": "",
+          "text": "Создание физического лица",
+          "visible": true,
+          "focusVisible": true,
+          "outlineStyle": "solid",
+          "outlineWidth": "2px",
+          "outlineColor": "rgba(0, 230, 255, 0.8)",
+          "backgroundColor": "rgba(0, 0, 0, 0.016)",
+          "boxShadow": "none",
+          "inCommands": true,
+          "commandIndex": 1,
+          "forcedColors": true,
+          "systemHighlight": "rgba(0, 230, 255, 0.8)",
+          "themeFocus": "rgb(255, 255, 255)"
+        }
+      }
+    },
+    {
+      "step": 6,
+      "action": "eval",
+      "result": "PASS"
+    },
+    {
+      "step": 7,
+      "action": "assert",
+      "result": "PASS"
+    },
+    {
+      "eval": "window.__transitionNext=window.__focusSibling(window.__targetCommand,1); window.__transitionNext.focus(); window.__transitionStart=window.__focusState(window.__transitionNext); true",
+      "value": true
+    },
+    {
+      "step": 8,
+      "action": "eval",
+      "result": "PASS"
+    },
+    {
+      "step": 9,
+      "action": "key",
+      "result": "PASS"
+    },
+    {
+      "eval": "window.__forcedBackward={start:window.__transitionStart,direction:'Shift+Tab',state:window.__focusState(document.activeElement)}; window.__forcedBackward",
+      "value": {
+        "start": {
+          "tag": "BUTTON",
+          "id": "",
+          "text": "",
+          "visible": true,
+          "focusVisible": true,
+          "outlineStyle": "none",
+          "outlineWidth": "3px",
+          "outlineColor": "rgba(0, 230, 255, 0.8)",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "boxShadow": "none",
+          "inCommands": false,
+          "commandIndex": -1,
+          "forcedColors": true,
+          "systemHighlight": "rgba(0, 230, 255, 0.8)",
+          "themeFocus": "rgb(255, 255, 255)"
+        },
+        "direction": "Shift+Tab",
+        "state": {
+          "tag": "BUTTON",
+          "id": "",
+          "text": "",
+          "visible": true,
+          "focusVisible": true,
+          "outlineStyle": "none",
+          "outlineWidth": "3px",
+          "outlineColor": "rgba(0, 230, 255, 0.8)",
+          "backgroundColor": "rgba(0, 0, 0, 0.04)",
+          "boxShadow": "none",
+          "inCommands": false,
+          "commandIndex": -1,
+          "forcedColors": true,
+          "systemHighlight": "rgba(0, 230, 255, 0.8)",
+          "themeFocus": "rgb(255, 255, 255)"
+        }
+      }
+    },
+    {
+      "step": 10,
+      "action": "eval",
+      "result": "PASS"
+    },
+    {
+      "step": 11,
+      "action": "assert",
+      "result": "FAIL",
+      "error": "Error: Проверка не пройдена: window.__forcedBackward.start && window.__forcedBackward.direction==='Shift+Tab' && window.__targetFocusMatches(window.__forcedBackward.state,window.__forcedCommandIndex) && window.__forcedBackward.state.forcedColors && window.__forcedBackward.state.outlineWidth==='2px' && window.__forcedBackward.state.outlineStyle==='solid' && window.__forcedBackward.state.outlineColor===window.__forcedBackward.state.systemHighlight"
+    },
+    {
+      "failureScreenshot": "[temp]\\clayzor-persons-browser04-r8\\b0404-search-mobile-[token]\\b0404-search-mobile-11-fail.png"
+    },
+    {
+      "diagnostic": {
+        "text": "Создание юридического лица\n \nСоздание физического лица\nназвания лиц\nреквизиты лиц\nконтакты лиц\nсодержат\nначинаются с\nПоиск:\nПоказывать только\nорганизации\nфизические лица\nбанки\nДостоверность лица\nпроверенные\nне проверенные\nСтрана регистрации\nОрганизационно-правовая форма\nОтветственные сотрудники\nТипы лиц\nУбрать ограничения на поиск\nСинтетическое лицо 001\n0000000001\n\n\nСинтетическое лицо 002\n0000000002\n\n\nСинтетическое лицо 003\n0000000003\n\n\nСинтетическое лицо 004\n0000000004\n\n\nСинтетическое лицо 005\n0000000005\n\n\nСинтетическое лицо 006\n0000000006\n\n\nСинтетическое лицо 007\n0000000007\n\n\nСинтетическое лицо 008\n0000000008\n\n\nСинтетическое лицо 009\n0000000009\n\n\nСинтетическое лицо 010\n0000000010\n\n\nСинтетическое лицо 011\n0000000011\n\n\nСинтетическое лицо 012\n0000000012\n\n\nСинтетическое лицо 013\n0000000013\n\n\nСинтетическое лицо 014\n0000000014\n\n\nСинтетическое лицо 015\n0000000015\n\n\nСинтетическое лицо 016\n0000000016\n\n\nСинтетическое лицо 017\n0000000017\n\n\nСинтетическое лицо 018\n0000000018\n\n\nСинтетическое лицо 019\n0000000019\n\n\nСинтетическое лицо 020\n0000000020\n\n\nСинтетическое лицо 021\n0000000021\n\n\nСинтетическое лицо 022\n0000000022\n\n\nСинтетическое лицо 023\n0000000023\n\n\nСинтетическое лицо 024\n0000000024\n\n\nСинтетическое лицо 025\n0000000025\n\n\nСинтетическое лицо 026\n0000000026\n\n\nСинтетическое лицо 027\n0000000027\n\n\nСинтетическое лицо 028\n0000000028\n\n\nСинтетическое лицо 029\n0000000029\n\n\nСинтетическое лицо 030\n0000000030\n\nСтрок на странице:\n\nВсего: 45 записей\n\nСтр. 1 из 2",
+        "scripts": [
+          "http://127.0.0.1:15240/_framework/blazor.web.js",
+          "http://127.0.0.1:15240/_content/Clayzor/js/clayDensity.js",
+          "http://127.0.0.1:15240/_content/MudBlazor/MudBlazor.min.js",
+          "http://127.0.0.1:15240/_content/MudBlazor.Extensions/js/mudBlazorExtensions.js",
+          "http://127.0.0.1:15240/_content/Clayzor/js/clayColumnSettings.js",
+          "http://127.0.0.1:15240/_content/Clayzor/js/clayGridColumnDrag.js",
+          "http://127.0.0.1:15240/_content/Clayzor/js/clayGridPrint.js",
+          "http://127.0.0.1:15240/_content/Clayzor/js/clayGridExcel.js",
+          "http://127.0.0.1:15240/_content/Clayzor/js/clayGridTimeZone.js",
+          "http://127.0.0.1:15240/_content/Clayzor/js/clayGridScroll.js",
+          "http://127.0.0.1:15240/_content/Clayzor/js/clayGridInline.js",
+          "http://127.0.0.1:15240/_content/Clayzor/js/clayTreePaging.js",
+          "http://127.0.0.1:15240/_content/Clayzor/js/clayTreeDnd.js",
+          "http://127.0.0.1:15240/_content/Clayzor/js/clayTree.js",
+          "http://127.0.0.1:15240/_content/Clayzor/js/clayGridShare.js",
+          "http://127.0.0.1:15240/_content/Clayzor/js/claySelect.js",
+          "http://127.0.0.1:15240/_content/Clayzor/js/claySelectAdvancedSearch.js",
+          "http://127.0.0.1:15240/_content/Clayzor/js/clayFormWindow.js",
+          "http://127.0.0.1:15240/_content/Clayzor/js/clayFormHelp.js",
+          "http://127.0.0.1:15240/_content/Clayzor/js/clayNavigationMenu.js",
+          "http://127.0.0.1:15240/_content/Clayzor/js/clayTooltipViewport.js",
+          "http://127.0.0.1:15240/_content/Clayzor/js/clayEditorFocus.js",
+          "http://127.0.0.1:15240/js/personsDossierPrint.js"
+        ],
+        "blazorError": null
+      }
+    }
+  ],
+  "responses": [
+    {
+      "url": "http://127.0.0.1:15240/Search.aspx?execute=1",
+      "status": 200,
+      "mime": "text/html"
+    },
+    {
+      "url": "http://127.0.0.1:15240/_content/MudBlazor/MudBlazor.min.css",
+      "status": 200,
+      "mime": "text/css"
+    },
+    {
+      "url": "http://127.0.0.1:15240/_content/Clayzor/css/clay.css",
+      "status": 200,
+      "mime": "text/css"
+    },
+    {
+      "url": "http://127.0.0.1:15240/_content/MudBlazor.Extensions/mudBlazorExtensions.min.css",
+      "status": 200,
+      "mime": "text/css"
+    },
+    {
+      "url": "http://127.0.0.1:15240/css/persons.css",
+      "status": 200,
+      "mime": "text/css"
+    },
+    {
+      "url": "http://127.0.0.1:15240/_content/Clayzor/js/clayDensity.js",
+      "status": 200,
+      "mime": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:15240/_content/Clayzor/js/clayColumnSettings.js",
+      "status": 200,
+      "mime": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:15240/_content/MudBlazor.Extensions/js/mudBlazorExtensions.js",
+      "status": 200,
+      "mime": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:15240/_content/MudBlazor/MudBlazor.min.js",
+      "status": 200,
+      "mime": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:15240/_framework/blazor.web.js",
+      "status": 200,
+      "mime": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:15240/_content/Clayzor/js/clayGridColumnDrag.js",
+      "status": 200,
+      "mime": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:15240/_content/Clayzor/js/clayGridExcel.js",
+      "status": 200,
+      "mime": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:15240/_content/Clayzor/js/clayGridScroll.js",
+      "status": 200,
+      "mime": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:15240/_content/Clayzor/js/clayGridInline.js",
+      "status": 200,
+      "mime": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:15240/_content/Clayzor/js/clayGridTimeZone.js",
+      "status": 200,
+      "mime": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:15240/_content/Clayzor/js/clayGridPrint.js",
+      "status": 200,
+      "mime": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:15240/_content/Clayzor/js/clayTreePaging.js",
+      "status": 200,
+      "mime": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:15240/_content/Clayzor/js/clayGridShare.js",
+      "status": 200,
+      "mime": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:15240/_content/Clayzor/js/claySelect.js",
+      "status": 200,
+      "mime": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:15240/_content/Clayzor/js/clayFormWindow.js",
+      "status": 200,
+      "mime": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:15240/_content/Clayzor/js/clayTreeDnd.js",
+      "status": 200,
+      "mime": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:15240/_content/Clayzor/js/clayTree.js",
+      "status": 200,
+      "mime": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:15240/_content/Clayzor/js/claySelectAdvancedSearch.js",
+      "status": 200,
+      "mime": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:15240/_content/Clayzor/js/clayFormHelp.js",
+      "status": 200,
+      "mime": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:15240/_content/Clayzor/js/clayNavigationMenu.js",
+      "status": 200,
+      "mime": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:15240/js/personsDossierPrint.js",
+      "status": 200,
+      "mime": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:15240/_content/Clayzor/js/clayTooltipViewport.js",
+      "status": 200,
+      "mime": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:15240/_content/Clayzor/js/clayEditorFocus.js",
+      "status": 200,
+      "mime": "text/javascript"
+    },
+    {
+      "url": "http://127.0.0.1:15240/_blazor/initializers",
+      "status": 200,
+      "mime": "application/json"
+    },
+    {
+      "url": "http://127.0.0.1:15240/favicon.ico",
+      "status": 204,
+      "mime": "text/plain"
+    },
+    {
+      "url": "http://127.0.0.1:15240/_blazor/negotiate?negotiateVersion=1",
+      "status": 200,
+      "mime": "application/json"
+    },
+    {
+      "url": "http://127.0.0.1:15240/_content/Clayzor/js/clayTreePanel.js",
+      "status": 200,
+      "mime": "text/javascript"
+    }
+  ],
+  "exceptions": [],
+  "networkFailures": [],
+  "isolation": {
+    "preflight": {
+      "isolated": true,
+      "postflightCompleted": false,
+      "requiredTransports": true,
+      "transport": "Browser04GuardedConnection(ScriptedConnection)",
+      "transportTypes": [
+        "Browser04GuardedConnection"
+      ],
+      "guardedTransports": {
+        "documents": 1,
+        "persons": 1,
+        "persons-default": 1,
+        "persons-incorporation": 1,
+        "persons-independent": 1,
+        "persons-lookup": 1,
+        "persons-project": 1,
+        "persons-theme": 1,
+        "users": 1,
+        "users-country": 1,
+        "users-employees": 1
+      },
+      "recipientPolicy": "loopback-only",
+      "serverSettings": "in-memory",
+      "backgroundOperations": [
+        "documents",
+        "persons",
+        "persons-default",
+        "persons-incorporation",
+        "persons-independent",
+        "persons-lookup",
+        "persons-project",
+        "persons-theme",
+        "users",
+        "users-country",
+        "users-employees"
+      ],
+      "backgroundOperationsPending": 0,
+      "loggingProviders": [
+        "ConsoleLoggerProvider"
+      ],
+      "syntheticWrites": 0,
+      "connectionAttempts": 0,
+      "openConnections": 0,
+      "openConnectionsAtSeal": 0,
+      "forcedConnectionCloses": 0,
+      "preferenceLoads": 0,
+      "preferenceSaves": 0,
+      "connectionFactories": {
+        "documents": 1,
+        "persons": 1,
+        "persons-default": 1,
+        "persons-incorporation": 1,
+        "persons-independent": 1,
+        "persons-lookup": 1,
+        "persons-project": 1,
+        "persons-theme": 1,
+        "users": 1,
+        "users-country": 1,
+        "users-employees": 1
+      },
+      "commands": {},
+      "unknownCommands": [],
+      "blockedTransports": []
+    },
+    "seal": {
+      "isolated": true,
+      "postflightCompleted": false,
+      "requiredTransports": true,
+      "transport": "Browser04GuardedConnection(ScriptedConnection)",
+      "transportTypes": [
+        "Browser04GuardedConnection"
+      ],
+      "guardedTransports": {
+        "documents": 1,
+        "persons": 1,
+        "persons-default": 3,
+        "persons-incorporation": 2,
+        "persons-independent": 1,
+        "persons-lookup": 1,
+        "persons-project": 2,
+        "persons-theme": 2,
+        "users": 3,
+        "users-country": 2,
+        "users-employees": 1
+      },
+      "recipientPolicy": "loopback-only",
+      "serverSettings": "in-memory",
+      "backgroundOperations": [
+        "documents",
+        "persons",
+        "persons-default",
+        "persons-incorporation",
+        "persons-independent",
+        "persons-lookup",
+        "persons-project",
+        "persons-theme",
+        "users",
+        "users-country",
+        "users-employees"
+      ],
+      "backgroundOperationsPending": 0,
+      "loggingProviders": [
+        "ConsoleLoggerProvider"
+      ],
+      "syntheticWrites": 0,
+      "connectionAttempts": 3,
+      "openConnections": 3,
+      "openConnectionsAtSeal": 3,
+      "forcedConnectionCloses": 0,
+      "preferenceLoads": 2,
+      "preferenceSaves": 0,
+      "connectionFactories": {
+        "documents": 1,
+        "persons": 1,
+        "persons-default": 3,
+        "persons-incorporation": 2,
+        "persons-independent": 1,
+        "persons-lookup": 1,
+        "persons-project": 2,
+        "persons-theme": 2,
+        "users": 3,
+        "users-country": 2,
+        "users-employees": 1
+      },
+      "commands": {
+        "persons-default": 1,
+        "persons-incorporation": 1,
+        "users": 3
+      },
+      "unknownCommands": [],
+      "blockedTransports": []
+    },
+    "postflight": {
+      "isolated": true,
+      "postflightCompleted": true,
+      "requiredTransports": true,
+      "transport": "Browser04GuardedConnection(ScriptedConnection)",
+      "transportTypes": [
+        "Browser04GuardedConnection"
+      ],
+      "guardedTransports": {
+        "documents": 1,
+        "persons": 1,
+        "persons-default": 3,
+        "persons-incorporation": 2,
+        "persons-independent": 1,
+        "persons-lookup": 1,
+        "persons-project": 2,
+        "persons-theme": 2,
+        "users": 3,
+        "users-country": 2,
+        "users-employees": 1
+      },
+      "recipientPolicy": "loopback-only",
+      "serverSettings": "in-memory",
+      "backgroundOperations": [
+        "documents",
+        "persons",
+        "persons-default",
+        "persons-incorporation",
+        "persons-independent",
+        "persons-lookup",
+        "persons-project",
+        "persons-theme",
+        "users",
+        "users-country",
+        "users-employees"
+      ],
+      "backgroundOperationsPending": 0,
+      "loggingProviders": [
+        "ConsoleLoggerProvider"
+      ],
+      "syntheticWrites": 0,
+      "connectionAttempts": 3,
+      "openConnections": 0,
+      "openConnectionsAtSeal": 3,
+      "forcedConnectionCloses": 3,
+      "preferenceLoads": 2,
+      "preferenceSaves": 0,
+      "connectionFactories": {
+        "documents": 1,
+        "persons": 1,
+        "persons-default": 3,
+        "persons-incorporation": 2,
+        "persons-independent": 1,
+        "persons-lookup": 1,
+        "persons-project": 2,
+        "persons-theme": 2,
+        "users": 3,
+        "users-country": 2,
+        "users-employees": 1
+      },
+      "commands": {
+        "persons-default": 1,
+        "persons-incorporation": 1,
+        "users": 3
+      },
+      "unknownCommands": [],
+      "blockedTransports": []
+    },
+    "final": {
+      "isolated": true,
+      "postflightCompleted": true,
+      "requiredTransports": true,
+      "transport": "Browser04GuardedConnection(ScriptedConnection)",
+      "transportTypes": [
+        "Browser04GuardedConnection"
+      ],
+      "guardedTransports": {
+        "documents": 1,
+        "persons": 1,
+        "persons-default": 3,
+        "persons-incorporation": 2,
+        "persons-independent": 1,
+        "persons-lookup": 1,
+        "persons-project": 2,
+        "persons-theme": 2,
+        "users": 3,
+        "users-country": 2,
+        "users-employees": 1
+      },
+      "recipientPolicy": "loopback-only",
+      "serverSettings": "in-memory",
+      "backgroundOperations": [
+        "documents",
+        "persons",
+        "persons-default",
+        "persons-incorporation",
+        "persons-independent",
+        "persons-lookup",
+        "persons-project",
+        "persons-theme",
+        "users",
+        "users-country",
+        "users-employees"
+      ],
+      "backgroundOperationsPending": 0,
+      "loggingProviders": [
+        "ConsoleLoggerProvider"
+      ],
+      "syntheticWrites": 0,
+      "connectionAttempts": 3,
+      "openConnections": 0,
+      "openConnectionsAtSeal": 3,
+      "forcedConnectionCloses": 3,
+      "preferenceLoads": 2,
+      "preferenceSaves": 0,
+      "connectionFactories": {
+        "documents": 1,
+        "persons": 1,
+        "persons-default": 3,
+        "persons-incorporation": 2,
+        "persons-independent": 1,
+        "persons-lookup": 1,
+        "persons-project": 2,
+        "persons-theme": 2,
+        "users": 3,
+        "users-country": 2,
+        "users-employees": 1
+      },
+      "commands": {
+        "persons-default": 1,
+        "persons-incorporation": 1,
+        "users": 3
+      },
+      "unknownCommands": [],
+      "blockedTransports": []
+    },
+    "observations": [
+      {
+        "phase": "sealed",
+        "snapshot": {
+          "isolated": true,
+          "postflightCompleted": false,
+          "requiredTransports": true,
+          "transport": "Browser04GuardedConnection(ScriptedConnection)",
+          "transportTypes": [
+            "Browser04GuardedConnection"
+          ],
+          "guardedTransports": {
+            "documents": 1,
+            "persons": 1,
+            "persons-default": 3,
+            "persons-incorporation": 2,
+            "persons-independent": 1,
+            "persons-lookup": 1,
+            "persons-project": 2,
+            "persons-theme": 2,
+            "users": 3,
+            "users-country": 2,
+            "users-employees": 1
+          },
+          "recipientPolicy": "loopback-only",
+          "serverSettings": "in-memory",
+          "backgroundOperations": [
+            "documents",
+            "persons",
+            "persons-default",
+            "persons-incorporation",
+            "persons-independent",
+            "persons-lookup",
+            "persons-project",
+            "persons-theme",
+            "users",
+            "users-country",
+            "users-employees"
+          ],
+          "backgroundOperationsPending": 0,
+          "loggingProviders": [
+            "ConsoleLoggerProvider"
+          ],
+          "syntheticWrites": 0,
+          "connectionAttempts": 3,
+          "openConnections": 3,
+          "openConnectionsAtSeal": 3,
+          "forcedConnectionCloses": 0,
+          "preferenceLoads": 2,
+          "preferenceSaves": 0,
+          "connectionFactories": {
+            "documents": 1,
+            "persons": 1,
+            "persons-default": 3,
+            "persons-incorporation": 2,
+            "persons-independent": 1,
+            "persons-lookup": 1,
+            "persons-project": 2,
+            "persons-theme": 2,
+            "users": 3,
+            "users-country": 2,
+            "users-employees": 1
+          },
+          "commands": {
+            "persons-default": 1,
+            "persons-incorporation": 1,
+            "users": 3
+          },
+          "unknownCommands": [],
+          "blockedTransports": []
+        }
+      },
+      {
+        "phase": "sealed",
+        "snapshot": {
+          "isolated": true,
+          "postflightCompleted": false,
+          "requiredTransports": true,
+          "transport": "Browser04GuardedConnection(ScriptedConnection)",
+          "transportTypes": [
+            "Browser04GuardedConnection"
+          ],
+          "guardedTransports": {
+            "documents": 1,
+            "persons": 1,
+            "persons-default": 3,
+            "persons-incorporation": 2,
+            "persons-independent": 1,
+            "persons-lookup": 1,
+            "persons-project": 2,
+            "persons-theme": 2,
+            "users": 3,
+            "users-country": 2,
+            "users-employees": 1
+          },
+          "recipientPolicy": "loopback-only",
+          "serverSettings": "in-memory",
+          "backgroundOperations": [
+            "documents",
+            "persons",
+            "persons-default",
+            "persons-incorporation",
+            "persons-independent",
+            "persons-lookup",
+            "persons-project",
+            "persons-theme",
+            "users",
+            "users-country",
+            "users-employees"
+          ],
+          "backgroundOperationsPending": 0,
+          "loggingProviders": [
+            "ConsoleLoggerProvider"
+          ],
+          "syntheticWrites": 0,
+          "connectionAttempts": 3,
+          "openConnections": 3,
+          "openConnectionsAtSeal": 3,
+          "forcedConnectionCloses": 0,
+          "preferenceLoads": 2,
+          "preferenceSaves": 0,
+          "connectionFactories": {
+            "documents": 1,
+            "persons": 1,
+            "persons-default": 3,
+            "persons-incorporation": 2,
+            "persons-independent": 1,
+            "persons-lookup": 1,
+            "persons-project": 2,
+            "persons-theme": 2,
+            "users": 3,
+            "users-country": 2,
+            "users-employees": 1
+          },
+          "commands": {
+            "persons-default": 1,
+            "persons-incorporation": 1,
+            "users": 3
+          },
+          "unknownCommands": [],
+          "blockedTransports": []
+        }
+      },
+      {
+        "phase": "sealed",
+        "snapshot": {
+          "isolated": true,
+          "postflightCompleted": false,
+          "requiredTransports": true,
+          "transport": "Browser04GuardedConnection(ScriptedConnection)",
+          "transportTypes": [
+            "Browser04GuardedConnection"
+          ],
+          "guardedTransports": {
+            "documents": 1,
+            "persons": 1,
+            "persons-default": 3,
+            "persons-incorporation": 2,
+            "persons-independent": 1,
+            "persons-lookup": 1,
+            "persons-project": 2,
+            "persons-theme": 2,
+            "users": 3,
+            "users-country": 2,
+            "users-employees": 1
+          },
+          "recipientPolicy": "loopback-only",
+          "serverSettings": "in-memory",
+          "backgroundOperations": [
+            "documents",
+            "persons",
+            "persons-default",
+            "persons-incorporation",
+            "persons-independent",
+            "persons-lookup",
+            "persons-project",
+            "persons-theme",
+            "users",
+            "users-country",
+            "users-employees"
+          ],
+          "backgroundOperationsPending": 0,
+          "loggingProviders": [
+            "ConsoleLoggerProvider"
+          ],
+          "syntheticWrites": 0,
+          "connectionAttempts": 3,
+          "openConnections": 3,
+          "openConnectionsAtSeal": 3,
+          "forcedConnectionCloses": 0,
+          "preferenceLoads": 2,
+          "preferenceSaves": 0,
+          "connectionFactories": {
+            "documents": 1,
+            "persons": 1,
+            "persons-default": 3,
+            "persons-incorporation": 2,
+            "persons-independent": 1,
+            "persons-lookup": 1,
+            "persons-project": 2,
+            "persons-theme": 2,
+            "users": 3,
+            "users-country": 2,
+            "users-employees": 1
+          },
+          "commands": {
+            "persons-default": 1,
+            "persons-incorporation": 1,
+            "users": 3
+          },
+          "unknownCommands": [],
+          "blockedTransports": []
+        }
+      },
+      {
+        "phase": "sealed",
+        "snapshot": {
+          "isolated": true,
+          "postflightCompleted": false,
+          "requiredTransports": true,
+          "transport": "Browser04GuardedConnection(ScriptedConnection)",
+          "transportTypes": [
+            "Browser04GuardedConnection"
+          ],
+          "guardedTransports": {
+            "documents": 1,
+            "persons": 1,
+            "persons-default": 3,
+            "persons-incorporation": 2,
+            "persons-independent": 1,
+            "persons-lookup": 1,
+            "persons-project": 2,
+            "persons-theme": 2,
+            "users": 3,
+            "users-country": 2,
+            "users-employees": 1
+          },
+          "recipientPolicy": "loopback-only",
+          "serverSettings": "in-memory",
+          "backgroundOperations": [
+            "documents",
+            "persons",
+            "persons-default",
+            "persons-incorporation",
+            "persons-independent",
+            "persons-lookup",
+            "persons-project",
+            "persons-theme",
+            "users",
+            "users-country",
+            "users-employees"
+          ],
+          "backgroundOperationsPending": 0,
+          "loggingProviders": [
+            "ConsoleLoggerProvider"
+          ],
+          "syntheticWrites": 0,
+          "connectionAttempts": 3,
+          "openConnections": 3,
+          "openConnectionsAtSeal": 3,
+          "forcedConnectionCloses": 0,
+          "preferenceLoads": 2,
+          "preferenceSaves": 0,
+          "connectionFactories": {
+            "documents": 1,
+            "persons": 1,
+            "persons-default": 3,
+            "persons-incorporation": 2,
+            "persons-independent": 1,
+            "persons-lookup": 1,
+            "persons-project": 2,
+            "persons-theme": 2,
+            "users": 3,
+            "users-country": 2,
+            "users-employees": 1
+          },
+          "commands": {
+            "persons-default": 1,
+            "persons-incorporation": 1,
+            "users": 3
+          },
+          "unknownCommands": [],
+          "blockedTransports": []
+        }
+      },
+      {
+        "phase": "sealed",
+        "snapshot": {
+          "isolated": true,
+          "postflightCompleted": false,
+          "requiredTransports": true,
+          "transport": "Browser04GuardedConnection(ScriptedConnection)",
+          "transportTypes": [
+            "Browser04GuardedConnection"
+          ],
+          "guardedTransports": {
+            "documents": 1,
+            "persons": 1,
+            "persons-default": 3,
+            "persons-incorporation": 2,
+            "persons-independent": 1,
+            "persons-lookup": 1,
+            "persons-project": 2,
+            "persons-theme": 2,
+            "users": 3,
+            "users-country": 2,
+            "users-employees": 1
+          },
+          "recipientPolicy": "loopback-only",
+          "serverSettings": "in-memory",
+          "backgroundOperations": [
+            "documents",
+            "persons",
+            "persons-default",
+            "persons-incorporation",
+            "persons-independent",
+            "persons-lookup",
+            "persons-project",
+            "persons-theme",
+            "users",
+            "users-country",
+            "users-employees"
+          ],
+          "backgroundOperationsPending": 0,
+          "loggingProviders": [
+            "ConsoleLoggerProvider"
+          ],
+          "syntheticWrites": 0,
+          "connectionAttempts": 3,
+          "openConnections": 3,
+          "openConnectionsAtSeal": 3,
+          "forcedConnectionCloses": 0,
+          "preferenceLoads": 2,
+          "preferenceSaves": 0,
+          "connectionFactories": {
+            "documents": 1,
+            "persons": 1,
+            "persons-default": 3,
+            "persons-incorporation": 2,
+            "persons-independent": 1,
+            "persons-lookup": 1,
+            "persons-project": 2,
+            "persons-theme": 2,
+            "users": 3,
+            "users-country": 2,
+            "users-employees": 1
+          },
+          "commands": {
+            "persons-default": 1,
+            "persons-incorporation": 1,
+            "users": 3
+          },
+          "unknownCommands": [],
+          "blockedTransports": []
+        }
+      },
+      {
+        "phase": "sealed",
+        "snapshot": {
+          "isolated": true,
+          "postflightCompleted": false,
+          "requiredTransports": true,
+          "transport": "Browser04GuardedConnection(ScriptedConnection)",
+          "transportTypes": [
+            "Browser04GuardedConnection"
+          ],
+          "guardedTransports": {
+            "documents": 1,
+            "persons": 1,
+            "persons-default": 3,
+            "persons-incorporation": 2,
+            "persons-independent": 1,
+            "persons-lookup": 1,
+            "persons-project": 2,
+            "persons-theme": 2,
+            "users": 3,
+            "users-country": 2,
+            "users-employees": 1
+          },
+          "recipientPolicy": "loopback-only",
+          "serverSettings": "in-memory",
+          "backgroundOperations": [
+            "documents",
+            "persons",
+            "persons-default",
+            "persons-incorporation",
+            "persons-independent",
+            "persons-lookup",
+            "persons-project",
+            "persons-theme",
+            "users",
+            "users-country",
+            "users-employees"
+          ],
+          "backgroundOperationsPending": 0,
+          "loggingProviders": [
+            "ConsoleLoggerProvider"
+          ],
+          "syntheticWrites": 0,
+          "connectionAttempts": 3,
+          "openConnections": 3,
+          "openConnectionsAtSeal": 3,
+          "forcedConnectionCloses": 0,
+          "preferenceLoads": 2,
+          "preferenceSaves": 0,
+          "connectionFactories": {
+            "documents": 1,
+            "persons": 1,
+            "persons-default": 3,
+            "persons-incorporation": 2,
+            "persons-independent": 1,
+            "persons-lookup": 1,
+            "persons-project": 2,
+            "persons-theme": 2,
+            "users": 3,
+            "users-country": 2,
+            "users-employees": 1
+          },
+          "commands": {
+            "persons-default": 1,
+            "persons-incorporation": 1,
+            "users": 3
+          },
+          "unknownCommands": [],
+          "blockedTransports": []
+        }
+      },
+      {
+        "phase": "sealed",
+        "snapshot": {
+          "isolated": true,
+          "postflightCompleted": false,
+          "requiredTransports": true,
+          "transport": "Browser04GuardedConnection(ScriptedConnection)",
+          "transportTypes": [
+            "Browser04GuardedConnection"
+          ],
+          "guardedTransports": {
+            "documents": 1,
+            "persons": 1,
+            "persons-default": 3,
+            "persons-incorporation": 2,
+            "persons-independent": 1,
+            "persons-lookup": 1,
+            "persons-project": 2,
+            "persons-theme": 2,
+            "users": 3,
+            "users-country": 2,
+            "users-employees": 1
+          },
+          "recipientPolicy": "loopback-only",
+          "serverSettings": "in-memory",
+          "backgroundOperations": [
+            "documents",
+            "persons",
+            "persons-default",
+            "persons-incorporation",
+            "persons-independent",
+            "persons-lookup",
+            "persons-project",
+            "persons-theme",
+            "users",
+            "users-country",
+            "users-employees"
+          ],
+          "backgroundOperationsPending": 0,
+          "loggingProviders": [
+            "ConsoleLoggerProvider"
+          ],
+          "syntheticWrites": 0,
+          "connectionAttempts": 3,
+          "openConnections": 3,
+          "openConnectionsAtSeal": 3,
+          "forcedConnectionCloses": 0,
+          "preferenceLoads": 2,
+          "preferenceSaves": 0,
+          "connectionFactories": {
+            "documents": 1,
+            "persons": 1,
+            "persons-default": 3,
+            "persons-incorporation": 2,
+            "persons-independent": 1,
+            "persons-lookup": 1,
+            "persons-project": 2,
+            "persons-theme": 2,
+            "users": 3,
+            "users-country": 2,
+            "users-employees": 1
+          },
+          "commands": {
+            "persons-default": 1,
+            "persons-incorporation": 1,
+            "users": 3
+          },
+          "unknownCommands": [],
+          "blockedTransports": []
+        }
+      },
+      {
+        "phase": "sealed",
+        "snapshot": {
+          "isolated": true,
+          "postflightCompleted": false,
+          "requiredTransports": true,
+          "transport": "Browser04GuardedConnection(ScriptedConnection)",
+          "transportTypes": [
+            "Browser04GuardedConnection"
+          ],
+          "guardedTransports": {
+            "documents": 1,
+            "persons": 1,
+            "persons-default": 3,
+            "persons-incorporation": 2,
+            "persons-independent": 1,
+            "persons-lookup": 1,
+            "persons-project": 2,
+            "persons-theme": 2,
+            "users": 3,
+            "users-country": 2,
+            "users-employees": 1
+          },
+          "recipientPolicy": "loopback-only",
+          "serverSettings": "in-memory",
+          "backgroundOperations": [
+            "documents",
+            "persons",
+            "persons-default",
+            "persons-incorporation",
+            "persons-independent",
+            "persons-lookup",
+            "persons-project",
+            "persons-theme",
+            "users",
+            "users-country",
+            "users-employees"
+          ],
+          "backgroundOperationsPending": 0,
+          "loggingProviders": [
+            "ConsoleLoggerProvider"
+          ],
+          "syntheticWrites": 0,
+          "connectionAttempts": 3,
+          "openConnections": 3,
+          "openConnectionsAtSeal": 3,
+          "forcedConnectionCloses": 0,
+          "preferenceLoads": 2,
+          "preferenceSaves": 0,
+          "connectionFactories": {
+            "documents": 1,
+            "persons": 1,
+            "persons-default": 3,
+            "persons-incorporation": 2,
+            "persons-independent": 1,
+            "persons-lookup": 1,
+            "persons-project": 2,
+            "persons-theme": 2,
+            "users": 3,
+            "users-country": 2,
+            "users-employees": 1
+          },
+          "commands": {
+            "persons-default": 1,
+            "persons-incorporation": 1,
+            "users": 3
+          },
+          "unknownCommands": [],
+          "blockedTransports": []
+        }
+      },
+      {
+        "phase": "sealed",
+        "snapshot": {
+          "isolated": true,
+          "postflightCompleted": false,
+          "requiredTransports": true,
+          "transport": "Browser04GuardedConnection(ScriptedConnection)",
+          "transportTypes": [
+            "Browser04GuardedConnection"
+          ],
+          "guardedTransports": {
+            "documents": 1,
+            "persons": 1,
+            "persons-default": 3,
+            "persons-incorporation": 2,
+            "persons-independent": 1,
+            "persons-lookup": 1,
+            "persons-project": 2,
+            "persons-theme": 2,
+            "users": 3,
+            "users-country": 2,
+            "users-employees": 1
+          },
+          "recipientPolicy": "loopback-only",
+          "serverSettings": "in-memory",
+          "backgroundOperations": [
+            "documents",
+            "persons",
+            "persons-default",
+            "persons-incorporation",
+            "persons-independent",
+            "persons-lookup",
+            "persons-project",
+            "persons-theme",
+            "users",
+            "users-country",
+            "users-employees"
+          ],
+          "backgroundOperationsPending": 0,
+          "loggingProviders": [
+            "ConsoleLoggerProvider"
+          ],
+          "syntheticWrites": 0,
+          "connectionAttempts": 3,
+          "openConnections": 3,
+          "openConnectionsAtSeal": 3,
+          "forcedConnectionCloses": 0,
+          "preferenceLoads": 2,
+          "preferenceSaves": 0,
+          "connectionFactories": {
+            "documents": 1,
+            "persons": 1,
+            "persons-default": 3,
+            "persons-incorporation": 2,
+            "persons-independent": 1,
+            "persons-lookup": 1,
+            "persons-project": 2,
+            "persons-theme": 2,
+            "users": 3,
+            "users-country": 2,
+            "users-employees": 1
+          },
+          "commands": {
+            "persons-default": 1,
+            "persons-incorporation": 1,
+            "users": 3
+          },
+          "unknownCommands": [],
+          "blockedTransports": []
+        }
+      },
+      {
+        "phase": "sealed",
+        "snapshot": {
+          "isolated": true,
+          "postflightCompleted": false,
+          "requiredTransports": true,
+          "transport": "Browser04GuardedConnection(ScriptedConnection)",
+          "transportTypes": [
+            "Browser04GuardedConnection"
+          ],
+          "guardedTransports": {
+            "documents": 1,
+            "persons": 1,
+            "persons-default": 3,
+            "persons-incorporation": 2,
+            "persons-independent": 1,
+            "persons-lookup": 1,
+            "persons-project": 2,
+            "persons-theme": 2,
+            "users": 3,
+            "users-country": 2,
+            "users-employees": 1
+          },
+          "recipientPolicy": "loopback-only",
+          "serverSettings": "in-memory",
+          "backgroundOperations": [
+            "documents",
+            "persons",
+            "persons-default",
+            "persons-incorporation",
+            "persons-independent",
+            "persons-lookup",
+            "persons-project",
+            "persons-theme",
+            "users",
+            "users-country",
+            "users-employees"
+          ],
+          "backgroundOperationsPending": 0,
+          "loggingProviders": [
+            "ConsoleLoggerProvider"
+          ],
+          "syntheticWrites": 0,
+          "connectionAttempts": 3,
+          "openConnections": 3,
+          "openConnectionsAtSeal": 3,
+          "forcedConnectionCloses": 0,
+          "preferenceLoads": 2,
+          "preferenceSaves": 0,
+          "connectionFactories": {
+            "documents": 1,
+            "persons": 1,
+            "persons-default": 3,
+            "persons-incorporation": 2,
+            "persons-independent": 1,
+            "persons-lookup": 1,
+            "persons-project": 2,
+            "persons-theme": 2,
+            "users": 3,
+            "users-country": 2,
+            "users-employees": 1
+          },
+          "commands": {
+            "persons-default": 1,
+            "persons-incorporation": 1,
+            "users": 3
+          },
+          "unknownCommands": [],
+          "blockedTransports": []
+        }
+      },
+      {
+        "phase": "sealed",
+        "snapshot": {
+          "isolated": true,
+          "postflightCompleted": false,
+          "requiredTransports": true,
+          "transport": "Browser04GuardedConnection(ScriptedConnection)",
+          "transportTypes": [
+            "Browser04GuardedConnection"
+          ],
+          "guardedTransports": {
+            "documents": 1,
+            "persons": 1,
+            "persons-default": 3,
+            "persons-incorporation": 2,
+            "persons-independent": 1,
+            "persons-lookup": 1,
+            "persons-project": 2,
+            "persons-theme": 2,
+            "users": 3,
+            "users-country": 2,
+            "users-employees": 1
+          },
+          "recipientPolicy": "loopback-only",
+          "serverSettings": "in-memory",
+          "backgroundOperations": [
+            "documents",
+            "persons",
+            "persons-default",
+            "persons-incorporation",
+            "persons-independent",
+            "persons-lookup",
+            "persons-project",
+            "persons-theme",
+            "users",
+            "users-country",
+            "users-employees"
+          ],
+          "backgroundOperationsPending": 0,
+          "loggingProviders": [
+            "ConsoleLoggerProvider"
+          ],
+          "syntheticWrites": 0,
+          "connectionAttempts": 3,
+          "openConnections": 3,
+          "openConnectionsAtSeal": 3,
+          "forcedConnectionCloses": 0,
+          "preferenceLoads": 2,
+          "preferenceSaves": 0,
+          "connectionFactories": {
+            "documents": 1,
+            "persons": 1,
+            "persons-default": 3,
+            "persons-incorporation": 2,
+            "persons-independent": 1,
+            "persons-lookup": 1,
+            "persons-project": 2,
+            "persons-theme": 2,
+            "users": 3,
+            "users-country": 2,
+            "users-employees": 1
+          },
+          "commands": {
+            "persons-default": 1,
+            "persons-incorporation": 1,
+            "users": 3
+          },
+          "unknownCommands": [],
+          "blockedTransports": []
+        }
+      },
+      {
+        "phase": "sealed",
+        "snapshot": {
+          "isolated": true,
+          "postflightCompleted": false,
+          "requiredTransports": true,
+          "transport": "Browser04GuardedConnection(ScriptedConnection)",
+          "transportTypes": [
+            "Browser04GuardedConnection"
+          ],
+          "guardedTransports": {
+            "documents": 1,
+            "persons": 1,
+            "persons-default": 3,
+            "persons-incorporation": 2,
+            "persons-independent": 1,
+            "persons-lookup": 1,
+            "persons-project": 2,
+            "persons-theme": 2,
+            "users": 3,
+            "users-country": 2,
+            "users-employees": 1
+          },
+          "recipientPolicy": "loopback-only",
+          "serverSettings": "in-memory",
+          "backgroundOperations": [
+            "documents",
+            "persons",
+            "persons-default",
+            "persons-incorporation",
+            "persons-independent",
+            "persons-lookup",
+            "persons-project",
+            "persons-theme",
+            "users",
+            "users-country",
+            "users-employees"
+          ],
+          "backgroundOperationsPending": 0,
+          "loggingProviders": [
+            "ConsoleLoggerProvider"
+          ],
+          "syntheticWrites": 0,
+          "connectionAttempts": 3,
+          "openConnections": 3,
+          "openConnectionsAtSeal": 3,
+          "forcedConnectionCloses": 0,
+          "preferenceLoads": 2,
+          "preferenceSaves": 0,
+          "connectionFactories": {
+            "documents": 1,
+            "persons": 1,
+            "persons-default": 3,
+            "persons-incorporation": 2,
+            "persons-independent": 1,
+            "persons-lookup": 1,
+            "persons-project": 2,
+            "persons-theme": 2,
+            "users": 3,
+            "users-country": 2,
+            "users-employees": 1
+          },
+          "commands": {
+            "persons-default": 1,
+            "persons-incorporation": 1,
+            "users": 3
+          },
+          "unknownCommands": [],
+          "blockedTransports": []
+        }
+      },
+      {
+        "phase": "sealed",
+        "snapshot": {
+          "isolated": true,
+          "postflightCompleted": false,
+          "requiredTransports": true,
+          "transport": "Browser04GuardedConnection(ScriptedConnection)",
+          "transportTypes": [
+            "Browser04GuardedConnection"
+          ],
+          "guardedTransports": {
+            "documents": 1,
+            "persons": 1,
+            "persons-default": 3,
+            "persons-incorporation": 2,
+            "persons-independent": 1,
+            "persons-lookup": 1,
+            "persons-project": 2,
+            "persons-theme": 2,
+            "users": 3,
+            "users-country": 2,
+            "users-employees": 1
+          },
+          "recipientPolicy": "loopback-only",
+          "serverSettings": "in-memory",
+          "backgroundOperations": [
+            "documents",
+            "persons",
+            "persons-default",
+            "persons-incorporation",
+            "persons-independent",
+            "persons-lookup",
+            "persons-project",
+            "persons-theme",
+            "users",
+            "users-country",
+            "users-employees"
+          ],
+          "backgroundOperationsPending": 0,
+          "loggingProviders": [
+            "ConsoleLoggerProvider"
+          ],
+          "syntheticWrites": 0,
+          "connectionAttempts": 3,
+          "openConnections": 3,
+          "openConnectionsAtSeal": 3,
+          "forcedConnectionCloses": 0,
+          "preferenceLoads": 2,
+          "preferenceSaves": 0,
+          "connectionFactories": {
+            "documents": 1,
+            "persons": 1,
+            "persons-default": 3,
+            "persons-incorporation": 2,
+            "persons-independent": 1,
+            "persons-lookup": 1,
+            "persons-project": 2,
+            "persons-theme": 2,
+            "users": 3,
+            "users-country": 2,
+            "users-employees": 1
+          },
+          "commands": {
+            "persons-default": 1,
+            "persons-incorporation": 1,
+            "users": 3
+          },
+          "unknownCommands": [],
+          "blockedTransports": []
+        }
+      },
+      {
+        "phase": "sealed",
+        "snapshot": {
+          "isolated": true,
+          "postflightCompleted": false,
+          "requiredTransports": true,
+          "transport": "Browser04GuardedConnection(ScriptedConnection)",
+          "transportTypes": [
+            "Browser04GuardedConnection"
+          ],
+          "guardedTransports": {
+            "documents": 1,
+            "persons": 1,
+            "persons-default": 3,
+            "persons-incorporation": 2,
+            "persons-independent": 1,
+            "persons-lookup": 1,
+            "persons-project": 2,
+            "persons-theme": 2,
+            "users": 3,
+            "users-country": 2,
+            "users-employees": 1
+          },
+          "recipientPolicy": "loopback-only",
+          "serverSettings": "in-memory",
+          "backgroundOperations": [
+            "documents",
+            "persons",
+            "persons-default",
+            "persons-incorporation",
+            "persons-independent",
+            "persons-lookup",
+            "persons-project",
+            "persons-theme",
+            "users",
+            "users-country",
+            "users-employees"
+          ],
+          "backgroundOperationsPending": 0,
+          "loggingProviders": [
+            "ConsoleLoggerProvider"
+          ],
+          "syntheticWrites": 0,
+          "connectionAttempts": 3,
+          "openConnections": 3,
+          "openConnectionsAtSeal": 3,
+          "forcedConnectionCloses": 0,
+          "preferenceLoads": 2,
+          "preferenceSaves": 0,
+          "connectionFactories": {
+            "documents": 1,
+            "persons": 1,
+            "persons-default": 3,
+            "persons-incorporation": 2,
+            "persons-independent": 1,
+            "persons-lookup": 1,
+            "persons-project": 2,
+            "persons-theme": 2,
+            "users": 3,
+            "users-country": 2,
+            "users-employees": 1
+          },
+          "commands": {
+            "persons-default": 1,
+            "persons-incorporation": 1,
+            "users": 3
+          },
+          "unknownCommands": [],
+          "blockedTransports": []
+        }
+      },
+      {
+        "phase": "sealed",
+        "snapshot": {
+          "isolated": true,
+          "postflightCompleted": false,
+          "requiredTransports": true,
+          "transport": "Browser04GuardedConnection(ScriptedConnection)",
+          "transportTypes": [
+            "Browser04GuardedConnection"
+          ],
+          "guardedTransports": {
+            "documents": 1,
+            "persons": 1,
+            "persons-default": 3,
+            "persons-incorporation": 2,
+            "persons-independent": 1,
+            "persons-lookup": 1,
+            "persons-project": 2,
+            "persons-theme": 2,
+            "users": 3,
+            "users-country": 2,
+            "users-employees": 1
+          },
+          "recipientPolicy": "loopback-only",
+          "serverSettings": "in-memory",
+          "backgroundOperations": [
+            "documents",
+            "persons",
+            "persons-default",
+            "persons-incorporation",
+            "persons-independent",
+            "persons-lookup",
+            "persons-project",
+            "persons-theme",
+            "users",
+            "users-country",
+            "users-employees"
+          ],
+          "backgroundOperationsPending": 0,
+          "loggingProviders": [
+            "ConsoleLoggerProvider"
+          ],
+          "syntheticWrites": 0,
+          "connectionAttempts": 3,
+          "openConnections": 3,
+          "openConnectionsAtSeal": 3,
+          "forcedConnectionCloses": 0,
+          "preferenceLoads": 2,
+          "preferenceSaves": 0,
+          "connectionFactories": {
+            "documents": 1,
+            "persons": 1,
+            "persons-default": 3,
+            "persons-incorporation": 2,
+            "persons-independent": 1,
+            "persons-lookup": 1,
+            "persons-project": 2,
+            "persons-theme": 2,
+            "users": 3,
+            "users-country": 2,
+            "users-employees": 1
+          },
+          "commands": {
+            "persons-default": 1,
+            "persons-incorporation": 1,
+            "users": 3
+          },
+          "unknownCommands": [],
+          "blockedTransports": []
+        }
+      },
+      {
+        "phase": "sealed",
+        "snapshot": {
+          "isolated": true,
+          "postflightCompleted": false,
+          "requiredTransports": true,
+          "transport": "Browser04GuardedConnection(ScriptedConnection)",
+          "transportTypes": [
+            "Browser04GuardedConnection"
+          ],
+          "guardedTransports": {
+            "documents": 1,
+            "persons": 1,
+            "persons-default": 3,
+            "persons-incorporation": 2,
+            "persons-independent": 1,
+            "persons-lookup": 1,
+            "persons-project": 2,
+            "persons-theme": 2,
+            "users": 3,
+            "users-country": 2,
+            "users-employees": 1
+          },
+          "recipientPolicy": "loopback-only",
+          "serverSettings": "in-memory",
+          "backgroundOperations": [
+            "documents",
+            "persons",
+            "persons-default",
+            "persons-incorporation",
+            "persons-independent",
+            "persons-lookup",
+            "persons-project",
+            "persons-theme",
+            "users",
+            "users-country",
+            "users-employees"
+          ],
+          "backgroundOperationsPending": 0,
+          "loggingProviders": [
+            "ConsoleLoggerProvider"
+          ],
+          "syntheticWrites": 0,
+          "connectionAttempts": 3,
+          "openConnections": 3,
+          "openConnectionsAtSeal": 3,
+          "forcedConnectionCloses": 0,
+          "preferenceLoads": 2,
+          "preferenceSaves": 0,
+          "connectionFactories": {
+            "documents": 1,
+            "persons": 1,
+            "persons-default": 3,
+            "persons-incorporation": 2,
+            "persons-independent": 1,
+            "persons-lookup": 1,
+            "persons-project": 2,
+            "persons-theme": 2,
+            "users": 3,
+            "users-country": 2,
+            "users-employees": 1
+          },
+          "commands": {
+            "persons-default": 1,
+            "persons-incorporation": 1,
+            "users": 3
+          },
+          "unknownCommands": [],
+          "blockedTransports": []
+        }
+      },
+      {
+        "phase": "sealed",
+        "snapshot": {
+          "isolated": true,
+          "postflightCompleted": false,
+          "requiredTransports": true,
+          "transport": "Browser04GuardedConnection(ScriptedConnection)",
+          "transportTypes": [
+            "Browser04GuardedConnection"
+          ],
+          "guardedTransports": {
+            "documents": 1,
+            "persons": 1,
+            "persons-default": 3,
+            "persons-incorporation": 2,
+            "persons-independent": 1,
+            "persons-lookup": 1,
+            "persons-project": 2,
+            "persons-theme": 2,
+            "users": 3,
+            "users-country": 2,
+            "users-employees": 1
+          },
+          "recipientPolicy": "loopback-only",
+          "serverSettings": "in-memory",
+          "backgroundOperations": [
+            "documents",
+            "persons",
+            "persons-default",
+            "persons-incorporation",
+            "persons-independent",
+            "persons-lookup",
+            "persons-project",
+            "persons-theme",
+            "users",
+            "users-country",
+            "users-employees"
+          ],
+          "backgroundOperationsPending": 0,
+          "loggingProviders": [
+            "ConsoleLoggerProvider"
+          ],
+          "syntheticWrites": 0,
+          "connectionAttempts": 3,
+          "openConnections": 3,
+          "openConnectionsAtSeal": 3,
+          "forcedConnectionCloses": 0,
+          "preferenceLoads": 2,
+          "preferenceSaves": 0,
+          "connectionFactories": {
+            "documents": 1,
+            "persons": 1,
+            "persons-default": 3,
+            "persons-incorporation": 2,
+            "persons-independent": 1,
+            "persons-lookup": 1,
+            "persons-project": 2,
+            "persons-theme": 2,
+            "users": 3,
+            "users-country": 2,
+            "users-employees": 1
+          },
+          "commands": {
+            "persons-default": 1,
+            "persons-incorporation": 1,
+            "users": 3
+          },
+          "unknownCommands": [],
+          "blockedTransports": []
+        }
+      },
+      {
+        "phase": "sealed",
+        "snapshot": {
+          "isolated": true,
+          "postflightCompleted": false,
+          "requiredTransports": true,
+          "transport": "Browser04GuardedConnection(ScriptedConnection)",
+          "transportTypes": [
+            "Browser04GuardedConnection"
+          ],
+          "guardedTransports": {
+            "documents": 1,
+            "persons": 1,
+            "persons-default": 3,
+            "persons-incorporation": 2,
+            "persons-independent": 1,
+            "persons-lookup": 1,
+            "persons-project": 2,
+            "persons-theme": 2,
+            "users": 3,
+            "users-country": 2,
+            "users-employees": 1
+          },
+          "recipientPolicy": "loopback-only",
+          "serverSettings": "in-memory",
+          "backgroundOperations": [
+            "documents",
+            "persons",
+            "persons-default",
+            "persons-incorporation",
+            "persons-independent",
+            "persons-lookup",
+            "persons-project",
+            "persons-theme",
+            "users",
+            "users-country",
+            "users-employees"
+          ],
+          "backgroundOperationsPending": 0,
+          "loggingProviders": [
+            "ConsoleLoggerProvider"
+          ],
+          "syntheticWrites": 0,
+          "connectionAttempts": 3,
+          "openConnections": 3,
+          "openConnectionsAtSeal": 3,
+          "forcedConnectionCloses": 0,
+          "preferenceLoads": 2,
+          "preferenceSaves": 0,
+          "connectionFactories": {
+            "documents": 1,
+            "persons": 1,
+            "persons-default": 3,
+            "persons-incorporation": 2,
+            "persons-independent": 1,
+            "persons-lookup": 1,
+            "persons-project": 2,
+            "persons-theme": 2,
+            "users": 3,
+            "users-country": 2,
+            "users-employees": 1
+          },
+          "commands": {
+            "persons-default": 1,
+            "persons-incorporation": 1,
+            "users": 3
+          },
+          "unknownCommands": [],
+          "blockedTransports": []
+        }
+      },
+      {
+        "phase": "sealed",
+        "snapshot": {
+          "isolated": true,
+          "postflightCompleted": false,
+          "requiredTransports": true,
+          "transport": "Browser04GuardedConnection(ScriptedConnection)",
+          "transportTypes": [
+            "Browser04GuardedConnection"
+          ],
+          "guardedTransports": {
+            "documents": 1,
+            "persons": 1,
+            "persons-default": 3,
+            "persons-incorporation": 2,
+            "persons-independent": 1,
+            "persons-lookup": 1,
+            "persons-project": 2,
+            "persons-theme": 2,
+            "users": 3,
+            "users-country": 2,
+            "users-employees": 1
+          },
+          "recipientPolicy": "loopback-only",
+          "serverSettings": "in-memory",
+          "backgroundOperations": [
+            "documents",
+            "persons",
+            "persons-default",
+            "persons-incorporation",
+            "persons-independent",
+            "persons-lookup",
+            "persons-project",
+            "persons-theme",
+            "users",
+            "users-country",
+            "users-employees"
+          ],
+          "backgroundOperationsPending": 0,
+          "loggingProviders": [
+            "ConsoleLoggerProvider"
+          ],
+          "syntheticWrites": 0,
+          "connectionAttempts": 3,
+          "openConnections": 3,
+          "openConnectionsAtSeal": 3,
+          "forcedConnectionCloses": 0,
+          "preferenceLoads": 2,
+          "preferenceSaves": 0,
+          "connectionFactories": {
+            "documents": 1,
+            "persons": 1,
+            "persons-default": 3,
+            "persons-incorporation": 2,
+            "persons-independent": 1,
+            "persons-lookup": 1,
+            "persons-project": 2,
+            "persons-theme": 2,
+            "users": 3,
+            "users-country": 2,
+            "users-employees": 1
+          },
+          "commands": {
+            "persons-default": 1,
+            "persons-incorporation": 1,
+            "users": 3
+          },
+          "unknownCommands": [],
+          "blockedTransports": []
+        }
+      },
+      {
+        "phase": "sealed",
+        "snapshot": {
+          "isolated": true,
+          "postflightCompleted": false,
+          "requiredTransports": true,
+          "transport": "Browser04GuardedConnection(ScriptedConnection)",
+          "transportTypes": [
+            "Browser04GuardedConnection"
+          ],
+          "guardedTransports": {
+            "documents": 1,
+            "persons": 1,
+            "persons-default": 3,
+            "persons-incorporation": 2,
+            "persons-independent": 1,
+            "persons-lookup": 1,
+            "persons-project": 2,
+            "persons-theme": 2,
+            "users": 3,
+            "users-country": 2,
+            "users-employees": 1
+          },
+          "recipientPolicy": "loopback-only",
+          "serverSettings": "in-memory",
+          "backgroundOperations": [
+            "documents",
+            "persons",
+            "persons-default",
+            "persons-incorporation",
+            "persons-independent",
+            "persons-lookup",
+            "persons-project",
+            "persons-theme",
+            "users",
+            "users-country",
+            "users-employees"
+          ],
+          "backgroundOperationsPending": 0,
+          "loggingProviders": [
+            "ConsoleLoggerProvider"
+          ],
+          "syntheticWrites": 0,
+          "connectionAttempts": 3,
+          "openConnections": 3,
+          "openConnectionsAtSeal": 3,
+          "forcedConnectionCloses": 0,
+          "preferenceLoads": 2,
+          "preferenceSaves": 0,
+          "connectionFactories": {
+            "documents": 1,
+            "persons": 1,
+            "persons-default": 3,
+            "persons-incorporation": 2,
+            "persons-independent": 1,
+            "persons-lookup": 1,
+            "persons-project": 2,
+            "persons-theme": 2,
+            "users": 3,
+            "users-country": 2,
+            "users-employees": 1
+          },
+          "commands": {
+            "persons-default": 1,
+            "persons-incorporation": 1,
+            "users": 3
+          },
+          "unknownCommands": [],
+          "blockedTransports": []
+        }
+      },
+      {
+        "phase": "completed",
+        "snapshot": {
+          "isolated": true,
+          "postflightCompleted": true,
+          "requiredTransports": true,
+          "transport": "Browser04GuardedConnection(ScriptedConnection)",
+          "transportTypes": [
+            "Browser04GuardedConnection"
+          ],
+          "guardedTransports": {
+            "documents": 1,
+            "persons": 1,
+            "persons-default": 3,
+            "persons-incorporation": 2,
+            "persons-independent": 1,
+            "persons-lookup": 1,
+            "persons-project": 2,
+            "persons-theme": 2,
+            "users": 3,
+            "users-country": 2,
+            "users-employees": 1
+          },
+          "recipientPolicy": "loopback-only",
+          "serverSettings": "in-memory",
+          "backgroundOperations": [
+            "documents",
+            "persons",
+            "persons-default",
+            "persons-incorporation",
+            "persons-independent",
+            "persons-lookup",
+            "persons-project",
+            "persons-theme",
+            "users",
+            "users-country",
+            "users-employees"
+          ],
+          "backgroundOperationsPending": 0,
+          "loggingProviders": [
+            "ConsoleLoggerProvider"
+          ],
+          "syntheticWrites": 0,
+          "connectionAttempts": 3,
+          "openConnections": 0,
+          "openConnectionsAtSeal": 3,
+          "forcedConnectionCloses": 3,
+          "preferenceLoads": 2,
+          "preferenceSaves": 0,
+          "connectionFactories": {
+            "documents": 1,
+            "persons": 1,
+            "persons-default": 3,
+            "persons-incorporation": 2,
+            "persons-independent": 1,
+            "persons-lookup": 1,
+            "persons-project": 2,
+            "persons-theme": 2,
+            "users": 3,
+            "users-country": 2,
+            "users-employees": 1
+          },
+          "commands": {
+            "persons-default": 1,
+            "persons-incorporation": 1,
+            "users": 3
+          },
+          "unknownCommands": [],
+          "blockedTransports": []
+        }
+      },
+      {
+        "phase": "completed",
+        "snapshot": {
+          "isolated": true,
+          "postflightCompleted": true,
+          "requiredTransports": true,
+          "transport": "Browser04GuardedConnection(ScriptedConnection)",
+          "transportTypes": [
+            "Browser04GuardedConnection"
+          ],
+          "guardedTransports": {
+            "documents": 1,
+            "persons": 1,
+            "persons-default": 3,
+            "persons-incorporation": 2,
+            "persons-independent": 1,
+            "persons-lookup": 1,
+            "persons-project": 2,
+            "persons-theme": 2,
+            "users": 3,
+            "users-country": 2,
+            "users-employees": 1
+          },
+          "recipientPolicy": "loopback-only",
+          "serverSettings": "in-memory",
+          "backgroundOperations": [
+            "documents",
+            "persons",
+            "persons-default",
+            "persons-incorporation",
+            "persons-independent",
+            "persons-lookup",
+            "persons-project",
+            "persons-theme",
+            "users",
+            "users-country",
+            "users-employees"
+          ],
+          "backgroundOperationsPending": 0,
+          "loggingProviders": [
+            "ConsoleLoggerProvider"
+          ],
+          "syntheticWrites": 0,
+          "connectionAttempts": 3,
+          "openConnections": 0,
+          "openConnectionsAtSeal": 3,
+          "forcedConnectionCloses": 3,
+          "preferenceLoads": 2,
+          "preferenceSaves": 0,
+          "connectionFactories": {
+            "documents": 1,
+            "persons": 1,
+            "persons-default": 3,
+            "persons-incorporation": 2,
+            "persons-independent": 1,
+            "persons-lookup": 1,
+            "persons-project": 2,
+            "persons-theme": 2,
+            "users": 3,
+            "users-country": 2,
+            "users-employees": 1
+          },
+          "commands": {
+            "persons-default": 1,
+            "persons-incorporation": 1,
+            "users": 3
+          },
+          "unknownCommands": [],
+          "blockedTransports": []
+        }
+      },
+      {
+        "phase": "completed",
+        "snapshot": {
+          "isolated": true,
+          "postflightCompleted": true,
+          "requiredTransports": true,
+          "transport": "Browser04GuardedConnection(ScriptedConnection)",
+          "transportTypes": [
+            "Browser04GuardedConnection"
+          ],
+          "guardedTransports": {
+            "documents": 1,
+            "persons": 1,
+            "persons-default": 3,
+            "persons-incorporation": 2,
+            "persons-independent": 1,
+            "persons-lookup": 1,
+            "persons-project": 2,
+            "persons-theme": 2,
+            "users": 3,
+            "users-country": 2,
+            "users-employees": 1
+          },
+          "recipientPolicy": "loopback-only",
+          "serverSettings": "in-memory",
+          "backgroundOperations": [
+            "documents",
+            "persons",
+            "persons-default",
+            "persons-incorporation",
+            "persons-independent",
+            "persons-lookup",
+            "persons-project",
+            "persons-theme",
+            "users",
+            "users-country",
+            "users-employees"
+          ],
+          "backgroundOperationsPending": 0,
+          "loggingProviders": [
+            "ConsoleLoggerProvider"
+          ],
+          "syntheticWrites": 0,
+          "connectionAttempts": 3,
+          "openConnections": 0,
+          "openConnectionsAtSeal": 3,
+          "forcedConnectionCloses": 3,
+          "preferenceLoads": 2,
+          "preferenceSaves": 0,
+          "connectionFactories": {
+            "documents": 1,
+            "persons": 1,
+            "persons-default": 3,
+            "persons-incorporation": 2,
+            "persons-independent": 1,
+            "persons-lookup": 1,
+            "persons-project": 2,
+            "persons-theme": 2,
+            "users": 3,
+            "users-country": 2,
+            "users-employees": 1
+          },
+          "commands": {
+            "persons-default": 1,
+            "persons-incorporation": 1,
+            "users": 3
+          },
+          "unknownCommands": [],
+          "blockedTransports": []
+        }
+      },
+      {
+        "phase": "completed",
+        "snapshot": {
+          "isolated": true,
+          "postflightCompleted": true,
+          "requiredTransports": true,
+          "transport": "Browser04GuardedConnection(ScriptedConnection)",
+          "transportTypes": [
+            "Browser04GuardedConnection"
+          ],
+          "guardedTransports": {
+            "documents": 1,
+            "persons": 1,
+            "persons-default": 3,
+            "persons-incorporation": 2,
+            "persons-independent": 1,
+            "persons-lookup": 1,
+            "persons-project": 2,
+            "persons-theme": 2,
+            "users": 3,
+            "users-country": 2,
+            "users-employees": 1
+          },
+          "recipientPolicy": "loopback-only",
+          "serverSettings": "in-memory",
+          "backgroundOperations": [
+            "documents",
+            "persons",
+            "persons-default",
+            "persons-incorporation",
+            "persons-independent",
+            "persons-lookup",
+            "persons-project",
+            "persons-theme",
+            "users",
+            "users-country",
+            "users-employees"
+          ],
+          "backgroundOperationsPending": 0,
+          "loggingProviders": [
+            "ConsoleLoggerProvider"
+          ],
+          "syntheticWrites": 0,
+          "connectionAttempts": 3,
+          "openConnections": 0,
+          "openConnectionsAtSeal": 3,
+          "forcedConnectionCloses": 3,
+          "preferenceLoads": 2,
+          "preferenceSaves": 0,
+          "connectionFactories": {
+            "documents": 1,
+            "persons": 1,
+            "persons-default": 3,
+            "persons-incorporation": 2,
+            "persons-independent": 1,
+            "persons-lookup": 1,
+            "persons-project": 2,
+            "persons-theme": 2,
+            "users": 3,
+            "users-country": 2,
+            "users-employees": 1
+          },
+          "commands": {
+            "persons-default": 1,
+            "persons-incorporation": 1,
+            "users": 3
+          },
+          "unknownCommands": [],
+          "blockedTransports": []
+        }
+      },
+      {
+        "phase": "completed",
+        "snapshot": {
+          "isolated": true,
+          "postflightCompleted": true,
+          "requiredTransports": true,
+          "transport": "Browser04GuardedConnection(ScriptedConnection)",
+          "transportTypes": [
+            "Browser04GuardedConnection"
+          ],
+          "guardedTransports": {
+            "documents": 1,
+            "persons": 1,
+            "persons-default": 3,
+            "persons-incorporation": 2,
+            "persons-independent": 1,
+            "persons-lookup": 1,
+            "persons-project": 2,
+            "persons-theme": 2,
+            "users": 3,
+            "users-country": 2,
+            "users-employees": 1
+          },
+          "recipientPolicy": "loopback-only",
+          "serverSettings": "in-memory",
+          "backgroundOperations": [
+            "documents",
+            "persons",
+            "persons-default",
+            "persons-incorporation",
+            "persons-independent",
+            "persons-lookup",
+            "persons-project",
+            "persons-theme",
+            "users",
+            "users-country",
+            "users-employees"
+          ],
+          "backgroundOperationsPending": 0,
+          "loggingProviders": [
+            "ConsoleLoggerProvider"
+          ],
+          "syntheticWrites": 0,
+          "connectionAttempts": 3,
+          "openConnections": 0,
+          "openConnectionsAtSeal": 3,
+          "forcedConnectionCloses": 3,
+          "preferenceLoads": 2,
+          "preferenceSaves": 0,
+          "connectionFactories": {
+            "documents": 1,
+            "persons": 1,
+            "persons-default": 3,
+            "persons-incorporation": 2,
+            "persons-independent": 1,
+            "persons-lookup": 1,
+            "persons-project": 2,
+            "persons-theme": 2,
+            "users": 3,
+            "users-country": 2,
+            "users-employees": 1
+          },
+          "commands": {
+            "persons-default": 1,
+            "persons-incorporation": 1,
+            "users": 3
+          },
+          "unknownCommands": [],
+          "blockedTransports": []
+        }
+      },
+      {
+        "phase": "completed",
+        "snapshot": {
+          "isolated": true,
+          "postflightCompleted": true,
+          "requiredTransports": true,
+          "transport": "Browser04GuardedConnection(ScriptedConnection)",
+          "transportTypes": [
+            "Browser04GuardedConnection"
+          ],
+          "guardedTransports": {
+            "documents": 1,
+            "persons": 1,
+            "persons-default": 3,
+            "persons-incorporation": 2,
+            "persons-independent": 1,
+            "persons-lookup": 1,
+            "persons-project": 2,
+            "persons-theme": 2,
+            "users": 3,
+            "users-country": 2,
+            "users-employees": 1
+          },
+          "recipientPolicy": "loopback-only",
+          "serverSettings": "in-memory",
+          "backgroundOperations": [
+            "documents",
+            "persons",
+            "persons-default",
+            "persons-incorporation",
+            "persons-independent",
+            "persons-lookup",
+            "persons-project",
+            "persons-theme",
+            "users",
+            "users-country",
+            "users-employees"
+          ],
+          "backgroundOperationsPending": 0,
+          "loggingProviders": [
+            "ConsoleLoggerProvider"
+          ],
+          "syntheticWrites": 0,
+          "connectionAttempts": 3,
+          "openConnections": 0,
+          "openConnectionsAtSeal": 3,
+          "forcedConnectionCloses": 3,
+          "preferenceLoads": 2,
+          "preferenceSaves": 0,
+          "connectionFactories": {
+            "documents": 1,
+            "persons": 1,
+            "persons-default": 3,
+            "persons-incorporation": 2,
+            "persons-independent": 1,
+            "persons-lookup": 1,
+            "persons-project": 2,
+            "persons-theme": 2,
+            "users": 3,
+            "users-country": 2,
+            "users-employees": 1
+          },
+          "commands": {
+            "persons-default": 1,
+            "persons-incorporation": 1,
+            "users": 3
+          },
+          "unknownCommands": [],
+          "blockedTransports": []
+        }
+      },
+      {
+        "phase": "completed",
+        "snapshot": {
+          "isolated": true,
+          "postflightCompleted": true,
+          "requiredTransports": true,
+          "transport": "Browser04GuardedConnection(ScriptedConnection)",
+          "transportTypes": [
+            "Browser04GuardedConnection"
+          ],
+          "guardedTransports": {
+            "documents": 1,
+            "persons": 1,
+            "persons-default": 3,
+            "persons-incorporation": 2,
+            "persons-independent": 1,
+            "persons-lookup": 1,
+            "persons-project": 2,
+            "persons-theme": 2,
+            "users": 3,
+            "users-country": 2,
+            "users-employees": 1
+          },
+          "recipientPolicy": "loopback-only",
+          "serverSettings": "in-memory",
+          "backgroundOperations": [
+            "documents",
+            "persons",
+            "persons-default",
+            "persons-incorporation",
+            "persons-independent",
+            "persons-lookup",
+            "persons-project",
+            "persons-theme",
+            "users",
+            "users-country",
+            "users-employees"
+          ],
+          "backgroundOperationsPending": 0,
+          "loggingProviders": [
+            "ConsoleLoggerProvider"
+          ],
+          "syntheticWrites": 0,
+          "connectionAttempts": 3,
+          "openConnections": 0,
+          "openConnectionsAtSeal": 3,
+          "forcedConnectionCloses": 3,
+          "preferenceLoads": 2,
+          "preferenceSaves": 0,
+          "connectionFactories": {
+            "documents": 1,
+            "persons": 1,
+            "persons-default": 3,
+            "persons-incorporation": 2,
+            "persons-independent": 1,
+            "persons-lookup": 1,
+            "persons-project": 2,
+            "persons-theme": 2,
+            "users": 3,
+            "users-country": 2,
+            "users-employees": 1
+          },
+          "commands": {
+            "persons-default": 1,
+            "persons-incorporation": 1,
+            "users": 3
+          },
+          "unknownCommands": [],
+          "blockedTransports": []
+        }
+      },
+      {
+        "phase": "completed",
+        "snapshot": {
+          "isolated": true,
+          "postflightCompleted": true,
+          "requiredTransports": true,
+          "transport": "Browser04GuardedConnection(ScriptedConnection)",
+          "transportTypes": [
+            "Browser04GuardedConnection"
+          ],
+          "guardedTransports": {
+            "documents": 1,
+            "persons": 1,
+            "persons-default": 3,
+            "persons-incorporation": 2,
+            "persons-independent": 1,
+            "persons-lookup": 1,
+            "persons-project": 2,
+            "persons-theme": 2,
+            "users": 3,
+            "users-country": 2,
+            "users-employees": 1
+          },
+          "recipientPolicy": "loopback-only",
+          "serverSettings": "in-memory",
+          "backgroundOperations": [
+            "documents",
+            "persons",
+            "persons-default",
+            "persons-incorporation",
+            "persons-independent",
+            "persons-lookup",
+            "persons-project",
+            "persons-theme",
+            "users",
+            "users-country",
+            "users-employees"
+          ],
+          "backgroundOperationsPending": 0,
+          "loggingProviders": [
+            "ConsoleLoggerProvider"
+          ],
+          "syntheticWrites": 0,
+          "connectionAttempts": 3,
+          "openConnections": 0,
+          "openConnectionsAtSeal": 3,
+          "forcedConnectionCloses": 3,
+          "preferenceLoads": 2,
+          "preferenceSaves": 0,
+          "connectionFactories": {
+            "documents": 1,
+            "persons": 1,
+            "persons-default": 3,
+            "persons-incorporation": 2,
+            "persons-independent": 1,
+            "persons-lookup": 1,
+            "persons-project": 2,
+            "persons-theme": 2,
+            "users": 3,
+            "users-country": 2,
+            "users-employees": 1
+          },
+          "commands": {
+            "persons-default": 1,
+            "persons-incorporation": 1,
+            "users": 3
+          },
+          "unknownCommands": [],
+          "blockedTransports": []
+        }
+      },
+      {
+        "phase": "completed",
+        "snapshot": {
+          "isolated": true,
+          "postflightCompleted": true,
+          "requiredTransports": true,
+          "transport": "Browser04GuardedConnection(ScriptedConnection)",
+          "transportTypes": [
+            "Browser04GuardedConnection"
+          ],
+          "guardedTransports": {
+            "documents": 1,
+            "persons": 1,
+            "persons-default": 3,
+            "persons-incorporation": 2,
+            "persons-independent": 1,
+            "persons-lookup": 1,
+            "persons-project": 2,
+            "persons-theme": 2,
+            "users": 3,
+            "users-country": 2,
+            "users-employees": 1
+          },
+          "recipientPolicy": "loopback-only",
+          "serverSettings": "in-memory",
+          "backgroundOperations": [
+            "documents",
+            "persons",
+            "persons-default",
+            "persons-incorporation",
+            "persons-independent",
+            "persons-lookup",
+            "persons-project",
+            "persons-theme",
+            "users",
+            "users-country",
+            "users-employees"
+          ],
+          "backgroundOperationsPending": 0,
+          "loggingProviders": [
+            "ConsoleLoggerProvider"
+          ],
+          "syntheticWrites": 0,
+          "connectionAttempts": 3,
+          "openConnections": 0,
+          "openConnectionsAtSeal": 3,
+          "forcedConnectionCloses": 3,
+          "preferenceLoads": 2,
+          "preferenceSaves": 0,
+          "connectionFactories": {
+            "documents": 1,
+            "persons": 1,
+            "persons-default": 3,
+            "persons-incorporation": 2,
+            "persons-independent": 1,
+            "persons-lookup": 1,
+            "persons-project": 2,
+            "persons-theme": 2,
+            "users": 3,
+            "users-country": 2,
+            "users-employees": 1
+          },
+          "commands": {
+            "persons-default": 1,
+            "persons-incorporation": 1,
+            "users": 3
+          },
+          "unknownCommands": [],
+          "blockedTransports": []
+        }
+      },
+      {
+        "phase": "completed",
+        "snapshot": {
+          "isolated": true,
+          "postflightCompleted": true,
+          "requiredTransports": true,
+          "transport": "Browser04GuardedConnection(ScriptedConnection)",
+          "transportTypes": [
+            "Browser04GuardedConnection"
+          ],
+          "guardedTransports": {
+            "documents": 1,
+            "persons": 1,
+            "persons-default": 3,
+            "persons-incorporation": 2,
+            "persons-independent": 1,
+            "persons-lookup": 1,
+            "persons-project": 2,
+            "persons-theme": 2,
+            "users": 3,
+            "users-country": 2,
+            "users-employees": 1
+          },
+          "recipientPolicy": "loopback-only",
+          "serverSettings": "in-memory",
+          "backgroundOperations": [
+            "documents",
+            "persons",
+            "persons-default",
+            "persons-incorporation",
+            "persons-independent",
+            "persons-lookup",
+            "persons-project",
+            "persons-theme",
+            "users",
+            "users-country",
+            "users-employees"
+          ],
+          "backgroundOperationsPending": 0,
+          "loggingProviders": [
+            "ConsoleLoggerProvider"
+          ],
+          "syntheticWrites": 0,
+          "connectionAttempts": 3,
+          "openConnections": 0,
+          "openConnectionsAtSeal": 3,
+          "forcedConnectionCloses": 3,
+          "preferenceLoads": 2,
+          "preferenceSaves": 0,
+          "connectionFactories": {
+            "documents": 1,
+            "persons": 1,
+            "persons-default": 3,
+            "persons-incorporation": 2,
+            "persons-independent": 1,
+            "persons-lookup": 1,
+            "persons-project": 2,
+            "persons-theme": 2,
+            "users": 3,
+            "users-country": 2,
+            "users-employees": 1
+          },
+          "commands": {
+            "persons-default": 1,
+            "persons-incorporation": 1,
+            "users": 3
+          },
+          "unknownCommands": [],
+          "blockedTransports": []
+        }
+      },
+      {
+        "phase": "completed",
+        "snapshot": {
+          "isolated": true,
+          "postflightCompleted": true,
+          "requiredTransports": true,
+          "transport": "Browser04GuardedConnection(ScriptedConnection)",
+          "transportTypes": [
+            "Browser04GuardedConnection"
+          ],
+          "guardedTransports": {
+            "documents": 1,
+            "persons": 1,
+            "persons-default": 3,
+            "persons-incorporation": 2,
+            "persons-independent": 1,
+            "persons-lookup": 1,
+            "persons-project": 2,
+            "persons-theme": 2,
+            "users": 3,
+            "users-country": 2,
+            "users-employees": 1
+          },
+          "recipientPolicy": "loopback-only",
+          "serverSettings": "in-memory",
+          "backgroundOperations": [
+            "documents",
+            "persons",
+            "persons-default",
+            "persons-incorporation",
+            "persons-independent",
+            "persons-lookup",
+            "persons-project",
+            "persons-theme",
+            "users",
+            "users-country",
+            "users-employees"
+          ],
+          "backgroundOperationsPending": 0,
+          "loggingProviders": [
+            "ConsoleLoggerProvider"
+          ],
+          "syntheticWrites": 0,
+          "connectionAttempts": 3,
+          "openConnections": 0,
+          "openConnectionsAtSeal": 3,
+          "forcedConnectionCloses": 3,
+          "preferenceLoads": 2,
+          "preferenceSaves": 0,
+          "connectionFactories": {
+            "documents": 1,
+            "persons": 1,
+            "persons-default": 3,
+            "persons-incorporation": 2,
+            "persons-independent": 1,
+            "persons-lookup": 1,
+            "persons-project": 2,
+            "persons-theme": 2,
+            "users": 3,
+            "users-country": 2,
+            "users-employees": 1
+          },
+          "commands": {
+            "persons-default": 1,
+            "persons-incorporation": 1,
+            "users": 3
+          },
+          "unknownCommands": [],
+          "blockedTransports": []
+        }
+      },
+      {
+        "phase": "completed",
+        "snapshot": {
+          "isolated": true,
+          "postflightCompleted": true,
+          "requiredTransports": true,
+          "transport": "Browser04GuardedConnection(ScriptedConnection)",
+          "transportTypes": [
+            "Browser04GuardedConnection"
+          ],
+          "guardedTransports": {
+            "documents": 1,
+            "persons": 1,
+            "persons-default": 3,
+            "persons-incorporation": 2,
+            "persons-independent": 1,
+            "persons-lookup": 1,
+            "persons-project": 2,
+            "persons-theme": 2,
+            "users": 3,
+            "users-country": 2,
+            "users-employees": 1
+          },
+          "recipientPolicy": "loopback-only",
+          "serverSettings": "in-memory",
+          "backgroundOperations": [
+            "documents",
+            "persons",
+            "persons-default",
+            "persons-incorporation",
+            "persons-independent",
+            "persons-lookup",
+            "persons-project",
+            "persons-theme",
+            "users",
+            "users-country",
+            "users-employees"
+          ],
+          "backgroundOperationsPending": 0,
+          "loggingProviders": [
+            "ConsoleLoggerProvider"
+          ],
+          "syntheticWrites": 0,
+          "connectionAttempts": 3,
+          "openConnections": 0,
+          "openConnectionsAtSeal": 3,
+          "forcedConnectionCloses": 3,
+          "preferenceLoads": 2,
+          "preferenceSaves": 0,
+          "connectionFactories": {
+            "documents": 1,
+            "persons": 1,
+            "persons-default": 3,
+            "persons-incorporation": 2,
+            "persons-independent": 1,
+            "persons-lookup": 1,
+            "persons-project": 2,
+            "persons-theme": 2,
+            "users": 3,
+            "users-country": 2,
+            "users-employees": 1
+          },
+          "commands": {
+            "persons-default": 1,
+            "persons-incorporation": 1,
+            "users": 3
+          },
+          "unknownCommands": [],
+          "blockedTransports": []
+        }
+      },
+      {
+        "phase": "completed",
+        "snapshot": {
+          "isolated": true,
+          "postflightCompleted": true,
+          "requiredTransports": true,
+          "transport": "Browser04GuardedConnection(ScriptedConnection)",
+          "transportTypes": [
+            "Browser04GuardedConnection"
+          ],
+          "guardedTransports": {
+            "documents": 1,
+            "persons": 1,
+            "persons-default": 3,
+            "persons-incorporation": 2,
+            "persons-independent": 1,
+            "persons-lookup": 1,
+            "persons-project": 2,
+            "persons-theme": 2,
+            "users": 3,
+            "users-country": 2,
+            "users-employees": 1
+          },
+          "recipientPolicy": "loopback-only",
+          "serverSettings": "in-memory",
+          "backgroundOperations": [
+            "documents",
+            "persons",
+            "persons-default",
+            "persons-incorporation",
+            "persons-independent",
+            "persons-lookup",
+            "persons-project",
+            "persons-theme",
+            "users",
+            "users-country",
+            "users-employees"
+          ],
+          "backgroundOperationsPending": 0,
+          "loggingProviders": [
+            "ConsoleLoggerProvider"
+          ],
+          "syntheticWrites": 0,
+          "connectionAttempts": 3,
+          "openConnections": 0,
+          "openConnectionsAtSeal": 3,
+          "forcedConnectionCloses": 3,
+          "preferenceLoads": 2,
+          "preferenceSaves": 0,
+          "connectionFactories": {
+            "documents": 1,
+            "persons": 1,
+            "persons-default": 3,
+            "persons-incorporation": 2,
+            "persons-independent": 1,
+            "persons-lookup": 1,
+            "persons-project": 2,
+            "persons-theme": 2,
+            "users": 3,
+            "users-country": 2,
+            "users-employees": 1
+          },
+          "commands": {
+            "persons-default": 1,
+            "persons-incorporation": 1,
+            "users": 3
+          },
+          "unknownCommands": [],
+          "blockedTransports": []
+        }
+      },
+      {
+        "phase": "completed",
+        "snapshot": {
+          "isolated": true,
+          "postflightCompleted": true,
+          "requiredTransports": true,
+          "transport": "Browser04GuardedConnection(ScriptedConnection)",
+          "transportTypes": [
+            "Browser04GuardedConnection"
+          ],
+          "guardedTransports": {
+            "documents": 1,
+            "persons": 1,
+            "persons-default": 3,
+            "persons-incorporation": 2,
+            "persons-independent": 1,
+            "persons-lookup": 1,
+            "persons-project": 2,
+            "persons-theme": 2,
+            "users": 3,
+            "users-country": 2,
+            "users-employees": 1
+          },
+          "recipientPolicy": "loopback-only",
+          "serverSettings": "in-memory",
+          "backgroundOperations": [
+            "documents",
+            "persons",
+            "persons-default",
+            "persons-incorporation",
+            "persons-independent",
+            "persons-lookup",
+            "persons-project",
+            "persons-theme",
+            "users",
+            "users-country",
+            "users-employees"
+          ],
+          "backgroundOperationsPending": 0,
+          "loggingProviders": [
+            "ConsoleLoggerProvider"
+          ],
+          "syntheticWrites": 0,
+          "connectionAttempts": 3,
+          "openConnections": 0,
+          "openConnectionsAtSeal": 3,
+          "forcedConnectionCloses": 3,
+          "preferenceLoads": 2,
+          "preferenceSaves": 0,
+          "connectionFactories": {
+            "documents": 1,
+            "persons": 1,
+            "persons-default": 3,
+            "persons-incorporation": 2,
+            "persons-independent": 1,
+            "persons-lookup": 1,
+            "persons-project": 2,
+            "persons-theme": 2,
+            "users": 3,
+            "users-country": 2,
+            "users-employees": 1
+          },
+          "commands": {
+            "persons-default": 1,
+            "persons-incorporation": 1,
+            "users": 3
+          },
+          "unknownCommands": [],
+          "blockedTransports": []
+        }
+      },
+      {
+        "phase": "completed",
+        "snapshot": {
+          "isolated": true,
+          "postflightCompleted": true,
+          "requiredTransports": true,
+          "transport": "Browser04GuardedConnection(ScriptedConnection)",
+          "transportTypes": [
+            "Browser04GuardedConnection"
+          ],
+          "guardedTransports": {
+            "documents": 1,
+            "persons": 1,
+            "persons-default": 3,
+            "persons-incorporation": 2,
+            "persons-independent": 1,
+            "persons-lookup": 1,
+            "persons-project": 2,
+            "persons-theme": 2,
+            "users": 3,
+            "users-country": 2,
+            "users-employees": 1
+          },
+          "recipientPolicy": "loopback-only",
+          "serverSettings": "in-memory",
+          "backgroundOperations": [
+            "documents",
+            "persons",
+            "persons-default",
+            "persons-incorporation",
+            "persons-independent",
+            "persons-lookup",
+            "persons-project",
+            "persons-theme",
+            "users",
+            "users-country",
+            "users-employees"
+          ],
+          "backgroundOperationsPending": 0,
+          "loggingProviders": [
+            "ConsoleLoggerProvider"
+          ],
+          "syntheticWrites": 0,
+          "connectionAttempts": 3,
+          "openConnections": 0,
+          "openConnectionsAtSeal": 3,
+          "forcedConnectionCloses": 3,
+          "preferenceLoads": 2,
+          "preferenceSaves": 0,
+          "connectionFactories": {
+            "documents": 1,
+            "persons": 1,
+            "persons-default": 3,
+            "persons-incorporation": 2,
+            "persons-independent": 1,
+            "persons-lookup": 1,
+            "persons-project": 2,
+            "persons-theme": 2,
+            "users": 3,
+            "users-country": 2,
+            "users-employees": 1
+          },
+          "commands": {
+            "persons-default": 1,
+            "persons-incorporation": 1,
+            "users": 3
+          },
+          "unknownCommands": [],
+          "blockedTransports": []
+        }
+      },
+      {
+        "phase": "completed",
+        "snapshot": {
+          "isolated": true,
+          "postflightCompleted": true,
+          "requiredTransports": true,
+          "transport": "Browser04GuardedConnection(ScriptedConnection)",
+          "transportTypes": [
+            "Browser04GuardedConnection"
+          ],
+          "guardedTransports": {
+            "documents": 1,
+            "persons": 1,
+            "persons-default": 3,
+            "persons-incorporation": 2,
+            "persons-independent": 1,
+            "persons-lookup": 1,
+            "persons-project": 2,
+            "persons-theme": 2,
+            "users": 3,
+            "users-country": 2,
+            "users-employees": 1
+          },
+          "recipientPolicy": "loopback-only",
+          "serverSettings": "in-memory",
+          "backgroundOperations": [
+            "documents",
+            "persons",
+            "persons-default",
+            "persons-incorporation",
+            "persons-independent",
+            "persons-lookup",
+            "persons-project",
+            "persons-theme",
+            "users",
+            "users-country",
+            "users-employees"
+          ],
+          "backgroundOperationsPending": 0,
+          "loggingProviders": [
+            "ConsoleLoggerProvider"
+          ],
+          "syntheticWrites": 0,
+          "connectionAttempts": 3,
+          "openConnections": 0,
+          "openConnectionsAtSeal": 3,
+          "forcedConnectionCloses": 3,
+          "preferenceLoads": 2,
+          "preferenceSaves": 0,
+          "connectionFactories": {
+            "documents": 1,
+            "persons": 1,
+            "persons-default": 3,
+            "persons-incorporation": 2,
+            "persons-independent": 1,
+            "persons-lookup": 1,
+            "persons-project": 2,
+            "persons-theme": 2,
+            "users": 3,
+            "users-country": 2,
+            "users-employees": 1
+          },
+          "commands": {
+            "persons-default": 1,
+            "persons-incorporation": 1,
+            "users": 3
+          },
+          "unknownCommands": [],
+          "blockedTransports": []
+        }
+      },
+      {
+        "phase": "completed",
+        "snapshot": {
+          "isolated": true,
+          "postflightCompleted": true,
+          "requiredTransports": true,
+          "transport": "Browser04GuardedConnection(ScriptedConnection)",
+          "transportTypes": [
+            "Browser04GuardedConnection"
+          ],
+          "guardedTransports": {
+            "documents": 1,
+            "persons": 1,
+            "persons-default": 3,
+            "persons-incorporation": 2,
+            "persons-independent": 1,
+            "persons-lookup": 1,
+            "persons-project": 2,
+            "persons-theme": 2,
+            "users": 3,
+            "users-country": 2,
+            "users-employees": 1
+          },
+          "recipientPolicy": "loopback-only",
+          "serverSettings": "in-memory",
+          "backgroundOperations": [
+            "documents",
+            "persons",
+            "persons-default",
+            "persons-incorporation",
+            "persons-independent",
+            "persons-lookup",
+            "persons-project",
+            "persons-theme",
+            "users",
+            "users-country",
+            "users-employees"
+          ],
+          "backgroundOperationsPending": 0,
+          "loggingProviders": [
+            "ConsoleLoggerProvider"
+          ],
+          "syntheticWrites": 0,
+          "connectionAttempts": 3,
+          "openConnections": 0,
+          "openConnectionsAtSeal": 3,
+          "forcedConnectionCloses": 3,
+          "preferenceLoads": 2,
+          "preferenceSaves": 0,
+          "connectionFactories": {
+            "documents": 1,
+            "persons": 1,
+            "persons-default": 3,
+            "persons-incorporation": 2,
+            "persons-independent": 1,
+            "persons-lookup": 1,
+            "persons-project": 2,
+            "persons-theme": 2,
+            "users": 3,
+            "users-country": 2,
+            "users-employees": 1
+          },
+          "commands": {
+            "persons-default": 1,
+            "persons-incorporation": 1,
+            "users": 3
+          },
+          "unknownCommands": [],
+          "blockedTransports": []
+        }
+      },
+      {
+        "phase": "completed",
+        "snapshot": {
+          "isolated": true,
+          "postflightCompleted": true,
+          "requiredTransports": true,
+          "transport": "Browser04GuardedConnection(ScriptedConnection)",
+          "transportTypes": [
+            "Browser04GuardedConnection"
+          ],
+          "guardedTransports": {
+            "documents": 1,
+            "persons": 1,
+            "persons-default": 3,
+            "persons-incorporation": 2,
+            "persons-independent": 1,
+            "persons-lookup": 1,
+            "persons-project": 2,
+            "persons-theme": 2,
+            "users": 3,
+            "users-country": 2,
+            "users-employees": 1
+          },
+          "recipientPolicy": "loopback-only",
+          "serverSettings": "in-memory",
+          "backgroundOperations": [
+            "documents",
+            "persons",
+            "persons-default",
+            "persons-incorporation",
+            "persons-independent",
+            "persons-lookup",
+            "persons-project",
+            "persons-theme",
+            "users",
+            "users-country",
+            "users-employees"
+          ],
+          "backgroundOperationsPending": 0,
+          "loggingProviders": [
+            "ConsoleLoggerProvider"
+          ],
+          "syntheticWrites": 0,
+          "connectionAttempts": 3,
+          "openConnections": 0,
+          "openConnectionsAtSeal": 3,
+          "forcedConnectionCloses": 3,
+          "preferenceLoads": 2,
+          "preferenceSaves": 0,
+          "connectionFactories": {
+            "documents": 1,
+            "persons": 1,
+            "persons-default": 3,
+            "persons-incorporation": 2,
+            "persons-independent": 1,
+            "persons-lookup": 1,
+            "persons-project": 2,
+            "persons-theme": 2,
+            "users": 3,
+            "users-country": 2,
+            "users-employees": 1
+          },
+          "commands": {
+            "persons-default": 1,
+            "persons-incorporation": 1,
+            "users": 3
+          },
+          "unknownCommands": [],
+          "blockedTransports": []
+        }
+      },
+      {
+        "phase": "completed",
+        "snapshot": {
+          "isolated": true,
+          "postflightCompleted": true,
+          "requiredTransports": true,
+          "transport": "Browser04GuardedConnection(ScriptedConnection)",
+          "transportTypes": [
+            "Browser04GuardedConnection"
+          ],
+          "guardedTransports": {
+            "documents": 1,
+            "persons": 1,
+            "persons-default": 3,
+            "persons-incorporation": 2,
+            "persons-independent": 1,
+            "persons-lookup": 1,
+            "persons-project": 2,
+            "persons-theme": 2,
+            "users": 3,
+            "users-country": 2,
+            "users-employees": 1
+          },
+          "recipientPolicy": "loopback-only",
+          "serverSettings": "in-memory",
+          "backgroundOperations": [
+            "documents",
+            "persons",
+            "persons-default",
+            "persons-incorporation",
+            "persons-independent",
+            "persons-lookup",
+            "persons-project",
+            "persons-theme",
+            "users",
+            "users-country",
+            "users-employees"
+          ],
+          "backgroundOperationsPending": 0,
+          "loggingProviders": [
+            "ConsoleLoggerProvider"
+          ],
+          "syntheticWrites": 0,
+          "connectionAttempts": 3,
+          "openConnections": 0,
+          "openConnectionsAtSeal": 3,
+          "forcedConnectionCloses": 3,
+          "preferenceLoads": 2,
+          "preferenceSaves": 0,
+          "connectionFactories": {
+            "documents": 1,
+            "persons": 1,
+            "persons-default": 3,
+            "persons-incorporation": 2,
+            "persons-independent": 1,
+            "persons-lookup": 1,
+            "persons-project": 2,
+            "persons-theme": 2,
+            "users": 3,
+            "users-country": 2,
+            "users-employees": 1
+          },
+          "commands": {
+            "persons-default": 1,
+            "persons-incorporation": 1,
+            "users": 3
+          },
+          "unknownCommands": [],
+          "blockedTransports": []
+        }
+      },
+      {
+        "phase": "completed",
+        "snapshot": {
+          "isolated": true,
+          "postflightCompleted": true,
+          "requiredTransports": true,
+          "transport": "Browser04GuardedConnection(ScriptedConnection)",
+          "transportTypes": [
+            "Browser04GuardedConnection"
+          ],
+          "guardedTransports": {
+            "documents": 1,
+            "persons": 1,
+            "persons-default": 3,
+            "persons-incorporation": 2,
+            "persons-independent": 1,
+            "persons-lookup": 1,
+            "persons-project": 2,
+            "persons-theme": 2,
+            "users": 3,
+            "users-country": 2,
+            "users-employees": 1
+          },
+          "recipientPolicy": "loopback-only",
+          "serverSettings": "in-memory",
+          "backgroundOperations": [
+            "documents",
+            "persons",
+            "persons-default",
+            "persons-incorporation",
+            "persons-independent",
+            "persons-lookup",
+            "persons-project",
+            "persons-theme",
+            "users",
+            "users-country",
+            "users-employees"
+          ],
+          "backgroundOperationsPending": 0,
+          "loggingProviders": [
+            "ConsoleLoggerProvider"
+          ],
+          "syntheticWrites": 0,
+          "connectionAttempts": 3,
+          "openConnections": 0,
+          "openConnectionsAtSeal": 3,
+          "forcedConnectionCloses": 3,
+          "preferenceLoads": 2,
+          "preferenceSaves": 0,
+          "connectionFactories": {
+            "documents": 1,
+            "persons": 1,
+            "persons-default": 3,
+            "persons-incorporation": 2,
+            "persons-independent": 1,
+            "persons-lookup": 1,
+            "persons-project": 2,
+            "persons-theme": 2,
+            "users": 3,
+            "users-country": 2,
+            "users-employees": 1
+          },
+          "commands": {
+            "persons-default": 1,
+            "persons-incorporation": 1,
+            "users": 3
+          },
+          "unknownCommands": [],
+          "blockedTransports": []
+        }
+      }
+    ],
+    "stopEvidence": {
+      "chromePid": 9944,
+      "taskkillExitCode": null,
+      "taskkillError": null,
+      "gracefulStopAttempted": true,
+      "gracefulStopSucceeded": true,
+      "gracefulStopError": null,
+      "descendantStops": [],
+      "stalePidsSkipped": [],
+      "ownerValidationErrors": [],
+      "terminationErrors": [],
+      "chromeExited": true,
+      "chromeExitCode": 0,
+      "chromeSignal": null,
+      "chromeError": null,
+      "chromeStopped": true,
+      "profileChromeProcessIds": [],
+      "profileQueryError": null,
+      "stopFailure": false
+    },
+    "passwordCache": {
+      "blank": false,
+      "timestampType": "string"
+    },
+    "cleanupErrors": [],
+    "cleanupSkipped": []
+  },
+  "evidenceErrors": [],
+  "primary": {
+    "runId": "04ccdd2c-9c7d-413b-84a7-ef2b3134634a",
+    "scenario": "b0404-search-mobile",
+    "stage": "step",
+    "error": "Error: Проверка не пройдена: window.__forcedBackward.start && window.__forcedBackward.direction==='Shift+Tab' && window.__targetFocusMatches(window.__forcedBackward.state,window.__forcedCommandIndex) && window.__forcedBackward.state.forcedColors && window.__forcedBackward.state.outlineWidth==='2px' && window.__forcedBackward.state.outlineStyle==='solid' && window.__forcedBackward.state.outlineColor===window.__forcedBackward.state.systemHighlight",
+    "message": "Проверка не пройдена: window.__forcedBackward.start && window.__forcedBackward.direction==='Shift+Tab' && window.__targetFocusMatches(window.__forcedBackward.state,window.__forcedCommandIndex) && window.__forcedBackward.state.forcedColors && window.__forcedBackward.state.outlineWidth==='2px' && window.__forcedBackward.state.outlineStyle==='solid' && window.__forcedBackward.state.outlineColor===window.__forcedBackward.state.systemHighlight",
+    "stack": "Error: Проверка не пройдена: window.__forcedBackward.start && window.__forcedBackward.direction==='Shift+Tab' && window.__targetFocusMatches(window.__forcedBackward.state,window.__forcedCommandIndex) && window.__forcedBackward.state.forcedColors && window.__forcedBackward.state.outlineWidth==='2px' && window.__forcedBackward.state.outlineStyle==='solid' && window.__forcedBackward.state.outlineColor===window.__forcedBackward.state.systemHighlight\n    at file:///[workspace]/promts/Persons_Clayzor_Migration/evidence/browser04-r8.mjs:643:27",
+    "recordedAt": "2026-12-29T10:24:26.452Z",
+    "step": 11,
+    "action": "assert"
+  }
+}

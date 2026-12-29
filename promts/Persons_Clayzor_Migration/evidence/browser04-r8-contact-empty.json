@@ -1,0 +1,12 @@
+[
+  { "wait": "document.querySelector('.persons-editor textarea') && !document.querySelector('.clay-entity-form-loading')" },
+  { "assert": "document.querySelector('.persons-editor').innerText.includes('Нет доступных типов контакта')" },
+  { "assert": "Array.from(document.querySelectorAll('.persons-editor label')).every(x=>!['Индекс:','Другой контакт:','Номер телефона:'].includes(x.innerText.trim()))" },
+  { "assert": "!!(document.querySelector('.persons-editor .mud-select').classList.contains('mud-disabled') || document.querySelector('.persons-editor .mud-select input[disabled]'))" },
+  { "fill": ".persons-editor textarea", "text": "Сохранить незавершённый ввод" },
+  { "assert": "Array.from(document.querySelectorAll('button')).filter(x=>x.innerText.trim()==='OK').length===1 && Array.from(document.querySelectorAll('button')).filter(x=>x.innerText.trim()==='OK').every(x=>x.disabled)" },
+  { "eval": "Array.from(document.querySelectorAll('button')).filter(x=>x.getAttribute('aria-label')==='Обновить текст контакта').map(x=>x.outerHTML)" },
+  { "assert": "Array.from(document.querySelectorAll('button')).filter(x=>x.getAttribute('aria-label')==='Обновить текст контакта').length===1 && Array.from(document.querySelectorAll('button')).filter(x=>x.getAttribute('aria-label')==='Обновить текст контакта').every(x=>x.disabled||x.getAttribute('aria-disabled')==='true'||x.classList.contains('mud-disabled'))" },
+  { "assert": "document.querySelector('.persons-editor textarea').value==='Сохранить незавершённый ввод'" },
+  { "shot": "contact-empty" }
+]

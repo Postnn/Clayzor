@@ -1,0 +1,196 @@
+#!/usr/bin/env python3
+"""Проверяет полноту и принадлежность Browser04 evidence одному прогону."""
+from __future__ import annotations
+
+import argparse
+from datetime import datetime
+import hashlib
+import json
+from pathlib import Path
+import re
+import uuid
+import xml.etree.ElementTree as ET
+
+METHODS = {
+    "B0401DossierPrintContainsSectionsAndAllRows": "b0401-print.json",
+    "B0401ShortDossierPrintIsSingleReadablePage": "b0401-print-short.json",
+    "B0401CollapsedSectionsPrintOnWhiteBackground": "b0401-print-collapsed.json",
+    "B0401RepeatedPrintReplacesOnlyActiveRoot": "b0401-print-repeat.json",
+    "B0401PersonChangeCancelsActivePrintBeforeNextPrint": "b0401-print-lifecycle.json",
+    "B0401NativePrintFailureCleansAndRetries": "b0401-print-failure.json",
+    "B0401EmptyDossierDoesNotPrint": "b0401-print-empty.json",
+    "B0402NativeEnterOpensMenuOnce": "b0402-enter.json",
+    "B0403EmptyTypesDoNotCreateAddressOrAllowSave": "b0403-contact-empty.json",
+    "B0404MobileFiltersDoNotOverlapResults": "b0404-search-mobile.json",
+}
+
+
+def timestamp(value: str | None, label: str) -> datetime:
+    assert value, f"Нет времени: {label}"
+    parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    assert parsed.tzinfo is not None, f"Время без часового пояса: {label}"
+    return parsed
+
+
+def check_stage(snapshot, label: str, completed: bool, allow_open: bool, final: bool = False) -> None:
+    assert isinstance(snapshot, dict), f"Нет снимка изоляции: {label}"
+    assert snapshot.get("isolated") is True and snapshot.get("requiredTransports") is True, label
+    assert snapshot.get("transport") == "Browser04GuardedConnection(ScriptedConnection)", label
+    assert snapshot.get("recipientPolicy") == "loopback-only" and snapshot.get("serverSettings") == "in-memory", label
+    assert isinstance(snapshot.get("backgroundOperations"), list) and len(snapshot["backgroundOperations"]) == 11, label
+    assert snapshot.get("transportTypes") == ["Browser04GuardedConnection"], label
+    assert snapshot.get("loggingProviders") == ["ConsoleLoggerProvider"], label
+    assert snapshot.get("unknownCommands") == [] and snapshot.get("blockedTransports") == [], label
+    assert "realSqlConnections" not in snapshot and "realRecipientCalls" not in snapshot, label
+    for field in ["backgroundOperationsPending", "openConnectionsAtSeal", "forcedConnectionCloses",
+                  "connectionAttempts", "preferenceLoads", "preferenceSaves"]:
+        assert type(snapshot.get(field)) is int and snapshot[field] >= 0, f"{label}.{field}"
+    assert type(snapshot.get("openConnections")) is int and snapshot["openConnections"] >= 0, label
+    assert snapshot.get("postflightCompleted") is completed, label
+    if completed or not allow_open or final:
+        assert snapshot["openConnections"] == 0, label
+    if final:
+        assert snapshot["backgroundOperationsPending"] == 0 and snapshot["connectionAttempts"] >= 1, label
+
+
+def verify(evidence: Path, trx: Path) -> tuple[int, int]:
+    root = ET.parse(trx).getroot()
+    times = root.find("{*}Times")
+    assert times is not None, "В TRX отсутствует Times"
+    run_start = timestamp(times.get("start"), "Times.start")
+    run_finish = timestamp(times.get("finish"), "Times.finish")
+    definitions = {}
+    method_names = set()
+    for node in root.findall(".//{*}UnitTest"):
+        test_id = node.get("id")
+        assert test_id not in definitions, f"Дубль UnitTest: {test_id}"
+        method = node.find("{*}TestMethod")
+        definitions[test_id] = method
+        if method is not None and method.get("name", "") in METHODS:
+            name = method.get("name")
+            assert name not in method_names, f"Дубль метода TRX: {name}"
+            method_names.add(name)
+    results = {}
+    for test_id, method in definitions.items():
+        if method is None or method.get("name", "") not in METHODS:
+            continue
+        name = method.get("name")
+        matches = root.findall(f".//{{*}}UnitTestResult[@testId='{test_id}']")
+        assert len(matches) == 1, f"Число результатов TRX не равно 1: {name}"
+        result = matches[0]
+        assert result.get("outcome") == "Passed", f"Неуспешный сценарий TRX: {name}"
+        results[name] = result
+    assert set(results) == set(METHODS), f"Несоответствие методов TRX: {sorted(set(METHODS) - set(results))}"
+
+    manifest = evidence / "SHA256SUMS"
+    sums = {}
+    for line in manifest.read_text(encoding="utf-8").splitlines():
+        digest, name = line.split("  ", 1)
+        relative = Path(name)
+        assert (len(relative.parts) == 2 and relative.parts[0] == evidence.name and
+                relative.parts[1] == relative.name), f"Посторонний путь SHA256SUMS: {name}"
+        assert name not in sums, f"Дубль SHA256SUMS: {name}"
+        sums[name] = digest
+
+    run_ids = set()
+    for method, name in METHODS.items():
+        path = evidence / name
+        data = json.loads(path.read_text(encoding="utf-8"))
+        execution = data["execution"]
+        run_id = execution["runId"]
+        assert run_id == str(uuid.UUID(run_id)), f"Недопустимый runId: {name}"
+        assert run_id not in run_ids, f"Повторный runId: {run_id}"
+        run_ids.add(run_id)
+        assert execution["scenario"] == path.stem, f"Другой сценарий execution: {name}"
+        result = results[method]
+        test_start = timestamp(result.get("startTime"), f"{method}.startTime")
+        test_finish = timestamp(result.get("endTime"), f"{method}.endTime")
+        started = timestamp(execution.get("startedAt"), f"{name}.startedAt")
+        finished = timestamp(execution.get("finishedAt"), f"{name}.finishedAt")
+        assert run_start <= test_start <= started <= finished <= test_finish <= run_finish, \
+            f"JSON не принадлежит результату TRX: {name}"
+        stdout = result.find("{*}Output/{*}StdOut")
+        stdout_lines = [] if stdout is None else (stdout.text or "").splitlines()
+        assert f"Browser04-RunId: {run_id}" in stdout_lines, f"runId не принадлежит результату TRX: {name}"
+        scenario_path = evidence.parent / f"browser04-r8-{path.stem.split('-', 1)[1]}.json"
+        scenario_digest = execution.get("scenarioSha256")
+        assert isinstance(scenario_digest, str) and re.fullmatch(r"[0-9a-f]{64}", scenario_digest), name
+        published_digest = hashlib.sha256(scenario_path.read_bytes()).hexdigest()
+        assert scenario_digest == published_digest, f"SHA-256 не совпадает с опубликованным сценарием: {name}"
+        assert f"Browser04-ScenarioSha256: {run_id} {scenario_digest}" in stdout_lines, \
+            f"SHA-256 сценария не привязан к runId в TRX: {name}"
+        scenario = json.loads(scenario_path.read_text(encoding="utf-8"))
+        action_steps = [step for step in data["steps"] if "action" in step]
+        assert len(action_steps) == len(scenario), f"Число шагов сценария не совпадает: {name}"
+        for index, (actual, expected) in enumerate(zip(action_steps, scenario), 1):
+            assert actual["step"] == index, f"Порядок шагов сценария: {name}/{index}"
+            assert actual["action"] == next(iter(expected)), f"Действие сценария: {name}/{index}"
+            assert actual["result"] == "PASS", f"Шаг сценария не PASS: {name}/{index}"
+        assert "error" not in data, f"Ошибка в успешном JSON: {name}"
+        assert data["exceptions"] == [], f"Исключения страницы: {name}"
+        assert data["networkFailures"] == [], f"Сетевые ошибки: {name}"
+
+        isolation = data["isolation"]
+        final = isolation["final"]
+        seal = isolation["seal"]
+        postflight = isolation["postflight"]
+        observations = isolation["observations"]
+        stop = isolation["stopEvidence"]
+        check_stage(isolation.get("preflight"), name, completed=False, allow_open=False)
+        check_stage(seal, name, completed=False, allow_open=True)
+        check_stage(postflight, name, completed=True, allow_open=False)
+        check_stage(final, name, completed=True, allow_open=False, final=True)
+        assert seal["postflightCompleted"] is False and seal["isolated"] is True, name
+        assert postflight["postflightCompleted"] is True and postflight["isolated"] is True, name
+        assert type(postflight["openConnections"]) is int and postflight["openConnections"] == 0, name
+        assert type(postflight["backgroundOperationsPending"]) is int and postflight["backgroundOperationsPending"] == 0, name
+        assert len(observations) == 40, name
+        for index, observation in enumerate(observations):
+            phase = "sealed" if index < 20 else "completed"
+            snapshot = observation["snapshot"]
+            assert observation["phase"] == phase, f"{name}: фаза наблюдения {index}"
+            check_stage(snapshot, name, completed=phase == "completed", allow_open=True)
+            assert snapshot["postflightCompleted"] is (phase == "completed"), name
+            assert snapshot["isolated"] is True, name
+            assert type(snapshot["backgroundOperationsPending"]) is int and snapshot["backgroundOperationsPending"] == 0, name
+        assert stop["stopFailure"] is False and stop["chromeStopped"] is True and stop["chromeExited"] is True, name
+        assert stop["chromeError"] is None, name
+        assert type(stop["chromeExitCode"]) is int and stop["chromeExitCode"] == 0, name
+        assert stop["profileQueryError"] is None and stop["ownerValidationErrors"] == [], name
+        assert stop["taskkillError"] is None and stop["taskkillExitCode"] is None, name
+        assert stop["terminationErrors"] == [], name
+        for descendant in stop["descendantStops"]:
+            assert type(descendant["exitCode"]) is int and descendant["exitCode"] in (0, 128), name
+            assert descendant["error"] is None, name
+        assert final["isolated"] is True and final["postflightCompleted"] is True, name
+        assert type(final["openConnections"]) is int and final["openConnections"] == 0, name
+        assert type(final["backgroundOperationsPending"]) is int and final["backgroundOperationsPending"] == 0, name
+        assert stop["gracefulStopAttempted"] is True and stop["gracefulStopSucceeded"] is True, name
+        assert stop["gracefulStopError"] is None and stop["profileChromeProcessIds"] == [], name
+        assert isolation["cleanupErrors"] == [], name
+        assert isolation["passwordCache"]["blank"] is False, name
+        assert isolation["passwordCache"]["timestampType"] == "string", name
+        key = f"{evidence.name}/{name}"
+        assert key in sums, f"Нет SHA256SUMS: {name}"
+
+    manifest_names = {Path(name).name for name in sums}
+    actual_names = {path.name for path in evidence.iterdir() if path.name != "SHA256SUMS"}
+    assert actual_names == manifest_names, f"Манифест не совпадает с каталогом: {sorted(actual_names ^ manifest_names)}"
+    for name, digest in sums.items():
+        path = evidence / Path(name).name
+        assert hashlib.sha256(path.read_bytes()).hexdigest() == digest, f"SHA256: {name}"
+    return len(results), len(sums)
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("evidence", type=Path)
+    parser.add_argument("trx", type=Path)
+    args = parser.parse_args()
+    methods, manifest = verify(args.evidence, args.trx)
+    print(f"EVIDENCE OK methods={methods} json={len(METHODS)} manifest={manifest}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

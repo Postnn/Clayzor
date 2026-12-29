@@ -1,0 +1,22 @@
+{
+  "kind": "Browser04 R6 primary failed run",
+  "testRunId": "ad9721fc-e019-4229-9a07-1a75103c9317",
+  "runId": "13f1b8b8-76f8-4ea5-8747-a6f0533d871f",
+  "startedAt": "2026-12-29T09:47:19.8201401+03:00",
+  "finishedAt": "2026-12-29T09:50:38.8642989+03:00",
+  "result": { "total": 10, "passed": 9, "failed": 1 },
+  "failedMethod": "B0402NativeEnterOpensMenuOnce",
+  "reason": "descendant taskkill exit 255 during post-scenario Chrome stop",
+  "origin": {
+    "trx": "local Temp R6 final TRX directory; preserved before the successful rerun",
+    "json": "local Temp R6 per-run directory named with runId:N",
+    "png": "same local Temp R6 per-run directory as the failure JSON"
+  },
+  "originalSha256": {
+    "browser04-r6-primary.trx": "b51177ac5ee5ab94f0abbc8a9c4360697149e3de733b12de3dc581138b30185d",
+    "b0402-enter-failure.json": "42b4c760ede9e0575917628689ccbba304326faa15a429f0564ab2f79a1c0bd2",
+    "b0402-enter-36-enter-final.png": "0e15a8d02c8d04fdfcc7c7a72225317b327918b3ae92d24304d87a912e51876c"
+  },
+  "sanitization": "sanitize-browser04.py applied to JSON/TRX; PNG copied byte-for-byte",
+  "note": "Primary evidence of the earlier 9/10 run. This is not a successful Browser04 evidence package and is not an R5 artifact."
+}

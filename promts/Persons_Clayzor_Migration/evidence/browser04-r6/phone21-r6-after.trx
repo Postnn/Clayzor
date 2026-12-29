@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="bed5731b-d12d-4383-82c3-2fde0800336c" name="[account]@[machine] 2026-12-29 09:20:12" runUser="[machine]\[account]" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-29T09:20:12.6030379+03:00" queuing="2026-12-29T09:20:12.6030383+03:00" start="2026-12-29T09:20:10.8326331+03:00" finish="2026-12-29T09:20:12.6096614+03:00" />
+  <TestSettings name="default" id="cde76951-157e-45c0-9e92-acdbb4f1e36e">
+    <Deployment runDeploymentRoot="[account]_[machine]_2026-12-29_09_20_12" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="39e17c04-df02-44ae-91db-21082903d68b" testId="4ed681c3-3108-42c2-532b-b4f8d5c6a038" testName="Clayzor.Lib.Web.Controls.Tests.ContactFormR2Tests.B0403PhoneType21PreviewUsesPhoneFormatting" computerName="[machine]" duration="00:00:00.6898993" startTime="2026-12-29T09:20:11.8175948+03:00" endTime="2026-12-29T09:20:12.5159601+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="39e17c04-df02-44ae-91db-21082903d68b" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="Clayzor.Lib.Web.Controls.Tests.ContactFormR2Tests.B0403PhoneType21PreviewUsesPhoneFormatting" storage="[workspace]\tests\clayzor.lib.web.controls.tests\bin\release\net10.0\clayzor.lib.web.controls.tests.dll" id="4ed681c3-3108-42c2-532b-b4f8d5c6a038">
+      <Execution id="39e17c04-df02-44ae-91db-21082903d68b" />
+      <TestMethod codeBase="[workspace]\tests\Clayzor.Lib.Web.Controls.Tests\bin\Release\net10.0\Clayzor.Lib.Web.Controls.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Clayzor.Lib.Web.Controls.Tests.ContactFormR2Tests" name="B0403PhoneType21PreviewUsesPhoneFormatting" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="4ed681c3-3108-42c2-532b-b4f8d5c6a038" executionId="39e17c04-df02-44ae-91db-21082903d68b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Список результатов" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="Все загруженные результаты" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="1" executed="1" passed="1" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.0.2+dd36e86129 (64-bit .NET 10.0.16)&#xD;
+[xUnit.net 00:00:00.20]   Discovering: Clayzor.Lib.Web.Controls.Tests&#xD;
+[xUnit.net 00:00:00.63]   Discovered:  Clayzor.Lib.Web.Controls.Tests&#xD;
+[xUnit.net 00:00:00.65]   Starting:    Clayzor.Lib.Web.Controls.Tests&#xD;
+[xUnit.net 00:00:01.38]   Finished:    Clayzor.Lib.Web.Controls.Tests&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

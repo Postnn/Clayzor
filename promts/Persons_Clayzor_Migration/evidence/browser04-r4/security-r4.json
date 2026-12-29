@@ -1,0 +1,27 @@
+{
+  "baseline": {
+    "lockoutTime": "2026-12-29T00:06:06.698+03:00",
+    "failedLogonPids": [16392, 1680, 17288, 9504],
+    "matchedBrowserPids": [16392, 1680, 17288, 9504],
+    "correlation": "Exact PID and timestamp match with four R4 browser runs",
+    "cause": "Chromium fresh-profile blank-password probe"
+  },
+  "mitigation": {
+    "scope": "Fresh disposable Browser04 profile only",
+    "passwordManagerOsPasswordBlank": false,
+    "passwordManagerOsPasswordLastChangedType": "string",
+    "windowsPolicyChanged": false,
+    "realUserProfileChanged": false
+  },
+  "seededVerification": {
+    "start": "2026-12-29T00:21:17+03:00",
+    "end": "2026-12-29T00:23:44+03:00",
+    "browserRuns": 9,
+    "event4625Count": 0,
+    "event4740Count": 0,
+    "passwordCacheConfirmedRuns": 9,
+    "chromeStoppedRuns": 9,
+    "postflightCompletedRuns": 9,
+    "remainingTestProfileProcesses": 0
+  }
+}

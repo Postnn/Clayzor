@@ -304,6 +304,7 @@ METHODS = {
 JS = """ClayDraftRam ClayEditorFocusScope ClayEditorScope ClayFieldChange ClayGridPrint
 ClaySelectAdvancedSearch ClaySelectDraftText ClayTooltipViewport ClayTransientSensitiveInputs
 ClayTreeKeyboard ClayTreePanel InventoryParentRefresh PhoneTemplateDraftStreams UsersPhotoCrop""".split()
+PERSONS_JS = ["personsDossierPrint", "browser04Process", "browser04Runner"]
 
 
 def read_trx(trx, expected):
@@ -331,6 +332,8 @@ def read_trx(trx, expected):
 def run(root, profile, dotnet, node_path=None):
     folder=inside(root,TEST)
     tests=[inside(folder,n+".test.mjs") for n in JS]
+    if profile in ("persons", "all"):
+        tests += [inside(folder,n+".test.mjs") for n in PERSONS_JS]
     check(all(t.is_file() for t in tests), "Incomplete JS suite in Controls.Tests")
     failures = 0
     for case in PROFILES:

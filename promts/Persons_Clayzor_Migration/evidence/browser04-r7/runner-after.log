@@ -1,0 +1,15 @@
+✔ empty page targets stop at the target deadline with bounded polls (0.8176ms)
+✔ hung target response is bounded and aborts the request (21.967ms)
+✔ hung target JSON body is bounded and aborts the request (36.2149ms)
+✔ non-success HTTP and non-array targets fail fast (0.3896ms)
+✔ cleanup records stop and postflight errors without replacing the primary error (0.5926ms)
+✔ hanging cleanup step is bounded and later measurements still run (20.2333ms)
+✔ cleanup timeout aborts the previous step before postflight starts (97.1727ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 234.5662

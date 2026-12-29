@@ -1,0 +1,48 @@
+[
+  { "viewport": { "width": 360, "height": 800 } },
+  { "wait": "document.querySelector('.clay-filter-reset') && document.querySelectorAll('#persons-search-grid tbody tr').length===30" },
+  { "forcedColors": true },
+  { "eval": "document.activeElement?.blur(); true" },
+  { "key": "Tab" },
+  { "eval": "window.__forcedColorFocus=window.__focusState(document.activeElement)" },
+  { "assert": "window.__focusIndicated(window.__forcedColorFocus)" },
+  { "forcedColors": false },
+  { "eval": "(()=>{const last=document.querySelector('.clay-filter-section'); const d=document.querySelector('.clay-tree-panel-details'); const r=last.getBoundingClientRect(); window.__layoutProbe=d.style.cssText; d.style.position='fixed'; d.style.left='0px'; d.style.top=(r.top+1)+'px'; d.style.width=(innerWidth+100)+'px'; d.style.height='100px'; d.style.zIndex='9999'; return {last:window.__clipRect(last),details:window.__clipRect(d),overlap:window.__actualOverlap(last,d)};})()" },
+  { "assert": "window.__actualOverlap(document.querySelector('.clay-filter-section'),document.querySelector('.clay-tree-panel-details'))" },
+  { "eval": "document.querySelector('.clay-tree-panel-details').style.cssText=window.__layoutProbe; true" },
+  { "assert": "!window.__actualOverlap(document.querySelector('.clay-filter-reset'),document.querySelector('.clay-tree-panel-details'))" },
+
+  { "preferences": { "theme": "classic:light", "density": "comfortable" } },
+  { "navigate": "Search.aspx?execute=1" },
+  { "wait": "document.querySelector('template[data-clay-theme=\"classic:light\"]') && document.querySelector('template[data-clay-density=\"comfortable\"]') && document.querySelectorAll('#persons-search-grid tbody tr').length===30" },
+  { "entryMatrix": [360, 650, 651, 1155, 1366, 1920] },
+  { "matrix": [360, 650, 651, 1155, 1366, 1920, 1366, 1155, 651, 650, 360] },
+  { "shot": "matrix-light-comfortable" },
+
+  { "preferences": { "theme": "classic:light", "density": "compact" } },
+  { "navigate": "Search.aspx?execute=1" },
+  { "wait": "document.querySelector('template[data-clay-theme=\"classic:light\"]') && document.querySelector('template[data-clay-density=\"compact\"]') && document.querySelectorAll('#persons-search-grid tbody tr').length===30" },
+  { "entryMatrix": [360, 650, 651, 1155, 1366, 1920] },
+  { "matrix": [360, 650, 651, 1155, 1366, 1920, 1366, 1155, 651, 650, 360] },
+  { "shot": "matrix-light-compact" },
+
+  { "preferences": { "theme": "classic:dark", "density": "comfortable" } },
+  { "navigate": "Search.aspx?execute=1" },
+  { "wait": "document.querySelector('template[data-clay-theme=\"classic:dark\"]') && document.querySelector('template[data-clay-density=\"comfortable\"]') && document.querySelectorAll('#persons-search-grid tbody tr').length===30" },
+  { "entryMatrix": [360, 650, 651, 1155, 1366, 1920] },
+  { "matrix": [360, 650, 651, 1155, 1366, 1920, 1366, 1155, 651, 650, 360] },
+  { "shot": "matrix-dark-comfortable" },
+
+  { "preferences": { "theme": "classic:dark", "density": "compact" } },
+  { "navigate": "Search.aspx?execute=1" },
+  { "wait": "document.querySelector('template[data-clay-theme=\"classic:dark\"]') && document.querySelector('template[data-clay-density=\"compact\"]') && document.querySelectorAll('#persons-search-grid tbody tr').length===30" },
+  { "entryMatrix": [360, 650, 651, 1155, 1366, 1920] },
+  { "matrix": [360, 650, 651, 1155, 1366, 1920, 1366, 1155, 651, 650, 360] },
+  { "shot": "matrix-dark-compact" },
+
+  { "viewport": { "width": 360, "height": 800 } },
+  { "navigate": "Search.aspx?execute=1&Search=NO_MATCH" },
+  { "wait": "document.querySelector('.clay-filter-reset') && document.body.innerText.includes('По данному критерию лица не найдены')" },
+  { "assert": "document.querySelectorAll('#persons-search-grid tbody a').length===0 && !window.__actualOverlap(document.querySelector('.clay-filter-reset'),document.querySelector('.clay-tree-panel-details')) && window.__visibleHit(document.querySelector('.clay-filter-reset'))" },
+  { "shot": "matrix-empty-dark-compact" }
+]

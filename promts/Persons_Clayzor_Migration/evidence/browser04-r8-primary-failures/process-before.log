@@ -1,0 +1,67 @@
+✔ empty process inventory fails without killing any PID (1.4104ms)
+✔ failed inventory fails without killing any PID (0.1061ms)
+✔ an already exited browser with an empty profile is stopped (0.0828ms)
+✔ graceful DevTools close succeeds without taskkill (0.3245ms)
+✔ failed graceful close has no forced fallback (0.1656ms)
+✔ owned root and descendants remaining after close fail without killing (0.5355ms)
+✔ stale owned PIDs are diagnosed but never killed (0.1103ms)
+✔ root from another profile is ignored and not killed (0.1246ms)
+✔ common profile prefix is not ownership (0.1626ms)
+✔ profile switch after end of options cannot select a process (0.2063ms)
+✔ dangling duplicate user-data-dir cannot select a process (0.1451ms)
+✔ repeated and empty user-data-dir arguments fail closed (0.5969ms)
+✔ profile text in another argument is not ownership (0.0905ms)
+✔ same PID and profile with a new creation time is never killed (0.0637ms)
+✔ reassigned PID with a different profile is not killed (0.0489ms)
+✔ Chromium single-dash and slash profile switches cannot be missed (0.1123ms)
+✔ quoted profile path with spaces and case normalization succeeds (0.0607ms)
+✔ taskkill 255 and 128 cannot be mistaken for runner success (0.0729ms)
+✔ browser exit error remains a failure with an empty inventory (0.0832ms)
+✖ Chrome exit 255 is a failure even with two empty inventories (1.2703ms)
+✖ Browser.close exception is a failure even with exit 0 and empty inventories (0.1785ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 19
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 66.4072
+
+✖ failing tests:
+
+test at browser04Process.test.mjs:193:1
+✖ Chrome exit 255 is a failure even with two empty inventories (1.2703ms)
+  AssertionError [ERR_ASSERTION]: {"chromePid":100,"taskkillExitCode":null,"taskkillError":null,"gracefulStopAttempted":true,"gracefulStopSucceeded":true,"gracefulStopError":null,"descendantStops":[],"stalePidsSkipped":[],"ownerValidationErrors":[],"terminationErrors":[],"chromeExitCode":255,"chromeSignal":null,"chromeError":null,"chromeStopped":true,"profileChromeProcessIds":[],"profileQueryError":null,"stopFailure":false}
+  
+  true !== false
+  
+      at assertNoKill (file:///[workspace]/tests/Clayzor.Lib.Web.Controls.Tests/browser04Process.test.mjs:41:10)
+      at TestContext.<anonymous> (file:///[workspace]/tests/Clayzor.Lib.Web.Controls.Tests/browser04Process.test.mjs:198:3)
+      at async Test.run (node:internal/test_runner/test:1453:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at browser04Process.test.mjs:203:1
+✖ Browser.close exception is a failure even with exit 0 and empty inventories (0.1785ms)
+  AssertionError [ERR_ASSERTION]: {"chromePid":100,"taskkillExitCode":null,"taskkillError":null,"gracefulStopAttempted":true,"gracefulStopSucceeded":false,"gracefulStopError":"Error: close failed","descendantStops":[],"stalePidsSkipped":[],"ownerValidationErrors":[],"terminationErrors":[],"chromeExitCode":0,"chromeSignal":null,"chromeError":null,"chromeStopped":true,"profileChromeProcessIds":[],"profileQueryError":null,"stopFailure":false}
+  
+  true !== false
+  
+      at assertNoKill (file:///[workspace]/tests/Clayzor.Lib.Web.Controls.Tests/browser04Process.test.mjs:41:10)
+      at TestContext.<anonymous> (file:///[workspace]/tests/Clayzor.Lib.Web.Controls.Tests/browser04Process.test.mjs:208:3)
+      at async Test.run (node:internal/test_runner/test:1453:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

@@ -1,0 +1,18 @@
+✔ empty print HTML never opens a blank native print (0.9808ms)
+✔ native exception cleans root class and listener before retry (1.152ms)
+✔ A to B is single-flight and each session cleans exactly once (0.4308ms)
+✔ late afterprint A at t=1 finishes A before queued B and cannot clean B (0.4065ms)
+✔ late afterprint A at t=2 finishes A before queued B and cannot clean B (0.3923ms)
+✔ late afterprint A at t=3 finishes A before queued B and cannot clean B (0.3663ms)
+✔ cancel clears active and queued sessions without native print or afterprint (0.3498ms)
+✔ cancel and explicit repeat call native print once per command (0.3608ms)
+✔ plain native print and ClayGrid API keep their behavior (0.6618ms)
+✔ real ClayGrid print runs beside the Persons wrapper without creating a dossier root (1.4022ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 66.125

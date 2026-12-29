@@ -1031,3 +1031,70 @@ B04-01 исправлен: печать исключает UnknownView, недо
 Обезличенные R3 evidence: `evidence/browser04-r3/`, включая TRX до/после. `SHA256SUMS` содержит 40 сумм по staged canonical bytes, собственный SHA `e9d40afb11195c527119fcbd37555d96c167e6a4a68be0c29012817ca1cfb9f4`. Причина расхождения R2 TRX — нормализация CRLF/LF, XML 29/29 совпадает. Подробности в `evidence/Browser-04.md`.
 
 Собственные хосты/Chrome остановлены. Пользовательские 5022/5024/5026 и чужие Launcher/BProjects/Residences сохранены. Merge, R6, IIS и развёртывание не выполнялись. VERIFIED остаётся за назначенной независимой приёмкой; следующий шаг — приёмка опубликованного gitlink. Локальные посторонние изменения не публикуются.
+
+
+### Persons #168 R4 · Browser 04 R4 · Kimi · 29.12.2026 МСК
+
+Goal выполнен на общей базе `05a36062bf3aba292f670df808f6752c4fa537f3` после шестого merge. Прежние наработки и материалы R2/R3 сохранены, самостоятельный merge не выполнялся. Опубликованы только ветки `kimi`:
+
+- src/Clayzor.Lib.Web.Controls `d59770af8c7581f83f2b13d673e122fc39a81581`
+- src/Kesco.App.Web.Persons `22771e6827bac072fb9aa4ae833a8c7cadb634c0`
+- tests/Clayzor.Lib.Web.Controls.Tests `af8281dc63906b62191d255dd61846efb07bbb89`
+
+B04-01: Props при Link=42 не раскрывает LinkText в DOM/PDF; после `afterprint` нет старого содержимого и listener. B04-03: черновики по записи/типу восстанавливают свои поля и телефон, UPDATE относится только к активной группе. B04-04: воспроизведён и исправлен невидимый keyboard focus команды поиска; правило ограничено commands в `ClaySearchPage`. B04-02: настоящий CDP Enter даёт ровно четыре события и одно открытие, продукт не менялся.
+
+Изоляция: 9/9 DI, 11 guarded-транспортов, настройки только в памяти, seal отдельно от postflight, остановка собственного Chrome подтверждена PID и отсутствием процессов профиля. До mitigation четыре моих Chrome вызвали 4625 и lockout 00:06:06; PID установлены точно. Добавлен seeded Local State только disposable-профиля. Финальные 9/9 Chrome PASS за 00:21:17–00:23:44: 4625=0, 4740=0, cache=false/string во всех девяти, postflight=9/9, оставшихся тестовых процессов нет.
+
+Проверки: Release 0 ошибок/98 предупреждений; targeted 26/26, isolation 9/9, contact 16/16, print 6/6, Chrome 9/9. Матрица B04-04: 48 direct, 44 resize, 68 проверенных DOM досье, 68 циклов поиска 30→15→30. Persons contract 114/114, Node 60/60, .NET 14/14; scan errors=0/review=0. Полный небраузерный набор 4823 passed/11 failed/3 skipped; все падения — прежние Link/Natural, новых групп нет. Три read-only ревью учтены, финальное новых дефектов не нашло.
+
+Обезличенные доказательства и Security-сводка: `promts/Persons_Clayzor_Migration/evidence/browser04-r4/`, отчёт `evidence/Browser-04.md`, `SHA256SUMS` по canonical staged bytes. Исходники модулей сначала опубликованы в `kimi`, затем в суперпроекте закрепляются gitlink, сценарии R4, UI runner, отчёт и эта запись.
+
+Собственные хосты и Chrome остановлены. `tools/Clayzor.Launcher` и неотслеживаемый `src/Kesco.App.Web.Docs.Vacation/` — посторонние изменения, в публикацию не входят. Реальные БД/записи, физическая печать, IIS, R6, merge и развёртывание не выполнялись. VERIFIED остаётся за независимой приёмкой. Следующий шаг — опубликовать итог в #157/#168 и ожидать приёмку по опубликованным SHA.
+
+
+### Persons #168 R5 · Browser 04 R5 · Kimi · 29.12.2026 МСК
+
+Goal R5 выполнен на R4 `e55cda6ec189ade418521e87cdcf5c1f3aee6797`, самостоятельный merge не выполнялся. Опубликованы модули в `kimi`: Persons `b459c77fe62f8e2a53f0db53fef19bd25638e110`, Controls `aeaa3a2abb4fa34990286c2bc6f150772df9db15`, Controls.Tests `a116bd50ba439f6f4d1a3a8d03f2b02eed9bb526`, затем Clayzor `ba5d65a0bb733a6624255f80a60da0d026a7cf91` с gitlink, сценариями и доказательствами.
+
+Оба P1 B04-03 исправлены: черновики по конкретному типу, сброс после успешного чтения, preview по ContactTypeId команды. До 3 FAIL → после 3/3. UPDATE для 40/41 и 20/21 проверен отдельно, временная ошибка сохраняет скрытый ввод, успешный сброс не возвращает его. Печать получила cancel/DisposeAsync, очистку Caption Links/LinksEmpls и SPA A→B без A в DOM/PDF; до 2 FAIL → после 2/2, Node 7/7. Общий CSS R4 удалён, фокус находится только в Persons, Persons JS отделён от shared. B04-02 сохранён.
+
+Изоляция: DI 10/10, process-stub 5/5, fail-closed инвентаризация и проверка PID/профиля перед kill, полное отслеживание HTTP+Execute* с Release. Один /postflight, строгие условия на последнем poll. Финальные 10/10 Chrome: 4625=0, 4740=0, cache/stop/postflight/pending подтверждены 10/10, процессов R5 нет. R4 материалы обезличены новым коммитом, включая найденный старый b0401-print-failure.json; история не переписана, старые версии остаются до e55cda6. R5 материалы обезличены тем же sanitizer.
+
+Чистые сборки по отдельным worktree и gitlink: 05a36062 — Release 0/367, 4815/11/3; ba5d65a — Release 0/365, 4831/11/3. Имена 11 прежних падений Link/Natural совпадают, новых нет, пропуски 3, ранее нестабильные тесты PASS в обеих. Targeted 91/91, isolation+preview 12/12, Persons 66/66, shared 54/54, UI .NET 14/14, verify 63/219/1003, verify_tests 6/6. Три read-only ревью учтены.
+
+Обезличенные доказательства: `promts/Persons_Clayzor_Migration/evidence/browser04-r5/`, R4 SHA256SUMS обновлён 29, R5 36. Проверка GitHub raw: R4 29/29, R5 36/36, исходники модулей 14/14. `tools/Clayzor.Launcher` и `src/Kesco.App.Web.Docs.Vacation/` сохранены вне публикации. Собственные хосты и Chrome остановлены. Merge, R6, IIS и развёртывание не выполнялись. Следующий шаг — итоговая сдача в #157/#168 и ожидание независимой приёмки.
+
+
+### Persons #168 R6 · Browser 04 R6 · Kimi · 29.12.2026 МСК
+
+Goal R6 выполнен на общей базе Clayzor `3849574250f5ed179e682c1d277c01dedfd3c8fa`. Оба P1 B04-03 предыдущего прохода не открывались. Опубликованы только ветки `kimi`: Persons `5d4df96e44dd564e1534797974895a86bdf6fb4e`, Controls.Tests `645b026b3673ef4a9ac3b58704601354411096d3`; Controls остаётся `aeaa3a2abb4fa34990286c2bc6f150772df9db15`. Codex, общие компоненты и следующий этап Persons не затрагивались.
+
+B04-01: timestamp-фильтр не даёт позднему afterprint A очистить B, собственное событие B очищает сессию; Node 8/8. B04-02: настоящий CDP Enter и одно меню подтверждены, продукт не менялся. B04-03: синтетический перенос адресного индекса воспроизведён, но рабочая пара типов и раздельная семантика не подтверждены, а legacy использует общие адресные поля. Экспериментальное разделение и его assert отозваны, адресный риск остаётся OPEN до решения владельца; before/after TRX сохраняют историю эксперимента. Preview 21 вычисляется из текущих телефонных параметров и ContactTypeId. B04-04: Tab/Shift+Tab, outline и forced-colors проверены локально в Persons.
+
+Безопасность процессов: 13/13 stub. Точный разбор `--user-data-dir`, повторная проверка PID/профиля, fail-closed инвентаризация, 255 всегда FAIL, 128 — исчезновение. Первый новый полный прогон был 9/10 из-за реального descendant 255 при пустом профиле; сбой сохранён. Добавлен штатный Browser.close собственного CDP-экземпляра с guarded taskkill резервом. Финал 10/10 за 09:53:18–09:55:50 +03: graceful close 10/10, taskkill/descendant stops отсутствуют, 4625=0, 4740=0, password cache/postflight/pending подтверждены 10/10, оставшихся тестовых процессов 0.
+
+Проверки: targeted 94/94; Release 0 ошибок/99 предупреждений, в изменённых Contact-файлах предупреждений нет; Persons contract 114/114, Node 75/75, .NET 14/14; shared Node 54/54; scan errors=0/review=0; verify 63/219/1003 и verify_tests 11/11. Небраузерный набор 4833/11/5: 11 прежних Link/Natural, TelAsyncStateTests PASS. К трём прежним пропускам добавлены ClayFormHelpBrowserTests и ClayFieldComputedStyleBrowserTests из-за незаданного CLAYZOR_BROWSER; Chrome не запускался. Чужие фикстуры не менялись.
+
+Read-only субагент сначала нашёл ранний b0401-print-failure.json и обходной `--allow-restored`. Все сценарии повторены, JSON получили уникальные runId и время выполнения; верификатор сопоставляет их с методом TRX, mtime и обход удалены, пути манифеста строгие. Финал `browser04-r6/`: EVIDENCE OK 10/10, manifest 33, sanitizer CLEAN; R5 дополнен до 37, R4 29. Последующее read-only ревью выявило недоказанную адресную семантику; эксперимент отозван, затронутые проверки и TRX повторены.
+
+Отчёт — `promts/Persons_Clayzor_Migration/evidence/Browser-04.md`, доказательства — `browser04-r6/`. Публикация суперпроекта проверена: GitHub raw R4 29/29, R5 37/37, R6 33/33; исходники Persons 1/1 (после отзыва адресного эксперимента изменился только JS печати) и Controls.Tests 5/5, ветки и gitlink указывают на перечисленные SHA. `tools/Clayzor.Launcher` и `src/Kesco.App.Web.Docs.Vacation/` — чужие локальные изменения вне публикации. Merge, IIS, физическая печать и следующая миграция Persons не выполнялись. Следующий шаг — независимая приёмка опубликованного HEAD в #157/#168.
+
+### Persons #168 R7 · Browser 04 R7 · Kimi · 29.12.2026 МСК
+
+Goal R7 выполнен на базе Clayzor `8e9ecf03e2bf2be924dea8c95df8c32e2a1bd0f6`. Опубликованы только ветки `kimi`: Persons `241eba8fa313bbf31bcc6d3d26ea543127c3ded2`, Controls.Tests `a61d5506700044d9452138e8519d3725d48b832c`; Controls остаётся `aeaa3a2abb4fa34990286c2bc6f150772df9db15`. Принятые P1, preview 21, Enter и адресный OPEN сохранены. Codex, общие компоненты и следующий этап Persons не затрагивались.
+
+R7-01: taskkill удалён, Browser.close сохранён, parser покрывает конец опций, дубли, префиксы и нормализацию; 19/19 stub с нулём kill. R7-02: HTTP/CDP/cleanup ограничены и отменяются, первичная ошибка и независимый postflight сохраняются при Kill/pipe/exit; runner 7/7, isolation 18/18. R7-03: single-flight печать с очередью последней HTML, A=1/B=2 при t=1/2/3 и все cleanup проверены 10/10. R7-04: одинаковая команда, Tab/Shift+Tab, Highlight/theme и отрицательные пробы сохранены в measured JSON. R7-05: verifier 19/19, runId в StdOut TRX, 210 шагов, строгий манифест и sanitizer.
+
+Финальный Chrome 12:25:56–12:28:19 +03: 10/10 и 210 шагов, graceful close 10/10, taskkill отсутствует, 4625=0, 4740=0, postflight/pending и password cache 10/10, оставшихся процессов 0. EVIDENCE OK 10/10 manifest 35, sanitizer CLEAN. Первичный R6 9/10 найден и опубликован отдельно (4 файла); первичные R7 stub и browser 9/10 сохранены отдельно (5 файлов).
+
+Проверки: targeted 100/100; Persons contract 114/114, Node 90/90, .NET 14/14; shared Node 54/54; Release 0 ошибок/99 предупреждений с разбиением R6 CS0162=2, NU1902=30, NU1903=166 по 198 вхождениям; общий набор 4839/11/5 с прежними падениями и пропусками; verify 63/219/1003 и verify_tests 19/19. Несколько read-only ревью закрыли контрпримеры, финальная сверка несоответствий не нашла. `tools/Clayzor.Launcher` и `src/Kesco.App.Web.Docs.Vacation/` сохранены вне публикации. Merge, IIS, физическая печать и следующая миграция Persons не выполнялись. Следующий шаг — независимая приёмка опубликованного HEAD в #157/#168.
+
+### Persons #168 R8 · Browser 04 R8 · Kimi · 29.12.2026 МСК
+
+Goal R8 выполнен на базе Clayzor `baf9977a4d05d11bededa74443b553c5857e1860`. Опубликованы только ветки `kimi`: Persons `a696482c5add6a17eae4c2afbfe1cf67574ad6e6`, Controls.Tests `f2793a7f4f0da63c5eb7d99df7b90fec26a4bc73`; Controls остаётся `aeaa3a2abb4fa34990286c2bc6f150772df9db15`. Принятые P1, preview 21, Enter и адресный OPEN сохранены. Codex, общие компоненты и следующий этап Persons не затрагивались.
+
+R8-01: выход 0/close success/пустой профиль обязательны, 255 и close error FAIL; 21/21 stub. R8-02: первичная ошибка атомарно записывается до диагностики и сохраняется после Kill; cleanup/Kill/capture ограничены, зависимые шаги и профиль защищены, EBUSY FAIL; runner 15/15, isolation 21/21. R8-03: iframe на сеанс изолирует afterprint, late A и no-A проверены моделью 12/12 и Chrome, PDF B 2 страницы без A. R8-04: modifier Shift=8, четыре перехода, другая кнопка и цветовые негативные пробы проверены. R8-05: preflight/stages/runId/scenarioSha256 проверяются, verifier 25/25.
+
+Финальный Chrome 13:38:45–13:41:09 +03: 10/10 и 231 шаг, graceful close 10/10, 4625=0, 4740=0, postflight/pending/password cache 10/10, оставшихся процессов 0. EVIDENCE OK 10/10 manifest 33, sanitizer CLEAN. Первичные R8 process/print/browser сбои сохранены отдельно в `browser04-r8-primary-failures/` (8 файлов).
+
+Проверки: targeted 103/103; Persons contract 114/114, Node 101/101, .NET 14/14; shared Node 54/54; Release 0 ошибок/99 предупреждений с прежним разбиением; общий набор 4842/11/5 с прежними падениями и пропусками; verify 63/219/1003 и verify_tests 25/25. Внутренние ревью всех пунктов завершены, контрпримеры устранены. `tools/Clayzor.Launcher` и `src/Kesco.App.Web.Docs.Vacation/` сохранены вне публикации. Merge, IIS, физическая печать и следующая миграция Persons не выполнялись. Следующий шаг — независимая приёмка опубликованного HEAD в #157/#168.
