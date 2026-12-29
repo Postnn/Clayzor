@@ -116,10 +116,15 @@ SZ_EDITOR_DOCUMENT_PIN = {
     ".agents/skills/clayzor-document-forms/references/families.md": "0c32613f118c94237ab9749e9da9abb0fdd850b0adfee2c60ff0ea71c2d0af71",
     ".agents/skills/clayzor-document-forms/references/implementation.md": "506d237049fc4fb5b9c5a8f11ffaa11a86d82050c8c9e483d2d796d4d16eaffe",
 }
-DOCUMENT_PIN = {
+SZ_FAMILY_DOCUMENT_PIN = {
     **EIGHTH_DOCUMENT_PIN,
     ".agents/skills/clayzor-document-forms/references/families.md": "1518504085131e7572040c33c77857c4e37f7b08fd2713757962024ce6cbcd41",
     ".agents/skills/clayzor-document-forms/references/implementation.md": "c9efa79d2a066a1552d6354bb45c2f7f9e872d57bb1c8b8a709885a9aa82aa65",
+}
+DOCUMENT_PIN = {
+    **SZ_FAMILY_DOCUMENT_PIN,
+    ".agents/skills/clayzor-document-forms/references/families.md": "58d5718f890ac6c7ffe5be527959ad53baa490c30ab01be5947141acaf666594",
+    ".agents/skills/clayzor-document-forms/references/signatures.md": "bdd0d1b842e255acf21d0f826abf80c4eb79a32afe2f77b1310a24b9f3c7d1e2",
 }
 # Before SessionStart supported documents, Vacation shipped six files for manual reading.
 VACATION_PIN = {rel: sha for rel, sha in PREVIOUS_DOCUMENT_PIN.items()
@@ -194,9 +199,10 @@ def verified(root, *, version=CURRENT, legacy=False, previous_editor=False, prev
     document = DOCUMENT_DIR + "/SKILL.md" in pins
     require(rules.stat().st_size <= 256 * 1024, "AGENTS.md")
     if sz_profile is not None:
-        require(document and sz_profile in ("initial", "editor") and
+        require(document and sz_profile in ("initial", "editor", "family") and
                 not (eighth_documents or vacation or previous_documents), DOCUMENT_DIR)
-        specific = SZ_FIRST_DOCUMENT_PIN if sz_profile == "initial" else SZ_EDITOR_DOCUMENT_PIN
+        specific = {"initial": SZ_FIRST_DOCUMENT_PIN, "editor": SZ_EDITOR_DOCUMENT_PIN,
+                    "family": SZ_FAMILY_DOCUMENT_PIN}[sz_profile]
         pins = {**PIN, **UI_PIN, **EDITOR_PIN, **specific}
     if eighth_documents:
         require(document and not vacation and not previous_documents, DOCUMENT_DIR)
@@ -301,7 +307,7 @@ def session_context(root, code):
         if os.path.lexists(root / DOCUMENT_DIR):
             # Only SessionStart falls back. Installation and CLI checks still
             # require all current pins, including the seven references.
-            for profile in ("editor", "initial"):
+            for profile in ("family", "editor", "initial"):
                 try:
                     return context(verified(root, sz_profile=profile), code)
                 except (OSError, ValueError, RuntimeError):

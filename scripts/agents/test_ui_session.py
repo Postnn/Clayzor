@@ -134,7 +134,7 @@ class UiSession(unittest.TestCase):
         self.copy({**session.UI_PIN, **session.EDITOR_PIN, **session.DOCUMENT_PIN})
         (self.root/"AGENTS.md").write_bytes((REPO/"AGENTS.md").read_bytes())
         changed = [p for p, sha in session.EIGHTH_DOCUMENT_PIN.items() if session.DOCUMENT_PIN[p] != sha]
-        self.assertEqual(len(changed), 2)
+        self.assertEqual({Path(p).name for p in changed}, {"families.md", "implementation.md", "signatures.md"})
         old = {p: ("previous " + p).encode() for p in changed}
         pins = dict(session.EIGHTH_DOCUMENT_PIN)
         pins.update({p: hashlib.sha256(data).hexdigest() for p, data in old.items()})
