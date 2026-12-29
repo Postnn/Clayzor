@@ -1,6 +1,6 @@
 # SZ06 · два дочерних редактора и транзакция
 
-Реализуй оба локальных диалога в веб-форме. Вход определён владельцем и текущим вводом, включая СЗ без ID. Через `ClayDocumentSection<TRow>` отобрази независимые составы в `Sections` родителя. Произвольный числовой id из запроса не должен выбирать владельца. Сверь модели с [WorkOrder](https://github.com/Postnn/Clayzor.Lib.Web.Controls.Tests/blob/93e5b5f00a24089d8d070aeda55311e9a0db3bcc/Documents/Example/WorkOrderSqlSections.cs) и общими правилами секций.
+Реализуй оба локальных диалога в веб-форме. Вход определён владельцем и текущим вводом, включая СЗ без ID. Через `ClayDocumentSection<TRow>` отобрази независимые составы в `Sections` родителя. Произвольный числовой id из запроса не должен выбирать владельца. Сверь модели с [WorkOrder](https://github.com/Postnn/Clayzor.Lib.Web.Controls.Tests/blob/306986637bbb9d52a566c098cac807967430a3c1/Documents/Example/WorkOrderSqlSections.cs) и [общими правилами секций](../../../.agents/skills/clayzor-document-forms/references/sections.md). Для возврата после принятого изменения и при конфликте пройди [проверки живого редактора](../04_Lifecycle.md).
 
 ## SzPosition.aspx · НДС для SZ1–2
 

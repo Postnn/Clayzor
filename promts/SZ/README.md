@@ -1,6 +1,8 @@
 # Служебные записки · Clayzor
 
-[Стартовая команда Codex](START.md) · [Оркестратор SZ01–SZ13](00_SZ_Clayzor_Orchestrator.md) · [Промт реализации](01_Implementation.md) · [Проверка результата](06_Acceptance.md)
+[Уточнение для активного GOAL #172](START.md) · [Оркестратор SZ01–SZ13](00_SZ_Clayzor_Orchestrator.md) · [Промт реализации](01_Implementation.md) · [Проверка результата](06_Acceptance.md)
+
+[Задание #172](https://github.com/Postnn/Clayzor/issues/172) уже выполняется. [Хост опубликован](https://github.com/Postnn/Kesco.App.Web.Docs.SZ/commit/a2c8591adf8149de22147714bc71787e0fa47b74). Продолжай с фактического состояния. Актуальные версии модулей, порядок сохранения прогресса и дополнения к приёмке указаны в [оркестраторе](00_SZ_Clayzor_Orchestrator.md). Исторические версии в `sources.csv` нужны для сопоставления с исходным анализом.
 
 Самостоятельное веб-приложение на общей архитектуре ЭФ Clayzor. Деловые сценарии восстановлены по исходникам V3. Подтверждение фактических переходов, метаданных БД и разрешённых действий входит в реализацию.
 
@@ -17,4 +19,4 @@
 
 Общие материалы — [карта вызовов](02_Routes.md), [коммерческие расчёты](03_Commercial.md), [команды и подписи](04_Lifecycle.md), [хост и Launcher](05_Launcher.md), [skill электронных форм](../../.agents/skills/clayzor-document-forms/SKILL.md).
 
-Исходные данные — [115 ссылок на закреплённые версии](evidence/sources.csv), [87 объявлений](evidence/v3-fields.csv), [370 элементов разметки и вызовов](evidence/v3-ui.csv), [112 сценариев приёмки](evidence/cases.csv). Контроль комплекта и реестра выполняет [check.py](checks/check.py). Статусы будущей реализации не проставлены.
+Исходные данные — [115 ссылок на закреплённые версии](evidence/sources.csv), [87 объявлений](evidence/v3-fields.csv), [370 элементов разметки и вызовов](evidence/v3-ui.csv), [112 сценариев приёмки](evidence/cases.csv). Контроль комплекта и реестра выполняет [check.py](checks/check.py). Текущие результаты находятся в рабочем `evidence/review.csv`, дополнения — в `evidence/additional.md`.
