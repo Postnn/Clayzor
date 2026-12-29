@@ -106,6 +106,7 @@ class UiSession(unittest.TestCase):
             self.assertEqual(message.count("Встроен .agents/skills/"), 4)
             self.assertEqual(message.count(body), 1)
             self.assertIn("## Проверка следующего типа", message)
+            self.assertEqual(message.count("ReconcileAsync"), 1)
             self.assertNotIn("# Как подключать семейство", message)
             self.assertTrue(message.split()[-1].startswith("CZ135-"+client.upper()+"-"))
             self.assertLess(len(message.encode()), 24000)
@@ -134,8 +135,11 @@ class UiSession(unittest.TestCase):
         self.copy({**session.UI_PIN, **session.EDITOR_PIN, **session.DOCUMENT_PIN})
         (self.root/"AGENTS.md").write_bytes((REPO/"AGENTS.md").read_bytes())
         changed = [p for p, sha in session.EIGHTH_DOCUMENT_PIN.items() if session.DOCUMENT_PIN[p] != sha]
-        self.assertEqual({Path(p).name for p in changed}, {"families.md", "implementation.md", "signatures.md"})
+        self.assertEqual({Path(p).name for p in changed}, {"SKILL.md", "families.md", "implementation.md", "signatures.md"})
         old = {p: ("previous " + p).encode() for p in changed}
+        old[session.DOCUMENT_DIR + "/SKILL.md"] = (
+            b"---\nname: clayzor-document-forms\ndescription: prior release\n---\nEIGHTH BODY\n"
+        )
         pins = dict(session.EIGHTH_DOCUMENT_PIN)
         pins.update({p: hashlib.sha256(data).hexdigest() for p, data in old.items()})
         with patch.object(session, "EIGHTH_DOCUMENT_PIN", pins):
@@ -150,7 +154,10 @@ class UiSession(unittest.TestCase):
                 session.verified(self.root)
             for client in session.CLIENTS:
                 marker = "CZ135-" + client.upper() + "-00000000"
-                self.assertTrue(session.session_context(self.root, marker).endswith(marker))
+                result = session.session_context(self.root, marker)
+                self.assertTrue(result.endswith(marker))
+                self.assertEqual(result.count("EIGHTH BODY"), 1)
+                self.assertNotIn("ReconcileAsync", result)
 
     def test_previous_document_release_is_all_or_nothing(self):
         self.copy({**session.UI_PIN, **session.EDITOR_PIN, **session.DOCUMENT_PIN})
