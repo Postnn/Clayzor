@@ -25,6 +25,8 @@ END = "# <<< Clayzor SessionStart 135 <<<"
 
 # Previous stand-alone releases, normalized to LF. Never replace a local fork.
 PREVIOUS = {
+    "e833091163619645c5e30ec8883a483a1c161f1b3bffeff11118e264b83b75c9",  # SZ, editor profile
+    "7d0d6a05dac10d28a0eef9f14e72e24ba8277585fe5f445c61a649a7f2c9c364",  # SZ, initial profile
     "e8f9dd8ecc0492b48ba10f4f410f826c9caac334b45c2e833f682afa8e44d825",  # eighth integration
     "50c8757970c453cb0e350bafbc8db4f2809c189c6d29eaa43bc6db6e7447929f",  # seventh integration, first full document profile + Persons
     "dce75fcfc9e9af1f7bccad911565282c205dc2f73289a6c8c2f1eaf559b447ac",  # document forms before Persons UI support
