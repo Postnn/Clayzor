@@ -1,0 +1,17 @@
+{
+  "runId": "84ffc5c3-e583-49e5-b9e7-8799a2740689",
+  "scenario": "b0401-print-short",
+  "stage": "step",
+  "error": "Error: Проверка не пройдена: window.__nativePrintCalls===0",
+  "message": "Проверка не пройдена: window.__nativePrintCalls===0",
+  "stack": "Error: Проверка не пройдена: window.__nativePrintCalls===0\n    at file:///[workspace]/promts/Persons_Clayzor_Migration/evidence/browser04-r9.mjs:639:27",
+  "recordedAt": "2026-12-29T12:04:59.309Z",
+  "step": 2,
+  "action": "assert",
+  "execution": {
+    "runId": "84ffc5c3-e583-49e5-b9e7-8799a2740689",
+    "scenario": "b0401-print-short",
+    "startedAt": "2026-12-29T12:04:58.338Z",
+    "finishedAt": null
+  }
+}

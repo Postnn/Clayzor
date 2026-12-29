@@ -1,0 +1,15 @@
+{
+  "scenarios": 10,
+  "actionSteps": 240,
+  "realSqlConnections": 0,
+  "realRecipientCalls": 0,
+  "preferenceSaves": 0,
+  "unknownCommands": 0,
+  "blockedTransports": 0,
+  "backgroundOperationsPending": 0,
+  "openConnections": 0,
+  "cleanupErrors": 0,
+  "cleanupSkipped": 0,
+  "gracefulStops": 10,
+  "forcedTerminations": 0
+}

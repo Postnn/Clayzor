@@ -18,13 +18,44 @@ export async function withTimeout(promise, timeoutMs, message, onTimeout = null)
   }
 }
 
+export function diagnosticUrl(value) {
+  try {
+    const parsed = new URL(value);
+    return `${parsed.origin}${parsed.pathname}`;
+  } catch {
+    return String(value).replace(/[?#].*$/, '');
+  }
+}
+
+export function sanitizeDiagnostic(value, sensitiveValues = []) {
+  if (typeof value === 'string') {
+    let text = value;
+    for (const secret of sensitiveValues.filter(item => typeof item === 'string' && item.length > 0))
+      text = text.split(secret).join('[redacted]');
+    return text.replace(/https?:\/\/[^\s<>"')]+|\/__browser04\/[^\s<>"')]+/g,
+      candidate => diagnosticUrl(candidate));
+  }
+  if (Array.isArray(value)) return value.map(item => sanitizeDiagnostic(item, sensitiveValues));
+  if (value && typeof value === 'object') {
+    return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, sanitizeDiagnostic(item, sensitiveValues)]));
+  }
+  return value;
+}
+
+function sanitizedError(error, sensitiveValues) {
+  const safe = new Error(sanitizeDiagnostic(error?.message ?? String(error), sensitiveValues));
+  safe.name = sanitizeDiagnostic(error?.name ?? 'Error', sensitiveValues);
+  safe.stack = sanitizeDiagnostic(error?.stack ?? `${safe.name}: ${safe.message}`, sensitiveValues);
+  return safe;
+}
+
 export async function fetchBounded(url, { fetchImpl = fetch, timeoutMs = 5000, ...init } = {}) {
   const controller = new AbortController();
   if (init.signal?.aborted) controller.abort();
   else init.signal?.addEventListener('abort', () => controller.abort(), { once: true });
   const response = await withTimeout(
     Promise.resolve().then(() => fetchImpl(url, { ...init, signal: controller.signal })),
-    timeoutMs, `HTTP timeout: ${url}`, () => controller.abort());
+    timeoutMs, `HTTP timeout: ${diagnosticUrl(url)}`, () => controller.abort());
   return response;
 }
 
@@ -34,10 +65,10 @@ export async function fetchJsonBounded(url, { fetchImpl = fetch, timeoutMs = 500
   else init.signal?.addEventListener('abort', () => controller.abort(), { once: true });
   const response = await withTimeout(
     Promise.resolve().then(() => fetchImpl(url, { ...init, signal: controller.signal })),
-    timeoutMs, `HTTP timeout: ${url}`, () => controller.abort());
-  if (!response.ok) throw new Error(`HTTP ${response.status}: ${url}`);
+    timeoutMs, `HTTP timeout: ${diagnosticUrl(url)}`, () => controller.abort());
+  if (!response.ok) throw new Error(`HTTP ${response.status}: ${diagnosticUrl(url)}`);
   return await withTimeout(Promise.resolve().then(() => response.json()), timeoutMs,
-    `HTTP JSON timeout: ${url}`, () => controller.abort());
+    `HTTP JSON timeout: ${diagnosticUrl(url)}`, () => controller.abort());
 }
 
 export async function waitForPageTarget({ listTargets, timeoutMs = 30000, requestTimeoutMs = 5000,
@@ -62,10 +93,11 @@ export async function runCleanupSteps(steps, { timeoutMs = 5000, abortGraceMs = 
   const states = new Map();
   for (const step of steps) {
     const dependencies = step.dependsOn ?? [];
-    if (dependencies.some(name => !states.get(name)?.ok || !states.get(name)?.settled) ||
-        step.shouldRun && !step.shouldRun(states)) {
-      errors.skipped.push({ step: step.name });
-      states.set(step.name, { ok: false, settled: true, skipped: true });
+    const blockedBy = dependencies.filter(name => !states.get(name)?.ok || !states.get(name)?.settled);
+    if (blockedBy.length || step.shouldRun && !step.shouldRun(states)) {
+      const reason = blockedBy.length ? `dependency:${blockedBy.join(',')}` : 'shouldRun:false';
+      errors.skipped.push({ step: step.name, reason });
+      states.set(step.name, { ok: false, settled: true, skipped: true, reason });
       continue;
     }
     const controller = new AbortController();
@@ -97,42 +129,67 @@ export async function runCleanupSteps(steps, { timeoutMs = 5000, abortGraceMs = 
 }
 
 export function createFailureRecorder({ output, name, runId, timeoutMs = 3000,
-  writeFileImpl = writeFile, renameImpl = rename }) {
+  writeFileImpl = writeFile, renameImpl = rename, sensitiveValues = [] }) {
   const failurePath = `${output}/${name}-failure.json`;
+  const finalFailurePath = `${output}/${name}-failure-final.json`;
+  const fallbackPath = `${failurePath}.fallback.json`;
   const evidenceErrors = [];
-  let chain = Promise.resolve();
   let primary = null;
+  let primaryWrite = null;
+  let finalWrite = null;
   const startedAt = new Date().toISOString();
-  const writePayload = payload => {
-    chain = chain.then(async () => {
-      const controller = new AbortController();
-      const temporary = `${failurePath}.${randomUUID()}.tmp`;
-      try {
-        await withTimeout((async () => {
-          await writeFileImpl(temporary, JSON.stringify(payload, null, 2), { signal: controller.signal });
-          if (controller.signal.aborted) return;
-          await renameImpl(temporary, failurePath);
-        })(), timeoutMs, 'Failure evidence write timeout', () => controller.abort());
-      } catch (error) {
-        evidenceErrors.push(String(error));
-        console.error(`Не удалось записать ${failurePath}: ${error}`);
-      }
-    });
-    return chain;
-  };
+  const safePayload = payload => sanitizeDiagnostic(payload, sensitiveValues);
+  async function fallback(path, payload) {
+    const target = `${path}.fallback.json`;
+    const controller = new AbortController();
+    try {
+      await withTimeout(writeFileImpl(target, JSON.stringify(safePayload(payload), null, 2),
+        { signal: controller.signal }), timeoutMs, 'Failure fallback write timeout', () => controller.abort());
+    } catch (error) {
+      const safe = sanitizedError(error, sensitiveValues);
+      evidenceErrors.push(`fallback: ${safe}`);
+      console.error(`Не удалось записать резервную диагностику ${target}: ${safe}`);
+    }
+  }
+  async function writePayload(path, payload) {
+    const controller = new AbortController();
+    const temporary = `${path}.${randomUUID()}.tmp`;
+    try {
+      await withTimeout((async () => {
+        await writeFileImpl(temporary, JSON.stringify(safePayload(payload), null, 2), { signal: controller.signal });
+        if (controller.signal.aborted) return;
+        await renameImpl(temporary, path);
+      })(), timeoutMs, 'Failure evidence write timeout', () => controller.abort());
+    } catch (error) {
+      const safe = sanitizedError(error, sensitiveValues);
+      evidenceErrors.push(String(safe));
+      console.error(`Не удалось записать ${path}: ${safe}`);
+      await fallback(path, payload);
+    }
+  }
   return {
     failurePath,
+    finalFailurePath,
+    fallbackPath,
     evidenceErrors,
-    async record(error, stage, extra = {}) {
-      if (primary) return;
-      primary = { runId, scenario: name, stage, error: String(error), message: error?.message ?? null,
-        stack: error?.stack ?? null, recordedAt: new Date().toISOString(), ...extra };
-      console.error(`Browser04 primary failure runId=${runId} scenario=${name} stage=${stage}: ${error}`);
-      await writePayload({ ...primary, execution: { runId, scenario: name, startedAt, finishedAt: null } });
+    sanitizeError: error => sanitizedError(error, sensitiveValues),
+    record(error, stage, extra = {}) {
+      if (primary) return primaryWrite;
+      primary = safePayload({ runId, scenario: name, stage, error: String(error), message: error?.message ?? null,
+        stack: error?.stack ?? null, recordedAt: new Date().toISOString(), ...extra });
+      console.error(`Browser04 primary failure runId=${runId} scenario=${name} stage=${stage}: ${primary.error}`);
+      primaryWrite = writePayload(failurePath,
+        { ...primary, execution: { runId, scenario: name, startedAt, finishedAt: null } });
+      return primaryWrite;
     },
-    async finalize(extra = {}) {
+    finalize(extra = {}) {
       if (!primary) throw new Error('Primary failure is not recorded');
-      await writePayload({ ...primary, ...extra, primary });
+      if (finalWrite) return finalWrite;
+      finalWrite = (async () => {
+        await primaryWrite;
+        await writePayload(finalFailurePath, { ...primary, ...extra, primary });
+      })();
+      return finalWrite;
     }
   };
 }
@@ -155,9 +212,15 @@ export async function handleStepFailure({ error, index, step, steps, recorder, c
 }
 
 export function createExternalAbortHandler({ recorder, onExit = code => process.exit(code) }) {
-  return async signal => {
-    await recorder.record(new Error(`External abort: ${signal}`), 'external-abort');
-    onExit(1);
+  let aborting = null;
+  return signal => {
+    if (!aborting) {
+      aborting = (async () => {
+        await recorder.record(new Error(`External abort: ${signal}`), 'external-abort');
+        onExit(1);
+      })();
+    }
+    return aborting;
   };
 }
 

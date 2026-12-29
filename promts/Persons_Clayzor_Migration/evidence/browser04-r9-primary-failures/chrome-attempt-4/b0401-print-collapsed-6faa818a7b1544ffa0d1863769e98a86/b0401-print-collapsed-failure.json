@@ -1,0 +1,17 @@
+{
+  "runId": "6faa818a-7b15-44ff-a0d1-863769e98a86",
+  "scenario": "b0401-print-collapsed",
+  "stage": "step",
+  "error": "Error: Ожидание не выполнено: getComputedStyle(document.querySelector('.clay-filter-section__body')).display==='none' && !window.__dossierPrintRoot() && !document.body.classList.contains('persons-printing')",
+  "message": "Ожидание не выполнено: getComputedStyle(document.querySelector('.clay-filter-section__body')).display==='none' && !window.__dossierPrintRoot() && !document.body.classList.contains('persons-printing')",
+  "stack": "Error: Ожидание не выполнено: getComputedStyle(document.querySelector('.clay-filter-section__body')).display==='none' && !window.__dossierPrintRoot() && !document.body.classList.contains('persons-printing')\n    at file:///[workspace]/promts/Persons_Clayzor_Migration/evidence/browser04-r9.mjs:561:48",
+  "recordedAt": "2026-12-29T12:22:11.292Z",
+  "step": 15,
+  "action": "wait",
+  "execution": {
+    "runId": "6faa818a-7b15-44ff-a0d1-863769e98a86",
+    "scenario": "b0401-print-collapsed",
+    "startedAt": "2026-12-29T12:21:55.274Z",
+    "finishedAt": null
+  }
+}

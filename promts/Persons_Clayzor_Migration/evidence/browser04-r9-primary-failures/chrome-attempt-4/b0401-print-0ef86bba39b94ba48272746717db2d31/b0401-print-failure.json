@@ -1,0 +1,17 @@
+{
+  "runId": "0ef86bba-39b9-4ba4-8272-746717db2d31",
+  "scenario": "b0401-print",
+  "stage": "step",
+  "error": "Error: Ожидание не выполнено: !window.__dossierPrintRoot() && !document.body.classList.contains('persons-printing')",
+  "message": "Ожидание не выполнено: !window.__dossierPrintRoot() && !document.body.classList.contains('persons-printing')",
+  "stack": "Error: Ожидание не выполнено: !window.__dossierPrintRoot() && !document.body.classList.contains('persons-printing')\n    at file:///[workspace]/promts/Persons_Clayzor_Migration/evidence/browser04-r9.mjs:561:48",
+  "recordedAt": "2026-12-29T12:23:25.583Z",
+  "step": 15,
+  "action": "wait",
+  "execution": {
+    "runId": "0ef86bba-39b9-4ba4-8272-746717db2d31",
+    "scenario": "b0401-print",
+    "startedAt": "2026-12-29T12:23:09.776Z",
+    "finishedAt": null
+  }
+}
