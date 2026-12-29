@@ -1,4 +1,4 @@
-import { spawn, spawnSync } from 'node:child_process';
+import { spawnSync } from 'node:child_process';
 import { win32 as pathWin32 } from 'node:path';
 
 function normalizeProfile(profile) {
@@ -8,15 +8,17 @@ function normalizeProfile(profile) {
 
 function commandArguments(commandLine) {
   const args = [];
-  let current = '', quoted = false, slashes = 0;
+  let current = '', quoted = false, slashes = 0, started = false;
   const flush = () => {
-    if (!current) return;
+    if (!started) return;
     args.push(current);
     current = '';
+    started = false;
   };
   for (const character of commandLine) {
-    if (character === '\\') { slashes++; continue; }
+    if (character === '\\') { slashes++; started = true; continue; }
     if (character === '"') {
+      started = true;
       current += '\\'.repeat(Math.floor(slashes / 2));
       if (slashes % 2) current += '"';
       else quoted = !quoted;
@@ -29,36 +31,42 @@ function commandArguments(commandLine) {
       flush();
       continue;
     }
+    started = true;
     current += '\\'.repeat(slashes);
     slashes = 0;
     current += character;
   }
   current += '\\'.repeat(slashes);
   flush();
-  return args;
+  return { args, unterminatedQuote: quoted };
 }
 
 function profileArgument(commandLine) {
-  const args = commandArguments(commandLine);
+  const { args, unterminatedQuote } = commandArguments(commandLine);
+  if (unterminatedQuote) return { state: 'invalid', value: null };
   const values = [];
   for (let index = 0; index < args.length; index++) {
     const argument = args[index].toLowerCase();
-    if (argument === '--user-data-dir' && index + 1 < args.length) values.push(args[++index]);
-    else if (argument.startsWith('--user-data-dir=')) values.push(args[index].slice('--user-data-dir='.length));
+    if (argument === '--') break;
+    const match = argument.match(/^(?:--|-|\/)(?:user-data-dir)(?:=(.*))?$/i);
+    if (!match) continue;
+    if (match[1] !== undefined) {
+      if (!match[1]) return { state: 'invalid', value: null };
+      values.push(match[1]);
+      continue;
+    }
+    if (index + 1 >= args.length || !args[index + 1] || args[index + 1].startsWith('--'))
+      return { state: 'invalid', value: null };
+    values.push(args[++index]);
   }
-  return values.length === 1 && values[0] ? normalizeProfile(values[0]) : null;
-}
-
-function taskkill(spawnImpl, id) {
-  const child = spawnImpl('taskkill', ['/pid', String(id), '/t', '/f'], { stdio: 'ignore' });
-  return new Promise(resolve => {
-    child.once('error', error => resolve({ exitCode: null, error: String(error) }));
-    child.once('exit', exitCode => resolve({ exitCode, error: null }));
-  });
+  if (values.length > 1) return { state: 'invalid', value: null };
+  return values.length === 1
+    ? { state: 'value', value: normalizeProfile(values[0]) }
+    : { state: 'none', value: null };
 }
 
 export async function stopOwnedChrome({ browser, browserExitPromise, profile, gracefulClose = null,
-  spawnImpl = spawn, spawnSyncImpl = spawnSync,
+  spawnSyncImpl = spawnSync,
   waitImpl = async (promise, timeout) => {
     let timer;
     return await Promise.race([promise, new Promise(resolve => { timer = setTimeout(() => resolve(null), timeout); })])
@@ -78,11 +86,11 @@ export async function stopOwnedChrome({ browser, browserExitPromise, profile, gr
       evidence.gracefulStopError = String(error);
     }
   }
-  const profileLiteral = profile.replaceAll("'", "''");
   const expectedProfile = normalizeProfile(profile);
+  const profileHint = expectedProfile;
   function inventory() {
     const query = spawnSyncImpl('powershell.exe', ['-NoProfile', '-Command',
-      `$profile='${profileLiteral}'; $items=@(Get-CimInstance Win32_Process -Filter "Name='chrome.exe'" | Where-Object { $_.CommandLine -and $_.CommandLine.Contains($profile) } | Select-Object ProcessId,Name,CommandLine); [pscustomobject]@{items=$items} | ConvertTo-Json -Depth 3 -Compress`
+      "$items=@(Get-CimInstance Win32_Process -Filter \"Name='chrome.exe'\" | Select-Object ProcessId,Name,CommandLine,CreationDate); [pscustomobject]@{items=$items} | ConvertTo-Json -Depth 3 -Compress"
     ], { encoding: 'utf8', timeout: 10000 });
     if (query.error) return { entries: [], error: String(query.error) };
     if (query.status !== 0) return { entries: [], error: query.stderr?.trim() || `PowerShell exit ${query.status}` };
@@ -91,12 +99,20 @@ export async function stopOwnedChrome({ browser, browserExitPromise, profile, gr
     try {
       const parsed = JSON.parse(query.stdout);
       if (!parsed || !Array.isArray(parsed.items)) return { entries: [], error: 'Некорректный ответ инвентаризации процессов' };
-      const entries = parsed.items.map(item => ({ id: Number(item.ProcessId), name: item.Name, commandLine: item.CommandLine,
-        profile: profileArgument(item.CommandLine) }));
-      if (entries.some(item => !Number.isInteger(item.id) || item.id <= 0 || item.name.toLowerCase() !== 'chrome.exe' ||
-          item.profile !== expectedProfile))
-        return { entries: [], error: 'Инвентаризация содержит чужой процесс или PID' };
-      return { entries, error: null };
+      const entries = [];
+      const errors = [];
+      for (const item of parsed.items) {
+        const id = Number(item.ProcessId);
+        if (!Number.isInteger(id) || id <= 0 || typeof item.Name !== 'string' ||
+            item.Name.toLowerCase() !== 'chrome.exe' || typeof item.CommandLine !== 'string')
+          return { entries: [], error: 'Некорректная запись инвентаризации процессов' };
+        const argument = profileArgument(item.CommandLine);
+        if (argument.state === 'value' && argument.value === expectedProfile)
+          entries.push({ id, name: item.Name, commandLine: item.CommandLine, creationDate: item.CreationDate ?? null });
+        else if (argument.state !== 'value' && item.CommandLine.toLowerCase().replaceAll('/', '\\').includes(profileHint))
+          errors.push(`Неоднозначный профиль процесса PID ${id}`);
+      }
+      return { entries, error: errors.join('; ') || null };
     } catch (error) {
       return { entries: [], error: String(error) };
     }
@@ -107,48 +123,22 @@ export async function stopOwnedChrome({ browser, browserExitPromise, profile, gr
   }
   const initial = inventory();
   recordInventoryError(initial);
-  const root = initial.entries.find(item => item.id === browser.pid);
-  if (!initial.error && browser.exitCode === null && browser.signalCode === null) {
-    if (root) {
-      const stopped = await taskkill(spawnImpl, browser.pid);
-      evidence.taskkillExitCode = stopped.exitCode;
-      evidence.taskkillError = stopped.error;
-    } else {
-      evidence.ownerValidationErrors.push('Корневой Chrome не подтверждён по PID и временному профилю');
-    }
-  }
+  if (initial.entries.length && !evidence.gracefulStopSucceeded)
+    evidence.ownerValidationErrors.push('Принадлежность процессов конкретному запуску не подтверждена; taskkill отключён');
   const exit = await waitImpl(browserExitPromise, 15000);
   evidence.chromeExitCode = exit?.chromeExitCode ?? null;
   evidence.chromeSignal = exit?.chromeSignal ?? null;
   evidence.chromeError = exit?.chromeError ?? null;
-  if (!initial.error) {
-    const remaining = inventory();
-    if (!recordInventoryError(remaining)) {
-      for (const item of remaining.entries) {
-        const current = inventory();
-        if (recordInventoryError(current)) break;
-        if (!current.entries.some(candidate => candidate.id === item.id)) {
-          evidence.stalePidsSkipped.push(item.id);
-          continue;
-        }
-        evidence.descendantStops.push({ id: item.id, ...await taskkill(spawnImpl, item.id) });
-      }
-    }
-  }
   const final = inventory();
   recordInventoryError(final);
   evidence.profileChromeProcessIds = final.entries.map(item => item.id);
-  if (evidence.taskkillError) evidence.terminationErrors.push(evidence.taskkillError);
-  if (evidence.taskkillExitCode !== null && evidence.taskkillExitCode !== 0 && evidence.taskkillExitCode !== 128)
-    evidence.terminationErrors.push(`taskkill root exit ${evidence.taskkillExitCode}`);
-  for (const stopped of evidence.descendantStops) {
-    if (stopped.error || stopped.exitCode !== 0 && stopped.exitCode !== 128)
-      evidence.terminationErrors.push(`taskkill descendant exit ${stopped.exitCode}: ${stopped.error || 'код ошибки'}`);
-  }
+  evidence.stalePidsSkipped = initial.entries.map(item => item.id)
+    .filter(id => !evidence.profileChromeProcessIds.includes(id));
+  if (final.entries.length)
+    evidence.terminationErrors.push('Остались процессы временного профиля; taskkill отключён');
   evidence.profileQueryError = evidence.ownerValidationErrors.join('; ') || null;
   evidence.chromeStopped = exit?.chromeExited === true && evidence.profileChromeProcessIds.length === 0 &&
-    !evidence.profileQueryError && evidence.terminationErrors.length === 0 &&
-    (evidence.taskkillExitCode === null || evidence.taskkillExitCode === 0 || evidence.taskkillExitCode === 128);
-  evidence.stopFailure = !evidence.chromeStopped || Boolean(evidence.chromeError);
+    !evidence.profileQueryError && evidence.terminationErrors.length === 0 && !evidence.chromeError;
+  evidence.stopFailure = !evidence.chromeStopped;
   return evidence;
 }

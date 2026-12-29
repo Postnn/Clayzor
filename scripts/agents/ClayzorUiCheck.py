@@ -304,7 +304,7 @@ METHODS = {
 JS = """ClayDraftRam ClayEditorFocusScope ClayEditorScope ClayFieldChange ClayGridPrint
 ClaySelectAdvancedSearch ClaySelectDraftText ClayTooltipViewport ClayTransientSensitiveInputs
 ClayTreeKeyboard ClayTreePanel InventoryParentRefresh PhoneTemplateDraftStreams UsersPhotoCrop""".split()
-PERSONS_JS = ["personsDossierPrint", "browser04Process"]
+PERSONS_JS = ["personsDossierPrint", "browser04Process", "browser04Runner"]
 
 
 def read_trx(trx, expected):

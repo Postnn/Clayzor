@@ -87,8 +87,10 @@ class VerifyBrowser04EvidenceTests(unittest.TestCase):
             test_id = f"test-{index}"
             start = f"2026-12-29T00:{index:02d}:00+00:00"
             finish = f"2026-12-29T00:{index:02d}:30+00:00"
-            ET.SubElement(results, "UnitTestResult", testId=test_id, testName=method,
-                          outcome="Passed", startTime=start, endTime=finish)
+            result = ET.SubElement(results, "UnitTestResult", testId=test_id, testName=method,
+                                   outcome="Passed", startTime=start, endTime=finish)
+            output = ET.SubElement(result, "Output")
+            ET.SubElement(output, "StdOut").text = f"Browser04-RunId: {self.run_ids[index]}"
             definition = ET.SubElement(definitions, "UnitTest", id=test_id)
             ET.SubElement(definition, "TestMethod", name=method)
             data = {
@@ -98,20 +100,34 @@ class VerifyBrowser04EvidenceTests(unittest.TestCase):
                     "startedAt": f"2026-12-29T00:{index:02d}:05+00:00",
                     "finishedAt": f"2026-12-29T00:{index:02d}:10+00:00",
                 },
+                "steps": [{"step": 1, "action": "wait", "result": "PASS"}],
+                "exceptions": [],
+                "networkFailures": [],
                 "isolation": {
-                    "seal": {"postflightCompleted": False},
-                    "postflight": {"postflightCompleted": True},
-                    "final": {"postflightCompleted": True, "openConnections": 0,
+                    "seal": {"postflightCompleted": False, "isolated": True},
+                    "postflight": {"postflightCompleted": True, "isolated": True,
+                                   "openConnections": 0, "backgroundOperationsPending": 0},
+                    "final": {"postflightCompleted": True, "isolated": True, "openConnections": 0,
                               "backgroundOperationsPending": 0},
-                    "observations": [None] * 40,
+                    "observations": [
+                        *[{"phase": "sealed", "snapshot": {"postflightCompleted": False, "isolated": True,
+                            "openConnections": 2, "backgroundOperationsPending": 0}} for _ in range(20)],
+                        *[{"phase": "completed", "snapshot": {"postflightCompleted": True, "isolated": True,
+                            "openConnections": 0, "backgroundOperationsPending": 0}} for _ in range(20)]
+                    ],
                     "stopEvidence": {"profileQueryError": None, "taskkillError": None,
-                                     "terminationErrors": [], "chromeStopped": True,
+                                     "taskkillExitCode": None, "ownerValidationErrors": [], "descendantStops": [],
+                                     "terminationErrors": [], "chromeStopped": True, "stopFailure": False,
+                                     "chromeError": None, "chromeExitCode": 0,
                                      "gracefulStopAttempted": True, "gracefulStopSucceeded": True,
                                      "gracefulStopError": None, "profileChromeProcessIds": []},
                     "passwordCache": {"blank": False, "timestampType": "string"},
+                    "cleanupErrors": [],
                 },
             }
             (self.evidence / name).write_text(json.dumps(data), encoding="utf-8")
+            scenario = self.root / f"browser04-r7-{Path(name).stem.split('-', 1)[1]}.json"
+            scenario.write_text(json.dumps([{"wait": "true"}]), encoding="utf-8")
         ET.ElementTree(run).write(self.trx, encoding="utf-8", xml_declaration=True)
         self.write_manifest()
 
@@ -152,6 +168,75 @@ class VerifyBrowser04EvidenceTests(unittest.TestCase):
         self.update_json("b0402-enter.json", lambda data: data["execution"].update(
             runId=self.run_ids[0]))
         with self.assertRaisesRegex(AssertionError, "Повторный runId"):
+            browser04_evidence.verify(self.evidence, self.trx)
+
+    def test_stop_status_root_code_and_chrome_error_are_rejected(self):
+        for field, value in [("stopFailure", True), ("taskkillExitCode", 255), ("chromeError", "spawn failed")]:
+            with self.subTest(field=field):
+                self.write_fixture()
+                self.update_json("b0402-enter.json", lambda data: data["isolation"]["stopEvidence"].update(
+                    **{field: value}))
+                with self.assertRaises(AssertionError):
+                    browser04_evidence.verify(self.evidence, self.trx)
+
+    def test_non_isolated_final_is_rejected(self):
+        self.update_json("b0402-enter.json", lambda data: data["isolation"]["final"].update(isolated=False))
+        with self.assertRaises(AssertionError):
+            browser04_evidence.verify(self.evidence, self.trx)
+
+    def test_descendant_and_owner_errors_are_rejected(self):
+        mutations = [
+            lambda stop: stop.update(descendantStops=[{"id": 200, "exitCode": 255, "error": None}]),
+            lambda stop: stop.update(descendantStops=[{"id": 200, "exitCode": 0, "error": "denied"}]),
+            lambda stop: stop.update(ownerValidationErrors=["mismatch"])
+        ]
+        for mutation in mutations:
+            with self.subTest(mutation=mutation):
+                self.write_fixture()
+                self.update_json("b0402-enter.json", lambda data: mutation(data["isolation"]["stopEvidence"]))
+                with self.assertRaises(AssertionError):
+                    browser04_evidence.verify(self.evidence, self.trx)
+
+    def test_observation_phase_isolation_and_pending_are_rejected(self):
+        mutations = [
+            lambda data: data["isolation"]["observations"][0].update(phase="completed"),
+            lambda data: data["isolation"]["observations"][5]["snapshot"].update(isolated=False),
+            lambda data: data["isolation"]["observations"][5]["snapshot"].update(backgroundOperationsPending=1),
+            lambda data: data["isolation"]["postflight"].update(backgroundOperationsPending=1)
+        ]
+        for mutation in mutations:
+            with self.subTest(mutation=mutation):
+                self.write_fixture()
+                self.update_json("b0402-enter.json", mutation)
+                with self.assertRaises(AssertionError):
+                    browser04_evidence.verify(self.evidence, self.trx)
+
+    def test_replaced_run_id_is_rejected_after_manifest_recalculation(self):
+        self.update_json("b0402-enter.json", lambda data: data["execution"].update(
+            runId="11111111-1111-4111-8111-111111111111"))
+        with self.assertRaisesRegex(AssertionError, "runId не принадлежит результату TRX"):
+            browser04_evidence.verify(self.evidence, self.trx)
+
+    def test_failed_or_reordered_scenario_step_is_rejected(self):
+        for action, result in [("wait", "FAIL"), ("click", "PASS")]:
+            with self.subTest(action=action, result=result):
+                self.write_fixture()
+                self.update_json("b0402-enter.json", lambda data: data["steps"][0].update(
+                    action=action, result=result))
+                with self.assertRaises(AssertionError):
+                    browser04_evidence.verify(self.evidence, self.trx)
+
+    def test_descendant_exit_zero_and_128_are_accepted(self):
+        for exit_code in [0, 128]:
+            with self.subTest(exit_code=exit_code):
+                self.write_fixture()
+                self.update_json("b0402-enter.json", lambda data: data["isolation"]["stopEvidence"].update(
+                    descendantStops=[{"id": 200, "exitCode": exit_code, "error": None}]))
+                self.assertEqual((10, 10), browser04_evidence.verify(self.evidence, self.trx))
+
+    def test_unlisted_log_is_rejected(self):
+        (self.evidence / "untracked.log").write_text("unexpected", encoding="utf-8")
+        with self.assertRaisesRegex(AssertionError, "Манифест не совпадает с каталогом"):
             browser04_evidence.verify(self.evidence, self.trx)
 
     def test_manifest_cannot_hash_another_directory(self):

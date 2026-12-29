@@ -1,0 +1,27 @@
+✔ empty process inventory fails without killing any PID (2.1693ms)
+✔ failed inventory fails without killing any PID (0.2288ms)
+✔ an already exited browser with an empty profile is stopped (0.1131ms)
+✔ graceful DevTools close succeeds without taskkill (0.4555ms)
+✔ failed graceful close has no forced fallback (0.2634ms)
+✔ owned root and descendants remaining after close fail without killing (0.626ms)
+✔ stale owned PIDs are diagnosed but never killed (0.1608ms)
+✔ root from another profile is ignored and not killed (0.1589ms)
+✔ common profile prefix is not ownership (0.3366ms)
+✔ profile switch after end of options cannot select a process (0.3046ms)
+✔ dangling duplicate user-data-dir cannot select a process (0.19ms)
+✔ repeated and empty user-data-dir arguments fail closed (2.9563ms)
+✔ profile text in another argument is not ownership (0.167ms)
+✔ same PID and profile with a new creation time is never killed (0.1289ms)
+✔ reassigned PID with a different profile is not killed (0.0724ms)
+✔ Chromium single-dash and slash profile switches cannot be missed (0.1787ms)
+✔ quoted profile path with spaces and case normalization succeeds (0.1736ms)
+✔ taskkill 255 and 128 cannot be mistaken for runner success (0.1844ms)
+✔ browser exit error remains a failure with an empty inventory (0.0792ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 19
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 80.0618

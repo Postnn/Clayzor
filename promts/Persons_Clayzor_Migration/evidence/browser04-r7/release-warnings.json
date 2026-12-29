@@ -1,0 +1,9 @@
+{
+  "command": "dotnet build Clayzor.sln -c Release --no-restore -m:1",
+  "configuration": "Release",
+  "errors": 0,
+  "warningSummary": 99,
+  "warningOccurrences": 198,
+  "codes": { "CS0162": 2, "NU1902": 30, "NU1903": 166 },
+  "comparison": "Same command and occurrence counts as the R6 Release log; no warnings reference the R7 changed source files."
+}

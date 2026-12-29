@@ -1,0 +1,23 @@
+{
+  "kind": "Browser04 R7 primary failure outputs",
+  "processStub": {
+    "command": "node --test --test-timeout=10000 browser04Process.test.mjs",
+    "base": "R6 stopOwnedChrome before the R7 fix",
+    "result": { "total": 16, "passed": 13, "failed": 3 },
+    "failedCases": [
+      "profile switch after end of options cannot select a process",
+      "dangling duplicate user-data-dir cannot select a process",
+      "same PID and profile with a new creation time cannot select a process"
+    ],
+    "reason": "Each case invoked the injected taskkill and returned stopFailure=false before the fix"
+  },
+  "browserRun": {
+    "command": "dotnet test tests/Clayzor.Lib.Web.Controls.Tests -c Release --no-build --filter FullyQualifiedName~PersonsBrowser04Tests",
+    "runId": "582c1e74-0808-4016-a5d4-a2a1706207f1",
+    "result": { "total": 10, "passed": 9, "failed": 1 },
+    "failedMethod": "B0404MobileFiltersDoNotOverlapResults",
+    "reason": "The negative color probe compared a saved outline with a fresh animated background; the saved snapshot itself has equal outlineColor/backgroundColor",
+    "fix": "Compare outlineColor and backgroundColor within the same saved forced-colors state"
+  },
+  "sanitization": "sanitize-browser04.py applied to the captured Node output and browser TRX/JSON"
+}
