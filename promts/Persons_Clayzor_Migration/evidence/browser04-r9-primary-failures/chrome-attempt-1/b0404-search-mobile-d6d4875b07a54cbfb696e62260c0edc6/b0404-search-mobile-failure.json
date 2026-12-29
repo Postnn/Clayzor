@@ -1,0 +1,17 @@
+{
+  "runId": "d6d4875b-07a5-4cbf-b696-e62260c0edc6",
+  "scenario": "b0404-search-mobile",
+  "stage": "step",
+  "error": "Error: {\"exceptionId\":2,\"text\":\"Uncaught\",\"lineNumber\":0,\"columnNumber\":209,\"scriptId\":\"29\",\"stackTrace\":{\"callFrames\":[{\"functionName\":\"\",\"scriptId\":\"29\",\"url\":\"\",\"lineNumber\":0,\"columnNumber\":209}]},\"exception\":{\"type\":\"object\",\"subtype\":\"error\",\"className\":\"TypeError\",\"description\":\"TypeError: window.__focusSibling is not a function\\n    at <anonymous>:1:210\",\"objectId\":\"-6959316828295871371.2.3\"}}",
+  "message": "{\"exceptionId\":2,\"text\":\"Uncaught\",\"lineNumber\":0,\"columnNumber\":209,\"scriptId\":\"29\",\"stackTrace\":{\"callFrames\":[{\"functionName\":\"\",\"scriptId\":\"29\",\"url\":\"\",\"lineNumber\":0,\"columnNumber\":209}]},\"exception\":{\"type\":\"object\",\"subtype\":\"error\",\"className\":\"TypeError\",\"description\":\"TypeError: window.__focusSibling is not a function\\n    at <anonymous>:1:210\",\"objectId\":\"-6959316828295871371.2.3\"}}",
+  "stack": "Error: {\"exceptionId\":2,\"text\":\"Uncaught\",\"lineNumber\":0,\"columnNumber\":209,\"scriptId\":\"29\",\"stackTrace\":{\"callFrames\":[{\"functionName\":\"\",\"scriptId\":\"29\",\"url\":\"\",\"lineNumber\":0,\"columnNumber\":209}]},\"exception\":{\"type\":\"object\",\"subtype\":\"error\",\"className\":\"TypeError\",\"description\":\"TypeError: window.__focusSibling is not a function\\n    at <anonymous>:1:210\",\"objectId\":\"-6959316828295871371.2.3\"}}\n    at evaluate (file:///[workspace]/promts/Persons_Clayzor_Migration/evidence/browser04-r9.mjs:276:40)\n    at async file:///[workspace]/promts/Persons_Clayzor_Migration/evidence/browser04-r9.mjs:672:66",
+  "recordedAt": "2026-12-29T12:04:41.400Z",
+  "step": 4,
+  "action": "eval",
+  "execution": {
+    "runId": "d6d4875b-07a5-4cbf-b696-e62260c0edc6",
+    "scenario": "b0404-search-mobile",
+    "startedAt": "2026-12-29T12:04:38.007Z",
+    "finishedAt": null
+  }
+}

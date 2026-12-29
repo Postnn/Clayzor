@@ -1,0 +1,17 @@
+{
+  "runId": "64ced0db-d331-409b-af12-80d75c577821",
+  "scenario": "b0401-print-empty",
+  "stage": "step",
+  "error": "Error: Проверка не пройдена: window.__nativePrintCalls===0 && !window.__dossierPrintRoot() && !document.body.classList.contains('persons-printing') && window.__afterprintListeners.size===0",
+  "message": "Проверка не пройдена: window.__nativePrintCalls===0 && !window.__dossierPrintRoot() && !document.body.classList.contains('persons-printing') && window.__afterprintListeners.size===0",
+  "stack": "Error: Проверка не пройдена: window.__nativePrintCalls===0 && !window.__dossierPrintRoot() && !document.body.classList.contains('persons-printing') && window.__afterprintListeners.size===0\n    at file:///[workspace]/promts/Persons_Clayzor_Migration/evidence/browser04-r9.mjs:639:27",
+  "recordedAt": "2026-12-29T12:04:29.199Z",
+  "step": 7,
+  "action": "assert",
+  "execution": {
+    "runId": "64ced0db-d331-409b-af12-80d75c577821",
+    "scenario": "b0401-print-empty",
+    "startedAt": "2026-12-29T12:04:26.256Z",
+    "finishedAt": null
+  }
+}

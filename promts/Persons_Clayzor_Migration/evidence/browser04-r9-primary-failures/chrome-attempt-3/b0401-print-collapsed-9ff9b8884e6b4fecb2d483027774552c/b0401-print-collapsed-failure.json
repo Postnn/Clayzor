@@ -1,0 +1,17 @@
+{
+  "runId": "9ff9b888-4e6b-4fec-b2d4-83027774552c",
+  "scenario": "b0401-print-collapsed",
+  "stage": "step",
+  "error": "Error: PDF: активный iframe B не сохранился: {\"before\":{\"frameConnected\":true,\"sourceRootPresent\":true,\"listenerCount\":1,\"parentHadPrinting\":true},\"after\":{\"frameConnected\":false,\"sourceRootPresent\":false,\"listenerCount\":0,\"parentClassRestored\":true}}",
+  "message": "PDF: активный iframe B не сохранился: {\"before\":{\"frameConnected\":true,\"sourceRootPresent\":true,\"listenerCount\":1,\"parentHadPrinting\":true},\"after\":{\"frameConnected\":false,\"sourceRootPresent\":false,\"listenerCount\":0,\"parentClassRestored\":true}}",
+  "stack": "Error: PDF: активный iframe B не сохранился: {\"before\":{\"frameConnected\":true,\"sourceRootPresent\":true,\"listenerCount\":1,\"parentHadPrinting\":true},\"after\":{\"frameConnected\":false,\"sourceRootPresent\":false,\"listenerCount\":0,\"parentClassRestored\":true}}\n    at printActiveFramePdf (file:///[workspace]/promts/Persons_Clayzor_Migration/evidence/browser04-r9.mjs:361:15)\n    at async file:///[workspace]/promts/Persons_Clayzor_Migration/evidence/browser04-r9.mjs:720:21",
+  "recordedAt": "2026-12-29T12:18:17.311Z",
+  "step": 12,
+  "action": "pdf",
+  "execution": {
+    "runId": "9ff9b888-4e6b-4fec-b2d4-83027774552c",
+    "scenario": "b0401-print-collapsed",
+    "startedAt": "2026-12-29T12:18:16.513Z",
+    "finishedAt": null
+  }
+}

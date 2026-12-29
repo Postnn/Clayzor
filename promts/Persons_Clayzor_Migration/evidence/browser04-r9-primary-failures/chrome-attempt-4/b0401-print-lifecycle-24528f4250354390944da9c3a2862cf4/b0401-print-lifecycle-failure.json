@@ -1,0 +1,17 @@
+{
+  "runId": "24528f42-5035-4390-944d-a9c3a2862cf4",
+  "scenario": "b0401-print-lifecycle",
+  "stage": "step",
+  "error": "Error: Проверка не пройдена: window.__lastPdfEvidence.before.frameConnected && window.__lastPdfEvidence.before.sourceRootPresent && window.__lastPdfEvidence.before.listenerCount===1 && (window.__lastPdfEvidence.after.frameConnected && window.__lastPdfEvidence.after.sourceRootPresent && window.__lastPdfEvidence.after.listenerCount===1 || window.__lastPdfEvidence.after.completed && window.__lastPdfEvidence.after.listenerCount===0) && window.__lastPdfEvidence.after.parentClassRestored && window.__lastPdfStyle.rowHeight===21 && window.__lastPdfStyle.viewportHeight===1080 && window.__lastPdfStyle.rowHeight!==window.__lastPdfStyle.viewportHeight",
+  "message": "Проверка не пройдена: window.__lastPdfEvidence.before.frameConnected && window.__lastPdfEvidence.before.sourceRootPresent && window.__lastPdfEvidence.before.listenerCount===1 && (window.__lastPdfEvidence.after.frameConnected && window.__lastPdfEvidence.after.sourceRootPresent && window.__lastPdfEvidence.after.listenerCount===1 || window.__lastPdfEvidence.after.completed && window.__lastPdfEvidence.after.listenerCount===0) && window.__lastPdfEvidence.after.parentClassRestored && window.__lastPdfStyle.rowHeight===21 && window.__lastPdfStyle.viewportHeight===1080 && window.__lastPdfStyle.rowHeight!==window.__lastPdfStyle.viewportHeight",
+  "stack": "Error: Проверка не пройдена: window.__lastPdfEvidence.before.frameConnected && window.__lastPdfEvidence.before.sourceRootPresent && window.__lastPdfEvidence.before.listenerCount===1 && (window.__lastPdfEvidence.after.frameConnected && window.__lastPdfEvidence.after.sourceRootPresent && window.__lastPdfEvidence.after.listenerCount===1 || window.__lastPdfEvidence.after.completed && window.__lastPdfEvidence.after.listenerCount===0) && window.__lastPdfEvidence.after.parentClassRestored && window.__lastPdfStyle.rowHeight===21 && window.__lastPdfStyle.viewportHeight===1080 && window.__lastPdfStyle.rowHeight!==window.__lastPdfStyle.viewportHeight\n    at file:///[workspace]/promts/Persons_Clayzor_Migration/evidence/browser04-r9.mjs:675:27",
+  "recordedAt": "2026-12-29T12:22:58.236Z",
+  "step": 20,
+  "action": "assert",
+  "execution": {
+    "runId": "24528f42-5035-4390-944d-a9c3a2862cf4",
+    "scenario": "b0401-print-lifecycle",
+    "startedAt": "2026-12-29T12:22:57.088Z",
+    "finishedAt": null
+  }
+}

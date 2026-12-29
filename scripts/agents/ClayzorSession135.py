@@ -86,7 +86,9 @@ EDITOR_PIN = {
 
 
 DOCUMENT_DIR = ".agents/skills/clayzor-document-forms"
-DOCUMENT_PIN = {
+# Keep each release as a complete profile. A worktree may still use the
+# previous eight files while the other client has already updated.
+PREVIOUS_DOCUMENT_PIN = {
     ".agents/skills/clayzor-document-forms/SKILL.md": "0212a031b112f415d2591d05a6b5d1d57444408ecfff6ebbcd421f68e865b6fd",
     ".agents/skills/clayzor-document-forms/references/acceptance.md": "d69f545b6a499ae61fb427e4a743d90c06d017a945b9429bc4106c2a718d025d",
     ".agents/skills/clayzor-document-forms/references/families.md": "734b47c3ff00d7188da09a6c97d9e4656accd0a04b6d42c0e545e48a75444e63",
@@ -96,8 +98,16 @@ DOCUMENT_PIN = {
     ".agents/skills/clayzor-document-forms/references/signatures.md": "630ba0e96981124df82f48944f01b7e5688fe59f8e8c507a1b419242e4067fb6",
     ".agents/skills/clayzor-document-forms/references/workflow.md": "708034f72d808f96637ff1be82dca2c440a24236d5746bb1a35fecd8bf3f860d",
 }
+DOCUMENT_PIN = {
+    **PREVIOUS_DOCUMENT_PIN,
+    ".agents/skills/clayzor-document-forms/SKILL.md": "b43a4eb5111ba334257d46eaa4d7b0b371017596132591bb27169ac5a1fee7f8",
+    ".agents/skills/clayzor-document-forms/references/acceptance.md": "40ceedcacb61677b11dd7663d2113099f8b4ee0b2ac705233849fa2751c1e885",
+    ".agents/skills/clayzor-document-forms/references/implementation.md": "dd843d2cc4c53f42d52a46a514c108eeedf3584d25666c2e63f003bf339a7f4e",
+    ".agents/skills/clayzor-document-forms/references/sections.md": "d9a1793edc0ef8270699f161114b8a7768067c10a2dde571ed299bc39628dcbd",
+    ".agents/skills/clayzor-document-forms/references/signatures.md": "9b0afb2650707aec67f355dffeb81810ea645bd431c651166cd05a0efdeb9d94",
+}
 # Before SessionStart supported documents, Vacation shipped six files for manual reading.
-VACATION_PIN = {rel: sha for rel, sha in DOCUMENT_PIN.items()
+VACATION_PIN = {rel: sha for rel, sha in PREVIOUS_DOCUMENT_PIN.items()
                 if not rel.endswith(("/workflow.md", "/families.md"))}
 VACATION_PIN[DOCUMENT_DIR + "/SKILL.md"] = "2a288e91185b6c2cde453a3f922c5ae3c090914edaf3ee876f19a6aec9e9af49"
 
@@ -153,7 +163,8 @@ PRE_ERROR_VALIDATION = "f203e98e3fdabd2df627dbb4d248f8f7b173d109285725959f1458ed
 PRE_DIALOG_EDITOR = "f16939740ea07a8b791104a9f0830066d16180d8aec1b5d068d6fc9dd44d2b3d"
 
 
-def verified(root, *, version=CURRENT, legacy=False, previous_editor=False, previous_table=False, vacation=False):
+def verified(root, *, version=CURRENT, legacy=False, previous_editor=False, previous_table=False,
+             previous_documents=False, vacation=False):
     pins = active_pins(root)
     require(version in (CURRENT, "1.1", "1"), "Unknown release")
     if version != CURRENT:
@@ -167,6 +178,9 @@ def verified(root, *, version=CURRENT, legacy=False, previous_editor=False, prev
     require(rules.is_file() and regular(rules) and rules.resolve() == rules, "AGENTS.md")
     document = DOCUMENT_DIR + "/SKILL.md" in pins
     require(rules.stat().st_size <= 256 * 1024, "AGENTS.md")
+    if previous_documents:
+        require(document and not vacation, DOCUMENT_DIR)
+        pins = {**PIN, **UI_PIN, **EDITOR_PIN, **PREVIOUS_DOCUMENT_PIN}
     if vacation:
         require(document and b"clayzor-document-forms/references/families.md" not in rules.read_bytes()
                 and not any(os.path.lexists(root / rel) for rel in DOCUMENT_PIN if rel not in VACATION_PIN),
@@ -262,6 +276,12 @@ def session_context(root, code):
         docs = verified(root)
     except ValueError as current_error:
         if os.path.lexists(root / DOCUMENT_DIR):
+            # Only SessionStart falls back. Installation and CLI checks still
+            # require all current pins, including the seven references.
+            try:
+                return context(verified(root, previous_documents=True), code)
+            except (OSError, ValueError, RuntimeError):
+                pass
             try:
                 return context(verified(root, vacation=True), code, vacation=True)
             except (OSError, ValueError, RuntimeError):

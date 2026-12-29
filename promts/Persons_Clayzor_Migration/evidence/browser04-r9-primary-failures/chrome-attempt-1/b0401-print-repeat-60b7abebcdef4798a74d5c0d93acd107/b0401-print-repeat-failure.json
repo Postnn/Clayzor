@@ -1,0 +1,17 @@
+{
+  "runId": "60b7abeb-cdef-4798-a74d-5c0d93acd107",
+  "scenario": "b0401-print-repeat",
+  "stage": "step",
+  "error": "Error: Ожидание не выполнено: window.__nativePrintCalls===1 && window.__dossierPrintRoot()",
+  "message": "Ожидание не выполнено: window.__nativePrintCalls===1 && window.__dossierPrintRoot()",
+  "stack": "Error: Ожидание не выполнено: window.__nativePrintCalls===1 && window.__dossierPrintRoot()\n    at file:///[workspace]/promts/Persons_Clayzor_Migration/evidence/browser04-r9.mjs:527:48",
+  "recordedAt": "2026-12-29T12:05:30.239Z",
+  "step": 5,
+  "action": "wait",
+  "execution": {
+    "runId": "60b7abeb-cdef-4798-a74d-5c0d93acd107",
+    "scenario": "b0401-print-repeat",
+    "startedAt": "2026-12-29T12:05:13.753Z",
+    "finishedAt": null
+  }
+}

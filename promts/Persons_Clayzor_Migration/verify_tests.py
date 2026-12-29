@@ -114,6 +114,7 @@ class VerifyBrowser04EvidenceTests(unittest.TestCase):
                 "execution": {
                     "runId": self.run_ids[index],
                     "scenario": Path(name).stem,
+                    "scenarioFile": f"browser04-r8-{Path(name).stem.split('-', 1)[1]}.json",
                     "scenarioSha256": scenario_digest,
                     "startedAt": f"2026-12-29T00:{index:02d}:05+00:00",
                     "finishedAt": f"2026-12-29T00:{index:02d}:10+00:00",
@@ -134,11 +135,12 @@ class VerifyBrowser04EvidenceTests(unittest.TestCase):
                                      "taskkillExitCode": None, "ownerValidationErrors": [], "descendantStops": [],
                                      "terminationErrors": [], "chromeStopped": True, "stopFailure": False,
                                      "chromeExited": True,
-                                     "chromeError": None, "chromeExitCode": 0,
+                                     "chromeError": None, "chromeExitCode": 0, "chromeSignal": None,
                                      "gracefulStopAttempted": True, "gracefulStopSucceeded": True,
                                      "gracefulStopError": None, "profileChromeProcessIds": []},
                     "passwordCache": {"blank": False, "timestampType": "string"},
                     "cleanupErrors": [],
+                    "cleanupSkipped": [],
                 },
             }
             (self.evidence / name).write_text(json.dumps(data), encoding="utf-8")
@@ -308,6 +310,78 @@ class VerifyBrowser04EvidenceTests(unittest.TestCase):
         self.update_json("b0402-enter.json", lambda data: data["isolation"]["observations"][20]["snapshot"].update(
             openConnections=1))
         with self.assertRaises(AssertionError):
+            browser04_evidence.verify(self.evidence, self.trx)
+
+    def test_shared_stage_matrix_has_identical_verifier_outcomes(self):
+        cases_path = Path(__file__).parents[2] / "tests" / "Clayzor.Lib.Web.Controls.Tests" / "browser04-stage-cases.json"
+        cases = json.loads(cases_path.read_text(encoding="utf-8"))
+        for item in cases["stages"]:
+            with self.subTest(case=item["name"]):
+                snapshot = self.stage(False)
+                snapshot.update(item["change"])
+                if item["valid"]:
+                    browser04_evidence.check_stage(snapshot, item["stage"])
+                else:
+                    with self.assertRaises(AssertionError):
+                        browser04_evidence.check_stage(snapshot, item["stage"])
+
+    def test_shared_stop_matrix_is_rejected_by_full_verifier(self):
+        cases_path = Path(__file__).parents[2] / "tests" / "Clayzor.Lib.Web.Controls.Tests" / "browser04-stage-cases.json"
+        cases = json.loads(cases_path.read_text(encoding="utf-8"))
+        for item in cases["stop"]:
+            with self.subTest(case=item["name"]):
+                self.write_fixture()
+                def mutate(data):
+                    stop = data["isolation"]["stopEvidence"]
+                    stop.update(item.get("change", {}))
+                    if item.get("remove"):
+                        stop.pop(item["remove"])
+                self.update_json("b0402-enter.json", mutate)
+                if item["valid"]:
+                    self.assertEqual((10, 10), browser04_evidence.verify(self.evidence, self.trx))
+                else:
+                    with self.assertRaises(AssertionError):
+                        browser04_evidence.verify(self.evidence, self.trx)
+
+    def test_shared_completion_matrix_is_rejected_by_full_verifier(self):
+        cases_path = Path(__file__).parents[2] / "tests" / "Clayzor.Lib.Web.Controls.Tests" / "browser04-stage-cases.json"
+        cases = json.loads(cases_path.read_text(encoding="utf-8"))
+        for item in cases["completion"]:
+            with self.subTest(case=item["name"]):
+                self.write_fixture()
+                def mutate(data):
+                    isolation = data["isolation"]
+                    isolation["final"].update(item.get("finalChange", {}))
+                    observation = isolation["observations"][item.get("observationIndex", 39)]
+                    observation["snapshot"].update(item.get("observationChange", {}))
+                    if "observationPhase" in item:
+                        observation["phase"] = item["observationPhase"]
+                    if item.get("shortObservations"):
+                        isolation["observations"] = isolation["observations"][:1]
+                    if "cleanupSkipped" in item:
+                        isolation["cleanupSkipped"] = item["cleanupSkipped"]
+                self.update_json("b0402-enter.json", mutate)
+                if item["valid"]:
+                    self.assertEqual((10, 10), browser04_evidence.verify(self.evidence, self.trx))
+                else:
+                    with self.assertRaises(AssertionError):
+                        browser04_evidence.verify(self.evidence, self.trx)
+
+    def test_r9_scenarios_use_lf_independently_of_evidence_directory_name(self):
+        for method, name in browser04_evidence.METHODS.items():
+            suffix = Path(name).stem.split('-', 1)[1]
+            old_path = self.root / f"browser04-r8-{suffix}.json"
+            new_path = self.root / f"browser04-r9-{suffix}.json"
+            old_path.rename(new_path)
+            result_path = self.evidence / name
+            data = json.loads(result_path.read_text(encoding="utf-8"))
+            data["execution"]["scenarioFile"] = new_path.name
+            result_path.write_text(json.dumps(data), encoding="utf-8", newline="\n")
+        self.write_manifest()
+        self.assertEqual((10, 10), browser04_evidence.verify(self.evidence, self.trx))
+        changed = self.root / "browser04-r9-enter.json"
+        changed.write_bytes(changed.read_bytes() + b"\r")
+        with self.assertRaisesRegex(AssertionError, "должен быть LF"):
             browser04_evidence.verify(self.evidence, self.trx)
 
     def test_manifest_cannot_hash_another_directory(self):

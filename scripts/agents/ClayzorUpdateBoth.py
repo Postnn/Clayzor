@@ -20,8 +20,8 @@ KIMI = Path(r"C:\CLAYZOR-KIMI\Clayzor")
 AUTO = "scripts/agents/ClayzorAuto.py"
 HOOK = "scripts/agents/ClayzorSession135.py"
 HASHES = {
-    AUTO: "c26516867b2db1e863cec0254ad366ee7c90ecba76d1b36de1edd052a1148b4f",
-    HOOK: "50c8757970c453cb0e350bafbc8db4f2809c189c6d29eaa43bc6db6e7447929f",
+    AUTO: "723bc69599940793e56f3e859f61b2880507187c67180f3bd5e78953bab3aebb",
+    HOOK: "e8f9dd8ecc0492b48ba10f4f410f826c9caac334b45c2e833f682afa8e44d825",
 }
 SKILLS = ("clayzor-delegation", "clayzor-editor-conventions", "clayzor-document-forms")
 
@@ -56,7 +56,7 @@ def base_check(root, branch):
     for rel in HASHES:
         f = root / rel
         need(f.is_file() and f.resolve() == f and digest(f.read_bytes()) == HASHES[rel],
-             f"{root} / {rel} не соответствует выпуску. Дождитесь второго merge и обновления копий.")
+             f"{root} / {rel} не соответствует выпуску. Сверьте обе рабочие копии с выбранной интеграцией.")
     return head
 
 

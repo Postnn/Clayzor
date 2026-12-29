@@ -32,25 +32,39 @@ def timestamp(value: str | None, label: str) -> datetime:
     return parsed
 
 
-def check_stage(snapshot, label: str, completed: bool, allow_open: bool, final: bool = False) -> None:
-    assert isinstance(snapshot, dict), f"Нет снимка изоляции: {label}"
-    assert snapshot.get("isolated") is True and snapshot.get("requiredTransports") is True, label
-    assert snapshot.get("transport") == "Browser04GuardedConnection(ScriptedConnection)", label
-    assert snapshot.get("recipientPolicy") == "loopback-only" and snapshot.get("serverSettings") == "in-memory", label
-    assert isinstance(snapshot.get("backgroundOperations"), list) and len(snapshot["backgroundOperations"]) == 11, label
-    assert snapshot.get("transportTypes") == ["Browser04GuardedConnection"], label
-    assert snapshot.get("loggingProviders") == ["ConsoleLoggerProvider"], label
-    assert snapshot.get("unknownCommands") == [] and snapshot.get("blockedTransports") == [], label
-    assert "realSqlConnections" not in snapshot and "realRecipientCalls" not in snapshot, label
+STAGES = {
+    "preflight": {"completed": False, "allow_open": False, "require_attempt": False},
+    "sealed": {"completed": False, "allow_open": True, "require_attempt": False},
+    "postflight": {"completed": True, "allow_open": False, "require_attempt": True},
+    "completed": {"completed": True, "allow_open": False, "require_attempt": True},
+    "final": {"completed": True, "allow_open": False, "require_attempt": True},
+}
+
+
+def is_integer(value) -> bool:
+    return type(value) is int or type(value) is float and value.is_integer()
+
+
+def check_stage(snapshot, stage: str) -> None:
+    rule = STAGES[stage]
+    assert isinstance(snapshot, dict), f"Нет снимка изоляции: {stage}"
+    assert snapshot.get("isolated") is True and snapshot.get("requiredTransports") is True, stage
+    assert snapshot.get("transport") == "Browser04GuardedConnection(ScriptedConnection)", stage
+    assert snapshot.get("recipientPolicy") == "loopback-only" and snapshot.get("serverSettings") == "in-memory", stage
+    assert isinstance(snapshot.get("backgroundOperations"), list) and len(snapshot["backgroundOperations"]) == 11, stage
+    assert snapshot.get("transportTypes") == ["Browser04GuardedConnection"], stage
+    assert snapshot.get("loggingProviders") == ["ConsoleLoggerProvider"], stage
+    assert snapshot.get("unknownCommands") == [] and snapshot.get("blockedTransports") == [], stage
+    assert "realSqlConnections" not in snapshot and "realRecipientCalls" not in snapshot, stage
     for field in ["backgroundOperationsPending", "openConnectionsAtSeal", "forcedConnectionCloses",
-                  "connectionAttempts", "preferenceLoads", "preferenceSaves"]:
-        assert type(snapshot.get(field)) is int and snapshot[field] >= 0, f"{label}.{field}"
-    assert type(snapshot.get("openConnections")) is int and snapshot["openConnections"] >= 0, label
-    assert snapshot.get("postflightCompleted") is completed, label
-    if completed or not allow_open or final:
-        assert snapshot["openConnections"] == 0, label
-    if final:
-        assert snapshot["backgroundOperationsPending"] == 0 and snapshot["connectionAttempts"] >= 1, label
+                  "connectionAttempts", "preferenceLoads", "preferenceSaves", "openConnections"]:
+        assert is_integer(snapshot.get(field)) and snapshot[field] >= 0, f"{stage}.{field}"
+    assert snapshot.get("postflightCompleted") is rule["completed"], f"{stage}.postflightCompleted"
+    assert snapshot["backgroundOperationsPending"] == 0, f"{stage}.backgroundOperationsPending"
+    if not rule["allow_open"]:
+        assert snapshot["openConnections"] == 0, f"{stage}.openConnections"
+    if rule["require_attempt"]:
+        assert snapshot["connectionAttempts"] >= 1, f"{stage}.connectionAttempts"
 
 
 def verify(evidence: Path, trx: Path) -> tuple[int, int]:
@@ -112,7 +126,15 @@ def verify(evidence: Path, trx: Path) -> tuple[int, int]:
         stdout = result.find("{*}Output/{*}StdOut")
         stdout_lines = [] if stdout is None else (stdout.text or "").splitlines()
         assert f"Browser04-RunId: {run_id}" in stdout_lines, f"runId не принадлежит результату TRX: {name}"
-        scenario_path = evidence.parent / f"browser04-r8-{path.stem.split('-', 1)[1]}.json"
+        suffix = path.stem.split('-', 1)[1]
+        r8_scenario_file = f"browser04-r8-{suffix}.json"
+        r9_scenario_file = f"browser04-r9-{suffix}.json"
+        scenario_file = execution.get("scenarioFile", r8_scenario_file)
+        assert scenario_file in {r8_scenario_file, r9_scenario_file} and Path(scenario_file).name == scenario_file, \
+            f"Некорректный файл сценария: {name}"
+        scenario_path = evidence.parent / scenario_file
+        if scenario_file == r9_scenario_file:
+            assert b"\r" not in scenario_path.read_bytes(), f"Сценарий R9 должен быть LF: {name}"
         scenario_digest = execution.get("scenarioSha256")
         assert isinstance(scenario_digest, str) and re.fullmatch(r"[0-9a-f]{64}", scenario_digest), name
         published_digest = hashlib.sha256(scenario_path.read_bytes()).hexdigest()
@@ -126,6 +148,18 @@ def verify(evidence: Path, trx: Path) -> tuple[int, int]:
             assert actual["step"] == index, f"Порядок шагов сценария: {name}/{index}"
             assert actual["action"] == next(iter(expected)), f"Действие сценария: {name}/{index}"
             assert actual["result"] == "PASS", f"Шаг сценария не PASS: {name}/{index}"
+        if scenario_file == r9_scenario_file:
+            for detail in (step for step in data["steps"] if "pdf" in step):
+                style = detail["printStyle"]
+                assert 0 < style["rowHeight"] < style["viewportHeight"], f"PDF измерения: {name}"
+                proof = detail["printEvidence"]
+                assert "CDP Page.printToPDF" in proof["source"], f"PDF источник: {name}"
+                before, after = proof["before"], proof["after"]
+                assert before["frameConnected"] and before["sourceRootPresent"], f"PDF iframe до: {name}"
+                alive = after["frameConnected"] and after["sourceRootPresent"] and \
+                    after["listenerCount"] == before["listenerCount"]
+                completed = after.get("completed") is True and after["listenerCount"] == 0
+                assert (alive or completed) and after["parentClassRestored"], f"PDF iframe после: {name}"
         assert "error" not in data, f"Ошибка в успешном JSON: {name}"
         assert data["exceptions"] == [], f"Исключения страницы: {name}"
         assert data["networkFailures"] == [], f"Сетевые ошибки: {name}"
@@ -136,10 +170,10 @@ def verify(evidence: Path, trx: Path) -> tuple[int, int]:
         postflight = isolation["postflight"]
         observations = isolation["observations"]
         stop = isolation["stopEvidence"]
-        check_stage(isolation.get("preflight"), name, completed=False, allow_open=False)
-        check_stage(seal, name, completed=False, allow_open=True)
-        check_stage(postflight, name, completed=True, allow_open=False)
-        check_stage(final, name, completed=True, allow_open=False, final=True)
+        check_stage(isolation.get("preflight"), "preflight")
+        check_stage(seal, "sealed")
+        check_stage(postflight, "postflight")
+        check_stage(final, "final")
         assert seal["postflightCompleted"] is False and seal["isolated"] is True, name
         assert postflight["postflightCompleted"] is True and postflight["isolated"] is True, name
         assert type(postflight["openConnections"]) is int and postflight["openConnections"] == 0, name
@@ -149,13 +183,14 @@ def verify(evidence: Path, trx: Path) -> tuple[int, int]:
             phase = "sealed" if index < 20 else "completed"
             snapshot = observation["snapshot"]
             assert observation["phase"] == phase, f"{name}: фаза наблюдения {index}"
-            check_stage(snapshot, name, completed=phase == "completed", allow_open=True)
+            check_stage(snapshot, phase)
             assert snapshot["postflightCompleted"] is (phase == "completed"), name
             assert snapshot["isolated"] is True, name
             assert type(snapshot["backgroundOperationsPending"]) is int and snapshot["backgroundOperationsPending"] == 0, name
         assert stop["stopFailure"] is False and stop["chromeStopped"] is True and stop["chromeExited"] is True, name
         assert stop["chromeError"] is None, name
         assert type(stop["chromeExitCode"]) is int and stop["chromeExitCode"] == 0, name
+        assert "chromeSignal" in stop and stop["chromeSignal"] is None, name
         assert stop["profileQueryError"] is None and stop["ownerValidationErrors"] == [], name
         assert stop["taskkillError"] is None and stop["taskkillExitCode"] is None, name
         assert stop["terminationErrors"] == [], name
@@ -168,6 +203,9 @@ def verify(evidence: Path, trx: Path) -> tuple[int, int]:
         assert stop["gracefulStopAttempted"] is True and stop["gracefulStopSucceeded"] is True, name
         assert stop["gracefulStopError"] is None and stop["profileChromeProcessIds"] == [], name
         assert isolation["cleanupErrors"] == [], name
+        assert isolation.get("cleanupSkipped") == [], name
+        assert observations[-1]["phase"] == "completed" and observations[-1]["snapshot"] == final, \
+            f"Final не совпадает с последним наблюдением: {name}"
         assert isolation["passwordCache"]["blank"] is False, name
         assert isolation["passwordCache"]["timestampType"] == "string", name
         key = f"{evidence.name}/{name}"

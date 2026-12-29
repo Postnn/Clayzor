@@ -1,0 +1,17 @@
+{
+  "runId": "33517482-e6dc-4e4c-944d-6bf7dbded15d",
+  "scenario": "b0401-print",
+  "stage": "step",
+  "error": "Error: PDF: нет активного print iframe",
+  "message": "PDF: нет активного print iframe",
+  "stack": "Error: PDF: нет активного print iframe\n    at printActiveFramePdf (file:///[workspace]/promts/Persons_Clayzor_Migration/evidence/browser04-r9.mjs:329:13)\n    at async file:///[workspace]/promts/Persons_Clayzor_Migration/evidence/browser04-r9.mjs:720:21",
+  "recordedAt": "2026-12-29T12:15:43.997Z",
+  "step": 12,
+  "action": "pdf",
+  "execution": {
+    "runId": "33517482-e6dc-4e4c-944d-6bf7dbded15d",
+    "scenario": "b0401-print",
+    "startedAt": "2026-12-29T12:15:43.310Z",
+    "finishedAt": null
+  }
+}

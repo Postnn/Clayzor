@@ -16,6 +16,8 @@ sys.path.insert(0, str(HERE))
 import ClayzorAuto as setup
 import ClayzorSession135 as session
 import ClayzorStart as launcher
+import ClayzorUpdateBoth as updater
+import Clayzor_Skills_Both as sync
 
 
 class AutoTests(unittest.TestCase):
@@ -177,19 +179,32 @@ class AutoTests(unittest.TestCase):
             self.cli(mode, 2)
             self.assertEqual(self.runtime.read_bytes(), b"custom")
 
+    def test_update_chain_from_seventh_integration(self):
+        self.assertIn("50c8757970c453cb0e350bafbc8db4f2809c189c6d29eaa43bc6db6e7447929f", setup.PREVIOUS)
+        self.assertEqual(sync.PINS, {**updater.HASHES, sync.BOTH: sync.UPDATER})
+        for path, digest in sync.PINS.items():
+            with self.subTest(path=path):
+                self.assertEqual(sync.digest((REPO/path).read_bytes()), digest)
+
     def test_update_and_rollback(self):
         self.cli("install")
         original = self.runtime.read_bytes()
         config = self.k.read_bytes(), self.c.read_bytes()
         previous = b"previous\r\n"
         self.runtime.write_bytes(previous)
+        backup = self.runtime.with_suffix(".bak")
+        older = b"older\r\n"
+        backup.write_bytes(older)
         with patch.dict(os.environ, self.env), patch.object(setup, "RUNTIME", self.runtime), \
-                patch.object(setup, "PRIOR", self.runtime.with_suffix(".bak")), \
+                patch.object(setup, "PRIOR", backup), \
                 patch.object(setup, "STATE", self.runtime.parent), \
-                patch.object(setup, "PREVIOUS", {setup.digest(previous)}), \
+                patch.object(setup, "PREVIOUS", {setup.digest(previous), setup.digest(older)}), \
                 patch.object(Path, "cwd", return_value=self.root):
             setup.configure("update")
             self.assertEqual(self.runtime.read_bytes(), original)
+            self.assertEqual(backup.read_bytes(), previous)
+            setup.configure("update")
+            self.assertEqual(backup.read_bytes(), previous)
             setup.configure("rollback")
             self.assertEqual(self.runtime.read_bytes(), previous)
         self.assertEqual((self.k.read_bytes(), self.c.read_bytes()), config)

@@ -1,0 +1,7 @@
+browser04-r9-*.json text eol=lf
+browser04-r9.mjs text eol=lf
+browser04-lifecycle.mjs text eol=lf
+browser04-isolation.mjs text eol=lf
+browser04-r9/*.json text eol=lf
+browser04-r9/*.trx text eol=lf
+browser04-r9/SHA256SUMS text eol=lf

@@ -1,0 +1,17 @@
+{
+  "runId": "3318e5fe-4ddd-4340-a578-18f10bd4e50b",
+  "scenario": "b0401-print-failure",
+  "stage": "step",
+  "error": "Error: Ожидание не выполнено: window.__nativePrintCalls===1",
+  "message": "Ожидание не выполнено: window.__nativePrintCalls===1",
+  "stack": "Error: Ожидание не выполнено: window.__nativePrintCalls===1\n    at file:///[workspace]/promts/Persons_Clayzor_Migration/evidence/browser04-r9.mjs:527:48",
+  "recordedAt": "2026-12-29T12:06:25.222Z",
+  "step": 6,
+  "action": "wait",
+  "execution": {
+    "runId": "3318e5fe-4ddd-4340-a578-18f10bd4e50b",
+    "scenario": "b0401-print-failure",
+    "startedAt": "2026-12-29T12:06:09.088Z",
+    "finishedAt": null
+  }
+}

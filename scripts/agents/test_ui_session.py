@@ -130,6 +130,38 @@ class UiSession(unittest.TestCase):
         self.copy({**session.UI_PIN, **session.DOCUMENT_PIN})
         self.assertNotIn("CZ135-", self.fire("codex"))
 
+    def test_previous_document_release_is_all_or_nothing(self):
+        self.copy({**session.UI_PIN, **session.EDITOR_PIN, **session.DOCUMENT_PIN})
+        (self.root/"AGENTS.md").write_bytes((REPO/"AGENTS.md").read_bytes())
+        # Model a previous body and one previous reference without shipping
+        # duplicate skill files. Each mixed combination must fail closed.
+        skill = session.DOCUMENT_DIR + "/SKILL.md"
+        ref = session.DOCUMENT_DIR + "/references/sections.md"
+        old = {skill: b"---\nname: clayzor-document-forms\ndescription: prior release\n---\nPREVIOUS\n",
+               ref: b"PREVIOUS reference only\n"}
+        previous = dict(session.DOCUMENT_PIN)
+        previous.update({rel: hashlib.sha256(data).hexdigest() for rel, data in old.items()})
+        with patch.object(session, "PREVIOUS_DOCUMENT_PIN", previous):
+            for rel, data in old.items():
+                with self.subTest(mixed=rel):
+                    (self.root/rel).write_bytes(data)
+                    with self.assertRaises(ValueError):
+                        session.session_context(self.root, "TEST")
+                    self.copy([rel])
+            for rel, data in old.items():
+                (self.root/rel).write_bytes(data.replace(b"\n", b"\r\n"))
+            with self.assertRaises(ValueError):
+                session.verified(self.root)
+            for client in session.CLIENTS:
+                marker = "CZ135-" + client.upper() + "-00000000"
+                result = session.session_context(self.root, marker)
+                self.assertEqual(result.count("Встроен .agents/skills/"), 4)
+                self.assertEqual(result.count("PREVIOUS"), 1)
+                self.assertTrue(result.endswith(marker))
+            (self.root/ref).unlink()
+            with self.assertRaises(ValueError):
+                session.session_context(self.root, "TEST")
+
     def test_previous_vacation_and_mixed_profile(self):
         self.copy({**session.UI_PIN, **session.EDITOR_PIN, **session.VACATION_PIN})
         (self.root/"AGENTS.md").write_bytes(b"clayzor-document-forms")
@@ -137,7 +169,9 @@ class UiSession(unittest.TestCase):
         pin = session.DOCUMENT_DIR + "/SKILL.md"
         data = (self.root/pin).read_bytes().replace(b"\r\n", b"\n") + b" old"
         (self.root/pin).write_bytes(data)
-        with patch.dict(session.VACATION_PIN, {pin: hashlib.sha256(data).hexdigest()}):
+        simulated = {rel: session.DOCUMENT_PIN[rel] for rel in session.VACATION_PIN}
+        simulated[pin] = hashlib.sha256(data).hexdigest()
+        with patch.object(session, "VACATION_PIN", simulated):
             result = session.session_context(self.root, "TEST")
             self.assertIn("clayzor-document-forms — ", result)
             self.assertEqual(result.count("Встроен .agents/skills/"), 3)
