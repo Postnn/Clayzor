@@ -3,7 +3,7 @@ import csv
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-REV = "BudgetLines=975b0c1; Entities=782f49f; DBSelect=ffc1767; Tests=30d461c; Launcher=e0fc36e; Superproject=808b980"
+REV = "BudgetLines=975b0c1; Entities=782f49f; DBSelect=ffc1767; Tests=2f48c67; Launcher=e0fc36e; Superproject=808b980"
 P = {
     "BL01": "Рабочая копия, SessionStart, Tree API и исходные 88 критериев",
     "BL02": "V3 62dbdf37, DataObjectModel 7eea23d, SQL metadata и два read-only аудита",
