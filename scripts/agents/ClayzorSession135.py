@@ -108,7 +108,7 @@ EIGHTH_DOCUMENT_PIN = {
 }
 DOCUMENT_PIN = {
     **EIGHTH_DOCUMENT_PIN,
-    ".agents/skills/clayzor-document-forms/references/families.md": "de44baa84c474a798972b5caff1af44f5bf5d821eb1a42ab5a0867b0317ae5ab",
+    ".agents/skills/clayzor-document-forms/references/families.md": "0c32613f118c94237ab9749e9da9abb0fdd850b0adfee2c60ff0ea71c2d0af71",
     ".agents/skills/clayzor-document-forms/references/implementation.md": "506d237049fc4fb5b9c5a8f11ffaa11a86d82050c8c9e483d2d796d4d16eaffe",
 }
 # Before SessionStart supported documents, Vacation shipped six files for manual reading.
