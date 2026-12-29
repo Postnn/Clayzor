@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="40d36b72-87f9-487b-bb37-a84b69a2c16e" name="[account]@[machine] 2026-12-29 09:02:34" runUser="[machine]\[account]" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-29T09:02:34.2698858+03:00" queuing="2026-12-29T09:02:34.2698861+03:00" start="2026-12-29T09:02:30.4150832+03:00" finish="2026-12-29T09:02:34.2784016+03:00" />
+  <TestSettings name="default" id="d5d2a9db-a0d0-4705-b7d8-66bed06b9e24">
+    <Deployment runDeploymentRoot="[account]_[machine]_2026-12-29_09_02_34" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="f9c7e170-dd08-43db-b43a-efca2ecc52a4" testId="48ded76b-5242-d26c-5dfa-36a0194bcb73" testName="Clayzor.Lib.Web.Controls.Tests.ContactFormR2Tests.B0403AddressTypesRestoreOwnDrafts" computerName="[machine]" duration="00:00:01.8867825" startTime="2026-12-29T09:02:32.2916587+03:00" endTime="2026-12-29T09:02:34.1966339+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f9c7e170-dd08-43db-b43a-efca2ecc52a4">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Strings differ&#xD;
+Expected: ""&#xD;
+Actual:   "19000A"&#xD;
+           ↑ (pos 0)</Message>
+          <StackTrace>   at Clayzor.Lib.Web.Controls.Tests.ContactFormR2Tests.B0403AddressTypesRestoreOwnDrafts() in [workspace]\tests\Clayzor.Lib.Web.Controls.Tests\ContactFormR2Tests.cs:line 688&#xD;
+   at Clayzor.Lib.Web.Controls.Tests.ContactFormR2Tests.B0403AddressTypesRestoreOwnDrafts() in [workspace]\tests\Clayzor.Lib.Web.Controls.Tests\ContactFormR2Tests.cs:line 711&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="Clayzor.Lib.Web.Controls.Tests.ContactFormR2Tests.B0403AddressTypesRestoreOwnDrafts" storage="[workspace]\tests\clayzor.lib.web.controls.tests\bin\release\net10.0\clayzor.lib.web.controls.tests.dll" id="48ded76b-5242-d26c-5dfa-36a0194bcb73">
+      <Execution id="f9c7e170-dd08-43db-b43a-efca2ecc52a4" />
+      <TestMethod codeBase="[workspace]\tests\Clayzor.Lib.Web.Controls.Tests\bin\Release\net10.0\Clayzor.Lib.Web.Controls.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Clayzor.Lib.Web.Controls.Tests.ContactFormR2Tests" name="B0403AddressTypesRestoreOwnDrafts" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="48ded76b-5242-d26c-5dfa-36a0194bcb73" executionId="f9c7e170-dd08-43db-b43a-efca2ecc52a4" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Список результатов" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="Все загруженные результаты" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Failed">
+    <Counters total="1" executed="1" passed="0" failed="1" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.0.2+dd36e86129 (64-bit .NET 10.0.16)&#xD;
+[xUnit.net 00:00:00.59]   Discovering: Clayzor.Lib.Web.Controls.Tests&#xD;
+[xUnit.net 00:00:01.07]   Discovered:  Clayzor.Lib.Web.Controls.Tests&#xD;
+[xUnit.net 00:00:01.10]   Starting:    Clayzor.Lib.Web.Controls.Tests&#xD;
+[xUnit.net 00:00:03.02]       Assert.Equal() Failure: Strings differ&#xD;
+[xUnit.net 00:00:03.02]       Expected: ""&#xD;
+[xUnit.net 00:00:03.03]       Actual:   "19000A"&#xD;
+[xUnit.net 00:00:03.03]                  ↑ (pos 0)&#xD;
+[xUnit.net 00:00:03.03]       Stack Trace:&#xD;
+[xUnit.net 00:00:03.03]         [workspace]\tests\Clayzor.Lib.Web.Controls.Tests\ContactFormR2Tests.cs(688,0): at Clayzor.Lib.Web.Controls.Tests.ContactFormR2Tests.B0403AddressTypesRestoreOwnDrafts()&#xD;
+[xUnit.net 00:00:03.03]         [workspace]\tests\Clayzor.Lib.Web.Controls.Tests\ContactFormR2Tests.cs(711,0): at Clayzor.Lib.Web.Controls.Tests.ContactFormR2Tests.B0403AddressTypesRestoreOwnDrafts()&#xD;
+[xUnit.net 00:00:03.03]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:03.04]   Finished:    Clayzor.Lib.Web.Controls.Tests&#xD;
+</StdOut>
+    </Output>
+    <RunInfos>
+      <RunInfo computerName="[machine]" outcome="Error" timestamp="2026-12-29T09:02:34.2003402+03:00">
+        <Text>[xUnit.net 00:00:03.02]     Clayzor.Lib.Web.Controls.Tests.ContactFormR2Tests.B0403AddressTypesRestoreOwnDrafts [FAIL]</Text>
+      </RunInfo>
+    </RunInfos>
+  </ResultSummary>
+</TestRun>
