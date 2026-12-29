@@ -1,4 +1,5 @@
 """Отрицательные и положительные проверки строгого чтения реестров."""
+import copy
 import hashlib
 import importlib.util
 import json
@@ -154,7 +155,10 @@ class VerifyBrowser04EvidenceTests(unittest.TestCase):
 
     def write_manifest(self):
         lines = []
-        for path in sorted(self.evidence.glob("*.json")):
+        paths = [*self.evidence.glob("*.json")]
+        if (self.evidence / "b0401-print-1-synthetic.pdf").exists():
+            paths.append(self.evidence / "b0401-print-1-synthetic.pdf")
+        for path in sorted(paths):
             digest = hashlib.sha256(path.read_bytes()).hexdigest()
             lines.append(f"{digest}  {self.evidence.name}/{path.name}")
         (self.evidence / "SHA256SUMS").write_text("\n".join(lines) + "\n", encoding="utf-8")
@@ -487,7 +491,7 @@ class VerifyBrowser04EvidenceTests(unittest.TestCase):
                      "completionStatus": "completed", "parentClassRestored": True}
         scenario_path = self.root / "browser04-r10-print.json"
         scenario_path.write_text(
-            json.dumps([{"pdf": "synthetic", "holdAfterprintCleanup": True}]), encoding="utf-8")
+            json.dumps([{"pdf": "synthetic", "holdAfterprintCleanup": True}, {"afterprint": True}]), encoding="utf-8")
         scenario_digest = hashlib.sha256(scenario_path.read_bytes()).hexdigest()
         result_path = self.evidence / "b0401-print.json"
         result_data = json.loads(result_path.read_text(encoding="utf-8"))
@@ -503,18 +507,15 @@ class VerifyBrowser04EvidenceTests(unittest.TestCase):
                     f"Browser04-ScenarioSha256: {run_id} {scenario_digest}"
                     if line.startswith("Browser04-ScenarioSha256:") else line for line in lines)
         ET.ElementTree(trx_root).write(self.trx, encoding="utf-8", xml_declaration=True)
+        (self.evidence / "b0401-print-1-synthetic.pdf").write_bytes(b"synthetic PDF")
         def add_pdf(data):
             data["steps"][0]["action"] = "pdf"
+            data["steps"].append({"step": 2, "action": "afterprint", "result": "PASS"})
+            data["steps"].append({"pdfEvidence": {"source": "CDP Page.printToPDF", "before": before, "after": completed}})
             data["steps"].append({
-                "step": 1, "pdf": "synthetic.pdf", "pdfName": "synthetic", "printStyle": {"rowHeight": 21, "viewportHeight": 1080},
+                "step": 1, "pdf": "b0401-print-1-synthetic.pdf", "pdfName": "synthetic", "printStyle": {"rowHeight": 21, "viewportHeight": 1080},
                 "printEvidence": {"source": "CDP Page.printToPDF", "before": before, "after": completed}})
-            data["steps"].append({"step": 2, "printCompletion": {"before": before, "after": completed}})
         self.update_json("b0401-print.json", add_pdf)
-        uncertain = dict(completed, afterprintEventCount=0, afterprintObserved=False,
-                         afterprintWindowIds=[], completed=False, completionStatus="uncertain")
-        self.update_json("b0401-print-lifecycle.json", lambda data: data["steps"].append({
-            "cancelledPdf": "cancelled-b", "rejected": True, "pdfGenerated": True,
-            "printEvidence": {"before": before, "after": uncertain}}))
         probes = [{"direction": direction, "accepted": False, "noOtherIndicator": True,
                    "surroundingBackgroundColor": "rgb(12, 34, 56)", "panelColor": "rgb(12, 34, 56)"}
                   for direction in ("forced Tab", "forced Shift+Tab", "normal Tab", "normal Shift+Tab")]
@@ -525,12 +526,30 @@ class VerifyBrowser04EvidenceTests(unittest.TestCase):
                     "value": probe})
         self.update_json("b0404-search-mobile.json", add_probes)
 
+    def activate_r10_pdf(self, data):
+        detail = next(step for step in data["steps"] if "pdf" in step)
+        before = detail["printEvidence"]["before"]
+        after = detail["printEvidence"]["after"]
+        after.update(frameConnected=True, sourceRootPresent=True, listenerCount=1,
+                     frameWindowId=before["frameWindowId"], cleanupObserved=False,
+                     completed=False, completionStatus="active")
+        auxiliary = next(step for step in data["steps"] if "pdfEvidence" in step)
+        auxiliary["pdfEvidence"]["after"] = after
+        if not any("printCompletion" in step for step in data["steps"]):
+            completed = dict(after, frameConnected=False, sourceRootPresent=False,
+                             listenerCount=0, frameWindowId=None, cleanupObserved=True,
+                             completed=True, completionStatus="completed")
+            data["steps"].insert(data["steps"].index(detail) + 1, {
+                "step": 2, "printCompletion": {"before": dict(before), "after": completed}})
+
     def test_r10_verifier_requires_positive_afterprint_b(self):
         self.prepare_r10()
-        self.assertEqual((10, 10), browser04_evidence.verify(self.evidence, self.trx, "r10"))
+        self.assertEqual((10, 11), browser04_evidence.verify(self.evidence, self.trx, "r10"))
         def remove_event(data):
             detail = next(step for step in data["steps"] if "pdf" in step)
             detail["printEvidence"]["after"].update(afterprintObserved=False)
+            auxiliary = next(step for step in data["steps"] if "pdfEvidence" in step)
+            auxiliary["pdfEvidence"]["after"].update(afterprintObserved=False)
         self.update_json("b0401-print.json", remove_event)
         with self.assertRaisesRegex(AssertionError, "afterprint B"):
             browser04_evidence.verify(self.evidence, self.trx, "r10")
@@ -540,6 +559,8 @@ class VerifyBrowser04EvidenceTests(unittest.TestCase):
         def late_a(data):
             detail = next(step for step in data["steps"] if "pdf" in step)
             detail["printEvidence"]["after"].update(afterprintWindowIds=[1])
+            auxiliary = next(step for step in data["steps"] if "pdfEvidence" in step)
+            auxiliary["pdfEvidence"]["after"].update(afterprintWindowIds=[1])
         self.update_json("b0401-print.json", late_a)
         with self.assertRaisesRegex(AssertionError, "другому окну"):
             browser04_evidence.verify(self.evidence, self.trx, "r10")
@@ -554,14 +575,8 @@ class VerifyBrowser04EvidenceTests(unittest.TestCase):
 
     def test_r10_active_b_passes_with_later_completion(self):
         self.prepare_r10()
-        def active(data):
-            detail = next(step for step in data["steps"] if "pdf" in step)
-            detail["printEvidence"]["after"].update(
-                frameConnected=True, sourceRootPresent=True, listenerCount=1,
-                frameWindowId=2, cleanupObserved=False, completed=False,
-                completionStatus="active")
-        self.update_json("b0401-print.json", active)
-        self.assertEqual((10, 10), browser04_evidence.verify(self.evidence, self.trx, "r10"))
+        self.update_json("b0401-print.json", self.activate_r10_pdf)
+        self.assertEqual((10, 11), browser04_evidence.verify(self.evidence, self.trx, "r10"))
 
     def test_r10_print_completion_requires_later_same_baseline_and_cleanup(self):
         mutations = ["reorder", "rawDom", "baseline"]
@@ -570,11 +585,8 @@ class VerifyBrowser04EvidenceTests(unittest.TestCase):
                 self.write_fixture()
                 self.prepare_r10()
                 def mutate(data):
+                    self.activate_r10_pdf(data)
                     detail = next(step for step in data["steps"] if "pdf" in step)
-                    detail["printEvidence"]["after"].update(
-                        frameConnected=True, sourceRootPresent=True, listenerCount=1,
-                        frameWindowId=2, cleanupObserved=False, completed=False,
-                        completionStatus="active")
                     if mutation == "reorder":
                         completion = next(step for step in data["steps"] if "printCompletion" in step)
                         data["steps"].remove(completion)
@@ -587,7 +599,9 @@ class VerifyBrowser04EvidenceTests(unittest.TestCase):
                         completion = next(step for step in data["steps"] if "printCompletion" in step)
                         completion["printCompletion"]["before"]["afterprintEventCount"] = 99
                 self.update_json("b0401-print.json", mutate)
-                with self.assertRaisesRegex(AssertionError, "Нет завершения B после PDF"):
+                message = {"reorder": "printCompletion предшествует PDF", "rawDom": "b0401-print.json",
+                           "baseline": "printCompletion baseline"}[mutation]
+                with self.assertRaisesRegex(AssertionError, message):
                     browser04_evidence.verify(self.evidence, self.trx, "r10")
 
     def test_r10_verifier_preserves_r9_print_dom_guards(self):
@@ -602,15 +616,225 @@ class VerifyBrowser04EvidenceTests(unittest.TestCase):
                 self.prepare_r10()
                 def mutate(data):
                     proof = next(step for step in data["steps"] if "pdf" in step)["printEvidence"]
+                    auxiliary = next(step for step in data["steps"] if "pdfEvidence" in step)["pdfEvidence"]
                     if mutation == "parentClassRestored":
                         proof["after"]["parentClassRestored"] = False
+                        auxiliary["after"]["parentClassRestored"] = False
                     elif mutation == "beforeFrame":
                         proof["before"]["frameConnected"] = False
+                        auxiliary["before"]["frameConnected"] = False
                     else:
                         proof["after"].update(frameConnected=True, sourceRootPresent=True, listenerCount=1)
+                        auxiliary["after"].update(frameConnected=True, sourceRootPresent=True, listenerCount=1)
                 self.update_json("b0401-print.json", mutate)
                 with self.assertRaisesRegex(AssertionError, message):
                     browser04_evidence.verify(self.evidence, self.trx, "r10")
+
+    def copy_r10_package(self, label):
+        source = Path(__file__).parent / "evidence"
+        work = Path(self.temp.name) / label
+        pack = work / "browser04-r10"
+        shutil.copytree(source / "browser04-r10", pack)
+        for scenario in source.glob("browser04-r10-*.json"):
+            shutil.copy2(scenario, work / scenario.name)
+        return pack
+
+    def update_r10(self, pack, name, update):
+        path = pack / name
+        old = path.read_bytes()
+        data = json.loads(old)
+        update(data)
+        new = json.dumps(data, ensure_ascii=False, indent=2).encode()
+        path.write_bytes(new)
+        manifest = pack / "SHA256SUMS"
+        old_digest = hashlib.sha256(old).hexdigest().encode()
+        new_digest = hashlib.sha256(new).hexdigest().encode()
+        content = manifest.read_bytes()
+        self.assertEqual(1, content.count(old_digest))
+        manifest.write_bytes(content.replace(old_digest, new_digest))
+
+    @staticmethod
+    def activate_r10_detail(detail):
+        after = detail["printEvidence"]["after"]
+        after.update(frameConnected=True, sourceRootPresent=True, listenerCount=1,
+                     frameWindowId=detail["printEvidence"]["before"]["frameWindowId"],
+                     cleanupObserved=False, completed=False, completionStatus="active")
+
+    @staticmethod
+    def completion_r10_detail(detail):
+        before = copy.deepcopy(detail["printEvidence"]["before"])
+        after = copy.deepcopy(detail["printEvidence"]["after"])
+        after.update(frameConnected=False, sourceRootPresent=False, listenerCount=0,
+                     frameWindowId=None, cleanupObserved=True, completed=True,
+                     completionStatus="completed", parentClassRestored=True)
+        return {"step": detail["step"] + 1, "printCompletion": {"before": before, "after": after}}
+
+    def test_r11_real_r10_positive_and_negative_controls(self):
+        pack = self.copy_r10_package("r11-controls")
+        self.assertEqual((10, 30), browser04_evidence.verify(
+            pack, pack / "browser04-r10-delivery.trx", "r10"))
+        def remove_evidence(data):
+            detail = next(step for step in data["steps"] if "pdf" in step)
+            detail.pop("printEvidence")
+        self.update_r10(pack, "b0401-print-lifecycle.json", remove_evidence)
+        with self.assertRaises(AssertionError):
+            browser04_evidence.verify(pack, pack / "browser04-r10-delivery.trx", "r10")
+        pack = self.copy_r10_package("r11-wrong-window")
+        def wrong_window(data):
+            detail = next(step for step in data["steps"] if "pdf" in step)
+            detail["printEvidence"]["after"]["afterprintWindowIds"] = [999]
+        self.update_r10(pack, "b0401-print-lifecycle.json", wrong_window)
+        with self.assertRaises(AssertionError):
+            browser04_evidence.verify(pack, pack / "browser04-r10-delivery.trx", "r10")
+        pack = self.copy_r10_package("r11-zero-count")
+        def zero_count(data):
+            detail = next(step for step in data["steps"] if "pdf" in step)
+            detail["printEvidence"]["after"]["afterprintEventCount"] = 0
+        self.update_r10(pack, "b0401-print-lifecycle.json", zero_count)
+        with self.assertRaises(AssertionError):
+            browser04_evidence.verify(pack, pack / "browser04-r10-delivery.trx", "r10")
+        pack = self.copy_r10_package("r11-active-missing")
+        def active_missing(data):
+            detail = next(step for step in data["steps"] if "pdf" in step)
+            self.activate_r10_detail(detail)
+            data["steps"] = [step for step in data["steps"] if "printCompletion" not in step]
+        self.update_r10(pack, "b0401-print-lifecycle.json", active_missing)
+        with self.assertRaises(AssertionError):
+            browser04_evidence.verify(pack, pack / "browser04-r10-delivery.trx", "r10")
+        pack = self.copy_r10_package("r11-cancelled-step")
+        def cancelled_step(data):
+            detail = next(step for step in data["steps"] if "cancelledPdf" in step)
+            detail["step"] = 999
+        self.update_r10(pack, "b0401-print-lifecycle.json", cancelled_step)
+        with self.assertRaises(AssertionError):
+            browser04_evidence.verify(pack, pack / "browser04-r10-delivery.trx", "r10")
+        pack = self.copy_r10_package("r11-completed-uncertain")
+        def completed_uncertain(data):
+            detail = next(step for step in data["steps"] if "pdf" in step)
+            detail["printEvidence"]["after"]["completionStatus"] = "uncertain"
+        self.update_r10(pack, "b0401-print-lifecycle.json", completed_uncertain)
+        with self.assertRaises(AssertionError):
+            browser04_evidence.verify(pack, pack / "browser04-r10-delivery.trx", "r10")
+        for case in ("wrong-window", "reorder", "no-event", "bad-cleanup"):
+            with self.subTest(case=case):
+                pack = self.copy_r10_package("r11-completion-" + case)
+                def mutate(data):
+                    detail = next(step for step in data["steps"] if "pdf" in step)
+                    self.activate_r10_detail(detail)
+                    data["steps"] = [step for step in data["steps"] if "printCompletion" not in step]
+                    completion = self.completion_r10_detail(detail)
+                    data["steps"].insert(data["steps"].index(detail) + 1, completion)
+                    if case == "wrong-window":
+                        completion["printCompletion"]["after"]["afterprintWindowIds"] = [999]
+                    elif case == "reorder":
+                        data["steps"].remove(completion)
+                        data["steps"].insert(0, completion)
+                    elif case == "no-event":
+                        completion["printCompletion"]["after"]["afterprintObserved"] = False
+                    else:
+                        completion["printCompletion"]["after"].update(
+                            frameConnected=True, sourceRootPresent=True, listenerCount=1)
+                self.update_r10(pack, "b0401-print-lifecycle.json", mutate)
+                with self.assertRaises(AssertionError):
+                    browser04_evidence.verify(pack, pack / "browser04-r10-delivery.trx", "r10")
+
+    def test_r11_real_r10_requires_every_pdf_detail_and_consistent_duplicate(self):
+        for name in ("b0401-print.json", "b0401-print-short.json",
+                     "b0401-print-collapsed.json", "b0401-print-lifecycle.json"):
+            for case in ("remove-positive", "duplicate-pdf-detail", "substitute-duplicated-facts", "remove-pdf-key",
+                         "remove-pdf-name", "remove-step"):
+                with self.subTest(name=name, case=case):
+                    pack = self.copy_r10_package(f"r11-{case}-{name}")
+                    def mutate(data):
+                        detail = next(step for step in data["steps"] if "pdf" in step)
+                        if case == "remove-positive":
+                            data["steps"] = [step for step in data["steps"]
+                                             if "pdf" not in step and "pdfEvidence" not in step]
+                        elif case == "duplicate-pdf-detail":
+                            data["steps"].insert(data["steps"].index(detail) + 1, copy.deepcopy(detail))
+                        elif case == "substitute-duplicated-facts":
+                            auxiliary = next(step for step in data["steps"] if "pdfEvidence" in step)
+                            auxiliary["pdfEvidence"]["before"]["frameWindowId"] += 100
+                        elif case == "remove-pdf-name":
+                            detail.pop("pdfName")
+                        elif case == "remove-step":
+                            detail.pop("step")
+                        else:
+                            detail.pop("pdf")
+                    self.update_r10(pack, name, mutate)
+                    with self.assertRaises(AssertionError):
+                        browser04_evidence.verify(pack, pack / "browser04-r10-delivery.trx", "r10")
+
+    def test_r11_real_r10_active_b_rejects_cancelled_name_and_bad_completions(self):
+        for case in ("active-cancelled-name", "remove-pdf-name-active", "remove-step-active",
+                     "completion-status-uncertain", "completion-missing-status", "completion-wrong-step", "completion-duplicate"):
+            with self.subTest(case=case):
+                pack = self.copy_r10_package("r11-" + case)
+                def mutate(data):
+                    detail = next(step for step in data["steps"] if "pdf" in step)
+                    self.activate_r10_detail(detail)
+                    data["steps"] = [step for step in data["steps"] if "printCompletion" not in step]
+                    if case == "active-cancelled-name":
+                        detail["pdfName"] = "cancelled-b"
+                        return
+                    completion = self.completion_r10_detail(detail)
+                    data["steps"].insert(data["steps"].index(detail) + 1, completion)
+                    if case == "remove-pdf-name-active":
+                        detail.pop("pdfName")
+                    elif case == "remove-step-active":
+                        detail.pop("step")
+                    elif case == "completion-status-uncertain":
+                        completion["printCompletion"]["after"]["completionStatus"] = "uncertain"
+                    elif case == "completion-missing-status":
+                        completion["printCompletion"]["after"].pop("completionStatus")
+                    elif case == "completion-wrong-step":
+                        completion["step"] = 19
+                    else:
+                        data["steps"].insert(data["steps"].index(completion) + 1, copy.deepcopy(completion))
+                self.update_r10(pack, "b0401-print-lifecycle.json", mutate)
+                with self.assertRaises(AssertionError):
+                    browser04_evidence.verify(pack, pack / "browser04-r10-delivery.trx", "r10")
+
+    def test_r11_real_r10_pdf_files_and_manifest_entries_are_required(self):
+        for name in ("b0401-print.json", "b0401-print-short.json",
+                     "b0401-print-collapsed.json", "b0401-print-lifecycle.json"):
+            with self.subTest(name=name):
+                pack = self.copy_r10_package("r11-delete-" + name)
+                detail = next(step for step in json.loads((pack / name).read_text(encoding="utf-8"))["steps"]
+                              if "pdf" in step)
+                pdf = pack / Path(detail["pdf"]).name
+                pdf.unlink()
+                manifest = pack / "SHA256SUMS"
+                lines = [line for line in manifest.read_text(encoding="utf-8").splitlines()
+                         if not line.endswith("  browser04-r10/" + pdf.name)]
+                manifest.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
+                with self.assertRaises(AssertionError):
+                    browser04_evidence.verify(pack, pack / "browser04-r10-delivery.trx", "r10")
+
+    def test_r11_r8_git_bytes_and_crlf_diagnostic_are_distinct(self):
+        source = Path(__file__).parent / "evidence"
+        work = Path(self.temp.name) / "r11-r8"
+        evidence = work / "browser04-r8"
+        evidence.mkdir(parents=True)
+        repository = Path(__file__).parents[2]
+        prefix = "d8887a566fe982b5c8426db1d2eba595f9036a90:promts/Persons_Clayzor_Migration/evidence"
+        names = subprocess.run(["git", "ls-tree", "--name-only", prefix + "/browser04-r8"],
+                               cwd=repository, text=True, capture_output=True, check=True).stdout.splitlines()
+        for name in names:
+            blob = subprocess.run(["git", "show", f"{prefix}/browser04-r8/{name}"],
+                                  cwd=repository, capture_output=True, check=True).stdout
+            (evidence / name).write_bytes(blob)
+        for scenario in source.glob("browser04-r8-*.json"):
+            blob = subprocess.run(["git", "show", f"{prefix}/{scenario.name}"],
+                                  cwd=repository, capture_output=True, check=True).stdout
+            (work / scenario.name).write_bytes(blob)
+        with self.assertRaisesRegex(AssertionError, "b0402-enter.json|b0403-contact-empty.json"):
+            browser04_evidence.verify(evidence, evidence / "browser04-r8-delivery.trx", "r8")
+        for name in ("browser04-r8-enter.json", "browser04-r8-contact-empty.json"):
+            path = work / name
+            path.write_bytes(path.read_bytes().replace(b"\n", b"\r\n"))
+        self.assertEqual((10, 33), browser04_evidence.verify(
+            evidence, evidence / "browser04-r8-delivery.trx", "r8"))
 
     def test_manifest_cannot_hash_another_directory(self):
         manifest = self.evidence / "SHA256SUMS"

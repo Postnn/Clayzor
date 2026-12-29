@@ -1,0 +1,340 @@
+{
+  "source": "[workspace]\\promts\\Persons_Clayzor_Migration\\evidence\\verify-browser04-evidence.py",
+  "cases": 37,
+  "falsePasses": 0,
+  "records": [
+    {
+      "case": "original",
+      "file": "b0401-print-lifecycle.json",
+      "step": 28,
+      "exitCode": 0,
+      "falsePass": false,
+      "stdout": "EVIDENCE OK profile=r10 methods=10 json=10 manifest=30",
+      "errorLastLine": null
+    },
+    {
+      "case": "remove-pdf-evidence",
+      "file": "b0401-print-lifecycle.json",
+      "step": 28,
+      "exitCode": 1,
+      "falsePass": false,
+      "stdout": "",
+      "errorLastLine": "AssertionError: Нет printEvidence: b0401-print-lifecycle.json"
+    },
+    {
+      "case": "remove-pdf-key",
+      "file": "b0401-print-lifecycle.json",
+      "step": 28,
+      "exitCode": 1,
+      "falsePass": false,
+      "stdout": "",
+      "errorLastLine": "AssertionError: Число PDF-деталей не совпадает: b0401-print-lifecycle.json"
+    },
+    {
+      "case": "remove-pdf-name",
+      "file": "b0401-print-lifecycle.json",
+      "step": 28,
+      "exitCode": 1,
+      "falsePass": false,
+      "stdout": "",
+      "errorLastLine": "AssertionError: Нет PDF lifecycle-a4 шага 28: b0401-print-lifecycle.json"
+    },
+    {
+      "case": "remove-step",
+      "file": "b0401-print-lifecycle.json",
+      "step": 28,
+      "exitCode": 1,
+      "falsePass": false,
+      "stdout": "",
+      "errorLastLine": "AssertionError: Нет PDF lifecycle-a4 шага 28: b0401-print-lifecycle.json"
+    },
+    {
+      "case": "cancelled-step",
+      "file": "b0401-print-lifecycle.json",
+      "step": 28,
+      "exitCode": 1,
+      "falsePass": false,
+      "stdout": "",
+      "errorLastLine": "AssertionError: Шаг отмены PDF не совпадает: b0401-print-lifecycle.json"
+    },
+    {
+      "case": "duplicate-pdf-detail",
+      "file": "b0401-print.json",
+      "step": 12,
+      "exitCode": 1,
+      "falsePass": false,
+      "stdout": "",
+      "errorLastLine": "AssertionError: Число PDF-деталей не совпадает: b0401-print.json"
+    },
+    {
+      "case": "duplicate-pdf-detail",
+      "file": "b0401-print-short.json",
+      "step": 10,
+      "exitCode": 1,
+      "falsePass": false,
+      "stdout": "",
+      "errorLastLine": "AssertionError: Число PDF-деталей не совпадает: b0401-print-short.json"
+    },
+    {
+      "case": "duplicate-pdf-detail",
+      "file": "b0401-print-collapsed.json",
+      "step": 12,
+      "exitCode": 1,
+      "falsePass": false,
+      "stdout": "",
+      "errorLastLine": "AssertionError: Число PDF-деталей не совпадает: b0401-print-collapsed.json"
+    },
+    {
+      "case": "duplicate-pdf-detail",
+      "file": "b0401-print-lifecycle.json",
+      "step": 28,
+      "exitCode": 1,
+      "falsePass": false,
+      "stdout": "",
+      "errorLastLine": "AssertionError: Число PDF-деталей не совпадает: b0401-print-lifecycle.json"
+    },
+    {
+      "case": "substitute-duplicated-facts",
+      "file": "b0401-print.json",
+      "step": 12,
+      "exitCode": 1,
+      "falsePass": false,
+      "stdout": "",
+      "errorLastLine": "AssertionError: Факты pdfEvidence расходятся: b0401-print.json"
+    },
+    {
+      "case": "substitute-duplicated-facts",
+      "file": "b0401-print-short.json",
+      "step": 10,
+      "exitCode": 1,
+      "falsePass": false,
+      "stdout": "",
+      "errorLastLine": "AssertionError: Факты pdfEvidence расходятся: b0401-print-short.json"
+    },
+    {
+      "case": "substitute-duplicated-facts",
+      "file": "b0401-print-collapsed.json",
+      "step": 12,
+      "exitCode": 1,
+      "falsePass": false,
+      "stdout": "",
+      "errorLastLine": "AssertionError: Факты pdfEvidence расходятся: b0401-print-collapsed.json"
+    },
+    {
+      "case": "substitute-duplicated-facts",
+      "file": "b0401-print-lifecycle.json",
+      "step": 28,
+      "exitCode": 1,
+      "falsePass": false,
+      "stdout": "",
+      "errorLastLine": "AssertionError: Факты pdfEvidence расходятся: b0401-print-lifecycle.json"
+    },
+    {
+      "case": "active-no-completion",
+      "file": "b0401-print-lifecycle.json",
+      "step": 28,
+      "exitCode": 1,
+      "falsePass": false,
+      "stdout": "",
+      "errorLastLine": "AssertionError: Факты pdfEvidence расходятся: b0401-print-lifecycle.json"
+    },
+    {
+      "case": "active-cancelled-name",
+      "file": "b0401-print-lifecycle.json",
+      "step": 28,
+      "exitCode": 1,
+      "falsePass": false,
+      "stdout": "",
+      "errorLastLine": "AssertionError: Нет PDF lifecycle-a4 шага 28: b0401-print-lifecycle.json"
+    },
+    {
+      "case": "completion-status-uncertain",
+      "file": "b0401-print-lifecycle.json",
+      "step": 28,
+      "exitCode": 1,
+      "falsePass": false,
+      "stdout": "",
+      "errorLastLine": "AssertionError: Факты pdfEvidence расходятся: b0401-print-lifecycle.json"
+    },
+    {
+      "case": "completion-missing-status",
+      "file": "b0401-print-lifecycle.json",
+      "step": 28,
+      "exitCode": 1,
+      "falsePass": false,
+      "stdout": "",
+      "errorLastLine": "AssertionError: Факты pdfEvidence расходятся: b0401-print-lifecycle.json"
+    },
+    {
+      "case": "completion-wrong-step",
+      "file": "b0401-print-lifecycle.json",
+      "step": 28,
+      "exitCode": 1,
+      "falsePass": false,
+      "stdout": "",
+      "errorLastLine": "AssertionError: Факты pdfEvidence расходятся: b0401-print-lifecycle.json"
+    },
+    {
+      "case": "completion-duplicate",
+      "file": "b0401-print-lifecycle.json",
+      "step": 28,
+      "exitCode": 1,
+      "falsePass": false,
+      "stdout": "",
+      "errorLastLine": "AssertionError: Факты pdfEvidence расходятся: b0401-print-lifecycle.json"
+    },
+    {
+      "case": "completion-wrong-window",
+      "file": "b0401-print-lifecycle.json",
+      "step": 28,
+      "exitCode": 1,
+      "falsePass": false,
+      "stdout": "",
+      "errorLastLine": "AssertionError: Факты pdfEvidence расходятся: b0401-print-lifecycle.json"
+    },
+    {
+      "case": "completion-reorder",
+      "file": "b0401-print-lifecycle.json",
+      "step": 28,
+      "exitCode": 1,
+      "falsePass": false,
+      "stdout": "",
+      "errorLastLine": "AssertionError: Факты pdfEvidence расходятся: b0401-print-lifecycle.json"
+    },
+    {
+      "case": "completion-no-event",
+      "file": "b0401-print-lifecycle.json",
+      "step": 28,
+      "exitCode": 1,
+      "falsePass": false,
+      "stdout": "",
+      "errorLastLine": "AssertionError: Факты pdfEvidence расходятся: b0401-print-lifecycle.json"
+    },
+    {
+      "case": "completion-bad-cleanup",
+      "file": "b0401-print-lifecycle.json",
+      "step": 28,
+      "exitCode": 1,
+      "falsePass": false,
+      "stdout": "",
+      "errorLastLine": "AssertionError: Факты pdfEvidence расходятся: b0401-print-lifecycle.json"
+    },
+    {
+      "case": "wrong-window",
+      "file": "b0401-print-lifecycle.json",
+      "step": 28,
+      "exitCode": 1,
+      "falsePass": false,
+      "stdout": "",
+      "errorLastLine": "AssertionError: Факты pdfEvidence расходятся: b0401-print-lifecycle.json"
+    },
+    {
+      "case": "zero-count",
+      "file": "b0401-print-lifecycle.json",
+      "step": 28,
+      "exitCode": 1,
+      "falsePass": false,
+      "stdout": "",
+      "errorLastLine": "AssertionError: Факты pdfEvidence расходятся: b0401-print-lifecycle.json"
+    },
+    {
+      "case": "remove-action",
+      "file": "b0401-print-lifecycle.json",
+      "step": 28,
+      "exitCode": 1,
+      "falsePass": false,
+      "stdout": "",
+      "errorLastLine": "AssertionError: Число шагов сценария не совпадает: b0401-print-lifecycle.json"
+    },
+    {
+      "case": "substitute-action-step",
+      "file": "b0401-print-lifecycle.json",
+      "step": 28,
+      "exitCode": 1,
+      "falsePass": false,
+      "stdout": "",
+      "errorLastLine": "AssertionError: Порядок шагов сценария: b0401-print-lifecycle.json/28"
+    },
+    {
+      "case": "completed-status-uncertain",
+      "file": "b0401-print-lifecycle.json",
+      "step": 28,
+      "exitCode": 1,
+      "falsePass": false,
+      "stdout": "",
+      "errorLastLine": "AssertionError: Факты pdfEvidence расходятся: b0401-print-lifecycle.json"
+    },
+    {
+      "case": "delete-pdf-file-and-line",
+      "file": "b0401-print.json",
+      "step": 12,
+      "exitCode": 1,
+      "falsePass": false,
+      "stdout": "",
+      "errorLastLine": "AssertionError: PDF отсутствует: b0401-print-12-long-a4.pdf"
+    },
+    {
+      "case": "delete-pdf-file-and-line",
+      "file": "b0401-print-short.json",
+      "step": 10,
+      "exitCode": 1,
+      "falsePass": false,
+      "stdout": "",
+      "errorLastLine": "AssertionError: PDF отсутствует: b0401-print-short-10-short-a4.pdf"
+    },
+    {
+      "case": "delete-pdf-file-and-line",
+      "file": "b0401-print-collapsed.json",
+      "step": 12,
+      "exitCode": 1,
+      "falsePass": false,
+      "stdout": "",
+      "errorLastLine": "AssertionError: PDF отсутствует: b0401-print-collapsed-12-collapsed-dark-a4.pdf"
+    },
+    {
+      "case": "delete-pdf-file-and-line",
+      "file": "b0401-print-lifecycle.json",
+      "step": 28,
+      "exitCode": 1,
+      "falsePass": false,
+      "stdout": "",
+      "errorLastLine": "AssertionError: PDF отсутствует: b0401-print-lifecycle-28-lifecycle-a4.pdf"
+    },
+    {
+      "case": "remove-positive",
+      "file": "b0401-print.json",
+      "step": 12,
+      "exitCode": 1,
+      "falsePass": false,
+      "stdout": "",
+      "errorLastLine": "AssertionError: Число PDF-деталей не совпадает: b0401-print.json"
+    },
+    {
+      "case": "remove-positive",
+      "file": "b0401-print-short.json",
+      "step": 10,
+      "exitCode": 1,
+      "falsePass": false,
+      "stdout": "",
+      "errorLastLine": "AssertionError: Число PDF-деталей не совпадает: b0401-print-short.json"
+    },
+    {
+      "case": "remove-positive",
+      "file": "b0401-print-collapsed.json",
+      "step": 12,
+      "exitCode": 1,
+      "falsePass": false,
+      "stdout": "",
+      "errorLastLine": "AssertionError: Число PDF-деталей не совпадает: b0401-print-collapsed.json"
+    },
+    {
+      "case": "remove-positive",
+      "file": "b0401-print-lifecycle.json",
+      "step": 28,
+      "exitCode": 1,
+      "falsePass": false,
+      "stdout": "",
+      "errorLastLine": "AssertionError: Число PDF-деталей не совпадает: b0401-print-lifecycle.json"
+    }
+  ]
+}
