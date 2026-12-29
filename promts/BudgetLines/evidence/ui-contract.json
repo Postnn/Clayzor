@@ -1,0 +1,80 @@
+{
+  "name": "BudgetLines/search and card",
+  "source": "V3 62dbdf37, Resources 69c04b4, BProjects 44aae9a, Tree 9294d66. Independent expected structure from 01_Implementation and 03_ClayTree.",
+  "files": [
+    {
+      "path": "src/Kesco.App.Web.BudgetLines/Components/Pages/Home.razor",
+      "ordered": [
+        "@page \"/\"",
+        "@page \"/Search\"",
+        "@page \"/search.aspx\"",
+        "@page \"/budgetline.aspx\"",
+        "<ClaySearchPage",
+        "<ClayTreePanel",
+        "<ClayTreeQuickSearch",
+        "<ClayTreeView",
+        "ReparentNodeAsync",
+        "ReorderRelativeAsync"
+      ],
+      "once": [
+        "<ClaySearchPage ",
+        "<ClayTreePanel ",
+        "<ClayTreeQuickSearch ",
+        "<ClayTreeView "
+      ],
+      "contains": [
+        "SelectionMode = entry.Mode > 1 ? ClayTreeSelectionMode.Multiple : ClayTreeSelectionMode.Single",
+        "BranchChoice.ToggleSnapshot",
+        "entry.Mode == 3",
+        "BudgetLineResult.Legacy",
+        "budgetLineWindow.returnItems",
+        "ClayDialogActions"
+      ],
+      "forbid": [
+        "<MudTable",
+        "window.open(",
+        "RoleAdminBLines"
+      ]
+    },
+    {
+      "path": "src/Kesco.App.Web.BudgetLines/Components/Pages/BudgetLineCard.razor",
+      "ordered": [
+        "<ClayEntityForm",
+        "<ClayEditorToolbar",
+        "<ClayEditorFocusScope",
+        "MaxLength = 50",
+        "ClayEditorCancelDialog"
+      ],
+      "once": [
+        "<ClayEntityForm ",
+        "<ClayEditorToolbar ",
+        "<ClayEditorFocusScope "
+      ],
+      "contains": [
+        "<ClaySelect",
+        "SaveBlocked",
+        "OnCommit=\"Save\"",
+        "OnReload=\"Reset\"",
+        "OnRefreshNotifications=\"Validate\"",
+        "OnEditorCancel=\"Cancel\""
+      ]
+    },
+    {
+      "path": "src/Kesco.App.Web.BudgetLines/Components/App.razor",
+      "ordered": [
+        "<ClayAssetHead",
+        "<Routes",
+        "budgetLineWindow.js?v=1",
+        "<ClayAssetScripts"
+      ]
+    },
+    {
+      "path": "src/Kesco.App.Web.BudgetLines/Components/Layout/MainLayout.razor",
+      "contains": [
+        "Name=\"EntityFormActions\"",
+        "<ClayErrorBar",
+        "<ClayFormActions"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+[
+  {
+    "state": "BudgetLines / 1440 / tree and details",
+    "available": 1440,
+    "fixed": 32,
+    "gap": 16,
+    "minima": [200, 200]
+  },
+  {
+    "state": "BudgetLines / 360 / responsive stack required",
+    "available": 360,
+    "fixed": 32,
+    "gap": 16,
+    "minima": [200, 200]
+  },
+  {
+    "state": "BudgetLines / 765 / toolbar and four tree rows",
+    "axis": "height",
+    "available": 765,
+    "fixed": 94,
+    "gap": 8,
+    "minima": [96, 42, 88]
+  }
+]

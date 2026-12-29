@@ -55,3 +55,7 @@
 [submodule "src/Kesco.App.Web.Docs.Vacation"]
 	path = src/Kesco.App.Web.Docs.Vacation
 	url = https://github.com/Postnn/Kesco.App.Web.Docs.Vacation.git
+[submodule "src/Kesco.App.Web.BudgetLines"]
+	path = src/Kesco.App.Web.BudgetLines
+	url = https://github.com/Postnn/Kesco.App.Web.BudgetLines.git
+	branch = kimi
