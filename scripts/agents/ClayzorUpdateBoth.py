@@ -1,4 +1,4 @@
-"""Clayzor UI 1.2 + delegation + editor. Windows, Python 3.9+.
+"""Clayzor UI 1.2 + delegation + editor + documents. Windows, Python 3.9+.
 
 python -I ClayzorUpdateBoth.py           # read-only preflight
 python -I ClayzorUpdateBoth.py --apply   # both clients, one Windows user
@@ -20,10 +20,10 @@ KIMI = Path(r"C:\CLAYZOR-KIMI\Clayzor")
 AUTO = "scripts/agents/ClayzorAuto.py"
 HOOK = "scripts/agents/ClayzorSession135.py"
 HASHES = {
-    AUTO: "bc7969c125772e7e97b7d27b4dc492b5c3ea62de7e6f87e9e6c300438770044e",
-    HOOK: "6465083e9ea093da45049630cec0c611290342432296be18a9ef0f50a2162a59",
+    AUTO: "3db855981ed542892b1f51cb31630396c1e7b36dd54471026ec3eb80e3501a91",
+    HOOK: "dce75fcfc9e9af1f7bccad911565282c205dc2f73289a6c8c2f1eaf559b447ac",
 }
-SKILLS = ("clayzor-delegation", "clayzor-editor-conventions")
+SKILLS = ("clayzor-delegation", "clayzor-editor-conventions", "clayzor-document-forms")
 
 
 def need(ok, reason):
@@ -74,8 +74,8 @@ def verify_tree(root, auto):
     need(s.project(root) == root, f"Не найден проект в {root}")
     docs = s.verified(root)
     pins = s.active_pins(root)
-    need(s.CURRENT == "1.2" and len(docs) == 11 and len(pins) == 32
-         and all(name in docs for name in SKILLS), f"Нужны 11 навыков и 32 файла в {root}")
+    need(s.CURRENT == "1.2" and len(docs) == 12 and len(pins) == 40
+         and all(name in docs for name in SKILLS), f"Нужны 12 навыков и 40 файлов в {root}")
     files = [*pins, *HASHES, "AGENTS.md"]
     listed = set(line(root, "ls-tree", "-r", "--name-only", "HEAD", "--", *files).splitlines())
     need(set(files) == listed, f"Неполный комплект в HEAD {root}")
@@ -86,7 +86,7 @@ def verify_tree(root, auto):
     # Recheck committed launch scripts even in sparse or assume-unchanged setups.
     for rel, expected in HASHES.items():
         need(digest(git(root, "show", "HEAD:" + rel)) == expected, f"Версия HEAD {rel}")
-    print("OK 11 SKILL.md / 32 pinned / UI 1.2", root)
+    print("OK 12 SKILL.md / 40 pinned / UI 1.2", root)
     return docs
 
 
@@ -120,7 +120,8 @@ def smoke(auto, script, roots, docs):
                      marker.startswith("CZ135-" + client.upper() + "-") and
                      ctx == auto.session.context(docs[root], marker) and
                      docs[root][SKILLS[0]][1] in ctx and docs[root][SKILLS[1]][0] in ctx and
-                     docs[root][SKILLS[1]][1] not in ctx and len(ctx.encode()) < 24000,
+                     docs[root][SKILLS[1]][1] not in ctx and
+                     ctx.count(docs[root][SKILLS[2]][1]) == 1 and len(ctx.encode()) < 24000,
                      f"Ошибка SessionStart {root} / {client}")
                 print("OK SessionStart", root, client, len(ctx.encode()), "bytes")
 
@@ -183,7 +184,7 @@ def main():
             else:
                 print("STOP / параллельное изменение, проверьте обработчик и резервную копию")
         raise
-    print("PASS 4/4 SessionStart | 11 skills | 32 pins |",
+    print("PASS 4/4 SessionStart | 12 skills | 40 pins |",
           "UPDATED" if updated else "ALREADY CURRENT")
     print("Откройте новые сессии Codex и Kimi. Доставка контекста в CLI проверяется отдельно.")
 

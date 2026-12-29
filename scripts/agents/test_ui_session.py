@@ -71,7 +71,7 @@ class UiSession(unittest.TestCase):
         for client in session.CLIENTS:
             self.assertNotIn("clayzor-editor-conventions", self.fire(client))
         self.copy(session.EDITOR_PIN)
-        (self.root/"AGENTS.md").write_bytes((REPO/"AGENTS.md").read_bytes())
+        (self.root/"AGENTS.md").write_bytes(b"clayzor-editor-conventions")
         docs = session.verified(self.root)
         self.assertEqual(len(docs), 11)
         self.assertEqual(len(session.active_pins(self.root)), 32)
@@ -93,6 +93,57 @@ class UiSession(unittest.TestCase):
             self.assertNotIn(body, message)
             self.assertNotIn("StoreActual", message)
             self.assertIn("UI v1.2 проверен", message)
+
+    def test_document_forms_embedded_in_both_clients(self):
+        self.copy({**session.UI_PIN, **session.EDITOR_PIN, **session.DOCUMENT_PIN})
+        (self.root/"AGENTS.md").write_bytes((REPO/"AGENTS.md").read_bytes())
+        docs = session.verified(self.root)
+        self.assertEqual(len(docs), 12)
+        self.assertEqual(len(session.active_pins(self.root)), 40)
+        body = docs["clayzor-document-forms"][1]
+        for client in session.CLIENTS:
+            message = self.fire(client)
+            self.assertEqual(message.count("Встроен .agents/skills/"), 4)
+            self.assertEqual(message.count(body), 1)
+            self.assertIn("## Проверка следующего типа", message)
+            self.assertNotIn("# Как подключать семейство", message)
+            self.assertTrue(message.split()[-1].startswith("CZ135-"+client.upper()+"-"))
+            self.assertLess(len(message.encode()), 24000)
+
+    def test_document_files_cannot_silently_disappear_or_change(self):
+        self.copy({**session.UI_PIN, **session.EDITOR_PIN, **session.DOCUMENT_PIN})
+        (self.root/"AGENTS.md").write_bytes((REPO/"AGENTS.md").read_bytes())
+        for rel in session.DOCUMENT_PIN:
+            with self.subTest(path=rel):
+                p = self.root/rel
+                p.unlink()
+                self.assertNotIn("CZ135-", self.fire("kimi"))
+                p.write_bytes(b"untrusted sentinel")
+                msg = self.fire("codex")
+                self.assertNotIn("CZ135-", msg)
+                self.assertNotIn("untrusted sentinel", msg)
+                self.copy([rel])
+        shutil.rmtree(self.root/session.DOCUMENT_DIR)
+        self.assertNotIn("CZ135-", self.fire("codex"))
+
+    def test_document_profile_requires_complete_editor_profile(self):
+        self.copy({**session.UI_PIN, **session.DOCUMENT_PIN})
+        self.assertNotIn("CZ135-", self.fire("codex"))
+
+    def test_previous_vacation_and_mixed_profile(self):
+        self.copy({**session.UI_PIN, **session.EDITOR_PIN, **session.VACATION_PIN})
+        (self.root/"AGENTS.md").write_bytes(b"clayzor-document-forms")
+        # Simulate the old text only in this test. Never compute trusted pins at runtime.
+        pin = session.DOCUMENT_DIR + "/SKILL.md"
+        data = (self.root/pin).read_bytes().replace(b"\r\n", b"\n") + b" old"
+        (self.root/pin).write_bytes(data)
+        with patch.dict(session.VACATION_PIN, {pin: hashlib.sha256(data).hexdigest()}):
+            result = session.session_context(self.root, "TEST")
+            self.assertIn("clayzor-document-forms — ", result)
+            self.assertEqual(result.count("Встроен .agents/skills/"), 3)
+            self.copy([session.DOCUMENT_DIR + "/references/workflow.md"])
+            with self.assertRaises(ValueError):
+                session.session_context(self.root, "TEST")
 
     def test_editor_partial_or_changed_never_falls_back(self):
         self.copy(session.UI_PIN)

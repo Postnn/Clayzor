@@ -87,7 +87,7 @@ class AutoTests(unittest.TestCase):
         self.assertFalse(self.runtime.exists())
 
     def test_editor_installed_payload_and_update(self):
-        for rel in {**session.UI_PIN, **session.EDITOR_PIN}:
+        for rel in {**session.UI_PIN, **session.EDITOR_PIN, **session.DOCUMENT_PIN}:
             path = self.root/rel
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_bytes((REPO/rel).read_bytes())
@@ -98,6 +98,8 @@ class AutoTests(unittest.TestCase):
             for source in ("startup", "resume"):
                 msg = self.fire(client, self.child, source=source)
                 self.assertIn("clayzor-editor-conventions", msg)
+                self.assertIn("Встроен .agents/skills/clayzor-document-forms/SKILL.md", msg)
+                self.assertIn("## Проверка следующего типа", msg)
                 self.assertIn("CZ135-" + client.upper(), msg)
                 self.assertNotIn("StoreActual", msg)
         self.cli("uninstall")

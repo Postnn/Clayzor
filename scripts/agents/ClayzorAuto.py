@@ -25,6 +25,7 @@ END = "# <<< Clayzor SessionStart 135 <<<"
 
 # Previous stand-alone releases, normalized to LF. Never replace a local fork.
 PREVIOUS = {
+    "6465083e9ea093da45049630cec0c611290342432296be18a9ef0f50a2162a59",  # UI 1.2 before document forms
     "b2b246fd5f05dcd0212e856764e6383bcf3b4cc84d294ccf68b92cd8a64f66aa",  # UI 1.2 before direct table permissions
     "ed37aa89dc08725af988b0da038ecadf269bdc2794b6f851c6511b64b1cb36db",  # UI 1.2 with first dialog conventions
     "032074df3db5fd72fa9a195ffe21c9633e209ab3bb6362b3f7371e5aa6356dac",  # UI 1.2 before dialog conventions
@@ -244,7 +245,7 @@ def configure(mode):
             changes.append((path, old, new))
     if mode == "status":
         print("Runtime:", "OK" if current else "previous" if known else "missing or different")
-        print(f"Source policy: AGENTS.md live / 9 base files including delegation + optional UI v{session.CURRENT} and editor profile (complete v1.1 and v1 supported)")
+        print(f"Source policy: AGENTS.md live / 9 base files including delegation + optional UI v{session.CURRENT} and editor + document profiles (complete v1.1 and v1 supported)")
         return 0 if all(registrations) and current else 1
 
     require(installed is None or current or known, "Неизвестный обработчик. Сверьте его вручную.")

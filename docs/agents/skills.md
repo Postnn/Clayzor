@@ -6,7 +6,7 @@
 
 Для создания, миграции и ревью ЭФ используй [clayzor-document-forms](../../.agents/skills/clayzor-document-forms/SKILL.md) по указанию корневого AGENTS.md. Рядом с инструкцией находятся [паспорт типа](../../.agents/skills/clayzor-document-forms/references/passport.md), [порядок реализации](../../.agents/skills/clayzor-document-forms/references/implementation.md), [подписи](../../.agents/skills/clayzor-document-forms/references/signatures.md), [табличные части](../../.agents/skills/clayzor-document-forms/references/sections.md) и [приёмка](../../.agents/skills/clayzor-document-forms/references/acceptance.md).
 
-Оба клиента читают этот навык из текущей рабочей копии по задаче. Он не меняет закреплённый профиль SessionStart. Его отсутствие в числе встроенных текстов ожидаемо. Для проверки попроси без изменения файлов назвать последний заголовок инструкции, описать подключение двух секций в одной транзакции и объяснить, чем восстановление действующего редактора отличается от F5 без прежней RAM.
+В полном профиле SessionStart оба клиента получают **весь** SKILL.md электронных форм четвёртым встроенным текстом. Последний заголовок — «Проверка следующего типа». При работе с документами открой [путь команды](../../.agents/skills/clayzor-document-forms/references/workflow.md), а при новом типе или общем изменении также [семейство форм](../../.agents/skills/clayzor-document-forms/references/families.md). Семь приложений к skill загружаются по задаче. Для проверки попроси на примере показать, где тип сужает права, как записываются две секции с одинаковым ключом и что происходит при F5 без прежней RAM. В старой сессии прочитай актуальный текст вручную.
 
 ## Карточки, поиск и команды
 

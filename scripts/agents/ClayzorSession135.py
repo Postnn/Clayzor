@@ -85,7 +85,26 @@ EDITOR_PIN = {
 }
 
 
+DOCUMENT_DIR = ".agents/skills/clayzor-document-forms"
+DOCUMENT_PIN = {
+    ".agents/skills/clayzor-document-forms/SKILL.md": "0212a031b112f415d2591d05a6b5d1d57444408ecfff6ebbcd421f68e865b6fd",
+    ".agents/skills/clayzor-document-forms/references/acceptance.md": "d69f545b6a499ae61fb427e4a743d90c06d017a945b9429bc4106c2a718d025d",
+    ".agents/skills/clayzor-document-forms/references/families.md": "734b47c3ff00d7188da09a6c97d9e4656accd0a04b6d42c0e545e48a75444e63",
+    ".agents/skills/clayzor-document-forms/references/implementation.md": "f812868198c5241ab9272f24bbdcfc2f2072914a2a3d613989abaad9e11d25a2",
+    ".agents/skills/clayzor-document-forms/references/passport.md": "d8fdacb93af89ba04565bd91d3a42ef563396cfa548798c3932577c100bf2c84",
+    ".agents/skills/clayzor-document-forms/references/sections.md": "e59e6ed4cd0ae7fc7c14bcf301ee5e02044bd4dbb2accc9f9bf18caba233c7cb",
+    ".agents/skills/clayzor-document-forms/references/signatures.md": "630ba0e96981124df82f48944f01b7e5688fe59f8e8c507a1b419242e4067fb6",
+    ".agents/skills/clayzor-document-forms/references/workflow.md": "708034f72d808f96637ff1be82dca2c440a24236d5746bb1a35fecd8bf3f860d",
+}
+# Before SessionStart supported documents, Vacation shipped six files for manual reading.
+VACATION_PIN = {rel: sha for rel, sha in DOCUMENT_PIN.items()
+                if not rel.endswith(("/workflow.md", "/families.md"))}
+VACATION_PIN[DOCUMENT_DIR + "/SKILL.md"] = "2a288e91185b6c2cde453a3f922c5ae3c090914edaf3ee876f19a6aec9e9af49"
+
+
 def active_pins(root):
+    if os.path.lexists(root / DOCUMENT_DIR):
+        return {**PIN, **UI_PIN, **EDITOR_PIN, **DOCUMENT_PIN}
     # The editor profile is an overlay on the complete UI 1.2 + delegation release.
     if os.path.lexists(root / EDITOR_DIR):
         return {**PIN, **UI_PIN, **EDITOR_PIN}
@@ -134,7 +153,7 @@ PRE_ERROR_VALIDATION = "f203e98e3fdabd2df627dbb4d248f8f7b173d109285725959f1458ed
 PRE_DIALOG_EDITOR = "f16939740ea07a8b791104a9f0830066d16180d8aec1b5d068d6fc9dd44d2b3d"
 
 
-def verified(root, *, version=CURRENT, legacy=False, previous_editor=False, previous_table=False):
+def verified(root, *, version=CURRENT, legacy=False, previous_editor=False, previous_table=False, vacation=False):
     pins = active_pins(root)
     require(version in (CURRENT, "1.1", "1"), "Unknown release")
     if version != CURRENT:
@@ -146,6 +165,17 @@ def verified(root, *, version=CURRENT, legacy=False, previous_editor=False, prev
     require(not os.path.lexists(root / "AGENTS.override.md"), "AGENTS.override.md")
     rules = root / "AGENTS.md"
     require(rules.is_file() and regular(rules) and rules.resolve() == rules, "AGENTS.md")
+    document = DOCUMENT_DIR + "/SKILL.md" in pins
+    require(rules.stat().st_size <= 256 * 1024, "AGENTS.md")
+    if vacation:
+        require(document and b"clayzor-document-forms/references/families.md" not in rules.read_bytes()
+                and not any(os.path.lexists(root / rel) for rel in DOCUMENT_PIN if rel not in VACATION_PIN),
+                DOCUMENT_DIR)
+        pins = {**PIN, **UI_PIN, **EDITOR_PIN, **VACATION_PIN}
+    if document:
+        require(not (legacy or previous_editor or previous_table) and version == CURRENT, DOCUMENT_DIR)
+    else:
+        require(b"clayzor-document-forms" not in rules.read_bytes(), DOCUMENT_DIR)
     if previous_table:
         require(rules.stat().st_size <= 256 * 1024 and b"TablePermissions" not in rules.read_bytes(), "AGENTS.md")
         pins = {**pins, ".agents/skills/clayzor-implementation/SKILL.md": PRE_TABLE_IMPLEMENTATION}
@@ -185,34 +215,29 @@ def verified(root, *, version=CURRENT, legacy=False, previous_editor=False, prev
     return docs
 
 
-def context(docs, code, *, version=CURRENT):
+def context(docs, code, *, version=CURRENT, vacation=False):
     core = CORE if "clayzor-delegation" in docs else ("architecture", "acceptance")
+    current_forms = "clayzor-document-forms" in docs and not vacation
+    if current_forms:
+        core = (*core, "document-forms")
     parts = [
-        f"Clayzor. Комплект {version}. "
-        "Проверены базовые навыки и два скрипта приёмки. Задачу задаёт пользователь. "
-        "Последнее явное поручение определяет режим. Не восстанавливай прежние цели по handoff. "
-        "При проверке подключения без инструментов сообщи метку в конце, встроенные навыки и их последние заголовки. "
-        "При обычной работе служебную метку выводить не нужно.",
-        "Для задач Clayzor сначала определи корень суперпроекта по Clayzor.sln и .agents/skills, "
-        "применяй актуальный корневой AGENTS.md и правила затронутых модулей. Порядок ниже уточняй по действующему AGENTS.md. "
-        "При смене задачи и после восстановления контекста снова проверь применимость правил. "
-        "Используй только соответствующие режиму инструкции. "
-        "Подключай дополнительные навыки автоматически, без команды пользователя. "
-        "До действий полностью прочитай нужный файл .agents/skills/<имя>/SKILL.md из этого суперпроекта. "
-        "Для явно заданного Goal сначала clayzor-goal, затем правила текущего шага. "
-        "Review начинает clayzor-review, далее архитектура, при необходимости legacy, затем приёмка. "
-        "При аудите миграции после архитектуры прочитай clayzor-legacy-audit. "
-        "При реализации выбери критерии до правок, прочитай clayzor-implementation, после изменений повтори приёмку. "
-        "Наличие контекста не разрешает код, запись, публикацию или переход к новой задаче.",
-        "Дополнительные навыки. Ниже только описания. Читай полные инструкции по режиму."
+        f"Clayzor. Комплект {version}. Задачу и режим задаёт последнее поручение пользователя. "
+        "Не возобновляй цели по handoff. Для проверки подключения без инструментов назови метку, "
+        "встроенные навыки и их последние заголовки. Иначе метку не показывай.",
+        "Найди корень по Clayzor.sln и .agents/skills. Соблюдай AGENTS.md корня и модулей. "
+        "При смене задачи и восстановлении контекста уточни режим. Контекст не выдаёт разрешений. "
+        "Автоматически читай применимые .agents/skills/<имя>/SKILL.md до действий. "
+        "Goal начинает clayzor-goal, Review — clayzor-review. Затем архитектура, при переносе "
+        "clayzor-legacy-audit, критерии приёмки, для правок clayzor-implementation, снова приёмка.",
+        "Дополнительные навыки. Только описания."
     ]
     ui = "clayzor-ui-layout" in docs
     if ui:
-        parts.append(f"UI v{version} проверен. "
-                     "Для сверки с legacy после legacy-audit прочитай clayzor-ui-migration. "
-                     "Для интерфейса прочитай clayzor-ui-layout, затем до приёмки clayzor-ui-validation. "
-                     "Используй проверки без браузера из scripts/agents/ClayzorUiCheck.py. "
-                     "В ревью изменений не вноси. Не объявляй геометрию проверенной по исходникам.")
+        parts.append(f"UI v{version} проверен. После legacy-audit для UI читай ui-migration, "
+                     "затем ui-layout, для редакторов editor-conventions, далее ui-validation. "
+                     "ClayzorUiCheck.py не доказывает геометрию. Review без правок.")
+    if vacation:
+        parts.append("clayzor-document-forms — " + docs["clayzor-document-forms"][0])
     if "clayzor-editor-conventions" in docs:
         parts.append("clayzor-editor-conventions — " + docs["clayzor-editor-conventions"][0])
     for key in EXTRA + (UI_EXTRA if ui else ()):
@@ -231,6 +256,11 @@ def session_context(root, code):
     try:
         docs = verified(root)
     except ValueError as current_error:
+        if os.path.lexists(root / DOCUMENT_DIR):
+            try:
+                return context(verified(root, vacation=True), code, vacation=True)
+            except (OSError, ValueError, RuntimeError):
+                raise current_error
         # Другая рабочая копия может оставаться на полном предыдущем профиле.
         try:
             return context(verified(root, previous_table=True), code)
@@ -273,7 +303,7 @@ def hook(client):
     except (OSError, ValueError, RuntimeError) as error:
         # Only disclose known relative paths, never OS messages or file contents.
         reason = str(error)
-        allowed = set(PIN) | set(UI_PIN) | set(EDITOR_PIN) | {EDITOR_DIR, "AGENTS.md", "AGENTS.override.md"}
+        allowed = set(PIN) | set(UI_PIN) | set(EDITOR_PIN) | set(DOCUMENT_PIN) | {DOCUMENT_DIR, EDITOR_DIR, "AGENTS.md", "AGENTS.override.md"}
         record = "MISMATCH " + (reason if reason in allowed else "validation")
         message = ("Проверка комплекта Clayzor не пройдена. Автозагрузка пропущена. "
                    "Сообщи об этом пользователю, следуй доступным правилам. Не заменяй файлы автоматически.")
