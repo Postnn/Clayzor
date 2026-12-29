@@ -1,0 +1,18 @@
+Original: ACCEPT EVIDENCE OK profile=r10 methods=10 json=10 manifest=30
+Control: ACCEPT EVIDENCE OK profile=r10 methods=10 json=10 manifest=30
+FAIL swap-cancel-and-success ACCEPT EVIDENCE OK profile=r10 methods=10 json=10 manifest=30
+FAIL inconsistent-style ACCEPT EVIDENCE OK profile=r10 methods=10 json=10 manifest=30
+FAIL extra-conflicting-proof ACCEPT EVIDENCE OK profile=r10 methods=10 json=10 manifest=30
+OK valid-deferred ACCEPT EVIDENCE OK profile=r10 methods=10 json=10 manifest=30
+OK missing-completion REJECT AssertionError: Нужен один printCompletion после PDF: b0401-print-lifecycle.json
+FAIL before-pdf-action ACCEPT EVIDENCE OK profile=r10 methods=10 json=10 manifest=30
+FAIL after-final-action ACCEPT EVIDENCE OK profile=r10 methods=10 json=10 manifest=30
+OK before-pdf-detail REJECT AssertionError: printCompletion предшествует PDF: b0401-print-lifecycle.json
+OK completion-uncertain REJECT AssertionError: b0401-print-lifecycle.json
+OK completion-status-missing REJECT AssertionError: b0401-print-lifecycle.json
+OK completion-step REJECT AssertionError: Нужен один printCompletion после PDF: b0401-print-lifecycle.json
+OK completion-duplicate REJECT AssertionError: Нужен один printCompletion после PDF: b0401-print-lifecycle.json
+OK completion-window REJECT AssertionError: b0401-print-lifecycle.json
+OK completion-event REJECT AssertionError: b0401-print-lifecycle.json
+OK completion-cleanup REJECT AssertionError: b0401-print-lifecycle.json
+Cases 15, unexpected verdicts 5

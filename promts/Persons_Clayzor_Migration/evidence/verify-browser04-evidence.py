@@ -6,7 +6,7 @@ import argparse
 from datetime import datetime
 import hashlib
 import json
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 import re
 import uuid
 import xml.etree.ElementTree as ET
@@ -91,12 +91,18 @@ def verify_print_operations(data, scenario, evidence: Path, name: str, sums, pro
     details = [step for step in data["steps"] if "pdf" in step]
     cancelled_details = [step for step in data["steps"] if "cancelledPdf" in step]
     auxiliaries = [step for step in data["steps"] if "pdfEvidence" in step]
+    style_auxiliaries = [step for step in data["steps"] if "pdfStyle" in step]
+    proof_details = [step for step in data["steps"] if "printEvidence" in step]
     positive_expected = [item for item in expected if not item["cancelled"]]
     cancelled_expected = [item for item in expected if item["cancelled"]]
     assert len(details) == len(positive_expected), f"Число PDF-деталей не совпадает: {name}"
     assert len(cancelled_details) == len(cancelled_expected), f"Число отмен PDF не совпадает: {name}"
     assert len(auxiliaries) == len(positive_expected), f"Число pdfEvidence не совпадает: {name}"
+    assert len(style_auxiliaries) == len(positive_expected), f"Число pdfStyle не совпадает: {name}"
+    assert len(proof_details) == len(expected), f"Число printEvidence не совпадает: {name}"
     for expected_step in expected:
+        action = next(step for step in data["steps"]
+                      if step.get("action") == "pdf" and step.get("step") == expected_step["step"])
         if expected_step["cancelled"]:
             detail = next((step for step in cancelled_details
                            if step.get("cancelledPdf") == expected_step["name"]), None)
@@ -108,40 +114,60 @@ def verify_print_operations(data, scenario, evidence: Path, name: str, sums, pro
             detail = next((step for step in details if print_detail_matches(step, expected_step, profile)), None)
             assert detail is not None, f"Нет PDF {expected_step['name']} шага {expected_step['step']}: {name}"
             expected_file = f"{Path(name).stem}-{expected_step['step']}-{expected_step['name']}.pdf"
-            assert Path(detail["pdf"]).name == expected_file, f"Имя PDF не совпадает: {name}"
+            assert PureWindowsPath(detail["pdf"]).name == expected_file, f"Имя PDF не совпадает: {name}"
             assert (evidence / expected_file).is_file(), f"PDF отсутствует: {expected_file}"
             assert f"{evidence.name}/{expected_file}" in sums, f"PDF отсутствует в SHA256SUMS: {expected_file}"
+        assert data["steps"].index(detail) == data["steps"].index(action) - 1, \
+            f"Результат PDF не принадлежит действию: {name}/{expected_step['step']}"
         if expected_step["cancelled"]:
             continue
         assert detail.get("printEvidence") is not None, f"Нет printEvidence: {name}"
+        style = next((step for step in style_auxiliaries
+                      if data["steps"].index(step) == data["steps"].index(detail) - 1), None)
+        assert style is not None and style["pdfStyle"] == detail["printStyle"], f"Измерения pdfStyle расходятся: {name}"
         auxiliary = next((step for step in auxiliaries
                           if data["steps"].index(step) == data["steps"].index(detail) - 1), None)
         assert auxiliary is not None, f"Нет связанного pdfEvidence: {name}"
         assert auxiliary["pdfEvidence"] == detail["printEvidence"], f"Факты pdfEvidence расходятся: {name}"
         after = detail["printEvidence"]["after"]
-        if not expected_step["hold"] or after.get("completed") is True:
+        if after.get("completed") is True:
             continue
+        if profile == "r10":
+            before = detail["printEvidence"]["before"]
+            assert after.get("completed") is False, f"Активный B не имеет completed=False: {name}"
+            assert after.get("afterprintObserved") is False, f"Активный B уже наблюдал afterprint: {name}"
+            assert after.get("cleanupObserved") is False, f"Активный B уже очищен: {name}"
+            assert after["afterprintEventCount"] == before["afterprintEventCount"], \
+                f"Активный B увеличил счётчик afterprint: {name}"
+            assert after["afterprintWindowIds"] == [], f"Активный B содержит afterprintWindowIds: {name}"
         completion_step = next((index for index, step in enumerate(scenario, 1)
                                 if index > expected_step["step"] and "afterprint" in step), None)
         assert completion_step is not None, f"Нет шага afterprint после PDF: {name}"
         completions = [step for step in data["steps"]
                        if step.get("step") == completion_step and "printCompletion" in step]
         assert len(completions) == 1, f"Нужен один printCompletion после PDF: {name}"
-        assert data["steps"].index(completions[0]) > data["steps"].index(detail), \
-            f"printCompletion предшествует PDF: {name}"
+        afterprint_action = next(step for step in data["steps"]
+                                 if step.get("action") == "afterprint" and step.get("step") == completion_step)
+        assert data["steps"].index(completions[0]) == data["steps"].index(afterprint_action) - 1, \
+            f"printCompletion не предшествует afterprint: {name}"
         completion = completions[0]["printCompletion"]
         before = detail["printEvidence"]["before"]
         assert completion["before"] == before, f"printCompletion baseline не совпадает: {name}"
         completed = completion["after"]
-        assert completed.get("completed") is True and completed.get("afterprintObserved") is True, name
-        assert completed.get("cleanupObserved") is True and completed.get("completionStatus") == "completed", name
+        assert completed.get("completed") is True, f"printCompletion не завершён: {name}"
+        assert completed.get("afterprintObserved") is True, f"printCompletion afterprint не подтверждён: {name}"
+        assert completed.get("cleanupObserved") is True, f"printCompletion cleanup не подтверждён: {name}"
+        assert completed.get("completionStatus") == "completed", f"printCompletion completionStatus не совпадает: {name}"
         assert not completed["frameConnected"] and not completed["sourceRootPresent"] and \
-            completed["listenerCount"] == 0 and completed["parentClassRestored"], name
-        assert completed["afterprintEventCount"] > before["afterprintEventCount"], name
+            completed["listenerCount"] == 0 and completed["parentClassRestored"], \
+            f"printCompletion DOM не очищен: {name}"
+        assert completed["afterprintEventCount"] > before["afterprintEventCount"], \
+            f"printCompletion afterprintEventCount не увеличился: {name}"
         assert completed["afterprintWindowIds"] and all(
-            window_id == before["frameWindowId"] for window_id in completed["afterprintWindowIds"]), name
+            window_id == before["frameWindowId"] for window_id in completed["afterprintWindowIds"]), \
+            f"printCompletion afterprint принадлежит другому окну: {name}"
     required_completions = sum(1 for item in positive_expected
-                               if item["hold"] and next(step for step in details
+                               if next(step for step in details
                                    if print_detail_matches(step, item, profile))
                                ["printEvidence"]["after"].get("completed") is not True)
     all_completions = [step for step in data["steps"] if "printCompletion" in step]
@@ -263,13 +289,14 @@ def verify(evidence: Path, trx: Path, profile: str) -> tuple[int, int]:
                 if after.get("completed") is True:
                     assert after["cleanupObserved"] and after["afterprintObserved"], \
                         f"Очистка iframe без afterprint B не завершение: {name}"
-                    assert not after["frameConnected"] and not after["sourceRootPresent"] and after["listenerCount"] == 0, name
+                    assert not after["frameConnected"] and not after["sourceRootPresent"] and after["listenerCount"] == 0, \
+                        f"Завершённый PDF сохранил DOM: {name}"
                     assert after["afterprintEventCount"] > before["afterprintEventCount"], \
                         f"afterprint B не зафиксирован после начала PDF: {name}"
                     assert after["afterprintWindowIds"] and all(
                         window_id == before["frameWindowId"] for window_id in after["afterprintWindowIds"]), \
                         f"afterprint принадлежит другому окну: {name}"
-                    assert after.get("completionStatus") == "completed", name
+                    assert after.get("completionStatus") == "completed", f"PDF completionStatus не совпадает: {name}"
                 else:
                     assert alive, f"Нет положительного исхода PDF B: {name}"
                     assert after["frameWindowId"] == before["frameWindowId"], f"PDF окно не совпадает: {name}"
