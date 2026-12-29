@@ -1,0 +1,115 @@
+{
+  "source": "[workspace]\\promts\\Persons_Clayzor_Migration\\evidence\\verify-browser04-evidence.py",
+  "records": [
+    {
+      "case": "missing-01",
+      "method": "B0401DossierPrintContainsSectionsAndAllRows",
+      "sameScenarioBytes": true,
+      "exitCode": 1,
+      "falsePass": false,
+      "stdout": "",
+      "errorLastLine": "AssertionError: Сценарий не принадлежит профилю r9 и методу B0401DossierPrintContainsSectionsAndAllRows: b0401-print.json"
+    },
+    {
+      "case": "missing-02",
+      "method": "B0401ShortDossierPrintIsSingleReadablePage",
+      "sameScenarioBytes": true,
+      "exitCode": 1,
+      "falsePass": false,
+      "stdout": "",
+      "errorLastLine": "AssertionError: Сценарий не принадлежит профилю r9 и методу B0401ShortDossierPrintIsSingleReadablePage: b0401-print-short.json"
+    },
+    {
+      "case": "missing-03",
+      "method": "B0401CollapsedSectionsPrintOnWhiteBackground",
+      "sameScenarioBytes": true,
+      "exitCode": 1,
+      "falsePass": false,
+      "stdout": "",
+      "errorLastLine": "AssertionError: Сценарий не принадлежит профилю r9 и методу B0401CollapsedSectionsPrintOnWhiteBackground: b0401-print-collapsed.json"
+    },
+    {
+      "case": "missing-04",
+      "method": "B0401RepeatedPrintReplacesOnlyActiveRoot",
+      "sameScenarioBytes": true,
+      "exitCode": 1,
+      "falsePass": false,
+      "stdout": "",
+      "errorLastLine": "AssertionError: Сценарий не принадлежит профилю r9 и методу B0401RepeatedPrintReplacesOnlyActiveRoot: b0401-print-repeat.json"
+    },
+    {
+      "case": "missing-05",
+      "method": "B0401PersonChangeCancelsActivePrintBeforeNextPrint",
+      "sameScenarioBytes": false,
+      "exitCode": 1,
+      "falsePass": false,
+      "stdout": "",
+      "errorLastLine": "AssertionError: Сценарий не принадлежит профилю r9 и методу B0401PersonChangeCancelsActivePrintBeforeNextPrint: b0401-print-lifecycle.json"
+    },
+    {
+      "case": "missing-06",
+      "method": "B0401NativePrintFailureCleansAndRetries",
+      "sameScenarioBytes": true,
+      "exitCode": 1,
+      "falsePass": false,
+      "stdout": "",
+      "errorLastLine": "AssertionError: Сценарий не принадлежит профилю r9 и методу B0401NativePrintFailureCleansAndRetries: b0401-print-failure.json"
+    },
+    {
+      "case": "missing-07",
+      "method": "B0401EmptyDossierDoesNotPrint",
+      "sameScenarioBytes": true,
+      "exitCode": 1,
+      "falsePass": false,
+      "stdout": "",
+      "errorLastLine": "AssertionError: Сценарий не принадлежит профилю r9 и методу B0401EmptyDossierDoesNotPrint: b0401-print-empty.json"
+    },
+    {
+      "case": "missing-08",
+      "method": "B0402NativeEnterOpensMenuOnce",
+      "sameScenarioBytes": true,
+      "exitCode": 1,
+      "falsePass": false,
+      "stdout": "",
+      "errorLastLine": "AssertionError: Сценарий не принадлежит профилю r9 и методу B0402NativeEnterOpensMenuOnce: b0402-enter.json"
+    },
+    {
+      "case": "missing-09",
+      "method": "B0403EmptyTypesDoNotCreateAddressOrAllowSave",
+      "sameScenarioBytes": true,
+      "exitCode": 1,
+      "falsePass": false,
+      "stdout": "",
+      "errorLastLine": "AssertionError: Сценарий не принадлежит профилю r9 и методу B0403EmptyTypesDoNotCreateAddressOrAllowSave: b0403-contact-empty.json"
+    },
+    {
+      "case": "missing-10",
+      "method": "B0404MobileFiltersDoNotOverlapResults",
+      "sameScenarioBytes": false,
+      "exitCode": 1,
+      "falsePass": false,
+      "stdout": "",
+      "errorLastLine": "AssertionError: Сценарий не принадлежит профилю r9 и методу B0404MobileFiltersDoNotOverlapResults: b0404-search-mobile.json"
+    },
+    {
+      "case": "minpages-missing",
+      "method": "B0401DossierPrintContainsSectionsAndAllRows",
+      "sameScenarioBytes": true,
+      "exitCode": 1,
+      "falsePass": false,
+      "stdout": "",
+      "errorLastLine": "AssertionError: Сценарий не принадлежит профилю r9 и методу B0401DossierPrintContainsSectionsAndAllRows: b0401-print.json"
+    },
+    {
+      "case": "explicit-r8-no-print-proof",
+      "method": "B0401DossierPrintContainsSectionsAndAllRows",
+      "sameScenarioBytes": true,
+      "exitCode": 1,
+      "falsePass": false,
+      "stdout": "",
+      "errorLastLine": "AssertionError: Сценарий не принадлежит профилю r9 и методу B0401DossierPrintContainsSectionsAndAllRows: b0401-print.json"
+    }
+  ],
+  "falsePasses": 0,
+  "identicalPairMissingFalsePasses": 0
+}

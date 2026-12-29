@@ -1,0 +1,18 @@
+{
+  "promts/Persons_Clayzor_Migration/evidence/verify-browser04-evidence.py": "7037a7301a8b25819aa5c6b54684b62636983419",
+  "promts/Persons_Clayzor_Migration/evidence/browser04-r10.mjs": "b406164fed6f4caa04a4ac678163bde1ee748c58",
+  "promts/Persons_Clayzor_Migration/evidence/browser04-print.mjs": "3c7607e414bbb2c7d1904132cb4c5358891af622",
+  "promts/Persons_Clayzor_Migration/verify_tests.py": "cb73736bae9c89cacf6910d8bf89b4547038877f",
+  "tests/Clayzor.Lib.Web.Controls.Tests/PersonsBrowser04Tests.cs": "35b340f03194fb5733a01a3208058e304bd56ca2",
+  "tests/Clayzor.Lib.Web.Controls.Tests/browser04Runner.test.mjs": "4bfcf1bf7f199a675279ef2d4cb63cab28d65439",
+  "promts/Persons_Clayzor_Migration/evidence/browser04-r10-contact-empty.json": "38228475f0cf89e8d3398768efeb9105f5f1a705",
+  "promts/Persons_Clayzor_Migration/evidence/browser04-r10-enter.json": "ff91d67d2ac6da66e760b3a8d974ecf69e10f10c",
+  "promts/Persons_Clayzor_Migration/evidence/browser04-r10-print-collapsed.json": "4903e49975e76bec520c9ffe7749e95042cdae6e",
+  "promts/Persons_Clayzor_Migration/evidence/browser04-r10-print-empty.json": "372462ccf30c9f8acebe47ffad250871a8efabf0",
+  "promts/Persons_Clayzor_Migration/evidence/browser04-r10-print-failure.json": "f5dd987aedbf18bd4a21fea778d0674c52a38061",
+  "promts/Persons_Clayzor_Migration/evidence/browser04-r10-print-lifecycle.json": "b6010212e77d811a865431a65c0a777c8991bd87",
+  "promts/Persons_Clayzor_Migration/evidence/browser04-r10-print-repeat.json": "ffd3da0b980c76e9d0d9fbc0beb435b6eb45180e",
+  "promts/Persons_Clayzor_Migration/evidence/browser04-r10-print-short.json": "d446d7e838a346c6f6d820714d89984ac863632f",
+  "promts/Persons_Clayzor_Migration/evidence/browser04-r10-print.json": "3cf40f9a6249295a98d3b8d6e842434c9fe2ad6f",
+  "promts/Persons_Clayzor_Migration/evidence/browser04-r10-search-mobile.json": "a6b253ae35e3ed71cfaac1255408be39bf2834f3"
+}

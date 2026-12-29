@@ -1110,3 +1110,14 @@ R8-05a: исходные Git-blob отказы enter/contact-empty повтор�
 Чистая копия `C:\CLAYZOR-KIMI\Clayzor-r9-clean`: Release **0 ошибок/477 предупреждений**; общий набор **5033 passed / 11 failed / 1 skipped**. Те же 11 Link/Natural и прежний StoreSoapContractTests.Framework, новых исходов нет; Audit059Link различается только CRLF/LF дампа. Подробности — `evidence/Browser-04.md`, `browser04-r9/`, первичные сбои — `browser04-r9-primary-failures/`.
 
 Vacation сохранён на `9add70ff499d32c74f70921e84e1854bd713dfd4` при ожидаемом `9d5cc188955237e5b1c419c4c9814445ba5e080a` (behind 2, чистое дерево). Launcher сохранён на `6e1894d9b4b82a0fc42e02d58e69f07e2879c137` при целевом `cfe6456298a2abb5a952797176cee9d440e774f7` (ahead 3); локальный launcher.json не менялся, blob `4d93311fe5e131a10cbda9a97a4d4b010e8d3624` совпал с целевым. Оба gitlink не индексировались. Merge, IIS, физическая печать, Launcher-процессы и следующий этап Persons не выполнялись.
+
+
+### Persons #168 R10 · Browser 04 R10 · Kimi · 29.12.2026 МСК
+
+Goal R10 выполнен на базе Clayzor `021b74f7cb05bdb2ece753b94d11184bdf47d83e`. Опубликован Controls.Tests `33807717e7fa34ae60a6b3ffc9d485b66399e97d`; Persons `b2ad00d6cba6a1ba8bd1ebab79c188277e0a1fd8`, Controls `9294d66b87ef485796c64804da050faa3f540287`. Изменены только verifier, test runner/scenarios, профильные тесты и материалы R10. Продуктовый код, общие CSS/JS, ClayGrid/ClayTree, merge и следующий этап Persons не затрагивались.
+
+R8-05a: внешний профиль и строгий scenarioFile до чтения, 10 исходных ложных PASS → 0; R8/R9 совместимость и обе копии autocrlf сохранены. R8-03a: completed только по afterprint активного B, canceled=uncertain/FAIL, поздний A отклонён, native deferred callback и PDF A4/40 строк проверены. R8-04: String.raw, прозрачные обёртки пропускаются, четыре рамки фона отклонены, различимый фокус сохранён. Оба `check.py proof` Failed→Passed подтверждены.
+
+Проверки: Chrome **10/10, 255 шагов**, verifier `profile=r10 10/28`, sanitizer CLEAN; isolation 21/21; UI 114/114 + Node 119/119 + .NET 14/14; runner Node 32/32; verify_tests 39/39; Release 0 ошибок/106 предупреждений. Общая регрессия **5035/13/1**: прежние 11 Link/Natural с теми же причинами; новый CanceledReadKeepsTwoAcceptedSortColumns изолированно PASS, ResourcePageTests.ExtraUnitRoundTrip повторно FAIL. Первичные сбои и итог разделены в `browser04-r10-primary-failures/` и `browser04-r10/`.
+
+Три независимых read-only ревью субагента завершены; все найденные контрпримеры устранены и перепроверены, VERIFIED не присваивается. Vacation сохранён на `9add70ff499d32c74f70921e84e1854bd713dfd4`, Launcher на `6e1894d9b4b82a0fc42e02d58e69f07e2879c137`; их gitlink и файлы не индексировались. Собственные хосты/Chrome остановлены, события 4625/4740=0. IIS, физическая печать, merge и следующий этап Persons не выполнялись. Следующее действие — зафиксировать gitlink и материалы R10 в Clayzor, проверить чистую копию и опубликовать итог #157/#168.

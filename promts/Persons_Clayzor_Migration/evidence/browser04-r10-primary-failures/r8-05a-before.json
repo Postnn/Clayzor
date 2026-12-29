@@ -1,0 +1,115 @@
+{
+  "source": "Clayzor 021b74f7cb05bdb2ece753b94d11184bdf47d83e / original R9 verifier",
+  "records": [
+    {
+      "case": "missing-01",
+      "method": "B0401DossierPrintContainsSectionsAndAllRows",
+      "sameScenarioBytes": true,
+      "exitCode": 0,
+      "falsePass": true,
+      "stdout": "EVIDENCE OK methods=10 json=10 manifest=28",
+      "errorLastLine": null
+    },
+    {
+      "case": "missing-02",
+      "method": "B0401ShortDossierPrintIsSingleReadablePage",
+      "sameScenarioBytes": true,
+      "exitCode": 0,
+      "falsePass": true,
+      "stdout": "EVIDENCE OK methods=10 json=10 manifest=28",
+      "errorLastLine": null
+    },
+    {
+      "case": "missing-03",
+      "method": "B0401CollapsedSectionsPrintOnWhiteBackground",
+      "sameScenarioBytes": true,
+      "exitCode": 0,
+      "falsePass": true,
+      "stdout": "EVIDENCE OK methods=10 json=10 manifest=28",
+      "errorLastLine": null
+    },
+    {
+      "case": "missing-04",
+      "method": "B0401RepeatedPrintReplacesOnlyActiveRoot",
+      "sameScenarioBytes": true,
+      "exitCode": 0,
+      "falsePass": true,
+      "stdout": "EVIDENCE OK methods=10 json=10 manifest=28",
+      "errorLastLine": null
+    },
+    {
+      "case": "missing-05",
+      "method": "B0401PersonChangeCancelsActivePrintBeforeNextPrint",
+      "sameScenarioBytes": false,
+      "exitCode": 1,
+      "falsePass": false,
+      "stdout": "",
+      "errorLastLine": "AssertionError: SHA-256 не совпадает с опубликованным сценарием: b0401-print-lifecycle.json"
+    },
+    {
+      "case": "missing-06",
+      "method": "B0401NativePrintFailureCleansAndRetries",
+      "sameScenarioBytes": true,
+      "exitCode": 0,
+      "falsePass": true,
+      "stdout": "EVIDENCE OK methods=10 json=10 manifest=28",
+      "errorLastLine": null
+    },
+    {
+      "case": "missing-07",
+      "method": "B0401EmptyDossierDoesNotPrint",
+      "sameScenarioBytes": true,
+      "exitCode": 0,
+      "falsePass": true,
+      "stdout": "EVIDENCE OK methods=10 json=10 manifest=28",
+      "errorLastLine": null
+    },
+    {
+      "case": "missing-08",
+      "method": "B0402NativeEnterOpensMenuOnce",
+      "sameScenarioBytes": true,
+      "exitCode": 0,
+      "falsePass": true,
+      "stdout": "EVIDENCE OK methods=10 json=10 manifest=28",
+      "errorLastLine": null
+    },
+    {
+      "case": "missing-09",
+      "method": "B0403EmptyTypesDoNotCreateAddressOrAllowSave",
+      "sameScenarioBytes": true,
+      "exitCode": 0,
+      "falsePass": true,
+      "stdout": "EVIDENCE OK methods=10 json=10 manifest=28",
+      "errorLastLine": null
+    },
+    {
+      "case": "missing-10",
+      "method": "B0404MobileFiltersDoNotOverlapResults",
+      "sameScenarioBytes": false,
+      "exitCode": 1,
+      "falsePass": false,
+      "stdout": "",
+      "errorLastLine": "AssertionError: SHA-256 не совпадает с опубликованным сценарием: b0404-search-mobile.json"
+    },
+    {
+      "case": "minpages-missing",
+      "method": "B0401DossierPrintContainsSectionsAndAllRows",
+      "sameScenarioBytes": true,
+      "exitCode": 0,
+      "falsePass": true,
+      "stdout": "EVIDENCE OK methods=10 json=10 manifest=28",
+      "errorLastLine": null
+    },
+    {
+      "case": "explicit-r8-no-print-proof",
+      "method": "B0401DossierPrintContainsSectionsAndAllRows",
+      "sameScenarioBytes": true,
+      "exitCode": 0,
+      "falsePass": true,
+      "stdout": "EVIDENCE OK methods=10 json=10 manifest=28",
+      "errorLastLine": null
+    }
+  ],
+  "falsePasses": 10,
+  "identicalPairMissingFalsePasses": 8
+}

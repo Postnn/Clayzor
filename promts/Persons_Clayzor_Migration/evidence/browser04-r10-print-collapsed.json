@@ -1,0 +1,17 @@
+[
+  { "preferences": { "theme": "classic:dark", "density": "compact" } },
+  { "navigate": "Dossier.aspx?id=2" },
+  { "wait": "document.querySelector('.persons-section-title') && getComputedStyle(document.querySelector('.clay-filter-section__body')).display==='none' && document.querySelector('[title=\"Лицо\"]')" },
+  { "assert": "window.__nativePrintCalls===0" },
+  { "click": "[title=\"Лицо\"]" },
+  { "wait": "Array.from(document.querySelectorAll('.clay-navigation-menu__panel')).some(x=>x.innerText.includes('Печать')&&x.getBoundingClientRect().height>0)" },
+  { "clickText": "Печать" },
+  { "wait": "window.__nativePrintCalls===1 && window.__dossierPrintRows().length===40" },
+  { "assert": "window.__nativePrintArguments.length===0 && document.body.classList.contains('persons-printing')" },
+  { "media": "print" },
+  { "assert": "window.__dossierPrintRows().length===40 && getComputedStyle(window.__dossierPrintRows()[0]).color==='rgb(17, 17, 17)' && getComputedStyle(window.__dossierPrintRows()[0]).backgroundColor==='rgb(255, 255, 255)'" },
+  { "pdf": "collapsed-dark-a4", "holdAfterprintCleanup": true, "printBackground": false, "expect": { "minPages": 2, "a4": true, "allRows": { "prefix": "ROW-", "from": 1, "to": 40 }, "contains": ["SECTION-PRINT"], "forbidden": ["Печать"] } },
+  { "afterprint": true },
+  { "media": "screen" },
+  { "wait": "getComputedStyle(document.querySelector('.clay-filter-section__body')).display==='none' && !window.__dossierPrintRoot() && !document.body.classList.contains('persons-printing')" }
+]
