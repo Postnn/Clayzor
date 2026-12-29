@@ -1,6 +1,6 @@
 {
   "name": "BudgetLines/search and card",
-  "source": "V3 62dbdf37, Resources 69c04b4, BProjects 44aae9a, Tree 9294d66. Independent expected structure from 01_Implementation and 03_ClayTree.",
+  "source": "V3 62dbdf37, Residences c308d4f, Tree 9294d66. Owner directive: same tree and compact dialog pattern as Residences.",
   "files": [
     {
       "path": "src/Kesco.App.Web.BudgetLines/Components/Pages/Home.razor",
@@ -10,7 +10,7 @@
         "@page \"/search.aspx\"",
         "@page \"/budgetline.aspx\"",
         "<ClaySearchPage",
-        "<ClayTreePanel",
+        "<section class=\"clay-tree-panel-pane",
         "<ClayTreeQuickSearch",
         "<ClayTreeView",
         "ReparentNodeAsync",
@@ -18,7 +18,7 @@
       ],
       "once": [
         "<ClaySearchPage ",
-        "<ClayTreePanel ",
+        "<section class=\"clay-tree-panel-pane",
         "<ClayTreeQuickSearch ",
         "<ClayTreeView "
       ],
@@ -32,8 +32,27 @@
       ],
       "forbid": [
         "<MudTable",
+        "<ClayTreePanel",
+        "Embedded=\"true\"",
         "window.open(",
         "RoleAdminBLines"
+      ]
+    },
+    {
+      "path": "src/Kesco.App.Web.BudgetLines/Components/Pages/BudgetLineDialog.razor",
+      "ordered": [
+        "<MudDialog",
+        "<ClayText",
+        "<ClayDialogActions",
+        "MaxLength = 50"
+      ],
+      "once": [
+        "<MudDialog ",
+        "<ClayDialogActions "
+      ],
+      "forbid": [
+        "<ClaySelect",
+        "<ClayEditorToolbar"
       ]
     },
     {

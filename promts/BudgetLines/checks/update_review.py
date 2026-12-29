@@ -3,7 +3,7 @@ import csv
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-REV = "BudgetLines=975b0c1; Entities=782f49f; DBSelect=ffc1767; Tests=2f48c67; Launcher=e0fc36e; Superproject=808b980"
+REV = "BudgetLines=447aea1; Entities=a4a0ffd; DBSelect=ffc1767; Tests=ead359e; Launcher=e0fc36e; Superproject=808b980"
 P = {
     "BL01": "Рабочая копия, SessionStart, Tree API и исходные 88 критериев",
     "BL02": "V3 62dbdf37, DataObjectModel 7eea23d, SQL metadata и два read-only аудита",
@@ -106,7 +106,7 @@ ACTUAL = {
     "BL11-02": "Scan домена чист, contract 44/44, shared JS 54/54; профильные bUnit требуют дополнения",
     "BL07-02": "Chrome: непустая ветвь 2 после 3 и ветвь 3 после 2, порядок DOM подтверждён; SQL after вверх/вниз и независимая матрица 1053 случаев PASS",
     "BL12-02": "config validate: 14 apps, warnings=[]; scan: 70 forms, 187 routes, 137 matched; status BudgetLines ready на 5031; обе формы и presets возвращают рабочие URL",
-    "BL12-03": "Независимый субагент: PASS DnD, выбор родителя и Launcher; контрпример с пробелами исправлен и повторно принят; 34/34 BudgetLine SQL/unit PASS"
+    "BL12-03": "Независимые субагенты: PASS DnD, выбор родителя, Launcher и компоновка Residences; компактный диалог, Copy/Parent, отказ прав и повтор SQL проверены; 39/39 BudgetLine PASS"
 }
 
 def main():
