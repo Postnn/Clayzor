@@ -1,0 +1,2591 @@
+{
+  "baseline": "658a26aa1c2f265247b482ff64f23941d6092854",
+  "code": "4c289e4ae3e9064e86787063b911911553a7331a",
+  "gitlinks": {
+    "src/Clayzor.App.Web.MedicalTests": "add1dd0021136a1ede0594c4c9b092f6e6c85b83",
+    "src/Clayzor.Lib.DALC": "786fed7a55d7fbf7d8515dac0b90c91a13ca1879",
+    "src/Clayzor.Lib.Entities": "a139994df6ed453442fafc171f462c867b27c178",
+    "src/Clayzor.Lib.Web.Controls": "abbd65b0dbd5fb07fb5d8eabaa4405b54127a935",
+    "src/Clayzor.Lib.Web.DBSelect": "892c355602eee3f864fef08e0d998e49278b1c81",
+    "src/Clayzor.Lib.Web.Menu.Queries": "24b49a73a79310bc8ced2a0bcd66873fa16b7325",
+    "src/Clayzor.Lib.Web.Settings": "80d8cd3c487654589560f85d86d91a570490414c",
+    "src/Kesco.App.Web.BProjects": "44aae9a62452a1de099f4e1ff0336e61fa17622b",
+    "src/Kesco.App.Web.Docs.Vacation": "9d5cc188955237e5b1c419c4c9814445ba5e080a",
+    "src/Kesco.App.Web.Inventory": "568156baea0e8c91e18f3f43ca1003810d958151",
+    "src/Kesco.App.Web.Locations": "c9a26f2db2e48f78b042f361c54d693e7f8f13ad",
+    "src/Kesco.App.Web.Persons": "12b17640f2988a82d5733f8f7a7b46653343dd01",
+    "src/Kesco.App.Web.Residences": "c308d4f390a0981e3da059b5cd30d4bd8b73b66a",
+    "src/Kesco.App.Web.Resources": "69c04b4ae032f23f74263ebc30d008f6b691ec06",
+    "src/Kesco.App.Web.Stores": "78137746d8797679697d6765af4fc85b7ee0bbc1",
+    "src/Kesco.App.Web.Themes": "6ae82883b35f1d7bc52a127706dcdd7098861d6e",
+    "src/Kesco.App.Web.Users": "caae137413d75d86fb653188a51da8497bfb62e9",
+    "tests/Clayzor.Lib.Web.Controls.Tests": "93e5b5f00a24089d8d070aeda55311e9a0db3bcc",
+    "tools/Clayzor.Launcher": "cfe6456298a2abb5a952797176cee9d440e774f7"
+  },
+  "dotnet": {
+    "baseline": {
+      "trxSha256": "fdf99957227ecfc54513e00d6eab89a47a8373a8f1ca727ef253b6dec6d64fcc",
+      "counts": {
+        "Passed": 5017,
+        "Failed": 12,
+        "NotExecuted": 1
+      },
+      "notPassed": [
+        {
+          "test": "Clayzor.Lib.Web.Controls.Tests.NaturalPersonFormTests.Audit059Natural",
+          "outcome": "Failed",
+          "firstLine": "Bunit.Extensions.WaitForHelpers.WaitForFailedException : The assertion did not pass within the timeout period.",
+          "messageSha256": "2b7d6d393e8ce17c3b53db16a1eb3cea3077c46720edd707950e484e9b9bdf40"
+        },
+        {
+          "test": "Clayzor.Lib.Web.Controls.Tests.NaturalPersonFormTests.EditPersonDoesNotRewriteAssignments",
+          "outcome": "Failed",
+          "firstLine": "Ошибка сохранения: Недопустимые данные, недостаточно прав или не подтверждён код лица.",
+          "messageSha256": "cfaf7a877c0e9ab8e01764c176b4ecac395f06195de1402db18dbeefc7631aa7"
+        },
+        {
+          "test": "Clayzor.Lib.Web.Controls.Tests.PersonLinkFormTests.Audit059Link",
+          "outcome": "Failed",
+          "firstLine": "Bunit.Extensions.WaitForHelpers.WaitForFailedException : The assertion did not pass within the timeout period.",
+          "messageSha256": "ecdb46943a4338fc081166a374caa64090b7ff8e19c9b44f9de42cbb545cfd4a"
+        },
+        {
+          "test": "Clayzor.Lib.Web.Controls.Tests.PersonLinkFormTests.Audit069Exit",
+          "outcome": "Failed",
+          "firstLine": "System.InvalidOperationException : ScriptedConnection: очередь скриптов пуста — DB-вызовов больше, чем script entries.",
+          "messageSha256": "1c157ec11c93b031d6a303b2ea2dad16fb64add5e87e39d5d7acbc45885130a1"
+        },
+        {
+          "test": "Clayzor.Lib.Web.Controls.Tests.PersonLinkFormTests.Pe033DeleteCannotFollowNavigation",
+          "outcome": "Failed",
+          "firstLine": "Bunit.Extensions.WaitForHelpers.WaitForFailedException : The assertion did not pass within the timeout period.",
+          "messageSha256": "e8b4d77decbba01f52f58806c19fa210acdc5c3d521e1997b343031ce6da22c1"
+        },
+        {
+          "test": "Clayzor.Lib.Web.Controls.Tests.PersonLinkFormTests.Pe059CreateAndEditLink",
+          "outcome": "Failed",
+          "firstLine": "System.InvalidOperationException : ScriptedConnection: очередь скриптов пуста — DB-вызовов больше, чем script entries.",
+          "messageSha256": "1c157ec11c93b031d6a303b2ea2dad16fb64add5e87e39d5d7acbc45885130a1"
+        },
+        {
+          "test": "Clayzor.Lib.Web.Controls.Tests.PersonLinkFormTests.Pe059Link",
+          "outcome": "Failed",
+          "firstLine": "System.InvalidOperationException : ScriptedConnection: очередь скриптов пуста — DB-вызовов больше, чем script entries.",
+          "messageSha256": "1c157ec11c93b031d6a303b2ea2dad16fb64add5e87e39d5d7acbc45885130a1"
+        },
+        {
+          "test": "Clayzor.Lib.Web.Controls.Tests.PersonLinkFormTests.R28CommitRollbackFailureBlocksLinkRetry(delete: True)",
+          "outcome": "Failed",
+          "firstLine": "Assert.Contains() Failure: Sub-string not found",
+          "messageSha256": "07a6837b7f7aea382565698ad6f935b5d23d9d2c1299270d30f374d274ffc2a0"
+        },
+        {
+          "test": "Clayzor.Lib.Web.Controls.Tests.PersonLinkFormTests.R28DeleteRetriesOnlyDelivery",
+          "outcome": "Failed",
+          "firstLine": "System.InvalidOperationException : ScriptedConnection: очередь скриптов пуста — DB-вызовов больше, чем script entries.",
+          "messageSha256": "1c157ec11c93b031d6a303b2ea2dad16fb64add5e87e39d5d7acbc45885130a1"
+        },
+        {
+          "test": "Clayzor.Lib.Web.Controls.Tests.PersonLinkFormTests.R28EditRetriesOnlyDeliveryAndRealConflictDoesNotWrite",
+          "outcome": "Failed",
+          "firstLine": "System.InvalidOperationException : ScriptedConnection: очередь скриптов пуста — DB-вызовов больше, чем script entries.",
+          "messageSha256": "1c157ec11c93b031d6a303b2ea2dad16fb64add5e87e39d5d7acbc45885130a1"
+        },
+        {
+          "test": "Clayzor.Lib.Web.Controls.Tests.PersonLinkedSectionsTests.Pe003LinkDelivery",
+          "outcome": "Failed",
+          "firstLine": "System.InvalidOperationException : ScriptedConnection: очередь скриптов пуста — DB-вызовов больше, чем script entries.",
+          "messageSha256": "1c157ec11c93b031d6a303b2ea2dad16fb64add5e87e39d5d7acbc45885130a1"
+        },
+        {
+          "test": "Clayzor.Lib.Web.Controls.Tests.ResourcePageTests.ExtraUnitRoundTrip",
+          "outcome": "Failed",
+          "firstLine": "Assert.False() Failure",
+          "messageSha256": "2e76f83e064d9ba17517b81b60cdd056f57b4a8540ef24279fd26abbc3652b19"
+        },
+        {
+          "test": "Clayzor.Lib.Web.Controls.Tests.StoreSoapContractTests.Framework",
+          "outcome": "NotExecuted",
+          "firstLine": "Требуется локальная сборка клиента legacy.ps1 и STORES160_CLIENT.",
+          "messageSha256": "58ce53b8896104157b3ae398bb6a800185ffe811d76bdce5116577bb4b5f0c77"
+        }
+      ]
+    },
+    "published": {
+      "trxSha256": "43285a83c60606d204cc4ec9162506b2d42908023d3b4cf4093e0c0a928e75d5",
+      "counts": {
+        "Passed": 5023,
+        "Failed": 11,
+        "NotExecuted": 1
+      },
+      "notPassed": [
+        {
+          "test": "Clayzor.Lib.Web.Controls.Tests.NaturalPersonFormTests.Audit059Natural",
+          "outcome": "Failed",
+          "firstLine": "Bunit.Extensions.WaitForHelpers.WaitForFailedException : The assertion did not pass within the timeout period.",
+          "messageSha256": "2b7d6d393e8ce17c3b53db16a1eb3cea3077c46720edd707950e484e9b9bdf40"
+        },
+        {
+          "test": "Clayzor.Lib.Web.Controls.Tests.NaturalPersonFormTests.EditPersonDoesNotRewriteAssignments",
+          "outcome": "Failed",
+          "firstLine": "Ошибка сохранения: Недопустимые данные, недостаточно прав или не подтверждён код лица.",
+          "messageSha256": "cfaf7a877c0e9ab8e01764c176b4ecac395f06195de1402db18dbeefc7631aa7"
+        },
+        {
+          "test": "Clayzor.Lib.Web.Controls.Tests.PersonLinkFormTests.Audit059Link",
+          "outcome": "Failed",
+          "firstLine": "Bunit.Extensions.WaitForHelpers.WaitForFailedException : The assertion did not pass within the timeout period.",
+          "messageSha256": "ecdb46943a4338fc081166a374caa64090b7ff8e19c9b44f9de42cbb545cfd4a"
+        },
+        {
+          "test": "Clayzor.Lib.Web.Controls.Tests.PersonLinkFormTests.Audit069Exit",
+          "outcome": "Failed",
+          "firstLine": "System.InvalidOperationException : ScriptedConnection: очередь скриптов пуста — DB-вызовов больше, чем script entries.",
+          "messageSha256": "1c157ec11c93b031d6a303b2ea2dad16fb64add5e87e39d5d7acbc45885130a1"
+        },
+        {
+          "test": "Clayzor.Lib.Web.Controls.Tests.PersonLinkFormTests.Pe033DeleteCannotFollowNavigation",
+          "outcome": "Failed",
+          "firstLine": "Bunit.Extensions.WaitForHelpers.WaitForFailedException : The assertion did not pass within the timeout period.",
+          "messageSha256": "e8b4d77decbba01f52f58806c19fa210acdc5c3d521e1997b343031ce6da22c1"
+        },
+        {
+          "test": "Clayzor.Lib.Web.Controls.Tests.PersonLinkFormTests.Pe059CreateAndEditLink",
+          "outcome": "Failed",
+          "firstLine": "System.InvalidOperationException : ScriptedConnection: очередь скриптов пуста — DB-вызовов больше, чем script entries.",
+          "messageSha256": "1c157ec11c93b031d6a303b2ea2dad16fb64add5e87e39d5d7acbc45885130a1"
+        },
+        {
+          "test": "Clayzor.Lib.Web.Controls.Tests.PersonLinkFormTests.Pe059Link",
+          "outcome": "Failed",
+          "firstLine": "System.InvalidOperationException : ScriptedConnection: очередь скриптов пуста — DB-вызовов больше, чем script entries.",
+          "messageSha256": "1c157ec11c93b031d6a303b2ea2dad16fb64add5e87e39d5d7acbc45885130a1"
+        },
+        {
+          "test": "Clayzor.Lib.Web.Controls.Tests.PersonLinkFormTests.R28CommitRollbackFailureBlocksLinkRetry(delete: True)",
+          "outcome": "Failed",
+          "firstLine": "Assert.Contains() Failure: Sub-string not found",
+          "messageSha256": "07a6837b7f7aea382565698ad6f935b5d23d9d2c1299270d30f374d274ffc2a0"
+        },
+        {
+          "test": "Clayzor.Lib.Web.Controls.Tests.PersonLinkFormTests.R28DeleteRetriesOnlyDelivery",
+          "outcome": "Failed",
+          "firstLine": "System.InvalidOperationException : ScriptedConnection: очередь скриптов пуста — DB-вызовов больше, чем script entries.",
+          "messageSha256": "1c157ec11c93b031d6a303b2ea2dad16fb64add5e87e39d5d7acbc45885130a1"
+        },
+        {
+          "test": "Clayzor.Lib.Web.Controls.Tests.PersonLinkFormTests.R28EditRetriesOnlyDeliveryAndRealConflictDoesNotWrite",
+          "outcome": "Failed",
+          "firstLine": "System.InvalidOperationException : ScriptedConnection: очередь скриптов пуста — DB-вызовов больше, чем script entries.",
+          "messageSha256": "1c157ec11c93b031d6a303b2ea2dad16fb64add5e87e39d5d7acbc45885130a1"
+        },
+        {
+          "test": "Clayzor.Lib.Web.Controls.Tests.PersonLinkedSectionsTests.Pe003LinkDelivery",
+          "outcome": "Failed",
+          "firstLine": "System.InvalidOperationException : ScriptedConnection: очередь скриптов пуста — DB-вызовов больше, чем script entries.",
+          "messageSha256": "1c157ec11c93b031d6a303b2ea2dad16fb64add5e87e39d5d7acbc45885130a1"
+        },
+        {
+          "test": "Clayzor.Lib.Web.Controls.Tests.StoreSoapContractTests.Framework",
+          "outcome": "NotExecuted",
+          "firstLine": "Требуется локальная сборка клиента legacy.ps1 и STORES160_CLIENT.",
+          "messageSha256": "58ce53b8896104157b3ae398bb6a800185ffe811d76bdce5116577bb4b5f0c77"
+        }
+      ]
+    },
+    "before-model": {
+      "trxSha256": "76283a2a209ad77ef1581a7d5433c0ef73ab6413f82bdc2a00fd9f76e7199bc7",
+      "counts": {
+        "Failed": 4
+      },
+      "notPassed": [
+        {
+          "test": "Clayzor.Lib.Web.Controls.Tests.Vacation.DocumentInterruptionTests.LostAutosaveAfterInvalidReceipt",
+          "outcome": "Failed",
+          "firstLine": "Clayzor.Lib.Entities.Documents.DocumentConflictException : Документ или полномочия изменились в другом окне. Проверьте изменения перед продолжением.",
+          "messageSha256": "252636d79b0a7df98f421ec270c45c4f035af353d71a9f7d4e901f94d2dba59f"
+        },
+        {
+          "test": "Clayzor.Lib.Web.Controls.Tests.Vacation.DocumentInterruptionTests.LostAutosaveAfterProtection(signing: False)",
+          "outcome": "Failed",
+          "firstLine": "Clayzor.Lib.Entities.Documents.DocumentConflictException : Документ или полномочия изменились в другом окне. Проверьте изменения перед продолжением.",
+          "messageSha256": "252636d79b0a7df98f421ec270c45c4f035af353d71a9f7d4e901f94d2dba59f"
+        },
+        {
+          "test": "Clayzor.Lib.Web.Controls.Tests.Vacation.DocumentInterruptionTests.LostAutosaveAfterProtection(signing: True)",
+          "outcome": "Failed",
+          "firstLine": "Clayzor.Lib.Entities.Documents.DocumentConflictException : Документ или полномочия изменились в другом окне. Проверьте изменения перед продолжением.",
+          "messageSha256": "252636d79b0a7df98f421ec270c45c4f035af353d71a9f7d4e901f94d2dba59f"
+        },
+        {
+          "test": "Clayzor.Lib.Web.Controls.Tests.Vacation.DocumentInterruptionTests.LostAutosaveEditor",
+          "outcome": "Failed",
+          "firstLine": "Bunit.Extensions.WaitForHelpers.WaitForFailedException : The CSS selector and/or predicate did not result in a matching element before the timeout period passed.",
+          "messageSha256": "0889d932672d650e7ffe1508c719ce4d9bd14d80276ef8c5b243a9768b97a08b"
+        }
+      ]
+    },
+    "green4": {
+      "trxSha256": "75d54ea19a895e79163649684b26c4e395445cc4b111574e0ca287a1ee73ab30",
+      "counts": {
+        "Passed": 4
+      },
+      "notPassed": []
+    },
+    "profile": {
+      "trxSha256": "794f99b5e5e942953dfa66d0817d33aca9ca5e126309f5bd31a3e38962b8f814",
+      "counts": {
+        "Passed": 537
+      },
+      "notPassed": []
+    }
+  },
+  "resources": {
+    "before": [
+      {
+        "trxSha256": "80b4c4a5ac413d424a96dc0085967dfa5c5b01a386ef87840299422a8e646206",
+        "counts": {
+          "Passed": 1
+        },
+        "notPassed": []
+      },
+      {
+        "trxSha256": "a09ac84741df75b90ac7d3756882f99cd3cdbf05d1926dd9d5b372aabbc9f709",
+        "counts": {
+          "Passed": 1
+        },
+        "notPassed": []
+      },
+      {
+        "trxSha256": "7193be42368b2502d3fecadd157c05aa7a8ecdcec8ff358cb680236848cb41e6",
+        "counts": {
+          "Passed": 1
+        },
+        "notPassed": []
+      }
+    ],
+    "after": [
+      {
+        "trxSha256": "c29fcc0d1347ed3d4f0c2206807c2644b4262d2c7975fdd3be3e96c8dc9b484c",
+        "counts": {
+          "Passed": 1
+        },
+        "notPassed": []
+      },
+      {
+        "trxSha256": "72625936d6aeafc4c08ef848836d1eef187c622b519980c98b1d0f9ac3de45c4",
+        "counts": {
+          "Passed": 1
+        },
+        "notPassed": []
+      },
+      {
+        "trxSha256": "d383ee11e50a038def62ef3cdf818ce1fcd3a33224a8f7adab5f9aece4afb205",
+        "counts": {
+          "Passed": 1
+        },
+        "notPassed": []
+      }
+    ]
+  },
+  "web": {
+    "before-firefox": {
+      "result": "failures 8 errors 0",
+      "tests": {
+        "delivery-sign-before": {
+          "result": "FAIL",
+          "detail": "Expected values to be strictly equal:"
+        },
+        "delivery-sign-after": {
+          "result": "PASS",
+          "ms": 3548,
+          "vacationCounters": {
+            "documentRequests": 0,
+            "signatureRequests": 1,
+            "verifying": 0,
+            "coreWrites": 0,
+            "signWrites": 1,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 4,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "delivery-sign-normal": {
+          "result": "PASS",
+          "ms": 3268,
+          "vacationCounters": {
+            "documentRequests": 0,
+            "signatureRequests": 1,
+            "verifying": 0,
+            "coreWrites": 0,
+            "signWrites": 1,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 4,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "delivery-sign-late": {
+          "result": "PASS",
+          "ms": 3191,
+          "vacationCounters": {
+            "documentRequests": 0,
+            "signatureRequests": 1,
+            "verifying": 0,
+            "coreWrites": 0,
+            "signWrites": 1,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 4,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "delivery-sign-protect": {
+          "result": "PASS",
+          "ms": 753,
+          "vacationCounters": {
+            "documentRequests": 0,
+            "signatureRequests": 0,
+            "verifying": 0,
+            "coreWrites": 0,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 1,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "delivery-create-before": {
+          "result": "FAIL",
+          "detail": "locator.waitFor: Timeout 1500ms exceeded."
+        },
+        "delivery-create-after": {
+          "result": "PASS",
+          "ms": 4581,
+          "vacationCounters": {
+            "documentRequests": 1,
+            "signatureRequests": 0,
+            "verifying": 0,
+            "coreWrites": 1,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 4,
+            "numberCalls": 1,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "delivery-create-normal": {
+          "result": "PASS",
+          "ms": 4501,
+          "vacationCounters": {
+            "documentRequests": 1,
+            "signatureRequests": 0,
+            "verifying": 0,
+            "coreWrites": 1,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 4,
+            "numberCalls": 1,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "delivery-create-late": {
+          "result": "PASS",
+          "ms": 4538,
+          "vacationCounters": {
+            "documentRequests": 1,
+            "signatureRequests": 0,
+            "verifying": 0,
+            "coreWrites": 1,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 4,
+            "numberCalls": 1,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "delivery-create-protect": {
+          "result": "PASS",
+          "ms": 1573,
+          "vacationCounters": {
+            "documentRequests": 0,
+            "signatureRequests": 0,
+            "verifying": 0,
+            "coreWrites": 0,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 1,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "delivery-service-before": {
+          "result": "FAIL",
+          "detail": "locator.waitFor: Timeout 1500ms exceeded."
+        },
+        "delivery-service-after": {
+          "result": "PASS",
+          "ms": 3525,
+          "vacationCounters": {
+            "documentRequests": 0,
+            "signatureRequests": 0,
+            "verifying": 0,
+            "coreWrites": 0,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 0,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "delivery-service-normal": {
+          "result": "PASS",
+          "ms": 3901,
+          "vacationCounters": {
+            "documentRequests": 0,
+            "signatureRequests": 0,
+            "verifying": 0,
+            "coreWrites": 0,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 0,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "delivery-service-late": {
+          "result": "PASS",
+          "ms": 3647,
+          "vacationCounters": {
+            "documentRequests": 0,
+            "signatureRequests": 0,
+            "verifying": 0,
+            "coreWrites": 0,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 0,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "delivery-service-protect": {
+          "result": "PASS",
+          "ms": 1228,
+          "vacationCounters": {
+            "documentRequests": 0,
+            "signatureRequests": 0,
+            "verifying": 0,
+            "coreWrites": 0,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 0,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "pending-cancel": {
+          "result": "FAIL",
+          "detail": "locator.waitFor: Target page, context or browser has been closed"
+        },
+        "pending-navigate": {
+          "result": "FAIL",
+          "detail": "locator.waitFor: Timeout 1800ms exceeded."
+        },
+        "pending-retry": {
+          "result": "FAIL",
+          "detail": "Expected values to be strictly equal:"
+        },
+        "pending-revoke": {
+          "result": "PASS",
+          "ms": 917,
+          "vacationCounters": {
+            "documentRequests": 0,
+            "signatureRequests": 1,
+            "verifying": 0,
+            "coreWrites": 0,
+            "signWrites": 1,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 2,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "verify-late-input": {
+          "result": "PASS",
+          "ms": 1296,
+          "vacationCounters": {
+            "documentRequests": 1,
+            "signatureRequests": 0,
+            "verifying": 1,
+            "coreWrites": 1,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 2,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "scroll-document": {
+          "result": "FAIL",
+          "detail": "The expression evaluated to a falsy value:"
+        },
+        "scroll-history": {
+          "result": "FAIL",
+          "detail": "locator.evaluate: Timeout 6100ms exceeded."
+        },
+        "document-layout": {
+          "result": "PASS",
+          "ms": 1045,
+          "vacationCounters": {
+            "documentRequests": 0,
+            "signatureRequests": 0,
+            "verifying": 0,
+            "coreWrites": 0,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 1,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "refused-after-commit": {
+          "result": "PASS",
+          "ms": 2903,
+          "vacationCounters": {
+            "documentRequests": 1,
+            "signatureRequests": 2,
+            "verifying": 0,
+            "coreWrites": 1,
+            "signWrites": 1,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 3,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        }
+      },
+      "observations": [
+        "delivery sign before {\"issued\":[2,3],\"accepted\":[[2,3]],\"clears\":0,\"failed\":1} [ 0, 0, 1 ]",
+        "work-transport Заявление owner-revision 3",
+        "restore 0 {\"issued\":[2,3],\"accepted\":[[2,3]],\"clears\":1,\"failed\":1} 0 false",
+        "delivery sign after {\"issued\":[2,3],\"accepted\":[[2,3],[3,4]],\"clears\":0,\"failed\":1} [ 0, 0, 1 ]",
+        "work-transport Заявление owner-revision 3",
+        "restore 0 {\"issued\":[2,3],\"accepted\":[[2,3],[3,4]],\"clears\":0,\"failed\":1} 1 true",
+        "work-transport Заявление owner-revision 3",
+        "restore 1 {\"issued\":[2,3],\"accepted\":[[2,3],[3,4]],\"clears\":0,\"failed\":1} 1 true",
+        "delivery sign normal {\"issued\":[2,3],\"accepted\":[[2,3],[3,4]],\"clears\":0,\"failed\":0} [ 0, 0, 1 ]",
+        "work-transport Заявление owner-revision 3",
+        "restore 0 {\"issued\":[2,3],\"accepted\":[[2,3],[3,4]],\"clears\":0,\"failed\":0} 1 true",
+        "work-transport Заявление owner-revision 3",
+        "restore 1 {\"issued\":[2,3],\"accepted\":[[2,3],[3,4]],\"clears\":0,\"failed\":0} 1 true",
+        "delivery sign late {\"issued\":[2,3],\"accepted\":[[2,3],[3,4]],\"clears\":0,\"failed\":0} [ 0, 0, 1 ]",
+        "work-transport Заявление owner-revision 3",
+        "restore 0 {\"issued\":[2,3],\"accepted\":[[2,3],[3,4]],\"clears\":0,\"failed\":0} 1 true",
+        "work-transport Заявление owner-revision 3",
+        "restore 1 {\"issued\":[2,3],\"accepted\":[[2,3],[3,4]],\"clears\":0,\"failed\":0} 1 true",
+        "delivery sign protect {\"issued\":[2],\"accepted\":[],\"clears\":1,\"failed\":1} [ 0, 0, 0 ]",
+        "work-transport Заявление owner-revision 2",
+        "delivery create before {\"issued\":[8,9],\"accepted\":[[8,11]],\"clears\":0,\"failed\":1} [ 1, 1, 0 ]",
+        "work-transport Заявление owner-revision 9",
+        "restore 0 {\"issued\":[8,9],\"accepted\":[[8,11]],\"clears\":0,\"failed\":1} 0 true",
+        "delivery create after {\"issued\":[8,9],\"accepted\":[[8,11],[9,12]],\"clears\":0,\"failed\":1} [ 1, 1, 0 ]",
+        "work-transport Заявление owner-revision 9",
+        "restore 0 {\"issued\":[8,9],\"accepted\":[[8,11],[9,12]],\"clears\":0,\"failed\":1} 1 true",
+        "work-transport Заявление owner-revision 9",
+        "restore 1 {\"issued\":[8,9],\"accepted\":[[8,11],[9,12]],\"clears\":0,\"failed\":1} 1 true",
+        "delivery create normal {\"issued\":[8,9],\"accepted\":[[8,11],[9,12]],\"clears\":0,\"failed\":0} [ 1, 1, 0 ]",
+        "work-transport Заявление owner-revision 9",
+        "restore 0 {\"issued\":[8,9],\"accepted\":[[8,11],[9,12]],\"clears\":0,\"failed\":0} 1 true",
+        "work-transport Заявление owner-revision 9",
+        "restore 1 {\"issued\":[8,9],\"accepted\":[[8,11],[9,12]],\"clears\":0,\"failed\":0} 1 true",
+        "delivery create late {\"issued\":[8,9],\"accepted\":[[8,11],[9,12]],\"clears\":0,\"failed\":0} [ 1, 1, 0 ]",
+        "work-transport Заявление owner-revision 9",
+        "restore 0 {\"issued\":[8,9],\"accepted\":[[8,11],[9,12]],\"clears\":0,\"failed\":0} 1 true",
+        "work-transport Заявление owner-revision 9",
+        "restore 1 {\"issued\":[8,9],\"accepted\":[[8,11],[9,12]],\"clears\":0,\"failed\":0} 1 true",
+        "delivery create protect {\"issued\":[8],\"accepted\":[],\"clears\":0,\"failed\":1} [ 0, 0, 0 ]",
+        "work-transport Заявление owner-revision 9",
+        "delivery service before {\"issued\":[3,4],\"accepted\":[[3,3]],\"clears\":0,\"failed\":1} [ 0, 0, 0 ]",
+        "work-transport services.Update|1|assignments/7/10,services/7/11,services/8/10 owner-revision 4",
+        "restore 0 {\"issued\":[3,4],\"accepted\":[[3,3]],\"clears\":0,\"failed\":1} 0 true",
+        "delivery service after {\"issued\":[3,4],\"accepted\":[[3,3],[4,4]],\"clears\":0,\"failed\":1} [ 0, 0, 0 ]",
+        "work-transport services.Update|1|assignments/7/10,services/7/11,services/8/10 owner-revision 4",
+        "restore 0 {\"issued\":[3,4],\"accepted\":[[3,3],[4,4]],\"clears\":0,\"failed\":1} 1 true",
+        "work-transport services.Update|1|assignments/7/10,services/7/11,services/8/10 owner-revision 4",
+        "restore 1 {\"issued\":[3,4],\"accepted\":[[3,3],[4,4]],\"clears\":0,\"failed\":1} 1 true",
+        "work-transport services.Update|1|assignments/7/10,services/7/11,services/8/10 owner-revision 4",
+        "delivery service normal {\"issued\":[3,4],\"accepted\":[[3,3],[4,4]],\"clears\":0,\"failed\":0} [ 0, 0, 0 ]",
+        "work-transport services.Update|1|assignments/7/10,services/7/11,services/8/10 owner-revision 4",
+        "restore 0 {\"issued\":[3,4],\"accepted\":[[3,3],[4,4]],\"clears\":0,\"failed\":0} 1 true",
+        "work-transport services.Update|1|assignments/7/10,services/7/11,services/8/10 owner-revision 4",
+        "restore 1 {\"issued\":[3,4],\"accepted\":[[3,3],[4,4]],\"clears\":0,\"failed\":0} 1 true",
+        "work-transport services.Update|1|assignments/7/10,services/7/11,services/8/10 owner-revision 4",
+        "delivery service late {\"issued\":[3,4],\"accepted\":[[3,3],[4,4]],\"clears\":0,\"failed\":0} [ 0, 0, 0 ]",
+        "work-transport services.Update|1|assignments/7/10,services/7/11,services/8/10 owner-revision 4",
+        "restore 0 {\"issued\":[3,4],\"accepted\":[[3,3],[4,4]],\"clears\":0,\"failed\":0} 1 true",
+        "work-transport services.Update|1|assignments/7/10,services/7/11,services/8/10 owner-revision 4",
+        "restore 1 {\"issued\":[3,4],\"accepted\":[[3,3],[4,4]],\"clears\":0,\"failed\":0} 1 true",
+        "work-transport services.Update|1|assignments/7/10,services/7/11,services/8/10 owner-revision 4",
+        "delivery service protect {\"issued\":[3],\"accepted\":[],\"clears\":0,\"failed\":1} [ 0, 0, 0 ]",
+        "work-transport |0|assignments/7/10,services/7/10,services/8/10 owner-revision 4",
+        "work-transport Заявление owner-revision 3",
+        "work-transport Заявление owner-revision 3",
+        "work-transport Заявление owner-revision 3",
+        "work-transport Заявление owner-revision 3",
+        "scroll 704 [ 298, -189.5, 250.5, 1, 349 ] [ 298, -288.1000061035156, 349.1000061035156, 1, 349 ]",
+        "document-layout 1920 {\"row\":[470.5,470.5,470.5,470.5],\"frame\":1904,\"form\":1904,\"title\":\"14px\",\"right\":0.00006103515625,\"dy\":0,\"select\":800,\"number\":256,\"overflow\":0}",
+        "document-layout 1155 {\"row\":[470.5,470.5,470.5,470.5],\"frame\":1139,\"form\":1139,\"title\":\"14px\",\"right\":0,\"dy\":0,\"select\":800,\"number\":256,\"overflow\":0}",
+        "document-layout 651 {\"row\":[496.5,496.5,496.5,565.5],\"frame\":635,\"form\":635,\"title\":\"14px\",\"right\":0,\"dy\":26,\"select\":593,\"number\":256,\"overflow\":0}",
+        "document-layout 650 {\"row\":[519,519,519,588],\"frame\":634,\"form\":634,\"title\":\"14px\",\"right\":0,\"dy\":26,\"select\":592,\"number\":256,\"overflow\":0}",
+        "document-layout 480 {\"row\":[613.5,613.5,682.5,682.5],\"frame\":464,\"form\":464,\"title\":\"14px\",\"right\":0.0000152587890625,\"dy\":26,\"select\":438,\"number\":256,\"overflow\":0}",
+        "document-layout 390 {\"row\":[634.5,634.5,724.5,724.5],\"frame\":374,\"form\":374,\"title\":\"14px\",\"right\":0.0000152587890625,\"dy\":26,\"select\":348,\"number\":256,\"overflow\":0}",
+        "document-layout 320 {\"row\":[656.5,725.5,794.5,863.5],\"frame\":304,\"form\":304,\"title\":\"14px\",\"right\":0,\"dy\":44,\"select\":278,\"number\":256,\"overflow\":0}"
+      ]
+    },
+    "web": {
+      "result": "failures 0 errors 0",
+      "tests": {
+        "standalone": {
+          "result": "PASS",
+          "ms": 17420,
+          "vacationCounters": {
+            "documentRequests": 1,
+            "signatureRequests": 2,
+            "verifying": 0,
+            "coreWrites": 1,
+            "signWrites": 2,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 14,
+            "numberCalls": 1,
+            "replacementWrites": 2,
+            "attempts": 2,
+            "messageReads": 0
+          }
+        },
+        "partial": {
+          "result": "PASS",
+          "ms": 5995,
+          "vacationCounters": {
+            "documentRequests": 1,
+            "signatureRequests": 0,
+            "verifying": 0,
+            "coreWrites": 1,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 8,
+            "numberCalls": 1,
+            "replacementWrites": 3,
+            "attempts": 4,
+            "messageReads": 0
+          }
+        },
+        "unknown-row": {
+          "result": "PASS",
+          "ms": 3467,
+          "vacationCounters": {
+            "documentRequests": 1,
+            "signatureRequests": 0,
+            "verifying": 0,
+            "coreWrites": 1,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 3,
+            "numberCalls": 1,
+            "replacementWrites": 2,
+            "attempts": 2,
+            "messageReads": 0
+          }
+        },
+        "failure-after-commit": {
+          "result": "PASS",
+          "ms": 1729,
+          "vacationCounters": {
+            "documentRequests": 1,
+            "signatureRequests": 0,
+            "verifying": 0,
+            "coreWrites": 1,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 3,
+            "numberCalls": 1,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "unknown-document": {
+          "result": "PASS",
+          "ms": 2178,
+          "vacationCounters": {
+            "documentRequests": 1,
+            "signatureRequests": 0,
+            "verifying": 0,
+            "coreWrites": 1,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 1,
+            "numberCalls": 1,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "invalid-url": {
+          "result": "PASS",
+          "ms": 2121,
+          "vacationCounters": {
+            "documentRequests": 0,
+            "signatureRequests": 0,
+            "verifying": 0,
+            "coreWrites": 0,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 3,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "static": {
+          "result": "PASS",
+          "ms": 1467,
+          "vacationCounters": {
+            "documentRequests": 0,
+            "signatureRequests": 0,
+            "verifying": 0,
+            "coreWrites": 0,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 7,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 2
+          }
+        },
+        "identity": {
+          "result": "PASS",
+          "ms": 3906,
+          "vacationCounters": {
+            "documentRequests": 0,
+            "signatureRequests": 0,
+            "verifying": 0,
+            "coreWrites": 0,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 5,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "worker": {
+          "result": "PASS",
+          "ms": 4038,
+          "vacationCounters": {
+            "documentRequests": 0,
+            "signatureRequests": 0,
+            "verifying": 0,
+            "coreWrites": 0,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 1,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "days": {
+          "result": "PASS",
+          "ms": 4608,
+          "vacationCounters": {
+            "documentRequests": 0,
+            "signatureRequests": 0,
+            "verifying": 0,
+            "coreWrites": 0,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 1,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "description": {
+          "result": "PASS",
+          "ms": 2767,
+          "vacationCounters": {
+            "documentRequests": 1,
+            "signatureRequests": 0,
+            "verifying": 0,
+            "coreWrites": 1,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 3,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "roles": {
+          "result": "PASS",
+          "ms": 2900,
+          "vacationCounters": {
+            "documentRequests": 0,
+            "signatureRequests": 3,
+            "verifying": 0,
+            "coreWrites": 0,
+            "signWrites": 2,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 7,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "independent-description": {
+          "result": "PASS",
+          "ms": 3304,
+          "vacationCounters": {
+            "documentRequests": 0,
+            "signatureRequests": 4,
+            "verifying": 0,
+            "coreWrites": 0,
+            "signWrites": 4,
+            "deletes": 0,
+            "descriptionWrites": 1,
+            "reads": 11,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "conflict": {
+          "result": "PASS",
+          "ms": 3644,
+          "vacationCounters": {
+            "documentRequests": 0,
+            "signatureRequests": 2,
+            "verifying": 0,
+            "coreWrites": 0,
+            "signWrites": 2,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 8,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "similar": {
+          "result": "PASS",
+          "ms": 5110,
+          "vacationCounters": {
+            "documentRequests": 2,
+            "signatureRequests": 1,
+            "verifying": 0,
+            "coreWrites": 2,
+            "signWrites": 1,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 5,
+            "numberCalls": 1,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "regression": {
+          "result": "PASS",
+          "ms": 4339,
+          "vacationCounters": {
+            "documentRequests": 0,
+            "signatureRequests": 0,
+            "verifying": 0,
+            "coreWrites": 0,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 0,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "advanced": {
+          "result": "PASS",
+          "ms": 4026,
+          "vacationCounters": {
+            "documentRequests": 0,
+            "signatureRequests": 0,
+            "verifying": 0,
+            "coreWrites": 0,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 1,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "access": {
+          "result": "PASS",
+          "ms": 993,
+          "vacationCounters": {
+            "documentRequests": 0,
+            "signatureRequests": 0,
+            "verifying": 0,
+            "coreWrites": 0,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 2,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "existing-rows": {
+          "result": "PASS",
+          "ms": 6053,
+          "vacationCounters": {
+            "documentRequests": 1,
+            "signatureRequests": 0,
+            "verifying": 0,
+            "coreWrites": 1,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 5,
+            "numberCalls": 1,
+            "replacementWrites": 3,
+            "attempts": 3,
+            "messageReads": 0
+          }
+        },
+        "editing": {
+          "result": "PASS",
+          "ms": 6480,
+          "vacationCounters": {
+            "documentRequests": 2,
+            "signatureRequests": 0,
+            "verifying": 0,
+            "coreWrites": 2,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 5,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "ok": {
+          "result": "PASS",
+          "ms": 1983,
+          "vacationCounters": {
+            "documentRequests": 1,
+            "signatureRequests": 0,
+            "verifying": 0,
+            "coreWrites": 1,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 1,
+            "numberCalls": 1,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "delayed-worker": {
+          "result": "PASS",
+          "ms": 4982,
+          "vacationCounters": {
+            "documentRequests": 0,
+            "signatureRequests": 0,
+            "verifying": 0,
+            "coreWrites": 0,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 1,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "delete": {
+          "result": "PASS",
+          "ms": 2441,
+          "vacationCounters": {
+            "documentRequests": 0,
+            "signatureRequests": 0,
+            "verifying": 0,
+            "coreWrites": 0,
+            "signWrites": 0,
+            "deletes": 1,
+            "descriptionWrites": 0,
+            "reads": 2,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "attach": {
+          "result": "PASS",
+          "ms": 1790,
+          "vacationCounters": {
+            "documentRequests": 1,
+            "signatureRequests": 0,
+            "verifying": 0,
+            "coreWrites": 1,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 2,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "work-filter-cancel": {
+          "result": "PASS",
+          "ms": 4411,
+          "vacationCounters": {
+            "documentRequests": 0,
+            "signatureRequests": 0,
+            "verifying": 0,
+            "coreWrites": 0,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 0,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "work-late-reset": {
+          "result": "PASS",
+          "ms": 2353,
+          "vacationCounters": {
+            "documentRequests": 0,
+            "signatureRequests": 0,
+            "verifying": 0,
+            "coreWrites": 0,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 0,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "vacation-unknown-transfer": {
+          "result": "PASS",
+          "ms": 3185,
+          "vacationCounters": {
+            "documentRequests": 1,
+            "signatureRequests": 0,
+            "verifying": 0,
+            "coreWrites": 1,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 4,
+            "numberCalls": 1,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "protected-retry": {
+          "result": "PASS",
+          "ms": 1993,
+          "vacationCounters": {
+            "documentRequests": 1,
+            "signatureRequests": 0,
+            "verifying": 0,
+            "coreWrites": 1,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 2,
+            "numberCalls": 1,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "work-correct": {
+          "result": "PASS",
+          "ms": 1887,
+          "vacationCounters": {
+            "documentRequests": 0,
+            "signatureRequests": 0,
+            "verifying": 0,
+            "coreWrites": 0,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 0,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "work-sign-reason": {
+          "result": "PASS",
+          "ms": 1918,
+          "vacationCounters": {
+            "documentRequests": 0,
+            "signatureRequests": 0,
+            "verifying": 0,
+            "coreWrites": 0,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 0,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "work-print": {
+          "result": "PASS",
+          "ms": 2514,
+          "vacationCounters": {
+            "documentRequests": 0,
+            "signatureRequests": 0,
+            "verifying": 0,
+            "coreWrites": 0,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 0,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "work-unknown": {
+          "result": "PASS",
+          "ms": 3940,
+          "vacationCounters": {
+            "documentRequests": 0,
+            "signatureRequests": 0,
+            "verifying": 0,
+            "coreWrites": 0,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 0,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "delivery-sign-before": {
+          "result": "PASS",
+          "ms": 4096,
+          "vacationCounters": {
+            "documentRequests": 0,
+            "signatureRequests": 1,
+            "verifying": 0,
+            "coreWrites": 0,
+            "signWrites": 1,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 4,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "delivery-sign-after": {
+          "result": "PASS",
+          "ms": 3658,
+          "vacationCounters": {
+            "documentRequests": 0,
+            "signatureRequests": 1,
+            "verifying": 0,
+            "coreWrites": 0,
+            "signWrites": 1,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 4,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "delivery-sign-normal": {
+          "result": "PASS",
+          "ms": 3323,
+          "vacationCounters": {
+            "documentRequests": 0,
+            "signatureRequests": 1,
+            "verifying": 0,
+            "coreWrites": 0,
+            "signWrites": 1,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 4,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "delivery-sign-late": {
+          "result": "PASS",
+          "ms": 7254,
+          "vacationCounters": {
+            "documentRequests": 0,
+            "signatureRequests": 1,
+            "verifying": 0,
+            "coreWrites": 0,
+            "signWrites": 1,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 4,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "delivery-sign-protect": {
+          "result": "PASS",
+          "ms": 3106,
+          "vacationCounters": {
+            "documentRequests": 0,
+            "signatureRequests": 0,
+            "verifying": 0,
+            "coreWrites": 0,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 1,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "delivery-create-before": {
+          "result": "PASS",
+          "ms": 5957,
+          "vacationCounters": {
+            "documentRequests": 1,
+            "signatureRequests": 0,
+            "verifying": 0,
+            "coreWrites": 1,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 4,
+            "numberCalls": 1,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "delivery-create-after": {
+          "result": "PASS",
+          "ms": 4078,
+          "vacationCounters": {
+            "documentRequests": 1,
+            "signatureRequests": 0,
+            "verifying": 0,
+            "coreWrites": 1,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 4,
+            "numberCalls": 1,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "delivery-create-normal": {
+          "result": "PASS",
+          "ms": 4146,
+          "vacationCounters": {
+            "documentRequests": 1,
+            "signatureRequests": 0,
+            "verifying": 0,
+            "coreWrites": 1,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 4,
+            "numberCalls": 1,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "delivery-create-late": {
+          "result": "PASS",
+          "ms": 4271,
+          "vacationCounters": {
+            "documentRequests": 1,
+            "signatureRequests": 0,
+            "verifying": 0,
+            "coreWrites": 1,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 4,
+            "numberCalls": 1,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "delivery-create-protect": {
+          "result": "PASS",
+          "ms": 2566,
+          "vacationCounters": {
+            "documentRequests": 0,
+            "signatureRequests": 0,
+            "verifying": 0,
+            "coreWrites": 0,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 1,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "delivery-service-before": {
+          "result": "PASS",
+          "ms": 4304,
+          "vacationCounters": {
+            "documentRequests": 0,
+            "signatureRequests": 0,
+            "verifying": 0,
+            "coreWrites": 0,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 0,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "delivery-service-after": {
+          "result": "PASS",
+          "ms": 3553,
+          "vacationCounters": {
+            "documentRequests": 0,
+            "signatureRequests": 0,
+            "verifying": 0,
+            "coreWrites": 0,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 0,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "delivery-service-normal": {
+          "result": "PASS",
+          "ms": 3632,
+          "vacationCounters": {
+            "documentRequests": 0,
+            "signatureRequests": 0,
+            "verifying": 0,
+            "coreWrites": 0,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 0,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "delivery-service-late": {
+          "result": "PASS",
+          "ms": 3568,
+          "vacationCounters": {
+            "documentRequests": 0,
+            "signatureRequests": 0,
+            "verifying": 0,
+            "coreWrites": 0,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 0,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "delivery-service-protect": {
+          "result": "PASS",
+          "ms": 1266,
+          "vacationCounters": {
+            "documentRequests": 0,
+            "signatureRequests": 0,
+            "verifying": 0,
+            "coreWrites": 0,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 0,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "pending-cancel": {
+          "result": "PASS",
+          "ms": 1424,
+          "vacationCounters": {
+            "documentRequests": 0,
+            "signatureRequests": 1,
+            "verifying": 0,
+            "coreWrites": 0,
+            "signWrites": 1,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 2,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "pending-navigate": {
+          "result": "PASS",
+          "ms": 1235,
+          "vacationCounters": {
+            "documentRequests": 0,
+            "signatureRequests": 1,
+            "verifying": 0,
+            "coreWrites": 0,
+            "signWrites": 1,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 2,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "pending-retry": {
+          "result": "PASS",
+          "ms": 1805,
+          "vacationCounters": {
+            "documentRequests": 0,
+            "signatureRequests": 1,
+            "verifying": 0,
+            "coreWrites": 0,
+            "signWrites": 1,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 2,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "pending-revoke": {
+          "result": "PASS",
+          "ms": 884,
+          "vacationCounters": {
+            "documentRequests": 0,
+            "signatureRequests": 1,
+            "verifying": 0,
+            "coreWrites": 0,
+            "signWrites": 1,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 2,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "verify-late-input": {
+          "result": "PASS",
+          "ms": 1142,
+          "vacationCounters": {
+            "documentRequests": 1,
+            "signatureRequests": 0,
+            "verifying": 1,
+            "coreWrites": 1,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 2,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "scroll-document": {
+          "result": "PASS",
+          "ms": 3273,
+          "vacationCounters": {
+            "documentRequests": 0,
+            "signatureRequests": 0,
+            "verifying": 0,
+            "coreWrites": 0,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 3,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "scroll-history": {
+          "result": "PASS",
+          "ms": 653,
+          "vacationCounters": {
+            "documentRequests": 0,
+            "signatureRequests": 0,
+            "verifying": 0,
+            "coreWrites": 0,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 1,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "document-layout": {
+          "result": "PASS",
+          "ms": 1006,
+          "vacationCounters": {
+            "documentRequests": 0,
+            "signatureRequests": 0,
+            "verifying": 0,
+            "coreWrites": 0,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 1,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "appearance": {
+          "result": "PASS",
+          "ms": 19724,
+          "vacationCounters": {
+            "documentRequests": 0,
+            "signatureRequests": 2,
+            "verifying": 0,
+            "coreWrites": 0,
+            "signWrites": 2,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 4,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "duplicate-login-filter": {
+          "result": "PASS",
+          "ms": 190,
+          "vacationCounters": {
+            "documentRequests": 0,
+            "signatureRequests": 0,
+            "verifying": 0,
+            "coreWrites": 0,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 0,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "raw-timing": {
+          "result": "PASS",
+          "ms": 2122,
+          "vacationCounters": {
+            "documentRequests": 0,
+            "signatureRequests": 0,
+            "verifying": 0,
+            "coreWrites": 0,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 1,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "same-tab": {
+          "result": "PASS",
+          "ms": 2097,
+          "vacationCounters": {
+            "documentRequests": 0,
+            "signatureRequests": 0,
+            "verifying": 0,
+            "coreWrites": 0,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 4,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "old-owner-close": {
+          "result": "PASS",
+          "ms": 3159,
+          "vacationCounters": {
+            "documentRequests": 1,
+            "signatureRequests": 0,
+            "verifying": 0,
+            "coreWrites": 1,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 3,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "new-without-staff": {
+          "result": "PASS",
+          "ms": 1578,
+          "vacationCounters": {
+            "documentRequests": 1,
+            "signatureRequests": 0,
+            "verifying": 0,
+            "coreWrites": 1,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 2,
+            "numberCalls": 1,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "period-owner": {
+          "result": "PASS",
+          "ms": 3124,
+          "vacationCounters": {
+            "documentRequests": 0,
+            "signatureRequests": 0,
+            "verifying": 0,
+            "coreWrites": 0,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 1,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "timing": {
+          "result": "PASS",
+          "ms": 4443,
+          "vacationCounters": {
+            "documentRequests": 0,
+            "signatureRequests": 0,
+            "verifying": 0,
+            "coreWrites": 0,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 1,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "reconnect": {
+          "result": "PASS",
+          "ms": 1834,
+          "vacationCounters": {
+            "documentRequests": 0,
+            "signatureRequests": 0,
+            "verifying": 0,
+            "coreWrites": 0,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 3,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "actor-command-0": {
+          "result": "PASS",
+          "ms": 1581,
+          "vacationCounters": {
+            "documentRequests": 0,
+            "signatureRequests": 0,
+            "verifying": 0,
+            "coreWrites": 0,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 1,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "actor-command-31": {
+          "result": "PASS",
+          "ms": 966,
+          "vacationCounters": {
+            "documentRequests": 0,
+            "signatureRequests": 0,
+            "verifying": 0,
+            "coreWrites": 0,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 1,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "edit-right-reset": {
+          "result": "PASS",
+          "ms": 1473,
+          "vacationCounters": {
+            "documentRequests": 0,
+            "signatureRequests": 0,
+            "verifying": 0,
+            "coreWrites": 0,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 3,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "temporary-command": {
+          "result": "PASS",
+          "ms": 1062,
+          "vacationCounters": {
+            "documentRequests": 1,
+            "signatureRequests": 0,
+            "verifying": 0,
+            "coreWrites": 1,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 2,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "refused-after-commit": {
+          "result": "PASS",
+          "ms": 2563,
+          "vacationCounters": {
+            "documentRequests": 1,
+            "signatureRequests": 2,
+            "verifying": 0,
+            "coreWrites": 1,
+            "signWrites": 1,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 3,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "lost-independent-read": {
+          "result": "PASS",
+          "ms": 2958,
+          "vacationCounters": {
+            "documentRequests": 1,
+            "signatureRequests": 0,
+            "verifying": 0,
+            "coreWrites": 1,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 3,
+            "numberCalls": 1,
+            "replacementWrites": 2,
+            "attempts": 2,
+            "messageReads": 0
+          }
+        },
+        "lost-after-open": {
+          "result": "PASS",
+          "ms": 1865,
+          "vacationCounters": {
+            "documentRequests": 0,
+            "signatureRequests": 0,
+            "verifying": 0,
+            "coreWrites": 0,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 3,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "lost-modal-signal": {
+          "result": "PASS",
+          "ms": 1049,
+          "vacationCounters": {
+            "documentRequests": 0,
+            "signatureRequests": 0,
+            "verifying": 0,
+            "coreWrites": 0,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 1,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "lost-reconnect-hidden": {
+          "result": "PASS",
+          "ms": 805,
+          "vacationCounters": {
+            "documentRequests": 0,
+            "signatureRequests": 0,
+            "verifying": 0,
+            "coreWrites": 0,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 1,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "lost-reconnect-user": {
+          "result": "PASS",
+          "ms": 685,
+          "vacationCounters": {
+            "documentRequests": 0,
+            "signatureRequests": 0,
+            "verifying": 0,
+            "coreWrites": 0,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 1,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "lost-reconnect-new-user": {
+          "result": "PASS",
+          "ms": 821,
+          "vacationCounters": {
+            "documentRequests": 0,
+            "signatureRequests": 0,
+            "verifying": 0,
+            "coreWrites": 0,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 1,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "visibility-temporary": {
+          "result": "PASS",
+          "ms": 942,
+          "vacationCounters": {
+            "documentRequests": 0,
+            "signatureRequests": 0,
+            "verifying": 0,
+            "coreWrites": 0,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 1,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "lost-update-copy": {
+          "result": "PASS",
+          "ms": 3716,
+          "vacationCounters": {
+            "documentRequests": 1,
+            "signatureRequests": 0,
+            "verifying": 0,
+            "coreWrites": 1,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 4,
+            "numberCalls": 1,
+            "replacementWrites": 1,
+            "attempts": 2,
+            "messageReads": 0
+          }
+        },
+        "post-save-cancel": {
+          "result": "PASS",
+          "ms": 1898,
+          "vacationCounters": {
+            "documentRequests": 1,
+            "signatureRequests": 1,
+            "verifying": 0,
+            "coreWrites": 1,
+            "signWrites": 1,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 2,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "post-save-finish": {
+          "result": "PASS",
+          "ms": 1536,
+          "vacationCounters": {
+            "documentRequests": 1,
+            "signatureRequests": 2,
+            "verifying": 0,
+            "coreWrites": 1,
+            "signWrites": 2,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 3,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "lost-signature": {
+          "result": "PASS",
+          "ms": 1547,
+          "vacationCounters": {
+            "documentRequests": 1,
+            "signatureRequests": 1,
+            "verifying": 0,
+            "coreWrites": 1,
+            "signWrites": 1,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 1,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "unknown-reconnect-reload": {
+          "result": "PASS",
+          "ms": 2597,
+          "vacationCounters": {
+            "documentRequests": 1,
+            "signatureRequests": 0,
+            "verifying": 0,
+            "coreWrites": 1,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 2,
+            "numberCalls": 1,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "foreign-event": {
+          "result": "PASS",
+          "ms": 1741,
+          "vacationCounters": {
+            "documentRequests": 0,
+            "signatureRequests": 2,
+            "verifying": 0,
+            "coreWrites": 0,
+            "signWrites": 1,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 2,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "compare-archive": {
+          "result": "PASS",
+          "ms": 2952,
+          "vacationCounters": {
+            "documentRequests": 1,
+            "signatureRequests": 0,
+            "verifying": 0,
+            "coreWrites": 1,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 3,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "client-zone": {
+          "result": "PASS",
+          "ms": 1343,
+          "vacationCounters": {
+            "documentRequests": 0,
+            "signatureRequests": 0,
+            "verifying": 0,
+            "coreWrites": 0,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 4,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 3
+          }
+        },
+        "calendar-organization": {
+          "result": "PASS",
+          "ms": 6240,
+          "vacationCounters": {
+            "documentRequests": 0,
+            "signatureRequests": 0,
+            "verifying": 0,
+            "coreWrites": 0,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 1,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "period-limits": {
+          "result": "PASS",
+          "ms": 5308,
+          "vacationCounters": {
+            "documentRequests": 0,
+            "signatureRequests": 0,
+            "verifying": 0,
+            "coreWrites": 0,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 4,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "independent-cancel": {
+          "result": "PASS",
+          "ms": 3146,
+          "vacationCounters": {
+            "documentRequests": 1,
+            "signatureRequests": 0,
+            "verifying": 0,
+            "coreWrites": 1,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 4,
+            "numberCalls": 1,
+            "replacementWrites": 1,
+            "attempts": 1,
+            "messageReads": 0
+          }
+        },
+        "links": {
+          "result": "PASS",
+          "ms": 2986,
+          "vacationCounters": {
+            "documentRequests": 0,
+            "signatureRequests": 0,
+            "verifying": 0,
+            "coreWrites": 0,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 1,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "stale-external": {
+          "result": "PASS",
+          "ms": 3211,
+          "vacationCounters": {
+            "documentRequests": 0,
+            "signatureRequests": 0,
+            "verifying": 0,
+            "coreWrites": 0,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 1,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "drag": {
+          "result": "PASS",
+          "ms": 2878,
+          "vacationCounters": {
+            "documentRequests": 0,
+            "signatureRequests": 0,
+            "verifying": 0,
+            "coreWrites": 0,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 1,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        }
+      },
+      "observations": [
+        "work-transport |0|assignments/7/10,services/7/10,services/8/10 owner-revision 3",
+        "work-transport |0|assignments/7/10,services/7/10,services/8/10 owner-revision 4",
+        "work-transport |0|assignments/7/10,services/7/10,services/8/10 owner-revision 3",
+        "work-transport Заявление owner-revision 10",
+        "work-transport Заявление owner-revision 10",
+        "work-transport Заявление owner-revision 10",
+        "work-transport |0|assignments/7/10,services/7/10,services/8/10 owner-revision 2",
+        "work-transport services.Update|1|assignments/7/10,services/7/11,services/8/10 owner-revision 6",
+        "work-transport |0|assignments/7/10,services/7/10,services/8/10 owner-revision 1",
+        "work-transport services.Update|1|assignments/7/10,services/7/11,services/8/10 owner-revision 3",
+        "work-transport services.Update|1|assignments/7/10,services/7/11,services/8/10 owner-revision 4",
+        "work-transport services.Update|1|assignments/7/10,services/7/11,services/8/10 owner-revision 4",
+        "work-transport services.Update|1|assignments/7/10,services/7/11,services/8/10 owner-revision 4",
+        "delivery sign before {\"issued\":[2,3],\"accepted\":[[2,3]],\"clears\":0,\"failed\":1} [ 0, 0, 1 ]",
+        "work-transport Заявление owner-revision 3",
+        "restore 0 {\"issued\":[2,3],\"accepted\":[[2,3]],\"clears\":0,\"failed\":1} 1 true",
+        "work-transport Заявление owner-revision 3",
+        "restore 1 {\"issued\":[2,3],\"accepted\":[[2,3]],\"clears\":0,\"failed\":1} 1 true",
+        "delivery sign after {\"issued\":[2,3],\"accepted\":[[2,3],[3,4]],\"clears\":0,\"failed\":1} [ 0, 0, 1 ]",
+        "work-transport Заявление owner-revision 3",
+        "restore 0 {\"issued\":[2,3],\"accepted\":[[2,3],[3,4]],\"clears\":0,\"failed\":1} 1 true",
+        "work-transport Заявление owner-revision 3",
+        "restore 1 {\"issued\":[2,3],\"accepted\":[[2,3],[3,4]],\"clears\":0,\"failed\":1} 1 true",
+        "delivery sign normal {\"issued\":[2,3],\"accepted\":[[2,3],[3,4]],\"clears\":0,\"failed\":0} [ 0, 0, 1 ]",
+        "work-transport Заявление owner-revision 3",
+        "restore 0 {\"issued\":[2,3],\"accepted\":[[2,3],[3,4]],\"clears\":0,\"failed\":0} 1 true",
+        "work-transport Заявление owner-revision 3",
+        "restore 1 {\"issued\":[2,3],\"accepted\":[[2,3],[3,4]],\"clears\":0,\"failed\":0} 1 true",
+        "delivery sign late {\"issued\":[2,3],\"accepted\":[[2,3],[3,4]],\"clears\":0,\"failed\":0} [ 0, 0, 1 ]",
+        "work-transport Заявление owner-revision 3",
+        "restore 0 {\"issued\":[2,3],\"accepted\":[[2,3],[3,4]],\"clears\":0,\"failed\":0} 1 true",
+        "work-transport Заявление owner-revision 3",
+        "restore 1 {\"issued\":[2,3],\"accepted\":[[2,3],[3,4]],\"clears\":0,\"failed\":0} 1 true",
+        "delivery sign protect {\"issued\":[2],\"accepted\":[],\"clears\":1,\"failed\":1} [ 0, 0, 0 ]",
+        "work-transport Заявление owner-revision 2",
+        "delivery create before {\"issued\":[8,9],\"accepted\":[[8,11]],\"clears\":0,\"failed\":1} [ 1, 1, 0 ]",
+        "work-transport Заявление owner-revision 9",
+        "restore 0 {\"issued\":[8,9],\"accepted\":[[8,11]],\"clears\":0,\"failed\":1} 1 true",
+        "work-transport Заявление owner-revision 9",
+        "restore 1 {\"issued\":[8,9],\"accepted\":[[8,11]],\"clears\":0,\"failed\":1} 1 true",
+        "delivery create after {\"issued\":[8,9],\"accepted\":[[8,11],[9,12]],\"clears\":0,\"failed\":1} [ 1, 1, 0 ]",
+        "work-transport Заявление owner-revision 9",
+        "restore 0 {\"issued\":[8,9],\"accepted\":[[8,11],[9,12]],\"clears\":0,\"failed\":1} 1 true",
+        "work-transport Заявление owner-revision 9",
+        "restore 1 {\"issued\":[8,9],\"accepted\":[[8,11],[9,12]],\"clears\":0,\"failed\":1} 1 true",
+        "delivery create normal {\"issued\":[8,9],\"accepted\":[[8,11],[9,12]],\"clears\":0,\"failed\":0} [ 1, 1, 0 ]",
+        "work-transport Заявление owner-revision 9",
+        "restore 0 {\"issued\":[8,9],\"accepted\":[[8,11],[9,12]],\"clears\":0,\"failed\":0} 1 true",
+        "work-transport Заявление owner-revision 9",
+        "restore 1 {\"issued\":[8,9],\"accepted\":[[8,11],[9,12]],\"clears\":0,\"failed\":0} 1 true",
+        "delivery create late {\"issued\":[8,9],\"accepted\":[[8,11],[9,12]],\"clears\":0,\"failed\":0} [ 1, 1, 0 ]",
+        "work-transport Заявление owner-revision 9",
+        "restore 0 {\"issued\":[8,9],\"accepted\":[[8,11],[9,12]],\"clears\":0,\"failed\":0} 1 true",
+        "work-transport Заявление owner-revision 9",
+        "restore 1 {\"issued\":[8,9],\"accepted\":[[8,11],[9,12]],\"clears\":0,\"failed\":0} 1 true",
+        "delivery create protect {\"issued\":[8],\"accepted\":[],\"clears\":0,\"failed\":1} [ 0, 0, 0 ]",
+        "work-transport Заявление owner-revision 9",
+        "delivery service before {\"issued\":[3,4],\"accepted\":[[3,3]],\"clears\":0,\"failed\":1} [ 0, 0, 0 ]",
+        "work-transport services.Update|1|assignments/7/10,services/7/11,services/8/10 owner-revision 4",
+        "restore 0 {\"issued\":[3,4],\"accepted\":[[3,3]],\"clears\":0,\"failed\":1} 1 true",
+        "work-transport services.Update|1|assignments/7/10,services/7/11,services/8/10 owner-revision 4",
+        "restore 1 {\"issued\":[3,4],\"accepted\":[[3,3]],\"clears\":0,\"failed\":1} 1 true",
+        "work-transport services.Update|1|assignments/7/10,services/7/11,services/8/10 owner-revision 4",
+        "delivery service after {\"issued\":[3,4],\"accepted\":[[3,3],[4,4]],\"clears\":0,\"failed\":1} [ 0, 0, 0 ]",
+        "work-transport services.Update|1|assignments/7/10,services/7/11,services/8/10 owner-revision 4",
+        "restore 0 {\"issued\":[3,4],\"accepted\":[[3,3],[4,4]],\"clears\":0,\"failed\":1} 1 true",
+        "work-transport services.Update|1|assignments/7/10,services/7/11,services/8/10 owner-revision 4",
+        "restore 1 {\"issued\":[3,4],\"accepted\":[[3,3],[4,4]],\"clears\":0,\"failed\":1} 1 true",
+        "work-transport services.Update|1|assignments/7/10,services/7/11,services/8/10 owner-revision 4",
+        "delivery service normal {\"issued\":[3,4],\"accepted\":[[3,3],[4,4]],\"clears\":0,\"failed\":0} [ 0, 0, 0 ]",
+        "work-transport services.Update|1|assignments/7/10,services/7/11,services/8/10 owner-revision 4",
+        "restore 0 {\"issued\":[3,4],\"accepted\":[[3,3],[4,4]],\"clears\":0,\"failed\":0} 1 true",
+        "work-transport services.Update|1|assignments/7/10,services/7/11,services/8/10 owner-revision 4",
+        "restore 1 {\"issued\":[3,4],\"accepted\":[[3,3],[4,4]],\"clears\":0,\"failed\":0} 1 true",
+        "work-transport services.Update|1|assignments/7/10,services/7/11,services/8/10 owner-revision 4",
+        "delivery service late {\"issued\":[3,4],\"accepted\":[[3,3],[4,4]],\"clears\":0,\"failed\":0} [ 0, 0, 0 ]",
+        "work-transport services.Update|1|assignments/7/10,services/7/11,services/8/10 owner-revision 4",
+        "restore 0 {\"issued\":[3,4],\"accepted\":[[3,3],[4,4]],\"clears\":0,\"failed\":0} 1 true",
+        "work-transport services.Update|1|assignments/7/10,services/7/11,services/8/10 owner-revision 4",
+        "restore 1 {\"issued\":[3,4],\"accepted\":[[3,3],[4,4]],\"clears\":0,\"failed\":0} 1 true",
+        "work-transport services.Update|1|assignments/7/10,services/7/11,services/8/10 owner-revision 4",
+        "delivery service protect {\"issued\":[3],\"accepted\":[],\"clears\":0,\"failed\":1} [ 0, 0, 0 ]",
+        "work-transport |0|assignments/7/10,services/7/10,services/8/10 owner-revision 4",
+        "work-transport Заявление owner-revision 3",
+        "work-transport Заявление owner-revision 3",
+        "work-transport Заявление owner-revision 3",
+        "work-transport Заявление owner-revision 3",
+        "scroll 704 [ 0, 61, 221, 1, 341 ] [ 0, 61, 341.1000061035156, 1, 341 ]",
+        "scroll 390 [ 0, 113, 253, 1, 404 ] [ 0, 113, 403.8999938964844, 1, 404 ]",
+        "scroll 1100 [ 0, 61, 231, 1, 292 ] [ 0, 61, 292.1000061035156, 1, 292 ]",
+        "document-layout 1920 {\"row\":[470.5,470.5,470.5,470.5],\"frame\":1904,\"form\":1904,\"title\":\"14px\",\"right\":0.00006103515625,\"dy\":0,\"select\":800,\"number\":256,\"overflow\":0}",
+        "document-layout 1155 {\"row\":[470.5,470.5,470.5,470.5],\"frame\":1139,\"form\":1139,\"title\":\"14px\",\"right\":0,\"dy\":0,\"select\":800,\"number\":256,\"overflow\":0}",
+        "document-layout 651 {\"row\":[496.5,496.5,496.5,565.5],\"frame\":635,\"form\":635,\"title\":\"14px\",\"right\":0,\"dy\":26,\"select\":593,\"number\":256,\"overflow\":0}",
+        "document-layout 650 {\"row\":[519,519,519,588],\"frame\":634,\"form\":634,\"title\":\"14px\",\"right\":0,\"dy\":26,\"select\":592,\"number\":256,\"overflow\":0}",
+        "document-layout 480 {\"row\":[613.5,613.5,682.5,682.5],\"frame\":464,\"form\":464,\"title\":\"14px\",\"right\":0.0000152587890625,\"dy\":26,\"select\":438,\"number\":256,\"overflow\":0}",
+        "document-layout 390 {\"row\":[634.5,634.5,724.5,724.5],\"frame\":374,\"form\":374,\"title\":\"14px\",\"right\":0.0000152587890625,\"dy\":26,\"select\":348,\"number\":256,\"overflow\":0}",
+        "document-layout 320 {\"row\":[656.5,725.5,794.5,863.5],\"frame\":304,\"form\":304,\"title\":\"14px\",\"right\":0,\"dy\":44,\"select\":278,\"number\":256,\"overflow\":0}"
+      ]
+    },
+    "off-web": {
+      "result": "failures 0 errors 0",
+      "tests": {
+        "draft-off": {
+          "result": "PASS",
+          "ms": 3743,
+          "vacationCounters": {
+            "documentRequests": 1,
+            "signatureRequests": 0,
+            "verifying": 0,
+            "coreWrites": 1,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 4,
+            "numberCalls": 1,
+            "replacementWrites": 1,
+            "attempts": 1,
+            "messageReads": 0
+          }
+        },
+        "work-no-draft": {
+          "result": "PASS",
+          "ms": 1527,
+          "vacationCounters": {
+            "documentRequests": 0,
+            "signatureRequests": 0,
+            "verifying": 0,
+            "coreWrites": 0,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 0,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "verify-late-input": {
+          "result": "PASS",
+          "ms": 1295,
+          "vacationCounters": {
+            "documentRequests": 1,
+            "signatureRequests": 0,
+            "verifying": 1,
+            "coreWrites": 1,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 2,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "scroll-document": {
+          "result": "PASS",
+          "ms": 3406,
+          "vacationCounters": {
+            "documentRequests": 0,
+            "signatureRequests": 0,
+            "verifying": 0,
+            "coreWrites": 0,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 3,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "scroll-history": {
+          "result": "PASS",
+          "ms": 586,
+          "vacationCounters": {
+            "documentRequests": 0,
+            "signatureRequests": 0,
+            "verifying": 0,
+            "coreWrites": 0,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 1,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "actor-command-0": {
+          "result": "PASS",
+          "ms": 1795,
+          "vacationCounters": {
+            "documentRequests": 0,
+            "signatureRequests": 0,
+            "verifying": 0,
+            "coreWrites": 0,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 1,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "actor-command-31": {
+          "result": "PASS",
+          "ms": 1116,
+          "vacationCounters": {
+            "documentRequests": 0,
+            "signatureRequests": 0,
+            "verifying": 0,
+            "coreWrites": 0,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 1,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "refused-after-commit": {
+          "result": "PASS",
+          "ms": 2731,
+          "vacationCounters": {
+            "documentRequests": 1,
+            "signatureRequests": 2,
+            "verifying": 0,
+            "coreWrites": 1,
+            "signWrites": 1,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 3,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        }
+      },
+      "observations": [
+        "work-transport |0|assignments/7/10,services/7/10,services/8/10 owner-revision 0",
+        "scroll 704 [ 0, 61, 53, 1, 341 ] [ 0, 61, 341.1000061035156, 1, 341 ]",
+        "scroll 390 [ 0, 113, 52, 1, 404 ] [ 0, 113, 403.8999938964844, 1, 404 ]",
+        "scroll 1100 [ 0, 61, 231, 1, 292 ] [ 0, 61, 292.1000061035156, 1, 292 ]"
+      ]
+    }
+  },
+  "webScriptSha256LF": "ae089b433f42664861d02feeb15f3090a68ca41178ebf6ca27cd9291b75f0c52",
+  "dv18": [
+    "DV18 without=179 with=226 example=47 files=16",
+    "Before 2006 bcdac5c20168902ac066165ad785928f9465c0c67ea1ffe6afec3ce5d67d03a7",
+    "After 2006 bcdac5c20168902ac066165ad785928f9465c0c67ea1ffe6afec3ce5d67d03a7"
+  ],
+  "screens": {
+    "before-scroll-704.png": "01c3ba0fa4e24aac3640709d2c3f760366f106766c2229404a876de2438e29e2",
+    "before-failed-delivery-sign-before.png": "7bacdd35f46a4a5a0037696589f2c163ebcb02ee4e935c5c0bae1d9f3ed0367c",
+    "scroll-390.png": "1cd5185a805cd8380deae9b922b504a15dfd4062f27cdf604cec782aae880719",
+    "scroll-704.png": "fe3785c46f319dbc590585563780fe748777b625a2987a95d401703718975707",
+    "scroll-1100.png": "388fdf1bd9747df365629aa6a19bd9b63f46ea020bde60b185cb30a48953778a",
+    "scroll-history.png": "16b69cbb75033f61ff48af5f447f0f774c59e621633adef97e9c2f3211e679d3",
+    "delivery-create.png": "f7129698dbe7549de48c5633c692a7fac3c156a1f9dfd5aaa61196595e9cecf8",
+    "delivery-sign.png": "30820149784fb02aebde7c4423c561d06c37817b58f039cccb352566bb29a7e1",
+    "delivery-service.png": "ded127f8957d6ddbbb672c45e2831e89ff42066ac04dde81b032cb90638e96c8"
+  }
+}
