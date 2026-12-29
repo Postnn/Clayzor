@@ -1,0 +1,282 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="f202dbaf-c042-4e9a-a63a-a90130fcd7dc" name="[account]@[machine] 2026-12-29 16:48:36" runUser="[machine]\[account]" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-29T16:48:36.4754744+03:00" queuing="2026-12-29T16:48:36.4754749+03:00" start="2026-12-29T16:48:34.5571060+03:00" finish="2026-12-29T16:48:40.8977119+03:00" />
+  <TestSettings name="default" id="d91f3ce8-b38a-43d2-8c0a-f801b0177aeb">
+    <Deployment runDeploymentRoot="[account]_[machine]_2026-12-29_16_48_36" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="540e6285-df6e-4fed-bb72-d043027145e3" testId="b3c8402d-881b-4a66-0227-73111814b9d2" testName="Clayzor.Lib.Web.Controls.Tests.PersonsBrowser04IsolationTests.BlockingCaptureDoesNotMaskPrimaryFailure" computerName="[machine]" duration="00:00:00.1139030" startTime="2026-12-29T16:48:39.0704712+03:00" endTime="2026-12-29T16:48:39.1936641+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="540e6285-df6e-4fed-bb72-d043027145e3" />
+    <UnitTestResult executionId="53a814da-e623-4b61-86b7-5fc636878971" testId="837a8e2e-2d0b-9d20-0ee0-83421aa12d9e" testName="Clayzor.Lib.Web.Controls.Tests.PersonsBrowser04IsolationTests.ExternalPostflightIsWrittenWhenNodeAndStdoutNeverFinish" computerName="[machine]" duration="00:00:00.5398733" startTime="2026-12-29T16:48:38.5132261+03:00" endTime="2026-12-29T16:48:39.0698635+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="53a814da-e623-4b61-86b7-5fc636878971" />
+    <UnitTestResult executionId="01a5fe9f-621f-448f-b0da-905bddbd6060" testId="161c7472-2b33-262e-7b38-094d1392a3b5" testName="Clayzor.Lib.Web.Controls.Tests.PersonsBrowser04IsolationTests.ExternalTimeoutCapturePreservesMeasuredPostflight" computerName="[machine]" duration="00:00:00.2350659" startTime="2026-12-29T16:48:39.5599911+03:00" endTime="2026-12-29T16:48:39.8010265+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="01a5fe9f-621f-448f-b0da-905bddbd6060" />
+    <UnitTestResult executionId="d5212deb-6830-4099-a961-b0d0938c591c" testId="281257af-f21a-1dd4-261c-5bf8a7434c2a" testName="Clayzor.Lib.Web.Controls.Tests.PersonsBrowser04IsolationTests.ExternalPostflightIsWrittenOnNonZeroExit" computerName="[machine]" duration="00:00:00.2425650" startTime="2026-12-29T16:48:36.7670576+03:00" endTime="2026-12-29T16:48:37.0188344+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d5212deb-6830-4099-a961-b0d0938c591c" />
+    <UnitTestResult executionId="6c7f7605-c792-46e1-a8f8-35618ca75bd6" testId="48f9d8ee-0900-b97a-1a9e-6c3b28010925" testName="Clayzor.Lib.Web.Controls.Tests.PersonsBrowser04IsolationTests.MissingOrForeignTransportFailsBeforeAnyConnectionAttempt" computerName="[machine]" duration="00:00:00.1547416" startTime="2026-12-29T16:48:37.0249187+03:00" endTime="2026-12-29T16:48:37.1796383+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="6c7f7605-c792-46e1-a8f8-35618ca75bd6" />
+    <UnitTestResult executionId="dda82312-61d2-41dc-ae8d-2d9aa4e1b167" testId="8fc96a14-4674-4f7f-1477-b0d53411a84e" testName="Clayzor.Lib.Web.Controls.Tests.PersonsBrowser04IsolationTests.ForeignDiBindingFailsBeforeOpen(binding: &quot;independent&quot;)" computerName="[machine]" duration="00:00:00.0278441" startTime="2026-12-29T16:48:36.1684851+03:00" endTime="2026-12-29T16:48:36.1958873+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="dda82312-61d2-41dc-ae8d-2d9aa4e1b167" />
+    <UnitTestResult executionId="10ba5344-4e43-4b6c-8a27-926309c4abbb" testId="fd6e6d77-fb5d-c51b-3d70-20981d452172" testName="Clayzor.Lib.Web.Controls.Tests.PersonsBrowser04IsolationTests.ForeignDiBindingFailsBeforeOpen(binding: &quot;DS_doc&quot;)" computerName="[machine]" duration="00:00:00.0256670" startTime="2026-12-29T16:48:36.2183991+03:00" endTime="2026-12-29T16:48:36.2440799+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="10ba5344-4e43-4b6c-8a27-926309c4abbb" />
+    <UnitTestResult executionId="1ab97f4c-3540-4bb4-a33d-b1ec08cec2d4" testId="5d05f4ad-0680-baf6-3720-d39ae799c8dc" testName="Clayzor.Lib.Web.Controls.Tests.PersonsBrowser04IsolationTests.ForeignDiBindingFailsBeforeOpen(binding: &quot;DS_user&quot;)" computerName="[machine]" duration="00:00:00.0223271" startTime="2026-12-29T16:48:36.1960467+03:00" endTime="2026-12-29T16:48:36.2182885+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="1ab97f4c-3540-4bb4-a33d-b1ec08cec2d4" />
+    <UnitTestResult executionId="32a9fc74-5806-4f21-bb16-afe4467c4269" testId="dff5a7f3-8960-b023-34a4-cf6bd0b9f7c3" testName="Clayzor.Lib.Web.Controls.Tests.PersonsBrowser04IsolationTests.RepeatedExternalCapturePreservesFirstOpenConnectionsAtSeal" computerName="[machine]" duration="00:00:00.3517869" startTime="2026-12-29T16:48:39.1938690+03:00" endTime="2026-12-29T16:48:39.5597091+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="32a9fc74-5806-4f21-bb16-afe4467c4269" />
+    <UnitTestResult executionId="caaeba6d-d0f2-4652-affd-48553cd31ac1" testId="a02aa1b6-2c5b-f3b6-41cf-bf8399e64d19" testName="Clayzor.Lib.Web.Controls.Tests.PersonsBrowser04IsolationTests.ExternalPostflightIsWrittenWhenKillThrowsOnNodeTimeout" computerName="[machine]" duration="00:00:00.3766939" startTime="2026-12-29T16:48:37.1798669+03:00" endTime="2026-12-29T16:48:37.5862648+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="caaeba6d-d0f2-4652-affd-48553cd31ac1" />
+    <UnitTestResult executionId="c33c36ed-620b-4d5c-b0f1-db7d19ae0893" testId="fd5ba5ba-22d3-f7ca-0381-95217185a828" testName="Clayzor.Lib.Web.Controls.Tests.PersonsBrowser04IsolationTests.GuardMeasuresSyntheticConnectionLifecycle" computerName="[machine]" duration="00:00:00.0036206" startTime="2026-12-29T16:48:40.6420104+03:00" endTime="2026-12-29T16:48:40.6457211+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c33c36ed-620b-4d5c-b0f1-db7d19ae0893" />
+    <UnitTestResult executionId="864725e5-f700-4d77-b0d6-44920eb40e75" testId="c26678dd-e5d2-3e11-90b0-2537f579ab7b" testName="Clayzor.Lib.Web.Controls.Tests.PersonsBrowser04IsolationTests.ExternalPostflightIsWrittenOnZeroExitWithHungStdout" computerName="[machine]" duration="00:00:00.4006836" startTime="2026-12-29T16:48:37.5881583+03:00" endTime="2026-12-29T16:48:38.0156819+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="864725e5-f700-4d77-b0d6-44920eb40e75" />
+    <UnitTestResult executionId="5af2028a-1db8-48fc-8a22-3b0b35d5417f" testId="7030ad22-6cb9-69f6-92e9-da6ed1dc4b9a" testName="Clayzor.Lib.Web.Controls.Tests.PersonsBrowser04IsolationTests.HostUsesOnlySyntheticTransportsForSettingsAndBackgroundPaths" computerName="[machine]" duration="00:00:00.8262362" startTime="2026-12-29T16:48:39.8012476+03:00" endTime="2026-12-29T16:48:40.6418379+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5af2028a-1db8-48fc-8a22-3b0b35d5417f" />
+    <UnitTestResult executionId="a5841747-1346-4acf-ae36-b4f11af368af" testId="bf9f7dd4-4cea-ab19-bf0e-506979df1237" testName="Clayzor.Lib.Web.Controls.Tests.PersonsBrowser04IsolationTests.ForeignDiBindingFailsBeforeOpen(binding: &quot;DS_person&quot;)" computerName="[machine]" duration="00:00:00.2121389" startTime="2026-12-29T16:48:35.8996544+03:00" endTime="2026-12-29T16:48:36.1191024+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a5841747-1346-4acf-ae36-b4f11af368af" />
+    <UnitTestResult executionId="f531b21f-1f9b-435c-8823-762464a0c2c7" testId="4a3a5096-5d1a-a6b1-e1d4-60ffaf2feaf6" testName="Clayzor.Lib.Web.Controls.Tests.PersonsBrowser04IsolationTests.PostflightClosesConnectionsAndRejectsLateCommands" computerName="[machine]" duration="00:00:00.0057263" startTime="2026-12-29T16:48:37.0190379+03:00" endTime="2026-12-29T16:48:37.0247286+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f531b21f-1f9b-435c-8823-762464a0c2c7" />
+    <UnitTestResult executionId="39561bb6-8704-4349-b44f-bfa93819e0a9" testId="a4677d79-873e-34b6-e7a9-6ae3b43528c2" testName="Clayzor.Lib.Web.Controls.Tests.PersonsBrowser04IsolationTests.ForeignDiBindingFailsBeforeOpen(binding: null)" computerName="[machine]" duration="00:00:00.0487104" startTime="2026-12-29T16:48:36.1414972+03:00" endTime="2026-12-29T16:48:36.1679188+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="39561bb6-8704-4349-b44f-bfa93819e0a9" />
+    <UnitTestResult executionId="4591d4c3-8ee9-4d00-96d3-5ab2e8149876" testId="9a3c3e17-9ce1-6269-87aa-dd9e508eaa10" testName="Clayzor.Lib.Web.Controls.Tests.PersonsBrowser04IsolationTests.DelayedSqlCommandKeepsOperationPendingUntilReaderCompletes" computerName="[machine]" duration="00:00:00.0666520" startTime="2026-12-29T16:48:40.6462079+03:00" endTime="2026-12-29T16:48:40.7543232+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4591d4c3-8ee9-4d00-96d3-5ab2e8149876" />
+    <UnitTestResult executionId="4a849b4c-13e0-4bb2-bbf2-723cb2714e11" testId="7b489e5f-496b-4b87-434f-ef739a1e5d66" testName="Clayzor.Lib.Web.Controls.Tests.PersonsBrowser04IsolationTests.CleanupAndCaptureExceptionsDoNotMaskPrimaryRunnerFailure" computerName="[machine]" duration="00:00:00.0178987" startTime="2026-12-29T16:48:36.7414251+03:00" endTime="2026-12-29T16:48:36.7668593+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4a849b4c-13e0-4bb2-bbf2-723cb2714e11" />
+    <UnitTestResult executionId="641a89c0-5c28-4423-90ea-7e28aacba889" testId="e363a745-2298-b925-6716-7e634d4384f2" testName="Clayzor.Lib.Web.Controls.Tests.PersonsBrowser04IsolationTests.BlockingKillIsBoundedAndPostflightIsWritten" computerName="[machine]" duration="00:00:00.4884283" startTime="2026-12-29T16:48:36.2451094+03:00" endTime="2026-12-29T16:48:36.7395292+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="641a89c0-5c28-4423-90ea-7e28aacba889" />
+    <UnitTestResult executionId="a31c6539-6581-4e12-98c0-90a832909083" testId="5f122e87-532b-715c-0416-ab7aca143b72" testName="Clayzor.Lib.Web.Controls.Tests.PersonsBrowser04IsolationTests.BackgroundOperationMustFinishBeforePostflightCompletes" computerName="[machine]" duration="00:00:00.0010569" startTime="2026-12-29T16:48:37.5868020+03:00" endTime="2026-12-29T16:48:37.5879362+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a31c6539-6581-4e12-98c0-90a832909083" />
+    <UnitTestResult executionId="7f6d2280-4a85-47b5-90f0-e6fabbc1f89a" testId="f4df9594-e0b6-1c8a-131c-58bdac6ab1ed" testName="Clayzor.Lib.Web.Controls.Tests.PersonsBrowser04IsolationTests.ExternalFailureCaptureContainsRunIdentityAndPrimaryError" computerName="[machine]" duration="00:00:00.4768064" startTime="2026-12-29T16:48:38.0159098+03:00" endTime="2026-12-29T16:48:38.5130475+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="7f6d2280-4a85-47b5-90f0-e6fabbc1f89a" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="Clayzor.Lib.Web.Controls.Tests.PersonsBrowser04IsolationTests.BlockingCaptureDoesNotMaskPrimaryFailure" storage="[workspace]\tests\clayzor.lib.web.controls.tests\bin\release\net10.0\clayzor.lib.web.controls.tests.dll" id="b3c8402d-881b-4a66-0227-73111814b9d2">
+      <Execution id="540e6285-df6e-4fed-bb72-d043027145e3" />
+      <TestMethod codeBase="[workspace]\tests\Clayzor.Lib.Web.Controls.Tests\bin\Release\net10.0\Clayzor.Lib.Web.Controls.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Clayzor.Lib.Web.Controls.Tests.PersonsBrowser04IsolationTests" name="BlockingCaptureDoesNotMaskPrimaryFailure" />
+    </UnitTest>
+    <UnitTest name="Clayzor.Lib.Web.Controls.Tests.PersonsBrowser04IsolationTests.ExternalPostflightIsWrittenWhenNodeAndStdoutNeverFinish" storage="[workspace]\tests\clayzor.lib.web.controls.tests\bin\release\net10.0\clayzor.lib.web.controls.tests.dll" id="837a8e2e-2d0b-9d20-0ee0-83421aa12d9e">
+      <Execution id="53a814da-e623-4b61-86b7-5fc636878971" />
+      <TestMethod codeBase="[workspace]\tests\Clayzor.Lib.Web.Controls.Tests\bin\Release\net10.0\Clayzor.Lib.Web.Controls.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Clayzor.Lib.Web.Controls.Tests.PersonsBrowser04IsolationTests" name="ExternalPostflightIsWrittenWhenNodeAndStdoutNeverFinish" />
+    </UnitTest>
+    <UnitTest name="Clayzor.Lib.Web.Controls.Tests.PersonsBrowser04IsolationTests.GuardMeasuresSyntheticConnectionLifecycle" storage="[workspace]\tests\clayzor.lib.web.controls.tests\bin\release\net10.0\clayzor.lib.web.controls.tests.dll" id="fd5ba5ba-22d3-f7ca-0381-95217185a828">
+      <Execution id="c33c36ed-620b-4d5c-b0f1-db7d19ae0893" />
+      <TestMethod codeBase="[workspace]\tests\Clayzor.Lib.Web.Controls.Tests\bin\Release\net10.0\Clayzor.Lib.Web.Controls.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Clayzor.Lib.Web.Controls.Tests.PersonsBrowser04IsolationTests" name="GuardMeasuresSyntheticConnectionLifecycle" />
+    </UnitTest>
+    <UnitTest name="Clayzor.Lib.Web.Controls.Tests.PersonsBrowser04IsolationTests.ForeignDiBindingFailsBeforeOpen(binding: &quot;DS_doc&quot;)" storage="[workspace]\tests\clayzor.lib.web.controls.tests\bin\release\net10.0\clayzor.lib.web.controls.tests.dll" id="fd6e6d77-fb5d-c51b-3d70-20981d452172">
+      <Execution id="10ba5344-4e43-4b6c-8a27-926309c4abbb" />
+      <TestMethod codeBase="[workspace]\tests\Clayzor.Lib.Web.Controls.Tests\bin\Release\net10.0\Clayzor.Lib.Web.Controls.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Clayzor.Lib.Web.Controls.Tests.PersonsBrowser04IsolationTests" name="ForeignDiBindingFailsBeforeOpen" />
+    </UnitTest>
+    <UnitTest name="Clayzor.Lib.Web.Controls.Tests.PersonsBrowser04IsolationTests.HostUsesOnlySyntheticTransportsForSettingsAndBackgroundPaths" storage="[workspace]\tests\clayzor.lib.web.controls.tests\bin\release\net10.0\clayzor.lib.web.controls.tests.dll" id="7030ad22-6cb9-69f6-92e9-da6ed1dc4b9a">
+      <Execution id="5af2028a-1db8-48fc-8a22-3b0b35d5417f" />
+      <TestMethod codeBase="[workspace]\tests\Clayzor.Lib.Web.Controls.Tests\bin\Release\net10.0\Clayzor.Lib.Web.Controls.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Clayzor.Lib.Web.Controls.Tests.PersonsBrowser04IsolationTests" name="HostUsesOnlySyntheticTransportsForSettingsAndBackgroundPaths" />
+    </UnitTest>
+    <UnitTest name="Clayzor.Lib.Web.Controls.Tests.PersonsBrowser04IsolationTests.ExternalPostflightIsWrittenOnNonZeroExit" storage="[workspace]\tests\clayzor.lib.web.controls.tests\bin\release\net10.0\clayzor.lib.web.controls.tests.dll" id="281257af-f21a-1dd4-261c-5bf8a7434c2a">
+      <Execution id="d5212deb-6830-4099-a961-b0d0938c591c" />
+      <TestMethod codeBase="[workspace]\tests\Clayzor.Lib.Web.Controls.Tests\bin\Release\net10.0\Clayzor.Lib.Web.Controls.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Clayzor.Lib.Web.Controls.Tests.PersonsBrowser04IsolationTests" name="ExternalPostflightIsWrittenOnNonZeroExit" />
+    </UnitTest>
+    <UnitTest name="Clayzor.Lib.Web.Controls.Tests.PersonsBrowser04IsolationTests.ForeignDiBindingFailsBeforeOpen(binding: &quot;DS_user&quot;)" storage="[workspace]\tests\clayzor.lib.web.controls.tests\bin\release\net10.0\clayzor.lib.web.controls.tests.dll" id="5d05f4ad-0680-baf6-3720-d39ae799c8dc">
+      <Execution id="1ab97f4c-3540-4bb4-a33d-b1ec08cec2d4" />
+      <TestMethod codeBase="[workspace]\tests\Clayzor.Lib.Web.Controls.Tests\bin\Release\net10.0\Clayzor.Lib.Web.Controls.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Clayzor.Lib.Web.Controls.Tests.PersonsBrowser04IsolationTests" name="ForeignDiBindingFailsBeforeOpen" />
+    </UnitTest>
+    <UnitTest name="Clayzor.Lib.Web.Controls.Tests.PersonsBrowser04IsolationTests.ForeignDiBindingFailsBeforeOpen(binding: &quot;independent&quot;)" storage="[workspace]\tests\clayzor.lib.web.controls.tests\bin\release\net10.0\clayzor.lib.web.controls.tests.dll" id="8fc96a14-4674-4f7f-1477-b0d53411a84e">
+      <Execution id="dda82312-61d2-41dc-ae8d-2d9aa4e1b167" />
+      <TestMethod codeBase="[workspace]\tests\Clayzor.Lib.Web.Controls.Tests\bin\Release\net10.0\Clayzor.Lib.Web.Controls.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Clayzor.Lib.Web.Controls.Tests.PersonsBrowser04IsolationTests" name="ForeignDiBindingFailsBeforeOpen" />
+    </UnitTest>
+    <UnitTest name="Clayzor.Lib.Web.Controls.Tests.PersonsBrowser04IsolationTests.ExternalPostflightIsWrittenOnZeroExitWithHungStdout" storage="[workspace]\tests\clayzor.lib.web.controls.tests\bin\release\net10.0\clayzor.lib.web.controls.tests.dll" id="c26678dd-e5d2-3e11-90b0-2537f579ab7b">
+      <Execution id="864725e5-f700-4d77-b0d6-44920eb40e75" />
+      <TestMethod codeBase="[workspace]\tests\Clayzor.Lib.Web.Controls.Tests\bin\Release\net10.0\Clayzor.Lib.Web.Controls.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Clayzor.Lib.Web.Controls.Tests.PersonsBrowser04IsolationTests" name="ExternalPostflightIsWrittenOnZeroExitWithHungStdout" />
+    </UnitTest>
+    <UnitTest name="Clayzor.Lib.Web.Controls.Tests.PersonsBrowser04IsolationTests.ExternalFailureCaptureContainsRunIdentityAndPrimaryError" storage="[workspace]\tests\clayzor.lib.web.controls.tests\bin\release\net10.0\clayzor.lib.web.controls.tests.dll" id="f4df9594-e0b6-1c8a-131c-58bdac6ab1ed">
+      <Execution id="7f6d2280-4a85-47b5-90f0-e6fabbc1f89a" />
+      <TestMethod codeBase="[workspace]\tests\Clayzor.Lib.Web.Controls.Tests\bin\Release\net10.0\Clayzor.Lib.Web.Controls.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Clayzor.Lib.Web.Controls.Tests.PersonsBrowser04IsolationTests" name="ExternalFailureCaptureContainsRunIdentityAndPrimaryError" />
+    </UnitTest>
+    <UnitTest name="Clayzor.Lib.Web.Controls.Tests.PersonsBrowser04IsolationTests.MissingOrForeignTransportFailsBeforeAnyConnectionAttempt" storage="[workspace]\tests\clayzor.lib.web.controls.tests\bin\release\net10.0\clayzor.lib.web.controls.tests.dll" id="48f9d8ee-0900-b97a-1a9e-6c3b28010925">
+      <Execution id="6c7f7605-c792-46e1-a8f8-35618ca75bd6" />
+      <TestMethod codeBase="[workspace]\tests\Clayzor.Lib.Web.Controls.Tests\bin\Release\net10.0\Clayzor.Lib.Web.Controls.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Clayzor.Lib.Web.Controls.Tests.PersonsBrowser04IsolationTests" name="MissingOrForeignTransportFailsBeforeAnyConnectionAttempt" />
+    </UnitTest>
+    <UnitTest name="Clayzor.Lib.Web.Controls.Tests.PersonsBrowser04IsolationTests.DelayedSqlCommandKeepsOperationPendingUntilReaderCompletes" storage="[workspace]\tests\clayzor.lib.web.controls.tests\bin\release\net10.0\clayzor.lib.web.controls.tests.dll" id="9a3c3e17-9ce1-6269-87aa-dd9e508eaa10">
+      <Execution id="4591d4c3-8ee9-4d00-96d3-5ab2e8149876" />
+      <TestMethod codeBase="[workspace]\tests\Clayzor.Lib.Web.Controls.Tests\bin\Release\net10.0\Clayzor.Lib.Web.Controls.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Clayzor.Lib.Web.Controls.Tests.PersonsBrowser04IsolationTests" name="DelayedSqlCommandKeepsOperationPendingUntilReaderCompletes" />
+    </UnitTest>
+    <UnitTest name="Clayzor.Lib.Web.Controls.Tests.PersonsBrowser04IsolationTests.ForeignDiBindingFailsBeforeOpen(binding: null)" storage="[workspace]\tests\clayzor.lib.web.controls.tests\bin\release\net10.0\clayzor.lib.web.controls.tests.dll" id="a4677d79-873e-34b6-e7a9-6ae3b43528c2">
+      <Execution id="39561bb6-8704-4349-b44f-bfa93819e0a9" />
+      <TestMethod codeBase="[workspace]\tests\Clayzor.Lib.Web.Controls.Tests\bin\Release\net10.0\Clayzor.Lib.Web.Controls.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Clayzor.Lib.Web.Controls.Tests.PersonsBrowser04IsolationTests" name="ForeignDiBindingFailsBeforeOpen" />
+    </UnitTest>
+    <UnitTest name="Clayzor.Lib.Web.Controls.Tests.PersonsBrowser04IsolationTests.PostflightClosesConnectionsAndRejectsLateCommands" storage="[workspace]\tests\clayzor.lib.web.controls.tests\bin\release\net10.0\clayzor.lib.web.controls.tests.dll" id="4a3a5096-5d1a-a6b1-e1d4-60ffaf2feaf6">
+      <Execution id="f531b21f-1f9b-435c-8823-762464a0c2c7" />
+      <TestMethod codeBase="[workspace]\tests\Clayzor.Lib.Web.Controls.Tests\bin\Release\net10.0\Clayzor.Lib.Web.Controls.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Clayzor.Lib.Web.Controls.Tests.PersonsBrowser04IsolationTests" name="PostflightClosesConnectionsAndRejectsLateCommands" />
+    </UnitTest>
+    <UnitTest name="Clayzor.Lib.Web.Controls.Tests.PersonsBrowser04IsolationTests.RepeatedExternalCapturePreservesFirstOpenConnectionsAtSeal" storage="[workspace]\tests\clayzor.lib.web.controls.tests\bin\release\net10.0\clayzor.lib.web.controls.tests.dll" id="dff5a7f3-8960-b023-34a4-cf6bd0b9f7c3">
+      <Execution id="32a9fc74-5806-4f21-bb16-afe4467c4269" />
+      <TestMethod codeBase="[workspace]\tests\Clayzor.Lib.Web.Controls.Tests\bin\Release\net10.0\Clayzor.Lib.Web.Controls.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Clayzor.Lib.Web.Controls.Tests.PersonsBrowser04IsolationTests" name="RepeatedExternalCapturePreservesFirstOpenConnectionsAtSeal" />
+    </UnitTest>
+    <UnitTest name="Clayzor.Lib.Web.Controls.Tests.PersonsBrowser04IsolationTests.CleanupAndCaptureExceptionsDoNotMaskPrimaryRunnerFailure" storage="[workspace]\tests\clayzor.lib.web.controls.tests\bin\release\net10.0\clayzor.lib.web.controls.tests.dll" id="7b489e5f-496b-4b87-434f-ef739a1e5d66">
+      <Execution id="4a849b4c-13e0-4bb2-bbf2-723cb2714e11" />
+      <TestMethod codeBase="[workspace]\tests\Clayzor.Lib.Web.Controls.Tests\bin\Release\net10.0\Clayzor.Lib.Web.Controls.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Clayzor.Lib.Web.Controls.Tests.PersonsBrowser04IsolationTests" name="CleanupAndCaptureExceptionsDoNotMaskPrimaryRunnerFailure" />
+    </UnitTest>
+    <UnitTest name="Clayzor.Lib.Web.Controls.Tests.PersonsBrowser04IsolationTests.BlockingKillIsBoundedAndPostflightIsWritten" storage="[workspace]\tests\clayzor.lib.web.controls.tests\bin\release\net10.0\clayzor.lib.web.controls.tests.dll" id="e363a745-2298-b925-6716-7e634d4384f2">
+      <Execution id="641a89c0-5c28-4423-90ea-7e28aacba889" />
+      <TestMethod codeBase="[workspace]\tests\Clayzor.Lib.Web.Controls.Tests\bin\Release\net10.0\Clayzor.Lib.Web.Controls.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Clayzor.Lib.Web.Controls.Tests.PersonsBrowser04IsolationTests" name="BlockingKillIsBoundedAndPostflightIsWritten" />
+    </UnitTest>
+    <UnitTest name="Clayzor.Lib.Web.Controls.Tests.PersonsBrowser04IsolationTests.ExternalTimeoutCapturePreservesMeasuredPostflight" storage="[workspace]\tests\clayzor.lib.web.controls.tests\bin\release\net10.0\clayzor.lib.web.controls.tests.dll" id="161c7472-2b33-262e-7b38-094d1392a3b5">
+      <Execution id="01a5fe9f-621f-448f-b0da-905bddbd6060" />
+      <TestMethod codeBase="[workspace]\tests\Clayzor.Lib.Web.Controls.Tests\bin\Release\net10.0\Clayzor.Lib.Web.Controls.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Clayzor.Lib.Web.Controls.Tests.PersonsBrowser04IsolationTests" name="ExternalTimeoutCapturePreservesMeasuredPostflight" />
+    </UnitTest>
+    <UnitTest name="Clayzor.Lib.Web.Controls.Tests.PersonsBrowser04IsolationTests.ForeignDiBindingFailsBeforeOpen(binding: &quot;DS_person&quot;)" storage="[workspace]\tests\clayzor.lib.web.controls.tests\bin\release\net10.0\clayzor.lib.web.controls.tests.dll" id="bf9f7dd4-4cea-ab19-bf0e-506979df1237">
+      <Execution id="a5841747-1346-4acf-ae36-b4f11af368af" />
+      <TestMethod codeBase="[workspace]\tests\Clayzor.Lib.Web.Controls.Tests\bin\Release\net10.0\Clayzor.Lib.Web.Controls.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Clayzor.Lib.Web.Controls.Tests.PersonsBrowser04IsolationTests" name="ForeignDiBindingFailsBeforeOpen" />
+    </UnitTest>
+    <UnitTest name="Clayzor.Lib.Web.Controls.Tests.PersonsBrowser04IsolationTests.ExternalPostflightIsWrittenWhenKillThrowsOnNodeTimeout" storage="[workspace]\tests\clayzor.lib.web.controls.tests\bin\release\net10.0\clayzor.lib.web.controls.tests.dll" id="a02aa1b6-2c5b-f3b6-41cf-bf8399e64d19">
+      <Execution id="caaeba6d-d0f2-4652-affd-48553cd31ac1" />
+      <TestMethod codeBase="[workspace]\tests\Clayzor.Lib.Web.Controls.Tests\bin\Release\net10.0\Clayzor.Lib.Web.Controls.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Clayzor.Lib.Web.Controls.Tests.PersonsBrowser04IsolationTests" name="ExternalPostflightIsWrittenWhenKillThrowsOnNodeTimeout" />
+    </UnitTest>
+    <UnitTest name="Clayzor.Lib.Web.Controls.Tests.PersonsBrowser04IsolationTests.BackgroundOperationMustFinishBeforePostflightCompletes" storage="[workspace]\tests\clayzor.lib.web.controls.tests\bin\release\net10.0\clayzor.lib.web.controls.tests.dll" id="5f122e87-532b-715c-0416-ab7aca143b72">
+      <Execution id="a31c6539-6581-4e12-98c0-90a832909083" />
+      <TestMethod codeBase="[workspace]\tests\Clayzor.Lib.Web.Controls.Tests\bin\Release\net10.0\Clayzor.Lib.Web.Controls.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Clayzor.Lib.Web.Controls.Tests.PersonsBrowser04IsolationTests" name="BackgroundOperationMustFinishBeforePostflightCompletes" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="b3c8402d-881b-4a66-0227-73111814b9d2" executionId="540e6285-df6e-4fed-bb72-d043027145e3" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="837a8e2e-2d0b-9d20-0ee0-83421aa12d9e" executionId="53a814da-e623-4b61-86b7-5fc636878971" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="161c7472-2b33-262e-7b38-094d1392a3b5" executionId="01a5fe9f-621f-448f-b0da-905bddbd6060" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="281257af-f21a-1dd4-261c-5bf8a7434c2a" executionId="d5212deb-6830-4099-a961-b0d0938c591c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="48f9d8ee-0900-b97a-1a9e-6c3b28010925" executionId="6c7f7605-c792-46e1-a8f8-35618ca75bd6" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="8fc96a14-4674-4f7f-1477-b0d53411a84e" executionId="dda82312-61d2-41dc-ae8d-2d9aa4e1b167" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="fd6e6d77-fb5d-c51b-3d70-20981d452172" executionId="10ba5344-4e43-4b6c-8a27-926309c4abbb" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="5d05f4ad-0680-baf6-3720-d39ae799c8dc" executionId="1ab97f4c-3540-4bb4-a33d-b1ec08cec2d4" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="dff5a7f3-8960-b023-34a4-cf6bd0b9f7c3" executionId="32a9fc74-5806-4f21-bb16-afe4467c4269" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a02aa1b6-2c5b-f3b6-41cf-bf8399e64d19" executionId="caaeba6d-d0f2-4652-affd-48553cd31ac1" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="fd5ba5ba-22d3-f7ca-0381-95217185a828" executionId="c33c36ed-620b-4d5c-b0f1-db7d19ae0893" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c26678dd-e5d2-3e11-90b0-2537f579ab7b" executionId="864725e5-f700-4d77-b0d6-44920eb40e75" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="7030ad22-6cb9-69f6-92e9-da6ed1dc4b9a" executionId="5af2028a-1db8-48fc-8a22-3b0b35d5417f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="bf9f7dd4-4cea-ab19-bf0e-506979df1237" executionId="a5841747-1346-4acf-ae36-b4f11af368af" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="4a3a5096-5d1a-a6b1-e1d4-60ffaf2feaf6" executionId="f531b21f-1f9b-435c-8823-762464a0c2c7" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a4677d79-873e-34b6-e7a9-6ae3b43528c2" executionId="39561bb6-8704-4349-b44f-bfa93819e0a9" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="9a3c3e17-9ce1-6269-87aa-dd9e508eaa10" executionId="4591d4c3-8ee9-4d00-96d3-5ab2e8149876" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="7b489e5f-496b-4b87-434f-ef739a1e5d66" executionId="4a849b4c-13e0-4bb2-bbf2-723cb2714e11" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e363a745-2298-b925-6716-7e634d4384f2" executionId="641a89c0-5c28-4423-90ea-7e28aacba889" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="5f122e87-532b-715c-0416-ab7aca143b72" executionId="a31c6539-6581-4e12-98c0-90a832909083" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f4df9594-e0b6-1c8a-131c-58bdac6ab1ed" executionId="7f6d2280-4a85-47b5-90f0-e6fabbc1f89a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Список результатов" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="Все загруженные результаты" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="21" executed="21" passed="21" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.0.2+dd36e86129 (64-bit .NET 10.0.16)&#xD;
+[xUnit.net 00:00:00.25]   Discovering: Clayzor.Lib.Web.Controls.Tests&#xD;
+[xUnit.net 00:00:00.87]   Discovered:  Clayzor.Lib.Web.Controls.Tests&#xD;
+[xUnit.net 00:00:00.91]   Starting:    Clayzor.Lib.Web.Controls.Tests&#xD;
+info: Microsoft.AspNetCore.DataProtection.KeyManagement.XmlKeyManager[63]&#xD;
+      User profile is available. Using '[home]\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.&#xD;
+info: Microsoft.AspNetCore.DataProtection.KeyManagement.XmlKeyManager[63]&#xD;
+      User profile is available. Using '[home]\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.&#xD;
+info: Microsoft.AspNetCore.DataProtection.KeyManagement.XmlKeyManager[63]&#xD;
+      User profile is available. Using '[home]\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.&#xD;
+info: Microsoft.AspNetCore.DataProtection.KeyManagement.XmlKeyManager[63]&#xD;
+      User profile is available. Using '[home]\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.&#xD;
+info: Microsoft.AspNetCore.DataProtection.KeyManagement.XmlKeyManager[63]&#xD;
+      User profile is available. Using '[home]\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.&#xD;
+info: Microsoft.AspNetCore.DataProtection.KeyManagement.XmlKeyManager[63]&#xD;
+      User profile is available. Using '[home]\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.&#xD;
+info: Microsoft.Hosting.Lifetime[14]&#xD;
+      Now listening on: http://127.0.0.1:15241&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application started. Press Ctrl+C to shut down.&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Hosting environment: Development&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Content root path: [workspace]\src\Kesco.App.Web.Persons&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application is shutting down...&#xD;
+info: Microsoft.AspNetCore.DataProtection.KeyManagement.XmlKeyManager[63]&#xD;
+      User profile is available. Using '[home]\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.&#xD;
+info: Microsoft.Hosting.Lifetime[14]&#xD;
+      Now listening on: http://127.0.0.1:15241&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application started. Press Ctrl+C to shut down.&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Hosting environment: Development&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Content root path: [workspace]\src\Kesco.App.Web.Persons&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application is shutting down...&#xD;
+info: Microsoft.AspNetCore.DataProtection.KeyManagement.XmlKeyManager[63]&#xD;
+      User profile is available. Using '[home]\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.&#xD;
+info: Microsoft.Hosting.Lifetime[14]&#xD;
+      Now listening on: http://127.0.0.1:15241&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application started. Press Ctrl+C to shut down.&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Hosting environment: Development&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Content root path: [workspace]\src\Kesco.App.Web.Persons&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application is shutting down...&#xD;
+info: Microsoft.AspNetCore.DataProtection.KeyManagement.XmlKeyManager[63]&#xD;
+      User profile is available. Using '[home]\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.&#xD;
+info: Microsoft.Hosting.Lifetime[14]&#xD;
+      Now listening on: http://127.0.0.1:15241&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application started. Press Ctrl+C to shut down.&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Hosting environment: Development&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Content root path: [workspace]\src\Kesco.App.Web.Persons&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application is shutting down...&#xD;
+info: Microsoft.AspNetCore.DataProtection.KeyManagement.XmlKeyManager[63]&#xD;
+      User profile is available. Using '[home]\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.&#xD;
+info: Microsoft.Hosting.Lifetime[14]&#xD;
+      Now listening on: http://127.0.0.1:15241&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application started. Press Ctrl+C to shut down.&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Hosting environment: Development&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Content root path: [workspace]\src\Kesco.App.Web.Persons&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application is shutting down...&#xD;
+info: Microsoft.AspNetCore.DataProtection.KeyManagement.XmlKeyManager[63]&#xD;
+      User profile is available. Using '[home]\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.&#xD;
+info: Microsoft.Hosting.Lifetime[14]&#xD;
+      Now listening on: http://127.0.0.1:15241&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application started. Press Ctrl+C to shut down.&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Hosting environment: Development&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Content root path: [workspace]\src\Kesco.App.Web.Persons&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application is shutting down...&#xD;
+info: Microsoft.AspNetCore.DataProtection.KeyManagement.XmlKeyManager[63]&#xD;
+      User profile is available. Using '[home]\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.&#xD;
+info: Microsoft.Hosting.Lifetime[14]&#xD;
+      Now listening on: http://127.0.0.1:15241&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application started. Press Ctrl+C to shut down.&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Hosting environment: Development&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Content root path: [workspace]\src\Kesco.App.Web.Persons&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application is shutting down...&#xD;
+info: Microsoft.AspNetCore.DataProtection.KeyManagement.XmlKeyManager[63]&#xD;
+      User profile is available. Using '[home]\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.&#xD;
+info: Microsoft.Hosting.Lifetime[14]&#xD;
+      Now listening on: http://127.0.0.1:15241&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application started. Press Ctrl+C to shut down.&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Hosting environment: Development&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Content root path: [workspace]\src\Kesco.App.Web.Persons&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application is shutting down...&#xD;
+info: Microsoft.AspNetCore.DataProtection.KeyManagement.XmlKeyManager[63]&#xD;
+      User profile is available. Using '[home]\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.&#xD;
+info: Microsoft.Hosting.Lifetime[14]&#xD;
+      Now listening on: http://127.0.0.1:15241&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application started. Press Ctrl+C to shut down.&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Hosting environment: Development&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Content root path: [workspace]\src\Kesco.App.Web.Persons&#xD;
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]&#xD;
+      Request starting HTTP/1.1 GET http://127.0.0.1:15241/__browser04/isolation?token=[token] - - -&#xD;
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]&#xD;
+      Executing endpoint 'HTTP: GET /__browser04/isolation'&#xD;
+info: Microsoft.AspNetCore.Http.Result.JsonResult[3]&#xD;
+      Writing value of type '&lt;&gt;f__AnonymousType36`22' as Json.&#xD;
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]&#xD;
+      Executed endpoint 'HTTP: GET /__browser04/isolation'&#xD;
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]&#xD;
+      Request finished HTTP/1.1 GET http://127.0.0.1:15241/__browser04/isolation?token=[token] - 200 - application/json;+charset=utf-8 135.8593ms&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application is shutting down...&#xD;
+[xUnit.net 00:00:05.82]   Finished:    Clayzor.Lib.Web.Controls.Tests&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

@@ -24,6 +24,12 @@ METHODS = {
     "B0404MobileFiltersDoNotOverlapResults": "b0404-search-mobile.json",
 }
 
+PROFILES = {
+    "r8": {"legacyScenarioFallback": True, "requireLf": False, "printEvidence": None},
+    "r9": {"legacyScenarioFallback": False, "requireLf": True, "printEvidence": "r9"},
+    "r10": {"legacyScenarioFallback": False, "requireLf": True, "printEvidence": "r10"},
+}
+
 
 def timestamp(value: str | None, label: str) -> datetime:
     assert value, f"Нет времени: {label}"
@@ -67,7 +73,11 @@ def check_stage(snapshot, stage: str) -> None:
         assert snapshot["connectionAttempts"] >= 1, f"{stage}.connectionAttempts"
 
 
-def verify(evidence: Path, trx: Path) -> tuple[int, int]:
+def verify(evidence: Path, trx: Path, profile: str) -> tuple[int, int]:
+    if not __debug__:
+        raise RuntimeError("Проверки Browser04 отключены оптимизацией Python; запустите без -O.")
+    assert profile in PROFILES, f"Неизвестный профиль Browser04: {profile}"
+    rules = PROFILES[profile]
     root = ET.parse(trx).getroot()
     times = root.find("{*}Times")
     assert times is not None, "В TRX отсутствует Times"
@@ -127,14 +137,16 @@ def verify(evidence: Path, trx: Path) -> tuple[int, int]:
         stdout_lines = [] if stdout is None else (stdout.text or "").splitlines()
         assert f"Browser04-RunId: {run_id}" in stdout_lines, f"runId не принадлежит результату TRX: {name}"
         suffix = path.stem.split('-', 1)[1]
-        r8_scenario_file = f"browser04-r8-{suffix}.json"
-        r9_scenario_file = f"browser04-r9-{suffix}.json"
-        scenario_file = execution.get("scenarioFile", r8_scenario_file)
-        assert scenario_file in {r8_scenario_file, r9_scenario_file} and Path(scenario_file).name == scenario_file, \
-            f"Некорректный файл сценария: {name}"
+        expected_scenario_file = f"browser04-{profile}-{suffix}.json"
+        if rules["legacyScenarioFallback"] and "scenarioFile" not in execution:
+            scenario_file = expected_scenario_file
+        else:
+            scenario_file = execution.get("scenarioFile")
+        assert scenario_file == expected_scenario_file and Path(scenario_file).name == scenario_file, \
+            f"Сценарий не принадлежит профилю {profile} и методу {method}: {name}"
         scenario_path = evidence.parent / scenario_file
-        if scenario_file == r9_scenario_file:
-            assert b"\r" not in scenario_path.read_bytes(), f"Сценарий R9 должен быть LF: {name}"
+        if rules["requireLf"]:
+            assert b"\r" not in scenario_path.read_bytes(), f"Сценарий {profile} должен быть LF: {name}"
         scenario_digest = execution.get("scenarioSha256")
         assert isinstance(scenario_digest, str) and re.fullmatch(r"[0-9a-f]{64}", scenario_digest), name
         published_digest = hashlib.sha256(scenario_path.read_bytes()).hexdigest()
@@ -148,7 +160,7 @@ def verify(evidence: Path, trx: Path) -> tuple[int, int]:
             assert actual["step"] == index, f"Порядок шагов сценария: {name}/{index}"
             assert actual["action"] == next(iter(expected)), f"Действие сценария: {name}/{index}"
             assert actual["result"] == "PASS", f"Шаг сценария не PASS: {name}/{index}"
-        if scenario_file == r9_scenario_file:
+        if rules["printEvidence"] in {"r9", "r10"}:
             for detail in (step for step in data["steps"] if "pdf" in step):
                 style = detail["printStyle"]
                 assert 0 < style["rowHeight"] < style["viewportHeight"], f"PDF измерения: {name}"
@@ -160,6 +172,72 @@ def verify(evidence: Path, trx: Path) -> tuple[int, int]:
                     after["listenerCount"] == before["listenerCount"]
                 completed = after.get("completed") is True and after["listenerCount"] == 0
                 assert (alive or completed) and after["parentClassRestored"], f"PDF iframe после: {name}"
+        if rules["printEvidence"] == "r10":
+            for detail in (step for step in data["steps"] if "pdf" in step):
+                proof = detail["printEvidence"]
+                before, after = proof["before"], proof["after"]
+                assert type(before.get("frameWindowId")) is int and before["frameWindowId"] > 0, name
+                assert type(before.get("afterprintEventCount")) is int, name
+                assert type(after.get("afterprintEventCount")) is int, name
+                assert type(after.get("afterprintObserved")) is bool, name
+                assert type(after.get("cleanupObserved")) is bool, name
+                assert isinstance(after.get("afterprintWindowIds"), list), name
+                alive = after["frameConnected"] and after["sourceRootPresent"] and \
+                    after["listenerCount"] == before["listenerCount"]
+                if after.get("completed") is True:
+                    assert after["cleanupObserved"] and after["afterprintObserved"], \
+                        f"Очистка iframe без afterprint B не завершение: {name}"
+                    assert not after["frameConnected"] and not after["sourceRootPresent"] and after["listenerCount"] == 0, name
+                    assert after["afterprintEventCount"] > before["afterprintEventCount"], \
+                        f"afterprint B не зафиксирован после начала PDF: {name}"
+                    assert after["afterprintWindowIds"] and all(
+                        window_id == before["frameWindowId"] for window_id in after["afterprintWindowIds"]), \
+                        f"afterprint принадлежит другому окну: {name}"
+                    assert after.get("completionStatus") == "completed", name
+                else:
+                    assert alive, f"Нет положительного исхода PDF B: {name}"
+                    assert after["frameWindowId"] == before["frameWindowId"], f"PDF окно не совпадает: {name}"
+                    assert after.get("completionStatus") == "active", name
+                expected = next(item for item in scenario if item.get("pdf") == detail.get("pdfName"))
+                if expected.get("holdAfterprintCleanup") and not after.get("completed"):
+                    completions = [(index, step["printCompletion"]) for index, step in enumerate(data["steps"])
+                                   if "printCompletion" in step]
+                    assert any(step_number > data["steps"].index(detail) and completion["before"] == before and
+                               completion["after"].get("completed") is True and
+                               completion["after"].get("afterprintObserved") is True and
+                               completion["after"].get("cleanupObserved") is True and
+                               not completion["after"]["frameConnected"] and
+                               not completion["after"]["sourceRootPresent"] and
+                               completion["after"]["listenerCount"] == 0 and
+                               completion["after"]["parentClassRestored"] and
+                               completion["after"]["afterprintEventCount"] > before["afterprintEventCount"] and
+                               completion["after"]["afterprintWindowIds"] and all(
+                                   window_id == before["frameWindowId"]
+                                   for window_id in completion["after"]["afterprintWindowIds"])
+                               for step_number, completion in completions), f"Нет завершения B после PDF: {name}"
+            cancelled = [step for step in data["steps"] if "cancelledPdf" in step]
+            if name == "b0401-print-lifecycle.json":
+                assert len(cancelled) == 1, f"Нет отрицательной пробы отмены B: {name}"
+            for detail in cancelled:
+                proof = detail["printEvidence"]
+                before, after = proof["before"], proof["after"]
+                assert detail.get("rejected") is True and detail.get("pdfGenerated") is True, name
+                assert after["cleanupObserved"] and not after["afterprintObserved"], name
+                assert not after["frameConnected"] and not after["sourceRootPresent"] and after["listenerCount"] == 0, name
+                assert after["afterprintEventCount"] == before["afterprintEventCount"], name
+                assert after["afterprintWindowIds"] == [], name
+                assert after["completed"] is False and after["completionStatus"] == "uncertain", name
+            if name == "b0404-search-mobile.json":
+                probes = [step["value"] for step in data["steps"]
+                          if "window.__focusBackgroundProbeResults.push" in step.get("eval", "")]
+                assert len(probes) == 4, f"Нет четырёх проб фона: {name}"
+                assert {probe["direction"] for probe in probes} == {
+                    "forced Tab", "forced Shift+Tab", "normal Tab", "normal Shift+Tab"}, name
+                for probe in probes:
+                    assert probe["accepted"] is False and probe["noOtherIndicator"], \
+                        f"Рамка фона принята как видимый фокус: {name}"
+                    assert probe["surroundingBackgroundColor"] == probe["panelColor"], \
+                        f"Прозрачная обёртка скрыла фон: {name}"
         assert "error" not in data, f"Ошибка в успешном JSON: {name}"
         assert data["exceptions"] == [], f"Исключения страницы: {name}"
         assert data["networkFailures"] == [], f"Сетевые ошибки: {name}"
@@ -224,9 +302,10 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("evidence", type=Path)
     parser.add_argument("trx", type=Path)
+    parser.add_argument("--profile", required=True, choices=sorted(PROFILES))
     args = parser.parse_args()
-    methods, manifest = verify(args.evidence, args.trx)
-    print(f"EVIDENCE OK methods={methods} json={len(METHODS)} manifest={manifest}")
+    methods, manifest = verify(args.evidence, args.trx, args.profile)
+    print(f"EVIDENCE OK profile={args.profile} methods={methods} json={len(METHODS)} manifest={manifest}")
     return 0
 
 
