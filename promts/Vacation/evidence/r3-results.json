@@ -1,0 +1,2130 @@
+{
+  "code": "742801a789ddb7f0aacc5dc313dcc1eee95cb5b3",
+  "comparison": "72928b346dabf9d81605ee93bcea5a5c0d2d39a8",
+  "afterPrint": "7bf2c5c4afd7053a3b4eb6cdac346428accfaa0d",
+  "intermediate": "28f45ce71f64a6e1ca1d7509b85ea43a07367b8e",
+  "gitlinks": {
+    "src/Clayzor.App.Web.MedicalTests": "add1dd0021136a1ede0594c4c9b092f6e6c85b83",
+    "src/Clayzor.Lib.DALC": "786fed7a55d7fbf7d8515dac0b90c91a13ca1879",
+    "src/Clayzor.Lib.Entities": "32fabed71482f51777863b04da505b6cc980d1b2",
+    "src/Clayzor.Lib.Web.Controls": "688791bf1c0ca591e37b4d5506b99d4d735d23b6",
+    "src/Clayzor.Lib.Web.DBSelect": "648bc139612429c4649838923420dd0bef6112d7",
+    "src/Clayzor.Lib.Web.Menu.Queries": "24b49a73a79310bc8ced2a0bcd66873fa16b7325",
+    "src/Clayzor.Lib.Web.Settings": "80d8cd3c487654589560f85d86d91a570490414c",
+    "src/Kesco.App.Web.BProjects": "44aae9a62452a1de099f4e1ff0336e61fa17622b",
+    "src/Kesco.App.Web.Docs.Vacation": "9d5cc188955237e5b1c419c4c9814445ba5e080a",
+    "src/Kesco.App.Web.Inventory": "568156baea0e8c91e18f3f43ca1003810d958151",
+    "src/Kesco.App.Web.Locations": "c9a26f2db2e48f78b042f361c54d693e7f8f13ad",
+    "src/Kesco.App.Web.Persons": "12b17640f2988a82d5733f8f7a7b46653343dd01",
+    "src/Kesco.App.Web.Residences": "c308d4f390a0981e3da059b5cd30d4bd8b73b66a",
+    "src/Kesco.App.Web.Resources": "69c04b4ae032f23f74263ebc30d008f6b691ec06",
+    "src/Kesco.App.Web.Stores": "78137746d8797679697d6765af4fc85b7ee0bbc1",
+    "src/Kesco.App.Web.Themes": "6ae82883b35f1d7bc52a127706dcdd7098861d6e",
+    "src/Kesco.App.Web.Users": "caae137413d75d86fb653188a51da8497bfb62e9",
+    "tests/Clayzor.Lib.Web.Controls.Tests": "1e73e5cb94b5c5b0ca20028881c75c9c1dceffe3",
+    "tools/Clayzor.Launcher": "cfe6456298a2abb5a952797176cee9d440e774f7"
+  },
+  "build": {
+    "before": {
+      "warnings": 425,
+      "errors": 0
+    },
+    "final": {
+      "warnings": 434,
+      "errors": 0
+    },
+    "release": {
+      "warnings": 434,
+      "errors": 0
+    },
+    "nonNuGetWarningsEach": 265
+  },
+  "regression": {
+    "before": {
+      "trxSha256": "5db15106b720afa9c2731a9748ce767aaf7f1f212bc72be63f76229336fac526",
+      "counts": {
+        "Passed": 4972,
+        "Failed": 11,
+        "NotExecuted": 1
+      },
+      "notPassed": [
+        {
+          "test": "Clayzor.Lib.Web.Controls.Tests.NaturalPersonFormTests.Audit059Natural",
+          "outcome": "Failed",
+          "firstLine": "Bunit.Extensions.WaitForHelpers.WaitForFailedException : The assertion did not pass within the timeout period.",
+          "messageSha256": "2b7d6d393e8ce17c3b53db16a1eb3cea3077c46720edd707950e484e9b9bdf40"
+        },
+        {
+          "test": "Clayzor.Lib.Web.Controls.Tests.NaturalPersonFormTests.EditPersonDoesNotRewriteAssignments",
+          "outcome": "Failed",
+          "firstLine": "Ошибка сохранения: Недопустимые данные, недостаточно прав или не подтверждён код лица.",
+          "messageSha256": "cfaf7a877c0e9ab8e01764c176b4ecac395f06195de1402db18dbeefc7631aa7"
+        },
+        {
+          "test": "Clayzor.Lib.Web.Controls.Tests.PersonLinkFormTests.Audit059Link",
+          "outcome": "Failed",
+          "firstLine": "Bunit.Extensions.WaitForHelpers.WaitForFailedException : The assertion did not pass within the timeout period.",
+          "messageSha256": "ecdb46943a4338fc081166a374caa64090b7ff8e19c9b44f9de42cbb545cfd4a"
+        },
+        {
+          "test": "Clayzor.Lib.Web.Controls.Tests.PersonLinkFormTests.Audit069Exit",
+          "outcome": "Failed",
+          "firstLine": "System.InvalidOperationException : ScriptedConnection: очередь скриптов пуста — DB-вызовов больше, чем script entries.",
+          "messageSha256": "1c157ec11c93b031d6a303b2ea2dad16fb64add5e87e39d5d7acbc45885130a1"
+        },
+        {
+          "test": "Clayzor.Lib.Web.Controls.Tests.PersonLinkFormTests.Pe033DeleteCannotFollowNavigation",
+          "outcome": "Failed",
+          "firstLine": "Bunit.Extensions.WaitForHelpers.WaitForFailedException : The assertion did not pass within the timeout period.",
+          "messageSha256": "e8b4d77decbba01f52f58806c19fa210acdc5c3d521e1997b343031ce6da22c1"
+        },
+        {
+          "test": "Clayzor.Lib.Web.Controls.Tests.PersonLinkFormTests.Pe059CreateAndEditLink",
+          "outcome": "Failed",
+          "firstLine": "System.InvalidOperationException : ScriptedConnection: очередь скриптов пуста — DB-вызовов больше, чем script entries.",
+          "messageSha256": "1c157ec11c93b031d6a303b2ea2dad16fb64add5e87e39d5d7acbc45885130a1"
+        },
+        {
+          "test": "Clayzor.Lib.Web.Controls.Tests.PersonLinkFormTests.Pe059Link",
+          "outcome": "Failed",
+          "firstLine": "System.InvalidOperationException : ScriptedConnection: очередь скриптов пуста — DB-вызовов больше, чем script entries.",
+          "messageSha256": "1c157ec11c93b031d6a303b2ea2dad16fb64add5e87e39d5d7acbc45885130a1"
+        },
+        {
+          "test": "Clayzor.Lib.Web.Controls.Tests.PersonLinkFormTests.R28CommitRollbackFailureBlocksLinkRetry(delete: True)",
+          "outcome": "Failed",
+          "firstLine": "Assert.Contains() Failure: Sub-string not found",
+          "messageSha256": "07a6837b7f7aea382565698ad6f935b5d23d9d2c1299270d30f374d274ffc2a0"
+        },
+        {
+          "test": "Clayzor.Lib.Web.Controls.Tests.PersonLinkFormTests.R28DeleteRetriesOnlyDelivery",
+          "outcome": "Failed",
+          "firstLine": "System.InvalidOperationException : ScriptedConnection: очередь скриптов пуста — DB-вызовов больше, чем script entries.",
+          "messageSha256": "1c157ec11c93b031d6a303b2ea2dad16fb64add5e87e39d5d7acbc45885130a1"
+        },
+        {
+          "test": "Clayzor.Lib.Web.Controls.Tests.PersonLinkFormTests.R28EditRetriesOnlyDeliveryAndRealConflictDoesNotWrite",
+          "outcome": "Failed",
+          "firstLine": "System.InvalidOperationException : ScriptedConnection: очередь скриптов пуста — DB-вызовов больше, чем script entries.",
+          "messageSha256": "1c157ec11c93b031d6a303b2ea2dad16fb64add5e87e39d5d7acbc45885130a1"
+        },
+        {
+          "test": "Clayzor.Lib.Web.Controls.Tests.PersonLinkedSectionsTests.Pe003LinkDelivery",
+          "outcome": "Failed",
+          "firstLine": "System.InvalidOperationException : ScriptedConnection: очередь скриптов пуста — DB-вызовов больше, чем script entries.",
+          "messageSha256": "1c157ec11c93b031d6a303b2ea2dad16fb64add5e87e39d5d7acbc45885130a1"
+        },
+        {
+          "test": "Clayzor.Lib.Web.Controls.Tests.StoreSoapContractTests.Framework",
+          "outcome": "NotExecuted",
+          "firstLine": "Требуется локальная сборка клиента legacy.ps1 и STORES160_CLIENT.",
+          "messageSha256": "58ce53b8896104157b3ae398bb6a800185ffe811d76bdce5116577bb4b5f0c77"
+        }
+      ]
+    },
+    "published": {
+      "trxSha256": "5d95e55abe018725bc1a0bcb6c34fcf07dbe0e588c9ee4c403c70cca3ba22ead",
+      "counts": {
+        "Passed": 5018,
+        "Failed": 11,
+        "NotExecuted": 1
+      },
+      "notPassed": [
+        {
+          "test": "Clayzor.Lib.Web.Controls.Tests.NaturalPersonFormTests.Audit059Natural",
+          "outcome": "Failed",
+          "firstLine": "Bunit.Extensions.WaitForHelpers.WaitForFailedException : The assertion did not pass within the timeout period.",
+          "messageSha256": "2b7d6d393e8ce17c3b53db16a1eb3cea3077c46720edd707950e484e9b9bdf40"
+        },
+        {
+          "test": "Clayzor.Lib.Web.Controls.Tests.NaturalPersonFormTests.EditPersonDoesNotRewriteAssignments",
+          "outcome": "Failed",
+          "firstLine": "Ошибка сохранения: Недопустимые данные, недостаточно прав или не подтверждён код лица.",
+          "messageSha256": "cfaf7a877c0e9ab8e01764c176b4ecac395f06195de1402db18dbeefc7631aa7"
+        },
+        {
+          "test": "Clayzor.Lib.Web.Controls.Tests.PersonLinkFormTests.Audit059Link",
+          "outcome": "Failed",
+          "firstLine": "Bunit.Extensions.WaitForHelpers.WaitForFailedException : The assertion did not pass within the timeout period.",
+          "messageSha256": "ecdb46943a4338fc081166a374caa64090b7ff8e19c9b44f9de42cbb545cfd4a"
+        },
+        {
+          "test": "Clayzor.Lib.Web.Controls.Tests.PersonLinkFormTests.Audit069Exit",
+          "outcome": "Failed",
+          "firstLine": "System.InvalidOperationException : ScriptedConnection: очередь скриптов пуста — DB-вызовов больше, чем script entries.",
+          "messageSha256": "1c157ec11c93b031d6a303b2ea2dad16fb64add5e87e39d5d7acbc45885130a1"
+        },
+        {
+          "test": "Clayzor.Lib.Web.Controls.Tests.PersonLinkFormTests.Pe033DeleteCannotFollowNavigation",
+          "outcome": "Failed",
+          "firstLine": "Bunit.Extensions.WaitForHelpers.WaitForFailedException : The assertion did not pass within the timeout period.",
+          "messageSha256": "e8b4d77decbba01f52f58806c19fa210acdc5c3d521e1997b343031ce6da22c1"
+        },
+        {
+          "test": "Clayzor.Lib.Web.Controls.Tests.PersonLinkFormTests.Pe059CreateAndEditLink",
+          "outcome": "Failed",
+          "firstLine": "System.InvalidOperationException : ScriptedConnection: очередь скриптов пуста — DB-вызовов больше, чем script entries.",
+          "messageSha256": "1c157ec11c93b031d6a303b2ea2dad16fb64add5e87e39d5d7acbc45885130a1"
+        },
+        {
+          "test": "Clayzor.Lib.Web.Controls.Tests.PersonLinkFormTests.Pe059Link",
+          "outcome": "Failed",
+          "firstLine": "System.InvalidOperationException : ScriptedConnection: очередь скриптов пуста — DB-вызовов больше, чем script entries.",
+          "messageSha256": "1c157ec11c93b031d6a303b2ea2dad16fb64add5e87e39d5d7acbc45885130a1"
+        },
+        {
+          "test": "Clayzor.Lib.Web.Controls.Tests.PersonLinkFormTests.R28CommitRollbackFailureBlocksLinkRetry(delete: True)",
+          "outcome": "Failed",
+          "firstLine": "Assert.Contains() Failure: Sub-string not found",
+          "messageSha256": "07a6837b7f7aea382565698ad6f935b5d23d9d2c1299270d30f374d274ffc2a0"
+        },
+        {
+          "test": "Clayzor.Lib.Web.Controls.Tests.PersonLinkFormTests.R28DeleteRetriesOnlyDelivery",
+          "outcome": "Failed",
+          "firstLine": "System.InvalidOperationException : ScriptedConnection: очередь скриптов пуста — DB-вызовов больше, чем script entries.",
+          "messageSha256": "1c157ec11c93b031d6a303b2ea2dad16fb64add5e87e39d5d7acbc45885130a1"
+        },
+        {
+          "test": "Clayzor.Lib.Web.Controls.Tests.PersonLinkFormTests.R28EditRetriesOnlyDeliveryAndRealConflictDoesNotWrite",
+          "outcome": "Failed",
+          "firstLine": "System.InvalidOperationException : ScriptedConnection: очередь скриптов пуста — DB-вызовов больше, чем script entries.",
+          "messageSha256": "1c157ec11c93b031d6a303b2ea2dad16fb64add5e87e39d5d7acbc45885130a1"
+        },
+        {
+          "test": "Clayzor.Lib.Web.Controls.Tests.PersonLinkedSectionsTests.Pe003LinkDelivery",
+          "outcome": "Failed",
+          "firstLine": "System.InvalidOperationException : ScriptedConnection: очередь скриптов пуста — DB-вызовов больше, чем script entries.",
+          "messageSha256": "1c157ec11c93b031d6a303b2ea2dad16fb64add5e87e39d5d7acbc45885130a1"
+        },
+        {
+          "test": "Clayzor.Lib.Web.Controls.Tests.StoreSoapContractTests.Framework",
+          "outcome": "NotExecuted",
+          "firstLine": "Требуется локальная сборка клиента legacy.ps1 и STORES160_CLIENT.",
+          "messageSha256": "58ce53b8896104157b3ae398bb6a800185ffe811d76bdce5116577bb4b5f0c77"
+        }
+      ]
+    },
+    "final": {
+      "trxSha256": "0f185f3a07a2a18403dc786c64d38c87a0ee24b2433b10293cb698880c9c9f29",
+      "counts": {
+        "Passed": 5017,
+        "Failed": 12,
+        "NotExecuted": 1
+      },
+      "notPassed": [
+        {
+          "test": "Clayzor.Lib.Web.Controls.Tests.ClayTreeStateTests.DefaultFilter_DoesNotBlockSelectionRestore",
+          "outcome": "Failed",
+          "firstLine": "Bunit.Extensions.WaitForHelpers.WaitForFailedException : The CSS selector and/or predicate did not result in a matching element before the timeout period passed.",
+          "messageSha256": "e2aefcf1e25acc8c6312c861a930195e62dd054356cb1d0e11a6f377e07bb4e6"
+        },
+        {
+          "test": "Clayzor.Lib.Web.Controls.Tests.NaturalPersonFormTests.Audit059Natural",
+          "outcome": "Failed",
+          "firstLine": "Bunit.Extensions.WaitForHelpers.WaitForFailedException : The assertion did not pass within the timeout period.",
+          "messageSha256": "2b7d6d393e8ce17c3b53db16a1eb3cea3077c46720edd707950e484e9b9bdf40"
+        },
+        {
+          "test": "Clayzor.Lib.Web.Controls.Tests.NaturalPersonFormTests.EditPersonDoesNotRewriteAssignments",
+          "outcome": "Failed",
+          "firstLine": "Ошибка сохранения: Недопустимые данные, недостаточно прав или не подтверждён код лица.",
+          "messageSha256": "cfaf7a877c0e9ab8e01764c176b4ecac395f06195de1402db18dbeefc7631aa7"
+        },
+        {
+          "test": "Clayzor.Lib.Web.Controls.Tests.PersonLinkFormTests.Audit059Link",
+          "outcome": "Failed",
+          "firstLine": "Bunit.Extensions.WaitForHelpers.WaitForFailedException : The assertion did not pass within the timeout period.",
+          "messageSha256": "ecdb46943a4338fc081166a374caa64090b7ff8e19c9b44f9de42cbb545cfd4a"
+        },
+        {
+          "test": "Clayzor.Lib.Web.Controls.Tests.PersonLinkFormTests.Audit069Exit",
+          "outcome": "Failed",
+          "firstLine": "System.InvalidOperationException : ScriptedConnection: очередь скриптов пуста — DB-вызовов больше, чем script entries.",
+          "messageSha256": "1c157ec11c93b031d6a303b2ea2dad16fb64add5e87e39d5d7acbc45885130a1"
+        },
+        {
+          "test": "Clayzor.Lib.Web.Controls.Tests.PersonLinkFormTests.Pe033DeleteCannotFollowNavigation",
+          "outcome": "Failed",
+          "firstLine": "Bunit.Extensions.WaitForHelpers.WaitForFailedException : The assertion did not pass within the timeout period.",
+          "messageSha256": "e8b4d77decbba01f52f58806c19fa210acdc5c3d521e1997b343031ce6da22c1"
+        },
+        {
+          "test": "Clayzor.Lib.Web.Controls.Tests.PersonLinkFormTests.Pe059CreateAndEditLink",
+          "outcome": "Failed",
+          "firstLine": "System.InvalidOperationException : ScriptedConnection: очередь скриптов пуста — DB-вызовов больше, чем script entries.",
+          "messageSha256": "1c157ec11c93b031d6a303b2ea2dad16fb64add5e87e39d5d7acbc45885130a1"
+        },
+        {
+          "test": "Clayzor.Lib.Web.Controls.Tests.PersonLinkFormTests.Pe059Link",
+          "outcome": "Failed",
+          "firstLine": "System.InvalidOperationException : ScriptedConnection: очередь скриптов пуста — DB-вызовов больше, чем script entries.",
+          "messageSha256": "1c157ec11c93b031d6a303b2ea2dad16fb64add5e87e39d5d7acbc45885130a1"
+        },
+        {
+          "test": "Clayzor.Lib.Web.Controls.Tests.PersonLinkFormTests.R28CommitRollbackFailureBlocksLinkRetry(delete: True)",
+          "outcome": "Failed",
+          "firstLine": "Assert.Contains() Failure: Sub-string not found",
+          "messageSha256": "07a6837b7f7aea382565698ad6f935b5d23d9d2c1299270d30f374d274ffc2a0"
+        },
+        {
+          "test": "Clayzor.Lib.Web.Controls.Tests.PersonLinkFormTests.R28DeleteRetriesOnlyDelivery",
+          "outcome": "Failed",
+          "firstLine": "System.InvalidOperationException : ScriptedConnection: очередь скриптов пуста — DB-вызовов больше, чем script entries.",
+          "messageSha256": "1c157ec11c93b031d6a303b2ea2dad16fb64add5e87e39d5d7acbc45885130a1"
+        },
+        {
+          "test": "Clayzor.Lib.Web.Controls.Tests.PersonLinkFormTests.R28EditRetriesOnlyDeliveryAndRealConflictDoesNotWrite",
+          "outcome": "Failed",
+          "firstLine": "System.InvalidOperationException : ScriptedConnection: очередь скриптов пуста — DB-вызовов больше, чем script entries.",
+          "messageSha256": "1c157ec11c93b031d6a303b2ea2dad16fb64add5e87e39d5d7acbc45885130a1"
+        },
+        {
+          "test": "Clayzor.Lib.Web.Controls.Tests.PersonLinkedSectionsTests.Pe003LinkDelivery",
+          "outcome": "Failed",
+          "firstLine": "System.InvalidOperationException : ScriptedConnection: очередь скриптов пуста — DB-вызовов больше, чем script entries.",
+          "messageSha256": "1c157ec11c93b031d6a303b2ea2dad16fb64add5e87e39d5d7acbc45885130a1"
+        },
+        {
+          "test": "Clayzor.Lib.Web.Controls.Tests.StoreSoapContractTests.Framework",
+          "outcome": "NotExecuted",
+          "firstLine": "Требуется локальная сборка клиента legacy.ps1 и STORES160_CLIENT.",
+          "messageSha256": "58ce53b8896104157b3ae398bb6a800185ffe811d76bdce5116577bb4b5f0c77"
+        }
+      ]
+    },
+    "final-isolated": {
+      "trxSha256": "902579e4ca922e065c48febf5ac76a9fe3b7eb0839175e162ee1964caccbbeb9",
+      "counts": {
+        "Passed": 5018,
+        "Failed": 11,
+        "NotExecuted": 1
+      },
+      "notPassed": [
+        {
+          "test": "Clayzor.Lib.Web.Controls.Tests.NaturalPersonFormTests.Audit059Natural",
+          "outcome": "Failed",
+          "firstLine": "Bunit.Extensions.WaitForHelpers.WaitForFailedException : The assertion did not pass within the timeout period.",
+          "messageSha256": "2b7d6d393e8ce17c3b53db16a1eb3cea3077c46720edd707950e484e9b9bdf40"
+        },
+        {
+          "test": "Clayzor.Lib.Web.Controls.Tests.NaturalPersonFormTests.EditPersonDoesNotRewriteAssignments",
+          "outcome": "Failed",
+          "firstLine": "Ошибка сохранения: Недопустимые данные, недостаточно прав или не подтверждён код лица.",
+          "messageSha256": "cfaf7a877c0e9ab8e01764c176b4ecac395f06195de1402db18dbeefc7631aa7"
+        },
+        {
+          "test": "Clayzor.Lib.Web.Controls.Tests.PersonLinkFormTests.Audit059Link",
+          "outcome": "Failed",
+          "firstLine": "Bunit.Extensions.WaitForHelpers.WaitForFailedException : The assertion did not pass within the timeout period.",
+          "messageSha256": "ecdb46943a4338fc081166a374caa64090b7ff8e19c9b44f9de42cbb545cfd4a"
+        },
+        {
+          "test": "Clayzor.Lib.Web.Controls.Tests.PersonLinkFormTests.Audit069Exit",
+          "outcome": "Failed",
+          "firstLine": "System.InvalidOperationException : ScriptedConnection: очередь скриптов пуста — DB-вызовов больше, чем script entries.",
+          "messageSha256": "1c157ec11c93b031d6a303b2ea2dad16fb64add5e87e39d5d7acbc45885130a1"
+        },
+        {
+          "test": "Clayzor.Lib.Web.Controls.Tests.PersonLinkFormTests.Pe033DeleteCannotFollowNavigation",
+          "outcome": "Failed",
+          "firstLine": "Bunit.Extensions.WaitForHelpers.WaitForFailedException : The assertion did not pass within the timeout period.",
+          "messageSha256": "e8b4d77decbba01f52f58806c19fa210acdc5c3d521e1997b343031ce6da22c1"
+        },
+        {
+          "test": "Clayzor.Lib.Web.Controls.Tests.PersonLinkFormTests.Pe059CreateAndEditLink",
+          "outcome": "Failed",
+          "firstLine": "System.InvalidOperationException : ScriptedConnection: очередь скриптов пуста — DB-вызовов больше, чем script entries.",
+          "messageSha256": "1c157ec11c93b031d6a303b2ea2dad16fb64add5e87e39d5d7acbc45885130a1"
+        },
+        {
+          "test": "Clayzor.Lib.Web.Controls.Tests.PersonLinkFormTests.Pe059Link",
+          "outcome": "Failed",
+          "firstLine": "System.InvalidOperationException : ScriptedConnection: очередь скриптов пуста — DB-вызовов больше, чем script entries.",
+          "messageSha256": "1c157ec11c93b031d6a303b2ea2dad16fb64add5e87e39d5d7acbc45885130a1"
+        },
+        {
+          "test": "Clayzor.Lib.Web.Controls.Tests.PersonLinkFormTests.R28CommitRollbackFailureBlocksLinkRetry(delete: True)",
+          "outcome": "Failed",
+          "firstLine": "Assert.Contains() Failure: Sub-string not found",
+          "messageSha256": "07a6837b7f7aea382565698ad6f935b5d23d9d2c1299270d30f374d274ffc2a0"
+        },
+        {
+          "test": "Clayzor.Lib.Web.Controls.Tests.PersonLinkFormTests.R28DeleteRetriesOnlyDelivery",
+          "outcome": "Failed",
+          "firstLine": "System.InvalidOperationException : ScriptedConnection: очередь скриптов пуста — DB-вызовов больше, чем script entries.",
+          "messageSha256": "1c157ec11c93b031d6a303b2ea2dad16fb64add5e87e39d5d7acbc45885130a1"
+        },
+        {
+          "test": "Clayzor.Lib.Web.Controls.Tests.PersonLinkFormTests.R28EditRetriesOnlyDeliveryAndRealConflictDoesNotWrite",
+          "outcome": "Failed",
+          "firstLine": "System.InvalidOperationException : ScriptedConnection: очередь скриптов пуста — DB-вызовов больше, чем script entries.",
+          "messageSha256": "1c157ec11c93b031d6a303b2ea2dad16fb64add5e87e39d5d7acbc45885130a1"
+        },
+        {
+          "test": "Clayzor.Lib.Web.Controls.Tests.PersonLinkedSectionsTests.Pe003LinkDelivery",
+          "outcome": "Failed",
+          "firstLine": "System.InvalidOperationException : ScriptedConnection: очередь скриптов пуста — DB-вызовов больше, чем script entries.",
+          "messageSha256": "1c157ec11c93b031d6a303b2ea2dad16fb64add5e87e39d5d7acbc45885130a1"
+        },
+        {
+          "test": "Clayzor.Lib.Web.Controls.Tests.StoreSoapContractTests.Framework",
+          "outcome": "NotExecuted",
+          "firstLine": "Требуется локальная сборка клиента legacy.ps1 и STORES160_CLIENT.",
+          "messageSha256": "58ce53b8896104157b3ae398bb6a800185ffe811d76bdce5116577bb4b5f0c77"
+        }
+      ]
+    },
+    "release": {
+      "trxSha256": "d64b64a16a666ee5160a13dcc01a7bd69023a33ae2e7f24eb90466e9f7a3e2b1",
+      "counts": {
+        "Passed": 5018,
+        "Failed": 11,
+        "NotExecuted": 1
+      },
+      "notPassed": [
+        {
+          "test": "Clayzor.Lib.Web.Controls.Tests.NaturalPersonFormTests.Audit059Natural",
+          "outcome": "Failed",
+          "firstLine": "Bunit.Extensions.WaitForHelpers.WaitForFailedException : The assertion did not pass within the timeout period.",
+          "messageSha256": "2b7d6d393e8ce17c3b53db16a1eb3cea3077c46720edd707950e484e9b9bdf40"
+        },
+        {
+          "test": "Clayzor.Lib.Web.Controls.Tests.NaturalPersonFormTests.EditPersonDoesNotRewriteAssignments",
+          "outcome": "Failed",
+          "firstLine": "Ошибка сохранения: Недопустимые данные, недостаточно прав или не подтверждён код лица.",
+          "messageSha256": "cfaf7a877c0e9ab8e01764c176b4ecac395f06195de1402db18dbeefc7631aa7"
+        },
+        {
+          "test": "Clayzor.Lib.Web.Controls.Tests.PersonLinkFormTests.Audit059Link",
+          "outcome": "Failed",
+          "firstLine": "Bunit.Extensions.WaitForHelpers.WaitForFailedException : The assertion did not pass within the timeout period.",
+          "messageSha256": "ecdb46943a4338fc081166a374caa64090b7ff8e19c9b44f9de42cbb545cfd4a"
+        },
+        {
+          "test": "Clayzor.Lib.Web.Controls.Tests.PersonLinkFormTests.Audit069Exit",
+          "outcome": "Failed",
+          "firstLine": "System.InvalidOperationException : ScriptedConnection: очередь скриптов пуста — DB-вызовов больше, чем script entries.",
+          "messageSha256": "1c157ec11c93b031d6a303b2ea2dad16fb64add5e87e39d5d7acbc45885130a1"
+        },
+        {
+          "test": "Clayzor.Lib.Web.Controls.Tests.PersonLinkFormTests.Pe033DeleteCannotFollowNavigation",
+          "outcome": "Failed",
+          "firstLine": "Bunit.Extensions.WaitForHelpers.WaitForFailedException : The assertion did not pass within the timeout period.",
+          "messageSha256": "e8b4d77decbba01f52f58806c19fa210acdc5c3d521e1997b343031ce6da22c1"
+        },
+        {
+          "test": "Clayzor.Lib.Web.Controls.Tests.PersonLinkFormTests.Pe059CreateAndEditLink",
+          "outcome": "Failed",
+          "firstLine": "System.InvalidOperationException : ScriptedConnection: очередь скриптов пуста — DB-вызовов больше, чем script entries.",
+          "messageSha256": "1c157ec11c93b031d6a303b2ea2dad16fb64add5e87e39d5d7acbc45885130a1"
+        },
+        {
+          "test": "Clayzor.Lib.Web.Controls.Tests.PersonLinkFormTests.Pe059Link",
+          "outcome": "Failed",
+          "firstLine": "System.InvalidOperationException : ScriptedConnection: очередь скриптов пуста — DB-вызовов больше, чем script entries.",
+          "messageSha256": "1c157ec11c93b031d6a303b2ea2dad16fb64add5e87e39d5d7acbc45885130a1"
+        },
+        {
+          "test": "Clayzor.Lib.Web.Controls.Tests.PersonLinkFormTests.R28CommitRollbackFailureBlocksLinkRetry(delete: True)",
+          "outcome": "Failed",
+          "firstLine": "Assert.Contains() Failure: Sub-string not found",
+          "messageSha256": "07a6837b7f7aea382565698ad6f935b5d23d9d2c1299270d30f374d274ffc2a0"
+        },
+        {
+          "test": "Clayzor.Lib.Web.Controls.Tests.PersonLinkFormTests.R28DeleteRetriesOnlyDelivery",
+          "outcome": "Failed",
+          "firstLine": "System.InvalidOperationException : ScriptedConnection: очередь скриптов пуста — DB-вызовов больше, чем script entries.",
+          "messageSha256": "1c157ec11c93b031d6a303b2ea2dad16fb64add5e87e39d5d7acbc45885130a1"
+        },
+        {
+          "test": "Clayzor.Lib.Web.Controls.Tests.PersonLinkFormTests.R28EditRetriesOnlyDeliveryAndRealConflictDoesNotWrite",
+          "outcome": "Failed",
+          "firstLine": "System.InvalidOperationException : ScriptedConnection: очередь скриптов пуста — DB-вызовов больше, чем script entries.",
+          "messageSha256": "1c157ec11c93b031d6a303b2ea2dad16fb64add5e87e39d5d7acbc45885130a1"
+        },
+        {
+          "test": "Clayzor.Lib.Web.Controls.Tests.PersonLinkedSectionsTests.Pe003LinkDelivery",
+          "outcome": "Failed",
+          "firstLine": "System.InvalidOperationException : ScriptedConnection: очередь скриптов пуста — DB-вызовов больше, чем script entries.",
+          "messageSha256": "1c157ec11c93b031d6a303b2ea2dad16fb64add5e87e39d5d7acbc45885130a1"
+        },
+        {
+          "test": "Clayzor.Lib.Web.Controls.Tests.StoreSoapContractTests.Framework",
+          "outcome": "NotExecuted",
+          "firstLine": "Требуется локальная сборка клиента legacy.ps1 и STORES160_CLIENT.",
+          "messageSha256": "58ce53b8896104157b3ae398bb6a800185ffe811d76bdce5116577bb4b5f0c77"
+        }
+      ]
+    }
+  },
+  "diffByNameAndMultiplicity": {
+    "removed": 0,
+    "added": 46,
+    "addedPassed": 46
+  },
+  "focused": {
+    "release-profile": {
+      "trxSha256": "e9860b5535a7086e1fec9b3514d5001f8ae255caa158707f9562223dab312cad",
+      "counts": {
+        "Passed": 532
+      },
+      "notPassed": []
+    },
+    "red-final": {
+      "trxSha256": "897cdb6f3791e3ebe7276ed5753edeaaa0c453056bdc9e112b3c389e908a496c",
+      "counts": {
+        "Failed": 31,
+        "Passed": 4
+      },
+      "notPassed": [
+        {
+          "test": "Clayzor.Lib.Web.Controls.Tests.Documents.Example.WorkOrderPolicyTests.AmbiguousHistoryBeforeProjection",
+          "outcome": "Failed",
+          "firstLine": "Bunit.Extensions.WaitForHelpers.WaitForFailedException : The assertion did not pass within the timeout period.",
+          "messageSha256": "738038747acdf7d185873a509445bad84e8dd77878f8f9eb901d146bdf92ebce"
+        },
+        {
+          "test": "Clayzor.Lib.Web.Controls.Tests.Documents.Example.WorkOrderPolicyTests.DenialBelongsToEvent",
+          "outcome": "Failed",
+          "firstLine": "Assert.Contains() Failure: Sub-string not found",
+          "messageSha256": "aca9c0010a6e39246bea6186ef44df53dcd490a39efa011a0a49d5d049546de5"
+        },
+        {
+          "test": "Clayzor.Lib.Web.Controls.Tests.Documents.Example.WorkOrderPolicyTests.DenialPerSignatureCommand(output: 0)",
+          "outcome": "Failed",
+          "firstLine": "Assert.Contains() Failure: Sub-string not found",
+          "messageSha256": "4ea36ccc8e7337ba1425f5509898d6178f5b6e1b0ee0fcb05f0f389d1c21a28a"
+        },
+        {
+          "test": "Clayzor.Lib.Web.Controls.Tests.Documents.Example.WorkOrderPolicyTests.DenialPerSignatureCommand(output: 1)",
+          "outcome": "Failed",
+          "firstLine": "Assert.Contains() Failure: Sub-string not found",
+          "messageSha256": "4ea36ccc8e7337ba1425f5509898d6178f5b6e1b0ee0fcb05f0f389d1c21a28a"
+        },
+        {
+          "test": "Clayzor.Lib.Web.Controls.Tests.Documents.Example.WorkOrderPolicyTests.DeniedNewFormShowsBothReasons",
+          "outcome": "Failed",
+          "firstLine": "Assert.Contains() Failure: Sub-string not found",
+          "messageSha256": "dd89eb99d125e4d3a39cbfc9f57532a874a52aeb683d43c18a3c6db6fbf095fb"
+        },
+        {
+          "test": "Clayzor.Lib.Web.Controls.Tests.Documents.Example.WorkOrderPolicyTests.NumberWhenJoining(mode: Automatic, choice: Generate, entered: \"\", accept: True)",
+          "outcome": "Failed",
+          "firstLine": "Assert.Contains() Failure: Sub-string not found",
+          "messageSha256": "2fae6bf55bad27991af6d3c417dec6bb7d1f8b19f60b5a527db26d2e5a8f91b3"
+        },
+        {
+          "test": "Clayzor.Lib.Web.Controls.Tests.Documents.Example.WorkOrderPolicyTests.NumberWhenJoining(mode: Manual, choice: Text, entered: \"А-1\", accept: False)",
+          "outcome": "Failed",
+          "firstLine": "Assert.Contains() Failure: Sub-string not found",
+          "messageSha256": "2fae6bf55bad27991af6d3c417dec6bb7d1f8b19f60b5a527db26d2e5a8f91b3"
+        },
+        {
+          "test": "Clayzor.Lib.Web.Controls.Tests.Documents.Example.WorkOrderPolicyTests.NumberWhenJoining(mode: Manual, choice: Text, entered: \"А-1\", accept: True)",
+          "outcome": "Failed",
+          "firstLine": "Assert.Contains() Failure: Sub-string not found",
+          "messageSha256": "2fae6bf55bad27991af6d3c417dec6bb7d1f8b19f60b5a527db26d2e5a8f91b3"
+        },
+        {
+          "test": "Clayzor.Lib.Web.Controls.Tests.Documents.Example.WorkOrderPolicyTests.NumberWhenJoining(mode: Manual, choice: Text, entered: \"Т-32\", accept: True)",
+          "outcome": "Failed",
+          "firstLine": "Assert.Contains() Failure: Sub-string not found",
+          "messageSha256": "2fae6bf55bad27991af6d3c417dec6bb7d1f8b19f60b5a527db26d2e5a8f91b3"
+        },
+        {
+          "test": "Clayzor.Lib.Web.Controls.Tests.Documents.Example.WorkOrderPolicyTests.NumberWhenJoining(mode: Optional, choice: Without, entered: \"\", accept: True)",
+          "outcome": "Failed",
+          "firstLine": "Assert.Contains() Failure: Sub-string not found",
+          "messageSha256": "2fae6bf55bad27991af6d3c417dec6bb7d1f8b19f60b5a527db26d2e5a8f91b3"
+        },
+        {
+          "test": "Clayzor.Lib.Web.Controls.Tests.Documents.Example.WorkOrderPolicyTests.PendingCreateWithInitialBasis",
+          "outcome": "Failed",
+          "firstLine": "Clayzor.Lib.Entities.Documents.DocumentConflictException : Документ или полномочия изменились в другом окне. Проверьте изменения перед продолжением.",
+          "messageSha256": "252636d79b0a7df98f421ec270c45c4f035af353d71a9f7d4e901f94d2dba59f"
+        },
+        {
+          "test": "Clayzor.Lib.Web.Controls.Tests.Documents.Example.WorkOrderSqlTests.PendingServiceOnChangedVersion(protectedCopy: False)",
+          "outcome": "Failed",
+          "firstLine": "Clayzor.Lib.Entities.Documents.DocumentConflictException : Документ или полномочия изменились в другом окне. Проверьте изменения перед продолжением.",
+          "messageSha256": "252636d79b0a7df98f421ec270c45c4f035af353d71a9f7d4e901f94d2dba59f"
+        },
+        {
+          "test": "Clayzor.Lib.Web.Controls.Tests.Documents.Example.WorkOrderSqlTests.PendingServiceOnChangedVersion(protectedCopy: True)",
+          "outcome": "Failed",
+          "firstLine": "Clayzor.Lib.Entities.Documents.DocumentConflictException : Документ или полномочия изменились в другом окне. Проверьте изменения перед продолжением.",
+          "messageSha256": "252636d79b0a7df98f421ec270c45c4f035af353d71a9f7d4e901f94d2dba59f"
+        },
+        {
+          "test": "Clayzor.Lib.Web.Controls.Tests.Vacation.DocumentInterruptionTests.LegacyUnboundSnapshotBeforeSend",
+          "outcome": "Failed",
+          "firstLine": "Assert.Throws() Failure: No exception was thrown",
+          "messageSha256": "048ad312f4d7e302b58e969889d30e0e11116b7a9f092aa4fd20497be9e44308"
+        },
+        {
+          "test": "Clayzor.Lib.Web.Controls.Tests.Vacation.DocumentInterruptionTests.NoImplicitDraftOwner",
+          "outcome": "Failed",
+          "firstLine": "Assert.Throws() Failure: No exception was thrown",
+          "messageSha256": "048ad312f4d7e302b58e969889d30e0e11116b7a9f092aa4fd20497be9e44308"
+        },
+        {
+          "test": "Clayzor.Lib.Web.Controls.Tests.Vacation.DocumentInterruptionTests.PendingCreateWithoutDirectory(protectedCopy: False, cancel: False)",
+          "outcome": "Failed",
+          "firstLine": "System.IO.IOException : Справочник недоступен.",
+          "messageSha256": "3795c9fcf4cf877ffa31942ebf8982b2654c51c986effb8fc3384be233d9b5ac"
+        },
+        {
+          "test": "Clayzor.Lib.Web.Controls.Tests.Vacation.DocumentInterruptionTests.PendingCreateWithoutDirectory(protectedCopy: False, cancel: True)",
+          "outcome": "Failed",
+          "firstLine": "System.OperationCanceledException : The operation was canceled.",
+          "messageSha256": "96a52fa4a079ef2f9d2899a50b491efc682fad0b24eed7372eeedc35b908d6f9"
+        },
+        {
+          "test": "Clayzor.Lib.Web.Controls.Tests.Vacation.DocumentInterruptionTests.PendingCreateWithoutDirectory(protectedCopy: True, cancel: False)",
+          "outcome": "Failed",
+          "firstLine": "System.IO.IOException : Справочник недоступен.",
+          "messageSha256": "3795c9fcf4cf877ffa31942ebf8982b2654c51c986effb8fc3384be233d9b5ac"
+        },
+        {
+          "test": "Clayzor.Lib.Web.Controls.Tests.Vacation.DocumentInterruptionTests.PendingCreateWithoutDirectory(protectedCopy: True, cancel: True)",
+          "outcome": "Failed",
+          "firstLine": "System.OperationCanceledException : The operation was canceled.",
+          "messageSha256": "96a52fa4a079ef2f9d2899a50b491efc682fad0b24eed7372eeedc35b908d6f9"
+        },
+        {
+          "test": "Clayzor.Lib.Web.Controls.Tests.Vacation.DocumentInterruptionTests.RetryProtectedReview(cancel: False)",
+          "outcome": "Failed",
+          "firstLine": "Assert.Throws() Failure: No exception was thrown",
+          "messageSha256": "a14270b1e82fa8f935eed84cb1f082ba2dea287e30efad4e0a1b2039a38fd45c"
+        },
+        {
+          "test": "Clayzor.Lib.Web.Controls.Tests.Vacation.DocumentInterruptionTests.RetryProtectedReview(cancel: True)",
+          "outcome": "Failed",
+          "firstLine": "Assert.ThrowsAny() Failure: No exception was thrown",
+          "messageSha256": "38b5b437546a3c896b963cb810e9b5db53702d57e2049e2118c87e6b3b92b534"
+        },
+        {
+          "test": "Clayzor.Lib.Web.Controls.Tests.Vacation.DocumentInterruptionTests.StaleBeforeProtectionAndIndependentTabs",
+          "outcome": "Failed",
+          "firstLine": "Assert.Throws() Failure: No exception was thrown",
+          "messageSha256": "048ad312f4d7e302b58e969889d30e0e11116b7a9f092aa4fd20497be9e44308"
+        },
+        {
+          "test": "Clayzor.Lib.Web.Controls.Tests.Vacation.DocumentInterruptionTests.SupersededDuringDirectoryRead",
+          "outcome": "Failed",
+          "firstLine": "Assert.Throws() Failure: No exception was thrown",
+          "messageSha256": "048ad312f4d7e302b58e969889d30e0e11116b7a9f092aa4fd20497be9e44308"
+        },
+        {
+          "test": "Clayzor.Lib.Web.Controls.Tests.Vacation.DocumentRecoveryTests.AccessProbeDoesNotConsumeNewInput(transient: False)",
+          "outcome": "Failed",
+          "firstLine": "System.TimeoutException : The operation has timed out.",
+          "messageSha256": "3322727b460d4bf784ea13ec1e55d0148707cb24922f80c7451e0f9e4d03b0e8"
+        },
+        {
+          "test": "Clayzor.Lib.Web.Controls.Tests.Vacation.DocumentRecoveryTests.AccessProbeDoesNotConsumeNewInput(transient: True)",
+          "outcome": "Failed",
+          "firstLine": "System.TimeoutException : The operation has timed out.",
+          "messageSha256": "3322727b460d4bf784ea13ec1e55d0148707cb24922f80c7451e0f9e4d03b0e8"
+        },
+        {
+          "test": "Clayzor.Lib.Web.Controls.Tests.Vacation.DocumentRecoveryTests.ActorBeforeCommand(id: 0)",
+          "outcome": "Failed",
+          "firstLine": "Bunit.Extensions.WaitForHelpers.WaitForFailedException : The assertion did not pass within the timeout period.",
+          "messageSha256": "2b04e29dc2d136ca801ad223da458009179ea89c9ab7b66a6bbdebd230286e13"
+        },
+        {
+          "test": "Clayzor.Lib.Web.Controls.Tests.Vacation.DocumentRecoveryTests.ActorBeforeCommand(id: 31)",
+          "outcome": "Failed",
+          "firstLine": "Bunit.Extensions.WaitForHelpers.WaitForFailedException : The assertion did not pass within the timeout period.",
+          "messageSha256": "da4380ec8ff56aa64913a91891d5bcda13acd51574b81de9f432eedfee79b482"
+        },
+        {
+          "test": "Clayzor.Lib.Web.Controls.Tests.Vacation.DocumentSignatureSqlTests.FinancialDenialBeforeRemoval(contract: False)",
+          "outcome": "Failed",
+          "firstLine": "Assert.Equal() Failure: Values differ",
+          "messageSha256": "6b2865684937d1704a87902a1fe010d0e107406f5328957a5851a05ddbefdb67"
+        },
+        {
+          "test": "Clayzor.Lib.Web.Controls.Tests.Vacation.VacationAcceptanceTests.PendingQueueReview(visible: False)",
+          "outcome": "Failed",
+          "firstLine": "Assert.Empty() Failure: Collection was not empty",
+          "messageSha256": "66ebea78a25426fd32d518e98ce1428e18b37693e2de6036e45007a5205cc355"
+        },
+        {
+          "test": "Clayzor.Lib.Web.Controls.Tests.Vacation.VacationAcceptanceTests.PendingQueueReview(visible: True)",
+          "outcome": "Failed",
+          "firstLine": "Assert.Contains() Failure: Filter not matched in collection",
+          "messageSha256": "b790c9db78602dd0e2e0ceaa01b150ead274d727f554143b43aa5e701ee31337"
+        },
+        {
+          "test": "Clayzor.Lib.Web.Controls.Tests.Vacation.VacationAcceptanceTests.RevokeIndependentReadAfterReview",
+          "outcome": "Failed",
+          "firstLine": "Assert.False() Failure",
+          "messageSha256": "2e76f83e064d9ba17517b81b60cdd056f57b4a8540ef24279fd26abbc3652b19"
+        }
+      ]
+    },
+    "release-redgreen": {
+      "trxSha256": "0144087e7ef907a65bc679cb1270b6b8296f642119e5c94f6d2682e71432fd74",
+      "counts": {
+        "Passed": 35
+      },
+      "notPassed": []
+    }
+  },
+  "transitions": [
+    {
+      "test": "Clayzor.Lib.Web.Controls.Tests.Documents.Example.WorkOrderPolicyTests.AmbiguousHistoryBeforeProjection",
+      "before": "Failed",
+      "after": "Passed",
+      "beforeDetail": "Bunit.Extensions.WaitForHelpers.WaitForFailedException : The assertion did not pass within the timeout period."
+    },
+    {
+      "test": "Clayzor.Lib.Web.Controls.Tests.Documents.Example.WorkOrderPolicyTests.DenialBelongsToEvent",
+      "before": "Failed",
+      "after": "Passed",
+      "beforeDetail": "Assert.Contains() Failure: Sub-string not found"
+    },
+    {
+      "test": "Clayzor.Lib.Web.Controls.Tests.Documents.Example.WorkOrderPolicyTests.DenialPerSignatureCommand(output: 0)",
+      "before": "Failed",
+      "after": "Passed",
+      "beforeDetail": "Assert.Contains() Failure: Sub-string not found"
+    },
+    {
+      "test": "Clayzor.Lib.Web.Controls.Tests.Documents.Example.WorkOrderPolicyTests.DenialPerSignatureCommand(output: 1)",
+      "before": "Failed",
+      "after": "Passed",
+      "beforeDetail": "Assert.Contains() Failure: Sub-string not found"
+    },
+    {
+      "test": "Clayzor.Lib.Web.Controls.Tests.Documents.Example.WorkOrderPolicyTests.DeniedNewFormShowsBothReasons",
+      "before": "Failed",
+      "after": "Passed",
+      "beforeDetail": "Assert.Contains() Failure: Sub-string not found"
+    },
+    {
+      "test": "Clayzor.Lib.Web.Controls.Tests.Documents.Example.WorkOrderPolicyTests.NumberWhenJoining(mode: Automatic, choice: Generate, entered: \"\", accept: True)",
+      "before": "Failed",
+      "after": "Passed",
+      "beforeDetail": "Assert.Contains() Failure: Sub-string not found"
+    },
+    {
+      "test": "Clayzor.Lib.Web.Controls.Tests.Documents.Example.WorkOrderPolicyTests.NumberWhenJoining(mode: Manual, choice: Text, entered: \"А-1\", accept: False)",
+      "before": "Failed",
+      "after": "Passed",
+      "beforeDetail": "Assert.Contains() Failure: Sub-string not found"
+    },
+    {
+      "test": "Clayzor.Lib.Web.Controls.Tests.Documents.Example.WorkOrderPolicyTests.NumberWhenJoining(mode: Manual, choice: Text, entered: \"А-1\", accept: True)",
+      "before": "Failed",
+      "after": "Passed",
+      "beforeDetail": "Assert.Contains() Failure: Sub-string not found"
+    },
+    {
+      "test": "Clayzor.Lib.Web.Controls.Tests.Documents.Example.WorkOrderPolicyTests.NumberWhenJoining(mode: Manual, choice: Text, entered: \"Т-32\", accept: True)",
+      "before": "Failed",
+      "after": "Passed",
+      "beforeDetail": "Assert.Contains() Failure: Sub-string not found"
+    },
+    {
+      "test": "Clayzor.Lib.Web.Controls.Tests.Documents.Example.WorkOrderPolicyTests.NumberWhenJoining(mode: Optional, choice: Without, entered: \"\", accept: True)",
+      "before": "Failed",
+      "after": "Passed",
+      "beforeDetail": "Assert.Contains() Failure: Sub-string not found"
+    },
+    {
+      "test": "Clayzor.Lib.Web.Controls.Tests.Documents.Example.WorkOrderPolicyTests.PendingCreateWithInitialBasis",
+      "before": "Failed",
+      "after": "Passed",
+      "beforeDetail": "Clayzor.Lib.Entities.Documents.DocumentConflictException : Документ или полномочия изменились в другом окне. Проверьте изменения перед продолжением."
+    },
+    {
+      "test": "Clayzor.Lib.Web.Controls.Tests.Documents.Example.WorkOrderPolicyTests.ValidBasisHistory(count: 0)",
+      "before": "Passed",
+      "after": "Passed",
+      "beforeDetail": ""
+    },
+    {
+      "test": "Clayzor.Lib.Web.Controls.Tests.Documents.Example.WorkOrderPolicyTests.ValidBasisHistory(count: 1)",
+      "before": "Passed",
+      "after": "Passed",
+      "beforeDetail": ""
+    },
+    {
+      "test": "Clayzor.Lib.Web.Controls.Tests.Documents.Example.WorkOrderSqlTests.PendingServiceOnChangedVersion(protectedCopy: False)",
+      "before": "Failed",
+      "after": "Passed",
+      "beforeDetail": "Clayzor.Lib.Entities.Documents.DocumentConflictException : Документ или полномочия изменились в другом окне. Проверьте изменения перед продолжением."
+    },
+    {
+      "test": "Clayzor.Lib.Web.Controls.Tests.Documents.Example.WorkOrderSqlTests.PendingServiceOnChangedVersion(protectedCopy: True)",
+      "before": "Failed",
+      "after": "Passed",
+      "beforeDetail": "Clayzor.Lib.Entities.Documents.DocumentConflictException : Документ или полномочия изменились в другом окне. Проверьте изменения перед продолжением."
+    },
+    {
+      "test": "Clayzor.Lib.Web.Controls.Tests.Vacation.DocumentInterruptionTests.LegacyUnboundSnapshotBeforeSend",
+      "before": "Failed",
+      "after": "Passed",
+      "beforeDetail": "Assert.Throws() Failure: No exception was thrown"
+    },
+    {
+      "test": "Clayzor.Lib.Web.Controls.Tests.Vacation.DocumentInterruptionTests.NoImplicitDraftOwner",
+      "before": "Failed",
+      "after": "Passed",
+      "beforeDetail": "Assert.Throws() Failure: No exception was thrown"
+    },
+    {
+      "test": "Clayzor.Lib.Web.Controls.Tests.Vacation.DocumentInterruptionTests.PendingCreateWithoutDirectory(protectedCopy: False, cancel: False)",
+      "before": "Failed",
+      "after": "Passed",
+      "beforeDetail": "System.IO.IOException : Справочник недоступен."
+    },
+    {
+      "test": "Clayzor.Lib.Web.Controls.Tests.Vacation.DocumentInterruptionTests.PendingCreateWithoutDirectory(protectedCopy: False, cancel: True)",
+      "before": "Failed",
+      "after": "Passed",
+      "beforeDetail": "System.OperationCanceledException : The operation was canceled."
+    },
+    {
+      "test": "Clayzor.Lib.Web.Controls.Tests.Vacation.DocumentInterruptionTests.PendingCreateWithoutDirectory(protectedCopy: True, cancel: False)",
+      "before": "Failed",
+      "after": "Passed",
+      "beforeDetail": "System.IO.IOException : Справочник недоступен."
+    },
+    {
+      "test": "Clayzor.Lib.Web.Controls.Tests.Vacation.DocumentInterruptionTests.PendingCreateWithoutDirectory(protectedCopy: True, cancel: True)",
+      "before": "Failed",
+      "after": "Passed",
+      "beforeDetail": "System.OperationCanceledException : The operation was canceled."
+    },
+    {
+      "test": "Clayzor.Lib.Web.Controls.Tests.Vacation.DocumentInterruptionTests.RetryProtectedReview(cancel: False)",
+      "before": "Failed",
+      "after": "Passed",
+      "beforeDetail": "Assert.Throws() Failure: No exception was thrown"
+    },
+    {
+      "test": "Clayzor.Lib.Web.Controls.Tests.Vacation.DocumentInterruptionTests.RetryProtectedReview(cancel: True)",
+      "before": "Failed",
+      "after": "Passed",
+      "beforeDetail": "Assert.ThrowsAny() Failure: No exception was thrown"
+    },
+    {
+      "test": "Clayzor.Lib.Web.Controls.Tests.Vacation.DocumentInterruptionTests.StaleBeforeProtectionAndIndependentTabs",
+      "before": "Failed",
+      "after": "Passed",
+      "beforeDetail": "Assert.Throws() Failure: No exception was thrown"
+    },
+    {
+      "test": "Clayzor.Lib.Web.Controls.Tests.Vacation.DocumentInterruptionTests.SupersededDuringDirectoryRead",
+      "before": "Failed",
+      "after": "Passed",
+      "beforeDetail": "Assert.Throws() Failure: No exception was thrown"
+    },
+    {
+      "test": "Clayzor.Lib.Web.Controls.Tests.Vacation.DocumentRecoveryTests.AccessProbeDoesNotConsumeNewInput(transient: False)",
+      "before": "Failed",
+      "after": "Passed",
+      "beforeDetail": "System.TimeoutException : The operation has timed out."
+    },
+    {
+      "test": "Clayzor.Lib.Web.Controls.Tests.Vacation.DocumentRecoveryTests.AccessProbeDoesNotConsumeNewInput(transient: True)",
+      "before": "Failed",
+      "after": "Passed",
+      "beforeDetail": "System.TimeoutException : The operation has timed out."
+    },
+    {
+      "test": "Clayzor.Lib.Web.Controls.Tests.Vacation.DocumentRecoveryTests.ActorBeforeCommand(id: 0)",
+      "before": "Failed",
+      "after": "Passed",
+      "beforeDetail": "Bunit.Extensions.WaitForHelpers.WaitForFailedException : The assertion did not pass within the timeout period."
+    },
+    {
+      "test": "Clayzor.Lib.Web.Controls.Tests.Vacation.DocumentRecoveryTests.ActorBeforeCommand(id: 31)",
+      "before": "Failed",
+      "after": "Passed",
+      "beforeDetail": "Bunit.Extensions.WaitForHelpers.WaitForFailedException : The assertion did not pass within the timeout period."
+    },
+    {
+      "test": "Clayzor.Lib.Web.Controls.Tests.Vacation.DocumentRecoveryTests.ConfirmedSignRefusalAfterCommit",
+      "before": "Passed",
+      "after": "Passed",
+      "beforeDetail": ""
+    },
+    {
+      "test": "Clayzor.Lib.Web.Controls.Tests.Vacation.DocumentSignatureSqlTests.FinancialDenialBeforeRemoval(contract: False)",
+      "before": "Failed",
+      "after": "Passed",
+      "beforeDetail": "Assert.Equal() Failure: Values differ"
+    },
+    {
+      "test": "Clayzor.Lib.Web.Controls.Tests.Vacation.DocumentSignatureSqlTests.FinancialDenialBeforeRemoval(contract: True)",
+      "before": "Passed",
+      "after": "Passed",
+      "beforeDetail": ""
+    },
+    {
+      "test": "Clayzor.Lib.Web.Controls.Tests.Vacation.VacationAcceptanceTests.PendingQueueReview(visible: False)",
+      "before": "Failed",
+      "after": "Passed",
+      "beforeDetail": "Assert.Empty() Failure: Collection was not empty"
+    },
+    {
+      "test": "Clayzor.Lib.Web.Controls.Tests.Vacation.VacationAcceptanceTests.PendingQueueReview(visible: True)",
+      "before": "Failed",
+      "after": "Passed",
+      "beforeDetail": "Assert.Contains() Failure: Filter not matched in collection"
+    },
+    {
+      "test": "Clayzor.Lib.Web.Controls.Tests.Vacation.VacationAcceptanceTests.RevokeIndependentReadAfterReview",
+      "before": "Failed",
+      "after": "Passed",
+      "beforeDetail": "Assert.False() Failure"
+    }
+  ],
+  "transitionTestFilesSha256LF": {
+    "Vacation/DocumentInterruptionTests.cs": "6e282f8513d2b727fe341abdf7b9920523a7b8b3cf68d75323f206298b520343",
+    "Vacation/DocumentRecoveryTests.cs": "64ac91448890d1e6c73262ee2c17b842c70d81419f4e23503ccfe66b07285b52",
+    "Vacation/DocumentSignatureSqlTests.cs": "cad4fa7af9e6afaa53227b3953e8bcf99b2c06f1c7feb24544046e743c6e589f",
+    "Vacation/VacationAcceptanceTests.cs": "47ebf4db5b3e73daeef5cb75aeb33d1d6901fb883f145bfb3c85df32d1fbf38d",
+    "Vacation/VacationFixture.cs": "88aea5f0ffaa70dcb681edac5c336477f0539e2e32f3e70917e5cde10da5e36b",
+    "Documents/Example/WorkOrderPolicyTests.cs": "205ccd66243494aad35ef18d06fc169ca2cd36e32c1f3b99c5301ebdf5f05091",
+    "Documents/Example/WorkOrderSqlTests.cs": "49f399d0db78795b3e26be74e5e0a0993d55f7450d7ae1e5c612d0548a25b567"
+  },
+  "tree": {
+    "tree-before-1": {
+      "trxSha256": "ab31f66c400393fe0e7f423e5aaec2cfdf513191b49bbee5fc8e44713e1d4997",
+      "counts": {
+        "Passed": 18
+      },
+      "notPassed": []
+    },
+    "tree-before-2": {
+      "trxSha256": "a6f089f5936a1c6cc47b2f670771e73840eec08121b0df4924be815d2c6ea279",
+      "counts": {
+        "Passed": 18
+      },
+      "notPassed": []
+    },
+    "tree-before-3": {
+      "trxSha256": "01fd68c6a78ece20755ab540fb74c885f573217f9ebe9111ea400971842275e2",
+      "counts": {
+        "Passed": 18
+      },
+      "notPassed": []
+    },
+    "tree-final-1": {
+      "trxSha256": "ea0b7b8eb529f6d51b3096bcd5acc5ad43a9253496e7767f6b103e6a5dbb7efc",
+      "counts": {
+        "Passed": 18
+      },
+      "notPassed": []
+    },
+    "tree-final-2": {
+      "trxSha256": "06887691ec11fa87bf461a6a5ca4ef3e5f2bb8081a30f06e6f2b36284e284f73",
+      "counts": {
+        "Passed": 18
+      },
+      "notPassed": []
+    },
+    "tree-final-3": {
+      "trxSha256": "3a75dbb309fde5bff707ad0b7e98ee2fce4e757b58fac96b3914e77bf49a57ef",
+      "counts": {
+        "Passed": 18
+      },
+      "notPassed": []
+    }
+  },
+  "web": {
+    "enabled": {
+      "logSha256": "ed70f0a01bb1721b1e2df3c044c96f71b3c859b8ad535b7e9fb7ada84f2939a2",
+      "passed": 68,
+      "errors": 0,
+      "tests": {
+        "standalone": {
+          "ms": 17091,
+          "vacationCounters": {
+            "coreWrites": 1,
+            "signWrites": 2,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 14,
+            "numberCalls": 1,
+            "replacementWrites": 2,
+            "attempts": 2,
+            "messageReads": 0
+          }
+        },
+        "partial": {
+          "ms": 5982,
+          "vacationCounters": {
+            "coreWrites": 1,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 8,
+            "numberCalls": 1,
+            "replacementWrites": 3,
+            "attempts": 4,
+            "messageReads": 0
+          }
+        },
+        "unknown-row": {
+          "ms": 3685,
+          "vacationCounters": {
+            "coreWrites": 1,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 3,
+            "numberCalls": 1,
+            "replacementWrites": 2,
+            "attempts": 2,
+            "messageReads": 0
+          }
+        },
+        "failure-after-commit": {
+          "ms": 2157,
+          "vacationCounters": {
+            "coreWrites": 1,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 3,
+            "numberCalls": 1,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "unknown-document": {
+          "ms": 2350,
+          "vacationCounters": {
+            "coreWrites": 1,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 1,
+            "numberCalls": 1,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "invalid-url": {
+          "ms": 3324,
+          "vacationCounters": {
+            "coreWrites": 0,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 3,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "static": {
+          "ms": 1710,
+          "vacationCounters": {
+            "coreWrites": 0,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 7,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 2
+          }
+        },
+        "identity": {
+          "ms": 4162,
+          "vacationCounters": {
+            "coreWrites": 0,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 5,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "worker": {
+          "ms": 3945,
+          "vacationCounters": {
+            "coreWrites": 0,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 1,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "days": {
+          "ms": 4812,
+          "vacationCounters": {
+            "coreWrites": 0,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 1,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "description": {
+          "ms": 2466,
+          "vacationCounters": {
+            "coreWrites": 1,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 3,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "roles": {
+          "ms": 3220,
+          "vacationCounters": {
+            "coreWrites": 0,
+            "signWrites": 2,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 7,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "independent-description": {
+          "ms": 4422,
+          "vacationCounters": {
+            "coreWrites": 0,
+            "signWrites": 4,
+            "deletes": 0,
+            "descriptionWrites": 1,
+            "reads": 11,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "conflict": {
+          "ms": 4334,
+          "vacationCounters": {
+            "coreWrites": 0,
+            "signWrites": 2,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 8,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "similar": {
+          "ms": 5531,
+          "vacationCounters": {
+            "coreWrites": 2,
+            "signWrites": 1,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 5,
+            "numberCalls": 1,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "regression": {
+          "ms": 4084,
+          "vacationCounters": {
+            "coreWrites": 0,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 0,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "advanced": {
+          "ms": 3867,
+          "vacationCounters": {
+            "coreWrites": 0,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 1,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "access": {
+          "ms": 1114,
+          "vacationCounters": {
+            "coreWrites": 0,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 2,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "existing-rows": {
+          "ms": 6231,
+          "vacationCounters": {
+            "coreWrites": 1,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 5,
+            "numberCalls": 1,
+            "replacementWrites": 3,
+            "attempts": 3,
+            "messageReads": 0
+          }
+        },
+        "editing": {
+          "ms": 6466,
+          "vacationCounters": {
+            "coreWrites": 2,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 5,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "ok": {
+          "ms": 1775,
+          "vacationCounters": {
+            "coreWrites": 1,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 1,
+            "numberCalls": 1,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "delayed-worker": {
+          "ms": 5581,
+          "vacationCounters": {
+            "coreWrites": 0,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 1,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "delete": {
+          "ms": 2183,
+          "vacationCounters": {
+            "coreWrites": 0,
+            "signWrites": 0,
+            "deletes": 1,
+            "descriptionWrites": 0,
+            "reads": 2,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "attach": {
+          "ms": 1965,
+          "vacationCounters": {
+            "coreWrites": 1,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 2,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "work-filter-cancel": {
+          "ms": 3556,
+          "vacationCounters": {
+            "coreWrites": 0,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 0,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "work-late-reset": {
+          "ms": 1760,
+          "vacationCounters": {
+            "coreWrites": 0,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 0,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "vacation-unknown-transfer": {
+          "ms": 2656,
+          "vacationCounters": {
+            "coreWrites": 1,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 4,
+            "numberCalls": 1,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "protected-retry": {
+          "ms": 1448,
+          "vacationCounters": {
+            "coreWrites": 1,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 2,
+            "numberCalls": 1,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "work-correct": {
+          "ms": 1508,
+          "vacationCounters": {
+            "coreWrites": 0,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 0,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "work-sign-reason": {
+          "ms": 1493,
+          "vacationCounters": {
+            "coreWrites": 0,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 0,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "work-print": {
+          "ms": 1495,
+          "vacationCounters": {
+            "coreWrites": 0,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 0,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "work-unknown": {
+          "ms": 2693,
+          "vacationCounters": {
+            "coreWrites": 0,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 0,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "document-layout": {
+          "ms": 756,
+          "vacationCounters": {
+            "coreWrites": 0,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 1,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "appearance": {
+          "ms": 19780,
+          "vacationCounters": {
+            "coreWrites": 0,
+            "signWrites": 2,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 4,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "duplicate-login-filter": {
+          "ms": 154,
+          "vacationCounters": {
+            "coreWrites": 0,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 0,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "raw-timing": {
+          "ms": 2094,
+          "vacationCounters": {
+            "coreWrites": 0,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 1,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "same-tab": {
+          "ms": 1999,
+          "vacationCounters": {
+            "coreWrites": 0,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 4,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "old-owner-close": {
+          "ms": 3090,
+          "vacationCounters": {
+            "coreWrites": 1,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 3,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "new-without-staff": {
+          "ms": 1547,
+          "vacationCounters": {
+            "coreWrites": 1,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 2,
+            "numberCalls": 1,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "period-owner": {
+          "ms": 3071,
+          "vacationCounters": {
+            "coreWrites": 0,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 1,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "timing": {
+          "ms": 4464,
+          "vacationCounters": {
+            "coreWrites": 0,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 1,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "reconnect": {
+          "ms": 1933,
+          "vacationCounters": {
+            "coreWrites": 0,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 3,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "actor-command-0": {
+          "ms": 1632,
+          "vacationCounters": {
+            "coreWrites": 0,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 1,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "actor-command-31": {
+          "ms": 962,
+          "vacationCounters": {
+            "coreWrites": 0,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 1,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "edit-right-reset": {
+          "ms": 1330,
+          "vacationCounters": {
+            "coreWrites": 0,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 3,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "temporary-command": {
+          "ms": 989,
+          "vacationCounters": {
+            "coreWrites": 1,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 2,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "refused-after-commit": {
+          "ms": 2362,
+          "vacationCounters": {
+            "coreWrites": 1,
+            "signWrites": 1,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 3,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "lost-independent-read": {
+          "ms": 3012,
+          "vacationCounters": {
+            "coreWrites": 1,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 3,
+            "numberCalls": 1,
+            "replacementWrites": 2,
+            "attempts": 2,
+            "messageReads": 0
+          }
+        },
+        "lost-after-open": {
+          "ms": 1799,
+          "vacationCounters": {
+            "coreWrites": 0,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 3,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "lost-modal-signal": {
+          "ms": 1121,
+          "vacationCounters": {
+            "coreWrites": 0,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 1,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "lost-reconnect-hidden": {
+          "ms": 895,
+          "vacationCounters": {
+            "coreWrites": 0,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 1,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "lost-reconnect-user": {
+          "ms": 806,
+          "vacationCounters": {
+            "coreWrites": 0,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 1,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "lost-reconnect-new-user": {
+          "ms": 802,
+          "vacationCounters": {
+            "coreWrites": 0,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 1,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "visibility-temporary": {
+          "ms": 1027,
+          "vacationCounters": {
+            "coreWrites": 0,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 1,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "lost-update-copy": {
+          "ms": 3680,
+          "vacationCounters": {
+            "coreWrites": 1,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 4,
+            "numberCalls": 1,
+            "replacementWrites": 1,
+            "attempts": 2,
+            "messageReads": 0
+          }
+        },
+        "post-save-cancel": {
+          "ms": 1746,
+          "vacationCounters": {
+            "coreWrites": 1,
+            "signWrites": 1,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 2,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "post-save-finish": {
+          "ms": 1434,
+          "vacationCounters": {
+            "coreWrites": 1,
+            "signWrites": 2,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 3,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "lost-signature": {
+          "ms": 1649,
+          "vacationCounters": {
+            "coreWrites": 1,
+            "signWrites": 1,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 1,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "unknown-reconnect-reload": {
+          "ms": 2645,
+          "vacationCounters": {
+            "coreWrites": 1,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 2,
+            "numberCalls": 1,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "foreign-event": {
+          "ms": 1823,
+          "vacationCounters": {
+            "coreWrites": 0,
+            "signWrites": 1,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 2,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "compare-archive": {
+          "ms": 2838,
+          "vacationCounters": {
+            "coreWrites": 1,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 3,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "client-zone": {
+          "ms": 1358,
+          "vacationCounters": {
+            "coreWrites": 0,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 4,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 3
+          }
+        },
+        "calendar-organization": {
+          "ms": 6498,
+          "vacationCounters": {
+            "coreWrites": 0,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 1,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "period-limits": {
+          "ms": 5631,
+          "vacationCounters": {
+            "coreWrites": 0,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 4,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "independent-cancel": {
+          "ms": 3259,
+          "vacationCounters": {
+            "coreWrites": 1,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 4,
+            "numberCalls": 1,
+            "replacementWrites": 1,
+            "attempts": 1,
+            "messageReads": 0
+          }
+        },
+        "links": {
+          "ms": 2810,
+          "vacationCounters": {
+            "coreWrites": 0,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 1,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "stale-external": {
+          "ms": 3249,
+          "vacationCounters": {
+            "coreWrites": 0,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 1,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "drag": {
+          "ms": 3108,
+          "vacationCounters": {
+            "coreWrites": 0,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 1,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        }
+      },
+      "workOrderTransport": [
+        "work-transport |0|assignments/7/10,services/7/10,services/8/10 owner-revision 3",
+        "work-transport |0|assignments/7/10,services/7/10,services/8/10 owner-revision 4",
+        "work-transport |0|assignments/7/10,services/7/10,services/8/10 owner-revision 3",
+        "work-transport Заявление owner-revision 10",
+        "work-transport Заявление owner-revision 10",
+        "work-transport Заявление owner-revision 10",
+        "work-transport |0|assignments/7/10,services/7/10,services/8/10 owner-revision 2",
+        "work-transport services.Update|1|assignments/7/10,services/7/11,services/8/10 owner-revision 6",
+        "work-transport |0|assignments/7/10,services/7/10,services/8/10 owner-revision 1",
+        "work-transport services.Update|1|assignments/7/10,services/7/11,services/8/10 owner-revision 3",
+        "work-transport services.Update|1|assignments/7/10,services/7/11,services/8/10 owner-revision 4",
+        "work-transport services.Update|1|assignments/7/10,services/7/11,services/8/10 owner-revision 4",
+        "work-transport services.Update|1|assignments/7/10,services/7/11,services/8/10 owner-revision 4"
+      ],
+      "geometry": {
+        "1920": {
+          "row": [
+            470.5,
+            470.5,
+            470.5,
+            470.5
+          ],
+          "frame": 1904,
+          "form": 1904,
+          "title": "14px",
+          "right": 6.103515625e-05,
+          "dy": 0,
+          "select": 800,
+          "number": 256,
+          "overflow": 0
+        },
+        "1155": {
+          "row": [
+            470.5,
+            470.5,
+            470.5,
+            470.5
+          ],
+          "frame": 1139,
+          "form": 1139,
+          "title": "14px",
+          "right": 0,
+          "dy": 0,
+          "select": 800,
+          "number": 256,
+          "overflow": 0
+        },
+        "651": {
+          "row": [
+            496.5,
+            496.5,
+            496.5,
+            565.5
+          ],
+          "frame": 635,
+          "form": 635,
+          "title": "14px",
+          "right": 0,
+          "dy": 26,
+          "select": 593,
+          "number": 256,
+          "overflow": 0
+        },
+        "650": {
+          "row": [
+            519,
+            519,
+            519,
+            588
+          ],
+          "frame": 634,
+          "form": 634,
+          "title": "14px",
+          "right": 0,
+          "dy": 26,
+          "select": 592,
+          "number": 256,
+          "overflow": 0
+        },
+        "480": {
+          "row": [
+            613.5,
+            613.5,
+            682.5,
+            682.5
+          ],
+          "frame": 464,
+          "form": 464,
+          "title": "14px",
+          "right": 1.52587890625e-05,
+          "dy": 26,
+          "select": 438,
+          "number": 256,
+          "overflow": 0
+        },
+        "390": {
+          "row": [
+            634.5,
+            634.5,
+            724.5,
+            724.5
+          ],
+          "frame": 374,
+          "form": 374,
+          "title": "14px",
+          "right": 1.52587890625e-05,
+          "dy": 26,
+          "select": 348,
+          "number": 256,
+          "overflow": 0
+        },
+        "320": {
+          "row": [
+            656.5,
+            725.5,
+            794.5,
+            863.5
+          ],
+          "frame": 304,
+          "form": 304,
+          "title": "14px",
+          "right": 0,
+          "dy": 44,
+          "select": 278,
+          "number": 256,
+          "overflow": 0
+        }
+      }
+    },
+    "disabled": {
+      "logSha256": "e749427dc107cc779d3e8415be26e73c03c9fa6d58bd723a5e49a49765f6b7ca",
+      "passed": 5,
+      "errors": 0,
+      "tests": {
+        "draft-off": {
+          "ms": 4079,
+          "vacationCounters": {
+            "coreWrites": 1,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 4,
+            "numberCalls": 1,
+            "replacementWrites": 1,
+            "attempts": 1,
+            "messageReads": 0
+          }
+        },
+        "work-no-draft": {
+          "ms": 2034,
+          "vacationCounters": {
+            "coreWrites": 0,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 0,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "actor-command-0": {
+          "ms": 1939,
+          "vacationCounters": {
+            "coreWrites": 0,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 1,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "actor-command-31": {
+          "ms": 1303,
+          "vacationCounters": {
+            "coreWrites": 0,
+            "signWrites": 0,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 1,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        },
+        "refused-after-commit": {
+          "ms": 2558,
+          "vacationCounters": {
+            "coreWrites": 1,
+            "signWrites": 1,
+            "deletes": 0,
+            "descriptionWrites": 0,
+            "reads": 3,
+            "numberCalls": 0,
+            "replacementWrites": 0,
+            "attempts": 0,
+            "messageReads": 0
+          }
+        }
+      },
+      "workOrderTransport": [
+        "work-transport |0|assignments/7/10,services/7/10,services/8/10 owner-revision 0"
+      ],
+      "geometry": {}
+    }
+  },
+  "DV18": [
+    "DV18 without=174 with=221 example=47 files=16",
+    "Before 2006 462326250f829f128d2730981a890410ae0e2459977ec933efb3a6195a7d15d1",
+    "After 2006 462326250f829f128d2730981a890410ae0e2459977ec933efb3a6195a7d15d1"
+  ],
+  "evidenceSha256": {
+    "vacation-recovery-1.png": "6287c932520a6cb23f4c1ae6837ace8d3ce9fdaf6d5ae40b7e1d4eb1ba27d901",
+    "work-unknown-1.png": "0934f5365bc0d7266a30c3772af34f8924fda35ebf1174d2a86b975873a7f237",
+    "work-filter.png": "f19ca3a3290b24cce3207991dbb3541d8cffc0735545d0da7612ad651ed4e4c1",
+    "work-restored.png": "cb19aebbe8136b7ca6acd121487ace803b482c29811431a086dc1b276aa25cd6",
+    "work-reset.png": "344536f0e85015c133f70497006faf615a2fa3ec83f767d69348fefc0d8b3c0f",
+    "work-sign-reason.png": "b5a28f9c07bb11e55c74b355a7cb63463429e9425ed9eb2290769a0c2bd601f8",
+    "refused-after-commit.png": "d2a7670500c1def6184d6fdcf20ffa6f704d7042b2df68fad9d73b9edcfd1554",
+    "retry-signature.png": "3fc161ed259251a7cf329b48a34e5f157bc18ca7be7cc119306c046c580952a5",
+    "work-print.png": "5d132b1d99ca164cd498fc261d5f9c7c6d5f612314e05f036359bc05fd519d2a",
+    "paper-messages.png": "84d28e98bd49a6eef1fd7a4fa59131b0571e3d38ac0d8c80d32f3820ef8fc130",
+    "new-owner-narrow.png": "71e5ce95b5fef9e6fbe3b6ea45d19d35502b2163ff05f1c3811de863f627d55a"
+  }
+}
