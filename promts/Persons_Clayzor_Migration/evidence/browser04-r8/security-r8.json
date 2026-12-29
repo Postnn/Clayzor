@@ -1,0 +1,36 @@
+{
+  "seededVerification": {
+    "start": "2026-12-29T13:38:45+03:00",
+    "end": "2026-12-29T13:41:09+03:00",
+    "browserRuns": 10,
+    "event4625Count": 0,
+    "event4740Count": 0,
+    "passwordCacheConfirmedRuns": 10,
+    "chromeStoppedRuns": 10,
+    "gracefulCloseConfirmedRuns": 10,
+    "postflightCompletedRuns": 10,
+    "backgroundOperationsPendingZeroRuns": 10,
+    "remainingTestProfileProcesses": 0
+  },
+  "processSafety": {
+    "exactNormalizedProfileArgument": true,
+    "forcedTaskkillDisabled": true,
+    "browserExitCodeChecked": true,
+    "browserCloseErrorChecked": true,
+    "differentCreationDatesChecked": true,
+    "stubTests": "21/21 PASS",
+    "runnerLifecycleStubTests": "15/15 PASS",
+    "printModelTests": "12/12 PASS",
+    "isolationTests": "21/21 PASS"
+  },
+  "evidenceBinding": {
+    "uniqueRunIds": 10,
+    "runIdsMatchedInsideTheirTrxResults": 10,
+    "executionIntervalsMatchedToTrx": 10,
+    "scenarioActionSteps": 231,
+    "scenarioStepsMatched": 231,
+    "scenarioSha256Matched": 10,
+    "copyMtimeUsed": false,
+    "allowRestoredFlag": false
+  }
+}

@@ -75,7 +75,7 @@ export async function stopOwnedChrome({ browser, browserExitPromise, profile, gr
   const evidence = { chromePid: browser.pid, taskkillExitCode: null, taskkillError: null,
     gracefulStopAttempted: false, gracefulStopSucceeded: false, gracefulStopError: null,
     descendantStops: [], stalePidsSkipped: [], ownerValidationErrors: [], terminationErrors: [],
-    chromeExitCode: null, chromeSignal: null, chromeError: null,
+    chromeExited: false, chromeExitCode: null, chromeSignal: null, chromeError: null,
     chromeStopped: false, profileChromeProcessIds: [], profileQueryError: null };
   if (gracefulClose) {
     evidence.gracefulStopAttempted = true;
@@ -126,9 +126,15 @@ export async function stopOwnedChrome({ browser, browserExitPromise, profile, gr
   if (initial.entries.length && !evidence.gracefulStopSucceeded)
     evidence.ownerValidationErrors.push('Принадлежность процессов конкретному запуску не подтверждена; taskkill отключён');
   const exit = await waitImpl(browserExitPromise, 15000);
+  evidence.chromeExited = exit?.chromeExited === true;
   evidence.chromeExitCode = exit?.chromeExitCode ?? null;
   evidence.chromeSignal = exit?.chromeSignal ?? null;
   evidence.chromeError = exit?.chromeError ?? null;
+  if (!evidence.chromeExited) evidence.terminationErrors.push('Выход Chrome не подтверждён');
+  if (evidence.chromeExitCode !== null && evidence.chromeExitCode !== 0)
+    evidence.terminationErrors.push(`Chrome exit ${evidence.chromeExitCode}`);
+  if (evidence.chromeSignal !== null) evidence.terminationErrors.push(`Chrome signal ${evidence.chromeSignal}`);
+  if (!evidence.gracefulStopSucceeded) evidence.terminationErrors.push('Browser.close не подтверждён');
   const final = inventory();
   recordInventoryError(final);
   evidence.profileChromeProcessIds = final.entries.map(item => item.id);
@@ -137,7 +143,8 @@ export async function stopOwnedChrome({ browser, browserExitPromise, profile, gr
   if (final.entries.length)
     evidence.terminationErrors.push('Остались процессы временного профиля; taskkill отключён');
   evidence.profileQueryError = evidence.ownerValidationErrors.join('; ') || null;
-  evidence.chromeStopped = exit?.chromeExited === true && evidence.profileChromeProcessIds.length === 0 &&
+  evidence.chromeStopped = evidence.chromeExited && evidence.chromeExitCode === 0 && evidence.chromeSignal === null &&
+    evidence.gracefulStopSucceeded && evidence.profileChromeProcessIds.length === 0 &&
     !evidence.profileQueryError && evidence.terminationErrors.length === 0 && !evidence.chromeError;
   evidence.stopFailure = !evidence.chromeStopped;
   return evidence;

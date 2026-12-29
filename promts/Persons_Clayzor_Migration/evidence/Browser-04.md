@@ -288,3 +288,27 @@ Process-stub: **13/13 PASS**. Разбирается Windows-командная 
 Targeted .NET **100/100 PASS**. Persons UI: contract **114/114**, Node **90/90**, .NET **14/14**; shared Node **54/54**, scan `errors=0, review=0`. Release `Clayzor.sln`: **0 ошибок**, 99 предупреждений; 198 вхождений `CS0162=2`, `NU1902=30`, `NU1903=166`, совпадает с R6 при той же команде. Общая регрессия: **4839 passed / 11 failed / 5 skipped**; имена и причины 11 прежних Link/Natural и 5 пропусков совпадают с R6, добавлены шесть новых успешных isolation-проверок. `verify.py`: 63 задания, 219 критериев, 1003 ссылки; `verify_tests.py`: **19/19**.
 
 Финальная проверка: **EVIDENCE OK methods=10 json=10 manifest=35**, sanitizer **CLEAN**. Независимые read-only ревью нашли и закрыли контрпримеры process cleanup, parser, timeout, single-flight, focus probe и verifier; финальная сверка пакета несоответствий не нашла. Физическая печать, реальные БД/записи, IIS, merge и следующий этап миграции Persons не выполнялись. VERIFIED остаётся за независимой приёмкой.
+
+# Browser 04 R8 · исправление независимой приёмки R7 · #168
+
+Дата: 29.12.2026. Общая база: Clayzor `baf9977a4d05d11bededa74443b553c5857e1860`, Persons `241eba8fa313bbf31bcc6d3d26ea543127c3ded2`, Controls.Tests `a61d5506700044d9452138e8519d3725d48b832c`. Опубликованные модули R8: Persons `a696482c5add6a17eae4c2afbfe1cf67574ad6e6`, Controls.Tests `f2793a7f4f0da63c5eb7d99df7b90fec26a4bc73`; Controls остаётся `aeaa3a2abb4fa34990286c2bc6f150772df9db15`. Принятые P1, preview 21, Enter и адресный OPEN сохранены.
+
+## Результаты R8-01–R8-05
+
+- **R8-01 · FIXED.** Успешная остановка теперь требует фактический выход 0 без сигнала/ошибок, успешный `Browser.close` и пустой профиль. `chromeExited` отделён от общего результата. Выход 255 и исключение close при выходе 0 воспроизведены до FAIL и исправлены; коды подаются через `browserExitPromise`. PID reuse проверен двумя разными CreationDate. Process-stub **21/21**, принудительного taskkill нет.
+- **R8-02 · FIXED.** Первичная ошибка атомарно записывается до диагностики и очистки с runId/scenario/stage; файл читается до разблокировки evaluate и после внешнего Kill. Поздняя запись не перезаписывает финальную. Kill/capture и pipe ограничены, ошибки задач собираются последовательно. Cleanup с игнорируемым abort не запускает зависимые шаги, профиль удаляется только после подтверждённой остановки, EBUSY exhaustion — FAIL. Runner **15/15**, C# isolation **21/21**.
+- **R8-03 · FIXED.** Каждая печать использует отдельный iframe и его `contentWindow.afterprint`. Отмена A и позднее событие A не достигают B. Модель **12/12**: late A и отсутствие A, обычная очередь, cancel/Dispose, native error, plain print и независимый ClayGrid. В Chrome late A после SPA-смены лица доставлено до PDF B, затем A2→cancel→B2 без события A2 завершается штатно. PDF B имеет 2 страницы A4 без UNIQUE-A-MARKER.
+- **R8-04 · FIXED.** Shift действительно использует CDP modifier 8. Четыре самостоятельных перехода — Tab и Shift+Tab в каждом цветовом режиме — сохраняют начало, направление, идентичность целевой команды, matchMedia, рамку и фон. Другая видимая кнопка панели фокусируется и отклоняется тем же предикатом; отсутствие рамки и равный фону цвет тоже отклоняются. Стили восстанавливаются.
+- **R8-05 · FIXED.** Обязательны preflight и поля всех стадий, включая requiredTransports/blockedTransports. В StdOut своего результата TRX записаны runId и SHA-256 фактически прочитанного сценария. Подмена Shift+Tab на Tab, uppercase runId, completed с открытыми соединениями и отсутствие preflight отклоняются. `verify_tests.py` **25/25**.
+
+## Финальный прогон и первичные сбои
+
+Финал 13:38:45–13:41:09 +03:00: **10/10 PASS, 231 action-шаг**. Каждый JSON связан со своим методом TRX по runId, интервалу и SHA-256 сценария. Во всех 10 `final.isolated=true`, 40 наблюдений, pending=0, graceful close, password cache `false/string`; оставшихся процессов 0, события 4625/4740 — 0. Четыре PDF непустые: короткий один лист A4, остальные по два.
+
+Отдельный `browser04-r8-primary-failures/` содержит 8 файлов: исходные process-stub FAIL для 255/close error, модель R7 cancel→B→late A с `0/0/0`, первичный браузерный TRX 8/10 и failure JSON B04-01/B04-04 с внешним postflight. Финальные результаты этими сбоями не подменены.
+
+## Проверки и публикация
+
+Targeted .NET **103/103 PASS**. Persons UI: contract **114/114**, Node **101/101**, .NET **14/14**; shared Node **54/54**, scan `errors=0, review=0`. Release `Clayzor.sln`: **0 ошибок**, 99 предупреждений; 198 вхождений `CS0162=2`, `NU1902=30`, `NU1903=166`, совпадает с R7. Общая регрессия: **4842 passed / 11 failed / 5 skipped**; имена и причины прежних 11 падений и 5 пропусков совпадают с R7, добавлены три новых успешных isolation-проверки. `verify.py`: 63 задания, 219 критериев, 1003 ссылки; `verify_tests.py`: **25/25**.
+
+Финальный verifier: **EVIDENCE OK methods=10 json=10 manifest=33**, sanitizer **CLEAN**. Внутренние ревью всех пяти пунктов выявили контрпримеры process status, late rename, cleanup errors, PDF target и Shift modifier; они устранены до финального прогона. Физическая печать, реальные БД/записи, IIS, merge и следующий этап миграции Persons не выполнялись. VERIFIED остаётся за независимой приёмкой.

@@ -77,12 +77,28 @@ class VerifyBrowser04EvidenceTests(unittest.TestCase):
         self.run_ids = [f"00000000-0000-4000-8000-{index:012d}" for index in range(10)]
         self.write_fixture()
 
+    @staticmethod
+    def stage(completed, connection_attempts=2, open_connections=0):
+        return {
+            "isolated": True, "requiredTransports": True,
+            "transport": "Browser04GuardedConnection(ScriptedConnection)",
+            "transportTypes": ["Browser04GuardedConnection"], "recipientPolicy": "loopback-only",
+            "serverSettings": "in-memory", "backgroundOperations": list(range(11)),
+            "backgroundOperationsPending": 0, "loggingProviders": ["ConsoleLoggerProvider"],
+            "openConnections": open_connections, "openConnectionsAtSeal": 0,
+            "forcedConnectionCloses": 0, "connectionAttempts": connection_attempts,
+            "preferenceLoads": 0, "preferenceSaves": 0, "postflightCompleted": completed,
+            "unknownCommands": [], "blockedTransports": []
+        }
+
     def write_fixture(self):
         run = ET.Element("TestRun")
         ET.SubElement(run, "Times", start="2026-12-29T00:00:00+00:00",
                       finish="2026-12-29T01:00:00+00:00")
         results = ET.SubElement(run, "Results")
         definitions = ET.SubElement(run, "TestDefinitions")
+        scenario_text = json.dumps([{"key": "Tab", "shift": True}])
+        scenario_digest = hashlib.sha256(scenario_text.encode("utf-8")).hexdigest()
         for index, (method, name) in enumerate(browser04_evidence.METHODS.items()):
             test_id = f"test-{index}"
             start = f"2026-12-29T00:{index:02d}:00+00:00"
@@ -90,34 +106,34 @@ class VerifyBrowser04EvidenceTests(unittest.TestCase):
             result = ET.SubElement(results, "UnitTestResult", testId=test_id, testName=method,
                                    outcome="Passed", startTime=start, endTime=finish)
             output = ET.SubElement(result, "Output")
-            ET.SubElement(output, "StdOut").text = f"Browser04-RunId: {self.run_ids[index]}"
+            ET.SubElement(output, "StdOut").text = (f"Browser04-RunId: {self.run_ids[index]}\n"
+                f"Browser04-ScenarioSha256: {self.run_ids[index]} {scenario_digest}")
             definition = ET.SubElement(definitions, "UnitTest", id=test_id)
             ET.SubElement(definition, "TestMethod", name=method)
             data = {
                 "execution": {
                     "runId": self.run_ids[index],
                     "scenario": Path(name).stem,
+                    "scenarioSha256": scenario_digest,
                     "startedAt": f"2026-12-29T00:{index:02d}:05+00:00",
                     "finishedAt": f"2026-12-29T00:{index:02d}:10+00:00",
                 },
-                "steps": [{"step": 1, "action": "wait", "result": "PASS"}],
+                "steps": [{"step": 1, "action": "key", "result": "PASS"}],
                 "exceptions": [],
                 "networkFailures": [],
                 "isolation": {
-                    "seal": {"postflightCompleted": False, "isolated": True},
-                    "postflight": {"postflightCompleted": True, "isolated": True,
-                                   "openConnections": 0, "backgroundOperationsPending": 0},
-                    "final": {"postflightCompleted": True, "isolated": True, "openConnections": 0,
-                              "backgroundOperationsPending": 0},
+                    "preflight": self.stage(False, connection_attempts=0),
+                    "seal": self.stage(False, open_connections=2),
+                    "postflight": self.stage(True),
+                    "final": self.stage(True),
                     "observations": [
-                        *[{"phase": "sealed", "snapshot": {"postflightCompleted": False, "isolated": True,
-                            "openConnections": 2, "backgroundOperationsPending": 0}} for _ in range(20)],
-                        *[{"phase": "completed", "snapshot": {"postflightCompleted": True, "isolated": True,
-                            "openConnections": 0, "backgroundOperationsPending": 0}} for _ in range(20)]
+                        *[{"phase": "sealed", "snapshot": self.stage(False, open_connections=2)} for _ in range(20)],
+                        *[{"phase": "completed", "snapshot": self.stage(True)} for _ in range(20)]
                     ],
                     "stopEvidence": {"profileQueryError": None, "taskkillError": None,
                                      "taskkillExitCode": None, "ownerValidationErrors": [], "descendantStops": [],
                                      "terminationErrors": [], "chromeStopped": True, "stopFailure": False,
+                                     "chromeExited": True,
                                      "chromeError": None, "chromeExitCode": 0,
                                      "gracefulStopAttempted": True, "gracefulStopSucceeded": True,
                                      "gracefulStopError": None, "profileChromeProcessIds": []},
@@ -126,8 +142,8 @@ class VerifyBrowser04EvidenceTests(unittest.TestCase):
                 },
             }
             (self.evidence / name).write_text(json.dumps(data), encoding="utf-8")
-            scenario = self.root / f"browser04-r7-{Path(name).stem.split('-', 1)[1]}.json"
-            scenario.write_text(json.dumps([{"wait": "true"}]), encoding="utf-8")
+            scenario = self.root / f"browser04-r8-{Path(name).stem.split('-', 1)[1]}.json"
+            scenario.write_text(scenario_text, encoding="utf-8")
         ET.ElementTree(run).write(self.trx, encoding="utf-8", xml_declaration=True)
         self.write_manifest()
 
@@ -237,6 +253,61 @@ class VerifyBrowser04EvidenceTests(unittest.TestCase):
     def test_unlisted_log_is_rejected(self):
         (self.evidence / "untracked.log").write_text("unexpected", encoding="utf-8")
         with self.assertRaisesRegex(AssertionError, "Манифест не совпадает с каталогом"):
+            browser04_evidence.verify(self.evidence, self.trx)
+
+    def test_missing_or_non_isolated_preflight_is_rejected(self):
+        mutations = [
+            lambda data: data["isolation"].pop("preflight"),
+            lambda data: data["isolation"]["preflight"].update(isolated=False),
+            lambda data: data["isolation"]["preflight"].update(requiredTransports=False),
+            lambda data: data["isolation"]["preflight"].update(blockedTransports=["blocked"])
+        ]
+        for mutation in mutations:
+            with self.subTest(mutation=mutation):
+                self.write_fixture()
+                self.update_json("b0402-enter.json", mutation)
+                with self.assertRaises(AssertionError):
+                    browser04_evidence.verify(self.evidence, self.trx)
+
+    def test_final_required_transports_and_blocked_transports_are_rejected(self):
+        for field, value in [("requiredTransports", False), ("blockedTransports", ["blocked"])]:
+            with self.subTest(field=field):
+                self.write_fixture()
+                self.update_json("b0402-enter.json", lambda data: data["isolation"]["final"].update(
+                    **{field: value}))
+                with self.assertRaises(AssertionError):
+                    browser04_evidence.verify(self.evidence, self.trx)
+
+    def test_shift_tab_to_tab_replacement_is_rejected(self):
+        scenario = self.root / "browser04-r8-enter.json"
+        scenario.write_text(json.dumps([{"key": "Tab"}]), encoding="utf-8")
+        with self.assertRaisesRegex(AssertionError, "SHA-256 не совпадает"):
+            browser04_evidence.verify(self.evidence, self.trx)
+        digest = hashlib.sha256(scenario.read_bytes()).hexdigest()
+        self.update_json("b0402-enter.json", lambda data: data["execution"].update(scenarioSha256=digest))
+        with self.assertRaisesRegex(AssertionError, "не привязан к runId в TRX"):
+            browser04_evidence.verify(self.evidence, self.trx)
+
+    def test_missing_scenario_hash_in_trx_is_rejected(self):
+        root = ET.parse(self.trx).getroot()
+        for result in root.findall(".//{*}UnitTestResult"):
+            if result.get("testName") == "B0402NativeEnterOpensMenuOnce":
+                stdout = result.find("{*}Output/{*}StdOut")
+                stdout.text = stdout.text.splitlines()[0]
+        ET.ElementTree(root).write(self.trx, encoding="utf-8", xml_declaration=True)
+        with self.assertRaisesRegex(AssertionError, "не привязан к runId в TRX"):
+            browser04_evidence.verify(self.evidence, self.trx)
+
+    def test_uppercase_run_id_is_rejected(self):
+        self.update_json("b0402-enter.json", lambda data: data["execution"].update(
+            runId="AAAAAAAA-AAAA-4AAA-8AAA-AAAAAAAAAAAA"))
+        with self.assertRaises(AssertionError):
+            browser04_evidence.verify(self.evidence, self.trx)
+
+    def test_completed_observation_with_open_connections_is_rejected(self):
+        self.update_json("b0402-enter.json", lambda data: data["isolation"]["observations"][20]["snapshot"].update(
+            openConnections=1))
+        with self.assertRaises(AssertionError):
             browser04_evidence.verify(self.evidence, self.trx)
 
     def test_manifest_cannot_hash_another_directory(self):

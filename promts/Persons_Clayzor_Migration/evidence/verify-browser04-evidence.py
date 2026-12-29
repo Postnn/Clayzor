@@ -7,6 +7,7 @@ from datetime import datetime
 import hashlib
 import json
 from pathlib import Path
+import re
 import uuid
 import xml.etree.ElementTree as ET
 
@@ -29,6 +30,27 @@ def timestamp(value: str | None, label: str) -> datetime:
     parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
     assert parsed.tzinfo is not None, f"Время без часового пояса: {label}"
     return parsed
+
+
+def check_stage(snapshot, label: str, completed: bool, allow_open: bool, final: bool = False) -> None:
+    assert isinstance(snapshot, dict), f"Нет снимка изоляции: {label}"
+    assert snapshot.get("isolated") is True and snapshot.get("requiredTransports") is True, label
+    assert snapshot.get("transport") == "Browser04GuardedConnection(ScriptedConnection)", label
+    assert snapshot.get("recipientPolicy") == "loopback-only" and snapshot.get("serverSettings") == "in-memory", label
+    assert isinstance(snapshot.get("backgroundOperations"), list) and len(snapshot["backgroundOperations"]) == 11, label
+    assert snapshot.get("transportTypes") == ["Browser04GuardedConnection"], label
+    assert snapshot.get("loggingProviders") == ["ConsoleLoggerProvider"], label
+    assert snapshot.get("unknownCommands") == [] and snapshot.get("blockedTransports") == [], label
+    assert "realSqlConnections" not in snapshot and "realRecipientCalls" not in snapshot, label
+    for field in ["backgroundOperationsPending", "openConnectionsAtSeal", "forcedConnectionCloses",
+                  "connectionAttempts", "preferenceLoads", "preferenceSaves"]:
+        assert type(snapshot.get(field)) is int and snapshot[field] >= 0, f"{label}.{field}"
+    assert type(snapshot.get("openConnections")) is int and snapshot["openConnections"] >= 0, label
+    assert snapshot.get("postflightCompleted") is completed, label
+    if completed or not allow_open or final:
+        assert snapshot["openConnections"] == 0, label
+    if final:
+        assert snapshot["backgroundOperationsPending"] == 0 and snapshot["connectionAttempts"] >= 1, label
 
 
 def verify(evidence: Path, trx: Path) -> tuple[int, int]:
@@ -76,7 +98,7 @@ def verify(evidence: Path, trx: Path) -> tuple[int, int]:
         data = json.loads(path.read_text(encoding="utf-8"))
         execution = data["execution"]
         run_id = execution["runId"]
-        assert str(uuid.UUID(run_id)) == run_id.lower(), f"Недопустимый runId: {name}"
+        assert run_id == str(uuid.UUID(run_id)), f"Недопустимый runId: {name}"
         assert run_id not in run_ids, f"Повторный runId: {run_id}"
         run_ids.add(run_id)
         assert execution["scenario"] == path.stem, f"Другой сценарий execution: {name}"
@@ -88,9 +110,15 @@ def verify(evidence: Path, trx: Path) -> tuple[int, int]:
         assert run_start <= test_start <= started <= finished <= test_finish <= run_finish, \
             f"JSON не принадлежит результату TRX: {name}"
         stdout = result.find("{*}Output/{*}StdOut")
-        assert stdout is not None and f"Browser04-RunId: {run_id}" in (stdout.text or ""), \
-            f"runId не принадлежит результату TRX: {name}"
-        scenario_path = evidence.parent / f"browser04-r7-{path.stem.split('-', 1)[1]}.json"
+        stdout_lines = [] if stdout is None else (stdout.text or "").splitlines()
+        assert f"Browser04-RunId: {run_id}" in stdout_lines, f"runId не принадлежит результату TRX: {name}"
+        scenario_path = evidence.parent / f"browser04-r8-{path.stem.split('-', 1)[1]}.json"
+        scenario_digest = execution.get("scenarioSha256")
+        assert isinstance(scenario_digest, str) and re.fullmatch(r"[0-9a-f]{64}", scenario_digest), name
+        published_digest = hashlib.sha256(scenario_path.read_bytes()).hexdigest()
+        assert scenario_digest == published_digest, f"SHA-256 не совпадает с опубликованным сценарием: {name}"
+        assert f"Browser04-ScenarioSha256: {run_id} {scenario_digest}" in stdout_lines, \
+            f"SHA-256 сценария не привязан к runId в TRX: {name}"
         scenario = json.loads(scenario_path.read_text(encoding="utf-8"))
         action_steps = [step for step in data["steps"] if "action" in step]
         assert len(action_steps) == len(scenario), f"Число шагов сценария не совпадает: {name}"
@@ -108,6 +136,10 @@ def verify(evidence: Path, trx: Path) -> tuple[int, int]:
         postflight = isolation["postflight"]
         observations = isolation["observations"]
         stop = isolation["stopEvidence"]
+        check_stage(isolation.get("preflight"), name, completed=False, allow_open=False)
+        check_stage(seal, name, completed=False, allow_open=True)
+        check_stage(postflight, name, completed=True, allow_open=False)
+        check_stage(final, name, completed=True, allow_open=False, final=True)
         assert seal["postflightCompleted"] is False and seal["isolated"] is True, name
         assert postflight["postflightCompleted"] is True and postflight["isolated"] is True, name
         assert type(postflight["openConnections"]) is int and postflight["openConnections"] == 0, name
@@ -117,10 +149,11 @@ def verify(evidence: Path, trx: Path) -> tuple[int, int]:
             phase = "sealed" if index < 20 else "completed"
             snapshot = observation["snapshot"]
             assert observation["phase"] == phase, f"{name}: фаза наблюдения {index}"
+            check_stage(snapshot, name, completed=phase == "completed", allow_open=True)
             assert snapshot["postflightCompleted"] is (phase == "completed"), name
             assert snapshot["isolated"] is True, name
             assert type(snapshot["backgroundOperationsPending"]) is int and snapshot["backgroundOperationsPending"] == 0, name
-        assert stop["stopFailure"] is False and stop["chromeStopped"] is True, name
+        assert stop["stopFailure"] is False and stop["chromeStopped"] is True and stop["chromeExited"] is True, name
         assert stop["chromeError"] is None, name
         assert type(stop["chromeExitCode"]) is int and stop["chromeExitCode"] == 0, name
         assert stop["profileQueryError"] is None and stop["ownerValidationErrors"] == [], name

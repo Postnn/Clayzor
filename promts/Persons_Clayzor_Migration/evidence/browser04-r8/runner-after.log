@@ -1,0 +1,29 @@
+✔ empty page targets stop at the target deadline with bounded polls (0.8717ms)
+✔ hung target response is bounded and aborts the request (20.8108ms)
+✔ hung target JSON body is bounded and aborts the request (31.3688ms)
+✔ non-success HTTP and non-array targets fail fast (0.3532ms)
+✔ cleanup records stop and postflight errors while later measurements run (0.7912ms)
+✔ hanging cleanup step is bounded and later measurements still run (283.0097ms)
+✔ cleanup timeout aborts the previous step before postflight starts (141.231ms)
+Browser04 primary failure runId=11111111-1111-4111-8111-111111111111 scenario=stub-scenario stage=step: Error: PRIMARY_SENTINEL
+✔ primary failure JSON is readable before a blocked diagnostic finishes (18.3645ms)
+✔ external process termination cannot erase an already recorded primary failure (68.0459ms)
+✔ ignored abort skips dependent cleanup but keeps independent measurements (244.5746ms)
+✔ profile removal waits for confirmed Chrome stop and EBUSY exhaustion is an error (142.2901ms)
+✔ profile removal aborts during EBUSY backoff (31.7301ms)
+Browser04 primary failure runId=11111111-1111-4111-8111-111111111111 scenario=stub stage=step: Error: PRIMARY_SENTINEL
+✔ external abort preserves the first primary and exits through the bounded handler (4.794ms)
+Browser04 primary failure runId=11111111-1111-4111-8111-111111111111 scenario=stub stage=step: Error: PRIMARY_SENTINEL
+Не удалось записать [temp]\browser04-write-timeout-aRGkhm/stub-failure.json: Error: Failure evidence write timeout
+✔ primary evidence write timeout is bounded and does not replace the scenario error (27.9489ms)
+Browser04 primary failure runId=11111111-1111-4111-8111-111111111111 scenario=stub stage=step: Error: PRIMARY_SENTINEL
+Не удалось записать [temp]\browser04-late-write-AA7iU2/stub-failure.json: Error: Failure evidence write timeout
+✔ late primary write cannot overwrite a newer finalized failure (65.9991ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1140.4557
