@@ -130,6 +130,28 @@ class UiSession(unittest.TestCase):
         self.copy({**session.UI_PIN, **session.DOCUMENT_PIN})
         self.assertNotIn("CZ135-", self.fire("codex"))
 
+    def test_eighth_profile_is_atomic(self):
+        self.copy({**session.UI_PIN, **session.EDITOR_PIN, **session.DOCUMENT_PIN})
+        (self.root/"AGENTS.md").write_bytes((REPO/"AGENTS.md").read_bytes())
+        changed = [p for p, sha in session.EIGHTH_DOCUMENT_PIN.items() if session.DOCUMENT_PIN[p] != sha]
+        self.assertEqual(len(changed), 2)
+        old = {p: ("previous " + p).encode() for p in changed}
+        pins = dict(session.EIGHTH_DOCUMENT_PIN)
+        pins.update({p: hashlib.sha256(data).hexdigest() for p, data in old.items()})
+        with patch.object(session, "EIGHTH_DOCUMENT_PIN", pins):
+            for path, data in old.items():
+                (self.root/path).write_bytes(data)
+                with self.assertRaises(ValueError):
+                    session.session_context(self.root, "TEST")
+                self.copy([path])
+            for path, data in old.items():
+                (self.root/path).write_bytes(data)
+            with self.assertRaises(ValueError):
+                session.verified(self.root)
+            for client in session.CLIENTS:
+                marker = "CZ135-" + client.upper() + "-00000000"
+                self.assertTrue(session.session_context(self.root, marker).endswith(marker))
+
     def test_previous_document_release_is_all_or_nothing(self):
         self.copy({**session.UI_PIN, **session.EDITOR_PIN, **session.DOCUMENT_PIN})
         (self.root/"AGENTS.md").write_bytes((REPO/"AGENTS.md").read_bytes())

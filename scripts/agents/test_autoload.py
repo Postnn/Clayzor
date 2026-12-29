@@ -180,6 +180,7 @@ class AutoTests(unittest.TestCase):
             self.assertEqual(self.runtime.read_bytes(), b"custom")
 
     def test_update_chain_from_seventh_integration(self):
+        self.assertIn("e8f9dd8ecc0492b48ba10f4f410f826c9caac334b45c2e833f682afa8e44d825", setup.PREVIOUS)
         self.assertIn("50c8757970c453cb0e350bafbc8db4f2809c189c6d29eaa43bc6db6e7447929f", setup.PREVIOUS)
         self.assertEqual(sync.PINS, {**updater.HASHES, sync.BOTH: sync.UPDATER})
         for path, digest in sync.PINS.items():

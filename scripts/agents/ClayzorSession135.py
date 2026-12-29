@@ -98,13 +98,18 @@ PREVIOUS_DOCUMENT_PIN = {
     ".agents/skills/clayzor-document-forms/references/signatures.md": "630ba0e96981124df82f48944f01b7e5688fe59f8e8c507a1b419242e4067fb6",
     ".agents/skills/clayzor-document-forms/references/workflow.md": "708034f72d808f96637ff1be82dca2c440a24236d5746bb1a35fecd8bf3f860d",
 }
-DOCUMENT_PIN = {
+EIGHTH_DOCUMENT_PIN = {
     **PREVIOUS_DOCUMENT_PIN,
     ".agents/skills/clayzor-document-forms/SKILL.md": "b43a4eb5111ba334257d46eaa4d7b0b371017596132591bb27169ac5a1fee7f8",
     ".agents/skills/clayzor-document-forms/references/acceptance.md": "40ceedcacb61677b11dd7663d2113099f8b4ee0b2ac705233849fa2751c1e885",
     ".agents/skills/clayzor-document-forms/references/implementation.md": "dd843d2cc4c53f42d52a46a514c108eeedf3584d25666c2e63f003bf339a7f4e",
     ".agents/skills/clayzor-document-forms/references/sections.md": "d9a1793edc0ef8270699f161114b8a7768067c10a2dde571ed299bc39628dcbd",
     ".agents/skills/clayzor-document-forms/references/signatures.md": "9b0afb2650707aec67f355dffeb81810ea645bd431c651166cd05a0efdeb9d94",
+}
+DOCUMENT_PIN = {
+    **EIGHTH_DOCUMENT_PIN,
+    ".agents/skills/clayzor-document-forms/references/families.md": "de44baa84c474a798972b5caff1af44f5bf5d821eb1a42ab5a0867b0317ae5ab",
+    ".agents/skills/clayzor-document-forms/references/implementation.md": "506d237049fc4fb5b9c5a8f11ffaa11a86d82050c8c9e483d2d796d4d16eaffe",
 }
 # Before SessionStart supported documents, Vacation shipped six files for manual reading.
 VACATION_PIN = {rel: sha for rel, sha in PREVIOUS_DOCUMENT_PIN.items()
@@ -164,7 +169,7 @@ PRE_DIALOG_EDITOR = "f16939740ea07a8b791104a9f0830066d16180d8aec1b5d068d6fc9dd44
 
 
 def verified(root, *, version=CURRENT, legacy=False, previous_editor=False, previous_table=False,
-             previous_documents=False, vacation=False):
+             previous_documents=False, eighth_documents=False, vacation=False):
     pins = active_pins(root)
     require(version in (CURRENT, "1.1", "1"), "Unknown release")
     if version != CURRENT:
@@ -178,6 +183,9 @@ def verified(root, *, version=CURRENT, legacy=False, previous_editor=False, prev
     require(rules.is_file() and regular(rules) and rules.resolve() == rules, "AGENTS.md")
     document = DOCUMENT_DIR + "/SKILL.md" in pins
     require(rules.stat().st_size <= 256 * 1024, "AGENTS.md")
+    if eighth_documents:
+        require(document and not vacation and not previous_documents, DOCUMENT_DIR)
+        pins = {**PIN, **UI_PIN, **EDITOR_PIN, **EIGHTH_DOCUMENT_PIN}
     if previous_documents:
         require(document and not vacation, DOCUMENT_DIR)
         pins = {**PIN, **UI_PIN, **EDITOR_PIN, **PREVIOUS_DOCUMENT_PIN}
@@ -278,6 +286,10 @@ def session_context(root, code):
         if os.path.lexists(root / DOCUMENT_DIR):
             # Only SessionStart falls back. Installation and CLI checks still
             # require all current pins, including the seven references.
+            try:
+                return context(verified(root, eighth_documents=True), code)
+            except (OSError, ValueError, RuntimeError):
+                pass
             try:
                 return context(verified(root, previous_documents=True), code)
             except (OSError, ValueError, RuntimeError):
