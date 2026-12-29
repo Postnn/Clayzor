@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="f40f0805-201a-451a-95da-15904ca24896" name="[account]@[machine] 2026-12-29 17:25:30" runUser="[machine]\[account]" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-29T17:25:30.8507149+03:00" queuing="2026-12-29T17:25:30.8507150+03:00" start="2026-12-29T17:25:29.2117024+03:00" finish="2026-12-29T17:25:30.8542632+03:00" />
+  <TestSettings name="default" id="6795f299-f602-4951-9dc8-9de09298a1f5">
+    <Deployment runDeploymentRoot="[account]_[machine]_2026-12-29_17_25_30" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="d0c91e61-c7d7-4d5b-8c6c-5153ff8ed74e" testId="f1cb3d52-023f-2702-dd2d-bbd344d2075c" testName="Clayzor.Lib.Web.Controls.Tests.Store152Tests.ColdConflict" computerName="[machine]" duration="00:00:00.4732719" startTime="2026-12-29T17:25:30.2110423+03:00" endTime="2026-12-29T17:25:30.6953041+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d0c91e61-c7d7-4d5b-8c6c-5153ff8ed74e" />
+    <UnitTestResult executionId="c21e7baa-d75f-42e5-9d08-191ae50d6f59" testId="4f90c7b6-a213-6f23-b086-d3d73e9fcdda" testName="Clayzor.Lib.Web.Controls.Tests.Store152MixedTests.ColdConflict(text: &quot;pear&quot;, mode: 23, same: True)" computerName="[machine]" duration="00:00:00.0104750" startTime="2026-12-29T17:25:30.7641256+03:00" endTime="2026-12-29T17:25:30.7745843+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c21e7baa-d75f-42e5-9d08-191ae50d6f59">
+      <Output>
+        <StdOut>MIX {"query":"Search=pear\u0026StoreSrchTextMode=23\u0026StoreSrchText=pear","rejection":"\u0421\u043C\u0435\u0448\u0430\u043D\u044B \u043D\u0435\u0441\u043E\u0432\u043C\u0435\u0441\u0442\u0438\u043C\u044B\u0435 \u043F\u0430\u0440\u0430\u043C\u0435\u0442\u0440\u044B Search \u0438 StoreSrchTextMode.","parsed":null,"keys":null,"input":null,"mode":[],"button":0,"users":[],"persons":[]}</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="0ffb18a0-fddc-4bac-a9c0-c4fbe2094573" testId="6243ee87-943e-689a-7dd7-98d050fb2ba5" testName="Clayzor.Lib.Web.Controls.Tests.Store152MixedTests.ColdConflict(text: &quot;pear&quot;, mode: 23, same: False)" computerName="[machine]" duration="00:00:00.0109147" startTime="2026-12-29T17:25:30.7531354+03:00" endTime="2026-12-29T17:25:30.7640307+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="0ffb18a0-fddc-4bac-a9c0-c4fbe2094573">
+      <Output>
+        <StdOut>MIX {"query":"Search=pear\u0026StoreSrchTextMode=23","rejection":"\u0421\u043C\u0435\u0448\u0430\u043D\u044B \u043D\u0435\u0441\u043E\u0432\u043C\u0435\u0441\u0442\u0438\u043C\u044B\u0435 \u043F\u0430\u0440\u0430\u043C\u0435\u0442\u0440\u044B Search \u0438 StoreSrchTextMode.","parsed":null,"keys":null,"input":null,"mode":[],"button":0,"users":[],"persons":[]}</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="e21d196c-ec6e-4dc4-ae62-4371ec7c1e06" testId="163a2f43-01a9-066b-fd07-bdfba4860c95" testName="Clayzor.Lib.Web.Controls.Tests.Store152MixedTests.ColdConflict(text: &quot;211&quot;, mode: 23, same: False)" computerName="[machine]" duration="00:00:00.0135847" startTime="2026-12-29T17:25:30.7118491+03:00" endTime="2026-12-29T17:25:30.7247497+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e21d196c-ec6e-4dc4-ae62-4371ec7c1e06">
+      <Output>
+        <StdOut>MIX {"query":"Search=211\u0026StoreSrchTextMode=23","rejection":"\u0421\u043C\u0435\u0448\u0430\u043D\u044B \u043D\u0435\u0441\u043E\u0432\u043C\u0435\u0441\u0442\u0438\u043C\u044B\u0435 \u043F\u0430\u0440\u0430\u043C\u0435\u0442\u0440\u044B Search \u0438 StoreSrchTextMode.","parsed":null,"keys":null,"input":null,"mode":[],"button":0,"users":[],"persons":[]}</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="4e140b29-f8e6-4431-a30f-8ab9ba2ec5fa" testId="597dbea9-48c8-6200-b93e-76a9292a8af5" testName="Clayzor.Lib.Web.Controls.Tests.Store152MixedTests.ColdConflict(text: &quot;pear&quot;, mode: 24, same: False)" computerName="[machine]" duration="00:00:00.0154883" startTime="2026-12-29T17:25:30.7248698+03:00" endTime="2026-12-29T17:25:30.7403391+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4e140b29-f8e6-4431-a30f-8ab9ba2ec5fa">
+      <Output>
+        <StdOut>MIX {"query":"Search=pear\u0026StoreSrchTextMode=24","rejection":"\u0421\u043C\u0435\u0448\u0430\u043D\u044B \u043D\u0435\u0441\u043E\u0432\u043C\u0435\u0441\u0442\u0438\u043C\u044B\u0435 \u043F\u0430\u0440\u0430\u043C\u0435\u0442\u0440\u044B Search \u0438 StoreSrchTextMode.","parsed":null,"keys":null,"input":null,"mode":[],"button":0,"users":[],"persons":[]}</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="b8c79b64-170e-4c74-96ad-d183f32ef0a4" testId="625cfecc-3924-b673-b45d-abf05468c033" testName="Clayzor.Lib.Web.Controls.Tests.Store152MixedTests.ColdConflict(text: &quot;pear&quot;, mode: 24, same: True)" computerName="[machine]" duration="00:00:00.4917640" startTime="2026-12-29T17:25:30.2122049+03:00" endTime="2026-12-29T17:25:30.7110560+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b8c79b64-170e-4c74-96ad-d183f32ef0a4">
+      <Output>
+        <StdOut>MIX {"query":"Search=pear\u0026StoreSrchTextMode=24\u0026StoreSrchText=pear","rejection":"\u0421\u043C\u0435\u0448\u0430\u043D\u044B \u043D\u0435\u0441\u043E\u0432\u043C\u0435\u0441\u0442\u0438\u043C\u044B\u0435 \u043F\u0430\u0440\u0430\u043C\u0435\u0442\u0440\u044B Search \u0438 StoreSrchTextMode.","parsed":null,"keys":null,"input":null,"mode":[],"button":0,"users":[],"persons":[]}</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="b4310767-6c0b-41f9-8589-765fa9c6aa9b" testId="a358f1f0-9780-6609-4ad4-7d33f83350b4" testName="Clayzor.Lib.Web.Controls.Tests.Store152MixedTests.ColdConflict(text: &quot;211&quot;, mode: 24, same: True)" computerName="[machine]" duration="00:00:00.0126154" startTime="2026-12-29T17:25:30.7404322+03:00" endTime="2026-12-29T17:25:30.7530296+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b4310767-6c0b-41f9-8589-765fa9c6aa9b">
+      <Output>
+        <StdOut>MIX {"query":"Search=211\u0026StoreSrchTextMode=24\u0026StoreSrchText=211","rejection":"\u0421\u043C\u0435\u0448\u0430\u043D\u044B \u043D\u0435\u0441\u043E\u0432\u043C\u0435\u0441\u0442\u0438\u043C\u044B\u0435 \u043F\u0430\u0440\u0430\u043C\u0435\u0442\u0440\u044B Search \u0438 StoreSrchTextMode.","parsed":null,"keys":null,"input":null,"mode":[],"button":0,"users":[],"persons":[]}</StdOut>
+      </Output>
+    </UnitTestResult>
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="Clayzor.Lib.Web.Controls.Tests.Store152MixedTests.ColdConflict(text: &quot;pear&quot;, mode: 23, same: False)" storage="[workspace]\tests\clayzor.lib.web.controls.tests\bin\release\net10.0\clayzor.lib.web.controls.tests.dll" id="6243ee87-943e-689a-7dd7-98d050fb2ba5">
+      <Execution id="0ffb18a0-fddc-4bac-a9c0-c4fbe2094573" />
+      <TestMethod codeBase="[workspace]\tests\Clayzor.Lib.Web.Controls.Tests\bin\Release\net10.0\Clayzor.Lib.Web.Controls.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Clayzor.Lib.Web.Controls.Tests.Store152MixedTests" name="ColdConflict" />
+    </UnitTest>
+    <UnitTest name="Clayzor.Lib.Web.Controls.Tests.Store152MixedTests.ColdConflict(text: &quot;211&quot;, mode: 23, same: False)" storage="[workspace]\tests\clayzor.lib.web.controls.tests\bin\release\net10.0\clayzor.lib.web.controls.tests.dll" id="163a2f43-01a9-066b-fd07-bdfba4860c95">
+      <Execution id="e21d196c-ec6e-4dc4-ae62-4371ec7c1e06" />
+      <TestMethod codeBase="[workspace]\tests\Clayzor.Lib.Web.Controls.Tests\bin\Release\net10.0\Clayzor.Lib.Web.Controls.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Clayzor.Lib.Web.Controls.Tests.Store152MixedTests" name="ColdConflict" />
+    </UnitTest>
+    <UnitTest name="Clayzor.Lib.Web.Controls.Tests.Store152MixedTests.ColdConflict(text: &quot;pear&quot;, mode: 23, same: True)" storage="[workspace]\tests\clayzor.lib.web.controls.tests\bin\release\net10.0\clayzor.lib.web.controls.tests.dll" id="4f90c7b6-a213-6f23-b086-d3d73e9fcdda">
+      <Execution id="c21e7baa-d75f-42e5-9d08-191ae50d6f59" />
+      <TestMethod codeBase="[workspace]\tests\Clayzor.Lib.Web.Controls.Tests\bin\Release\net10.0\Clayzor.Lib.Web.Controls.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Clayzor.Lib.Web.Controls.Tests.Store152MixedTests" name="ColdConflict" />
+    </UnitTest>
+    <UnitTest name="Clayzor.Lib.Web.Controls.Tests.Store152MixedTests.ColdConflict(text: &quot;pear&quot;, mode: 24, same: True)" storage="[workspace]\tests\clayzor.lib.web.controls.tests\bin\release\net10.0\clayzor.lib.web.controls.tests.dll" id="625cfecc-3924-b673-b45d-abf05468c033">
+      <Execution id="b8c79b64-170e-4c74-96ad-d183f32ef0a4" />
+      <TestMethod codeBase="[workspace]\tests\Clayzor.Lib.Web.Controls.Tests\bin\Release\net10.0\Clayzor.Lib.Web.Controls.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Clayzor.Lib.Web.Controls.Tests.Store152MixedTests" name="ColdConflict" />
+    </UnitTest>
+    <UnitTest name="Clayzor.Lib.Web.Controls.Tests.Store152MixedTests.ColdConflict(text: &quot;pear&quot;, mode: 24, same: False)" storage="[workspace]\tests\clayzor.lib.web.controls.tests\bin\release\net10.0\clayzor.lib.web.controls.tests.dll" id="597dbea9-48c8-6200-b93e-76a9292a8af5">
+      <Execution id="4e140b29-f8e6-4431-a30f-8ab9ba2ec5fa" />
+      <TestMethod codeBase="[workspace]\tests\Clayzor.Lib.Web.Controls.Tests\bin\Release\net10.0\Clayzor.Lib.Web.Controls.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Clayzor.Lib.Web.Controls.Tests.Store152MixedTests" name="ColdConflict" />
+    </UnitTest>
+    <UnitTest name="Clayzor.Lib.Web.Controls.Tests.Store152Tests.ColdConflict" storage="[workspace]\tests\clayzor.lib.web.controls.tests\bin\release\net10.0\clayzor.lib.web.controls.tests.dll" id="f1cb3d52-023f-2702-dd2d-bbd344d2075c">
+      <Execution id="d0c91e61-c7d7-4d5b-8c6c-5153ff8ed74e" />
+      <TestMethod codeBase="[workspace]\tests\Clayzor.Lib.Web.Controls.Tests\bin\Release\net10.0\Clayzor.Lib.Web.Controls.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Clayzor.Lib.Web.Controls.Tests.Store152Tests" name="ColdConflict" />
+    </UnitTest>
+    <UnitTest name="Clayzor.Lib.Web.Controls.Tests.Store152MixedTests.ColdConflict(text: &quot;211&quot;, mode: 24, same: True)" storage="[workspace]\tests\clayzor.lib.web.controls.tests\bin\release\net10.0\clayzor.lib.web.controls.tests.dll" id="a358f1f0-9780-6609-4ad4-7d33f83350b4">
+      <Execution id="b4310767-6c0b-41f9-8589-765fa9c6aa9b" />
+      <TestMethod codeBase="[workspace]\tests\Clayzor.Lib.Web.Controls.Tests\bin\Release\net10.0\Clayzor.Lib.Web.Controls.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Clayzor.Lib.Web.Controls.Tests.Store152MixedTests" name="ColdConflict" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="f1cb3d52-023f-2702-dd2d-bbd344d2075c" executionId="d0c91e61-c7d7-4d5b-8c6c-5153ff8ed74e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="4f90c7b6-a213-6f23-b086-d3d73e9fcdda" executionId="c21e7baa-d75f-42e5-9d08-191ae50d6f59" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="6243ee87-943e-689a-7dd7-98d050fb2ba5" executionId="0ffb18a0-fddc-4bac-a9c0-c4fbe2094573" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="163a2f43-01a9-066b-fd07-bdfba4860c95" executionId="e21d196c-ec6e-4dc4-ae62-4371ec7c1e06" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="597dbea9-48c8-6200-b93e-76a9292a8af5" executionId="4e140b29-f8e6-4431-a30f-8ab9ba2ec5fa" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="625cfecc-3924-b673-b45d-abf05468c033" executionId="b8c79b64-170e-4c74-96ad-d183f32ef0a4" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a358f1f0-9780-6609-4ad4-7d33f83350b4" executionId="b4310767-6c0b-41f9-8589-765fa9c6aa9b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Список результатов" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="Все загруженные результаты" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="7" executed="7" passed="7" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.0.2+dd36e86129 (64-bit .NET 10.0.16)&#xD;
+[xUnit.net 00:00:00.19]   Discovering: Clayzor.Lib.Web.Controls.Tests&#xD;
+[xUnit.net 00:00:00.62]   Discovered:  Clayzor.Lib.Web.Controls.Tests&#xD;
+[xUnit.net 00:00:00.65]   Starting:    Clayzor.Lib.Web.Controls.Tests&#xD;
+[xUnit.net 00:00:01.24]   Finished:    Clayzor.Lib.Web.Controls.Tests&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

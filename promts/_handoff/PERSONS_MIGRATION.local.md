@@ -1121,3 +1121,10 @@ R8-05a: внешний профиль и строгий scenarioFile до чте
 Проверки: Chrome **10/10, 255 шагов**, verifier `profile=r10 10/28`, sanitizer CLEAN; isolation 21/21; UI 114/114 + Node 119/119 + .NET 14/14; runner Node 32/32; verify_tests 39/39; Release 0 ошибок/106 предупреждений. Общая регрессия **5035/13/1**: прежние 11 Link/Natural с теми же причинами; новый CanceledReadKeepsTwoAcceptedSortColumns изолированно PASS, ResourcePageTests.ExtraUnitRoundTrip повторно FAIL. Первичные сбои и итог разделены в `browser04-r10-primary-failures/` и `browser04-r10/`.
 
 Три независимых read-only ревью субагента завершены; все найденные контрпримеры устранены и перепроверены, VERIFIED не присваивается. Vacation сохранён на `9add70ff499d32c74f70921e84e1854bd713dfd4`, Launcher на `6e1894d9b4b82a0fc42e02d58e69f07e2879c137`; их gitlink и файлы не индексировались. Собственные хосты/Chrome остановлены, события 4625/4740=0. IIS, физическая печать, merge и следующий этап Persons не выполнялись. Следующее действие — зафиксировать gitlink и материалы R10 в Clayzor, проверить чистую копию и опубликовать итог #157/#168.
+
+
+### Persons #168 R10 · чистая копия и окончательная отправка
+
+Удалённая `kimi` после базы R10 ушла на `212cbec` (#173/#174). Первый push суперпроекта отклонён; merge/rebase/reset/stash не выполнялись. Коммит R10 перенесён в чистую worktree как `c6c6da5a6e03ae07543c67c7983b2fe67b193ea7`, все 19 gitlink совпадают. Controls.Tests удалённый `kimi` — `33807717e7fa34ae60a6b3ffc9d485b66399e97d`.
+
+Чистая Release: 0 ошибок/372 предупреждения после обязательного restore. Общая регрессия **5036/12/1**: прежние 11 Link/Natural; новый `ColdConflict` 1 FAIL в общем наборе и 7/7 PASS изолированно, два предыдущих дополнительных сбоя прошли. Verifier `profile=r10 10/30`, sanitizer CLEAN, Python 39/39. Первичные 26 файлов. Итоговый SHA фиксируется после commit доказательств чистой копии и обычного push `HEAD:kimi`. Независимый VERIFIED и merge не выполняются.

@@ -360,3 +360,12 @@ Vacation: фактический `9add70ff499d32c74f70921e84e1854bd713dfd4`, о�
 - Независимый read-only субагент выполнил три прохода по исходным ID. Найденные им структура `Array.push`, преждевременный `afterprint`, потерянные R9 DOM-проверки, дубли/порядок `printCompletion` и отложенный нативный callback исправлены; последняя сверка подтвердила закрытие всех четырёх остаточных пунктов печати. VERIFIED не присваивается.
 
 Физическая печать, реальные БД/записи, внешние вызовы, Launcher-процессы, IIS, merge и следующий этап миграции Persons не выполнялись. Vacation и Launcher в основной копии только диагностировались и не индексировались.
+
+
+## Чистая копия на актуальной `origin/kimi`
+
+После первого push обнаружена новая удалённая работа `212cbec` (#173/#174). Без merge/rebase/reset/stash коммит R10 перенесён в отдельную чистую worktree как `c6c6da5a6e03ae07543c67c7983b2fe67b193ea7`. Все 19 gitlink совпадают с закреплёнными версиями, Vacation `b395e0dd98` и Launcher `cfe6456298` взяты только в этой копии.
+
+- `dotnet restore Clayzor.sln`, затем Release `Clayzor.sln -c Release --no-restore -m:1`: **0 ошибок**, 372 существующих/NuGet-предупреждения. Первая попытка `--no-restore` до восстановления закончилась NETSDK1004 по отсутствию assets.
+- Чистая общая регрессия без Browser: **5036 passed / 12 failed / 1 skipped**. Прежние 11 Link/Natural совпадают по именам и первым строкам причин. `CanceledReadKeepsTwoAcceptedSortColumns` и `ResourcePageTests.ExtraUnitRoundTrip` прошли; новый `Store152MixedTests.ColdConflict` дал один FAIL в общем наборе и **7/7 PASS** изолированно. Повторный общий прогон не выполнялся.
+- На этой же копии: `EVIDENCE OK profile=r10 methods=10 json=10 manifest=30`, sanitizer CLEAN, `verify_tests.py` **39/39**. Основной манифест содержит 30 файлов, первичные результаты — 26.
