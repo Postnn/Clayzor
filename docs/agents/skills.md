@@ -2,6 +2,12 @@
 
 Действуют во всех проектах текущей копии суперпроекта. Порядок задаёт [корневой AGENTS.md](../../AGENTS.md). Сами инструкции находятся в `.agents/skills/clayzor-*/SKILL.md`. Отдельные копии для двух клиентов не нужны. Прикладные промты задают конкретные бизнес-правила и зависимости.
 
+## Электронные формы документов
+
+Для создания, миграции и ревью ЭФ используй [clayzor-document-forms](../../.agents/skills/clayzor-document-forms/SKILL.md) по указанию корневого AGENTS.md. Рядом с инструкцией находятся [паспорт типа](../../.agents/skills/clayzor-document-forms/references/passport.md), [порядок реализации](../../.agents/skills/clayzor-document-forms/references/implementation.md), [подписи](../../.agents/skills/clayzor-document-forms/references/signatures.md), [табличные части](../../.agents/skills/clayzor-document-forms/references/sections.md) и [приёмка](../../.agents/skills/clayzor-document-forms/references/acceptance.md).
+
+Оба клиента читают этот навык из текущей рабочей копии по задаче. Он не меняет закреплённый профиль SessionStart. Его отсутствие в числе встроенных текстов ожидаемо. Для проверки попроси без изменения файлов назвать последний заголовок инструкции, описать подключение двух секций в одной транзакции и объяснить, чем восстановление действующего редактора отличается от F5 без прежней RAM.
+
 ## Карточки, поиск и команды
 
 После ui-layout открой [правила редакторов](../../.agents/skills/clayzor-editor-conventions/SKILL.md). Для Stores есть [отдельный список](../../.agents/skills/clayzor-editor-conventions/references/stores.md). В качестве проверки попроси каждого агента без изменения файлов объяснить поведение «Обновить» с вводом и без него, действия при смене A → Б → A и применимость StoreActual к Persons. Сверь путь и реальное чтение инструкции. Упоминание в начальном контексте подтверждает только доставку описания.
