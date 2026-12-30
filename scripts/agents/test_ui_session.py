@@ -108,6 +108,7 @@ class UiSession(unittest.TestCase):
             self.assertIn("## Проверка следующего типа", message)
             self.assertEqual(message.count("ReconcileAsync"), 1)
             self.assertIn("повтор при потере фокуса", message)
+            self.assertIn("основания своего типа и поля", message)
             self.assertNotIn("# Как подключать семейство", message)
             self.assertTrue(message.split()[-1].startswith("CZ135-"+client.upper()+"-"))
             self.assertLess(len(message.encode()), 24000)
@@ -132,18 +133,24 @@ class UiSession(unittest.TestCase):
         self.copy({**session.UI_PIN, **session.DOCUMENT_PIN})
         self.assertNotIn("CZ135-", self.fire("codex"))
 
+    def test_archive_profile_is_atomic(self):
+        self.check_document_profile("SZ_ARCHIVE_DOCUMENT_PIN", {"SKILL.md", "sections.md"})
+
     def test_print_profile_is_atomic(self):
+        self.check_document_profile("SZ_PRINT_DOCUMENT_PIN", {"SKILL.md", "implementation.md", "signatures.md", "sections.md"})
+
+    def check_document_profile(self, attribute, filenames):
         self.copy({**session.UI_PIN, **session.EDITOR_PIN, **session.DOCUMENT_PIN})
         (self.root/"AGENTS.md").write_bytes((REPO/"AGENTS.md").read_bytes())
-        changed = [p for p, sha in session.SZ_PRINT_DOCUMENT_PIN.items() if session.DOCUMENT_PIN[p] != sha]
-        self.assertEqual({Path(p).name for p in changed}, {"SKILL.md", "implementation.md", "signatures.md"})
+        pins = dict(getattr(session, attribute))
+        changed = [p for p, sha in pins.items() if session.DOCUMENT_PIN[p] != sha]
+        self.assertEqual({Path(p).name for p in changed}, filenames)
         old = {key: ("old " + key).encode() for key in changed}
         old[session.DOCUMENT_DIR + "/SKILL.md"] = (
-            b"---\nname: clayzor-document-forms\ndescription: prior release\n---\nPRINT PROFILE\n"
+            b"---\nname: clayzor-document-forms\ndescription: prior release\n---\nPRIOR PROFILE\n"
         )
-        pins = dict(session.SZ_PRINT_DOCUMENT_PIN)
         pins.update({k: hashlib.sha256(v).hexdigest() for k,v in old.items()})
-        with patch.object(session, "SZ_PRINT_DOCUMENT_PIN", pins):
+        with patch.object(session, attribute, pins):
             for path, data in old.items():
                 (self.root/path).write_bytes(data)
                 with self.assertRaises(ValueError):
@@ -156,14 +163,14 @@ class UiSession(unittest.TestCase):
             for client in session.CLIENTS:
                 marker="CZ135-" + client.upper() + "-00000000"
                 result=session.session_context(self.root,marker)
-                self.assertIn("PRINT PROFILE",result)
+                self.assertIn("PRIOR PROFILE",result)
                 self.assertTrue(result.endswith(marker))
 
     def test_eighth_profile_is_atomic(self):
         self.copy({**session.UI_PIN, **session.EDITOR_PIN, **session.DOCUMENT_PIN})
         (self.root/"AGENTS.md").write_bytes((REPO/"AGENTS.md").read_bytes())
         changed = [p for p, sha in session.EIGHTH_DOCUMENT_PIN.items() if session.DOCUMENT_PIN[p] != sha]
-        self.assertEqual({Path(p).name for p in changed}, {"SKILL.md", "families.md", "implementation.md", "signatures.md"})
+        self.assertEqual({Path(p).name for p in changed}, {"SKILL.md", "families.md", "implementation.md", "signatures.md", "sections.md"})
         old = {p: ("previous " + p).encode() for p in changed}
         old[session.DOCUMENT_DIR + "/SKILL.md"] = (
             b"---\nname: clayzor-document-forms\ndescription: prior release\n---\nEIGHTH BODY\n"

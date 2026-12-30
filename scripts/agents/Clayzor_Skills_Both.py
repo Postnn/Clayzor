@@ -15,11 +15,11 @@ import sys
 CODEX = Path(r"C:\CLAYZOR-CODEX\Clayzor")
 KIMI = Path(r"C:\CLAYZOR-KIMI\Clayzor")
 BOTH = "scripts/agents/ClayzorUpdateBoth.py"
-UPDATER = "815e523082789b6eea2a5042e5bea69aaa3e90c926e6ea3675a6d2f4052b8616"
+UPDATER = "ec855259ce6c713bd1436bf5a652403be482ea1861ee0d46791136456a8b8499"
 HOOK = "scripts/agents/ClayzorSession135.py"
 AUTO = "scripts/agents/ClayzorAuto.py"
-PINS = {BOTH: UPDATER, HOOK: "327e2d59d9e07dc2202575eaafe61131fcdb502406e0898046aea3f81c6c301b",
-        AUTO: "287b3d0feb39c3a5172dfe1ae33f664d35bf4027de619bf28e7092882192a856"}
+PINS = {BOTH: UPDATER, HOOK: "f87dae63b99d165082aef836f928a79488f61bcd8d40a18da274c19a7075d016",
+        AUTO: "f2077b4671406323c0c7e0e8478d6277b5ba6cf6e0319ab8eaf62f9caafd2300"}
 
 
 def need(ok, reason):
