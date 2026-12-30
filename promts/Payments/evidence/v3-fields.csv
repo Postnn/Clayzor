@@ -1,0 +1,112 @@
+type,model,member,v3_field,kind,line,source
+2066,PP,PlatelschikBankId,1773,реквизит,7,https://github.com/KescoDev/_V3_Kesco.Lib.Web.DataObjectModel/blob/7eea23da74bf34b7e7beece5dff3e902105fb551/Business/V2/Docs/DomainObjects/Payments/PP.cs#L7
+2066,PP,Platelschik,1,реквизит,9,https://github.com/KescoDev/_V3_Kesco.Lib.Web.DataObjectModel/blob/7eea23da74bf34b7e7beece5dff3e902105fb551/Business/V2/Docs/DomainObjects/Payments/PP.cs#L9
+2066,PP,PlatelschikBy,788,реквизит,10,https://github.com/KescoDev/_V3_Kesco.Lib.Web.DataObjectModel/blob/7eea23da74bf34b7e7beece5dff3e902105fb551/Business/V2/Docs/DomainObjects/Payments/PP.cs#L10
+2066,PP,Poluchatel,2,реквизит,11,https://github.com/KescoDev/_V3_Kesco.Lib.Web.DataObjectModel/blob/7eea23da74bf34b7e7beece5dff3e902105fb551/Business/V2/Docs/DomainObjects/Payments/PP.cs#L11
+2066,PP,PoluchatelBy,1444,реквизит,12,https://github.com/KescoDev/_V3_Kesco.Lib.Web.DataObjectModel/blob/7eea23da74bf34b7e7beece5dff3e902105fb551/Business/V2/Docs/DomainObjects/Payments/PP.cs#L12
+2066,PP,PlatelschikRS,3,реквизит,13,https://github.com/KescoDev/_V3_Kesco.Lib.Web.DataObjectModel/blob/7eea23da74bf34b7e7beece5dff3e902105fb551/Business/V2/Docs/DomainObjects/Payments/PP.cs#L13
+2066,PP,PoluchatelRS,4,реквизит,14,https://github.com/KescoDev/_V3_Kesco.Lib.Web.DataObjectModel/blob/7eea23da74bf34b7e7beece5dff3e902105fb551/Business/V2/Docs/DomainObjects/Payments/PP.cs#L14
+2066,PP,PlatelschikRSText,12,реквизит,16,https://github.com/KescoDev/_V3_Kesco.Lib.Web.DataObjectModel/blob/7eea23da74bf34b7e7beece5dff3e902105fb551/Business/V2/Docs/DomainObjects/Payments/PP.cs#L16
+2066,PP,PoluchatelRSText,17,реквизит,17,https://github.com/KescoDev/_V3_Kesco.Lib.Web.DataObjectModel/blob/7eea23da74bf34b7e7beece5dff3e902105fb551/Business/V2/Docs/DomainObjects/Payments/PP.cs#L17
+2066,PP,PoluchatelText,9,реквизит,19,https://github.com/KescoDev/_V3_Kesco.Lib.Web.DataObjectModel/blob/7eea23da74bf34b7e7beece5dff3e902105fb551/Business/V2/Docs/DomainObjects/Payments/PP.cs#L19
+2066,PP,PlatelschikText,8,реквизит,20,https://github.com/KescoDev/_V3_Kesco.Lib.Web.DataObjectModel/blob/7eea23da74bf34b7e7beece5dff3e902105fb551/Business/V2/Docs/DomainObjects/Payments/PP.cs#L20
+2066,PP,DatePay,578,реквизит,22,https://github.com/KescoDev/_V3_Kesco.Lib.Web.DataObjectModel/blob/7eea23da74bf34b7e7beece5dff3e902105fb551/Business/V2/Docs/DomainObjects/Payments/PP.cs#L22
+2066,PP,DateGet,7,реквизит,23,https://github.com/KescoDev/_V3_Kesco.Lib.Web.DataObjectModel/blob/7eea23da74bf34b7e7beece5dff3e902105fb551/Business/V2/Docs/DomainObjects/Payments/PP.cs#L23
+2066,PP,Summa,23,реквизит,25,https://github.com/KescoDev/_V3_Kesco.Lib.Web.DataObjectModel/blob/7eea23da74bf34b7e7beece5dff3e902105fb551/Business/V2/Docs/DomainObjects/Payments/PP.cs#L25
+2066,PP,Valyuta,5,реквизит,26,https://github.com/KescoDev/_V3_Kesco.Lib.Web.DataObjectModel/blob/7eea23da74bf34b7e7beece5dff3e902105fb551/Business/V2/Docs/DomainObjects/Payments/PP.cs#L26
+2066,PP,StavkaNDS,666,реквизит,27,https://github.com/KescoDev/_V3_Kesco.Lib.Web.DataObjectModel/blob/7eea23da74bf34b7e7beece5dff3e902105fb551/Business/V2/Docs/DomainObjects/Payments/PP.cs#L27
+2066,PP,SummaNDS,667,реквизит,28,https://github.com/KescoDev/_V3_Kesco.Lib.Web.DataObjectModel/blob/7eea23da74bf34b7e7beece5dff3e902105fb551/Business/V2/Docs/DomainObjects/Payments/PP.cs#L28
+2066,PP,Naznachenie,22,реквизит,30,https://github.com/KescoDev/_V3_Kesco.Lib.Web.DataObjectModel/blob/7eea23da74bf34b7e7beece5dff3e902105fb551/Business/V2/Docs/DomainObjects/Payments/PP.cs#L30
+2066,PP,Dogovor,451,основание,32,https://github.com/KescoDev/_V3_Kesco.Lib.Web.DataObjectModel/blob/7eea23da74bf34b7e7beece5dff3e902105fb551/Business/V2/Docs/DomainObjects/Payments/PP.cs#L32
+2066,PP,Prilozhenie,452,основание,33,https://github.com/KescoDev/_V3_Kesco.Lib.Web.DataObjectModel/blob/7eea23da74bf34b7e7beece5dff3e902105fb551/Business/V2/Docs/DomainObjects/Payments/PP.cs#L33
+2066,PP,Schet,494,основание,34,https://github.com/KescoDev/_V3_Kesco.Lib.Web.DataObjectModel/blob/7eea23da74bf34b7e7beece5dff3e902105fb551/Business/V2/Docs/DomainObjects/Payments/PP.cs#L34
+2066,PP,Trade,1623,основание,35,https://github.com/KescoDev/_V3_Kesco.Lib.Web.DataObjectModel/blob/7eea23da74bf34b7e7beece5dff3e902105fb551/Business/V2/Docs/DomainObjects/Payments/PP.cs#L35
+2066,PP,Faktura,1627,основание,36,https://github.com/KescoDev/_V3_Kesco.Lib.Web.DataObjectModel/blob/7eea23da74bf34b7e7beece5dff3e902105fb551/Business/V2/Docs/DomainObjects/Payments/PP.cs#L36
+2066,PP,Invoice,1626,основание,37,https://github.com/KescoDev/_V3_Kesco.Lib.Web.DataObjectModel/blob/7eea23da74bf34b7e7beece5dff3e902105fb551/Business/V2/Docs/DomainObjects/Payments/PP.cs#L37
+2066,PP,SZ,50,основание,38,https://github.com/KescoDev/_V3_Kesco.Lib.Web.DataObjectModel/blob/7eea23da74bf34b7e7beece5dff3e902105fb551/Business/V2/Docs/DomainObjects/Payments/PP.cs#L38
+2066,PP,Akkred,1512,основание,39,https://github.com/KescoDev/_V3_Kesco.Lib.Web.DataObjectModel/blob/7eea23da74bf34b7e7beece5dff3e902105fb551/Business/V2/Docs/DomainObjects/Payments/PP.cs#L39
+2066,PP,KursPay,1048,реквизит,41,https://github.com/KescoDev/_V3_Kesco.Lib.Web.DataObjectModel/blob/7eea23da74bf34b7e7beece5dff3e902105fb551/Business/V2/Docs/DomainObjects/Payments/PP.cs#L41
+2066,PP,PlatelschikBankName,14,реквизит,43,https://github.com/KescoDev/_V3_Kesco.Lib.Web.DataObjectModel/blob/7eea23da74bf34b7e7beece5dff3e902105fb551/Business/V2/Docs/DomainObjects/Payments/PP.cs#L43
+2066,PP,PlatelschikBankOtdelenie,26,реквизит,44,https://github.com/KescoDev/_V3_Kesco.Lib.Web.DataObjectModel/blob/7eea23da74bf34b7e7beece5dff3e902105fb551/Business/V2/Docs/DomainObjects/Payments/PP.cs#L44
+2066,PP,PoluchatelBankName,19,реквизит,45,https://github.com/KescoDev/_V3_Kesco.Lib.Web.DataObjectModel/blob/7eea23da74bf34b7e7beece5dff3e902105fb551/Business/V2/Docs/DomainObjects/Payments/PP.cs#L45
+2066,PP,PoluchatelBankOtdelenie,27,реквизит,46,https://github.com/KescoDev/_V3_Kesco.Lib.Web.DataObjectModel/blob/7eea23da74bf34b7e7beece5dff3e902105fb551/Business/V2/Docs/DomainObjects/Payments/PP.cs#L46
+2066,PP,SummaUEPay,1050,реквизит,48,https://github.com/KescoDev/_V3_Kesco.Lib.Web.DataObjectModel/blob/7eea23da74bf34b7e7beece5dff3e902105fb551/Business/V2/Docs/DomainObjects/Payments/PP.cs#L48
+2066,PP,KBK,755,реквизит,50,https://github.com/KescoDev/_V3_Kesco.Lib.Web.DataObjectModel/blob/7eea23da74bf34b7e7beece5dff3e902105fb551/Business/V2/Docs/DomainObjects/Payments/PP.cs#L50
+2066,PP,OKATO,756,реквизит,51,https://github.com/KescoDev/_V3_Kesco.Lib.Web.DataObjectModel/blob/7eea23da74bf34b7e7beece5dff3e902105fb551/Business/V2/Docs/DomainObjects/Payments/PP.cs#L51
+2066,PP,PeriodNaloga,757,реквизит,52,https://github.com/KescoDev/_V3_Kesco.Lib.Web.DataObjectModel/blob/7eea23da74bf34b7e7beece5dff3e902105fb551/Business/V2/Docs/DomainObjects/Payments/PP.cs#L52
+2066,PP,PlatelschikINN,10,реквизит,54,https://github.com/KescoDev/_V3_Kesco.Lib.Web.DataObjectModel/blob/7eea23da74bf34b7e7beece5dff3e902105fb551/Business/V2/Docs/DomainObjects/Payments/PP.cs#L54
+2066,PP,PoluchatelINN,15,реквизит,55,https://github.com/KescoDev/_V3_Kesco.Lib.Web.DataObjectModel/blob/7eea23da74bf34b7e7beece5dff3e902105fb551/Business/V2/Docs/DomainObjects/Payments/PP.cs#L55
+2066,PP,PlatelschikKPP,24,реквизит,57,https://github.com/KescoDev/_V3_Kesco.Lib.Web.DataObjectModel/blob/7eea23da74bf34b7e7beece5dff3e902105fb551/Business/V2/Docs/DomainObjects/Payments/PP.cs#L57
+2066,PP,PlatelschikBankBIK,11,реквизит,59,https://github.com/KescoDev/_V3_Kesco.Lib.Web.DataObjectModel/blob/7eea23da74bf34b7e7beece5dff3e902105fb551/Business/V2/Docs/DomainObjects/Payments/PP.cs#L59
+2066,PP,PlatelschikBankKS,13,реквизит,60,https://github.com/KescoDev/_V3_Kesco.Lib.Web.DataObjectModel/blob/7eea23da74bf34b7e7beece5dff3e902105fb551/Business/V2/Docs/DomainObjects/Payments/PP.cs#L60
+2066,PP,PoluchatelKPP,25,реквизит,62,https://github.com/KescoDev/_V3_Kesco.Lib.Web.DataObjectModel/blob/7eea23da74bf34b7e7beece5dff3e902105fb551/Business/V2/Docs/DomainObjects/Payments/PP.cs#L62
+2066,PP,PoluchatelBankBIK,16,реквизит,64,https://github.com/KescoDev/_V3_Kesco.Lib.Web.DataObjectModel/blob/7eea23da74bf34b7e7beece5dff3e902105fb551/Business/V2/Docs/DomainObjects/Payments/PP.cs#L64
+2066,PP,PoluchatelBankKS,18,реквизит,65,https://github.com/KescoDev/_V3_Kesco.Lib.Web.DataObjectModel/blob/7eea23da74bf34b7e7beece5dff3e902105fb551/Business/V2/Docs/DomainObjects/Payments/PP.cs#L65
+2259,SWIFT,PlatelschikBankId,1775,реквизит,6,https://github.com/KescoDev/_V3_Kesco.Lib.Web.DataObjectModel/blob/7eea23da74bf34b7e7beece5dff3e902105fb551/Business/V2/Docs/DomainObjects/Payments/SWIFT.cs#L6
+2259,SWIFT,Platelschik,458,реквизит,8,https://github.com/KescoDev/_V3_Kesco.Lib.Web.DataObjectModel/blob/7eea23da74bf34b7e7beece5dff3e902105fb551/Business/V2/Docs/DomainObjects/Payments/SWIFT.cs#L8
+2259,SWIFT,PlatelschikBy,789,реквизит,9,https://github.com/KescoDev/_V3_Kesco.Lib.Web.DataObjectModel/blob/7eea23da74bf34b7e7beece5dff3e902105fb551/Business/V2/Docs/DomainObjects/Payments/SWIFT.cs#L9
+2259,SWIFT,Poluchatel,459,реквизит,10,https://github.com/KescoDev/_V3_Kesco.Lib.Web.DataObjectModel/blob/7eea23da74bf34b7e7beece5dff3e902105fb551/Business/V2/Docs/DomainObjects/Payments/SWIFT.cs#L10
+2259,SWIFT,PoluchatelBy,1443,реквизит,11,https://github.com/KescoDev/_V3_Kesco.Lib.Web.DataObjectModel/blob/7eea23da74bf34b7e7beece5dff3e902105fb551/Business/V2/Docs/DomainObjects/Payments/SWIFT.cs#L11
+2259,SWIFT,PlatelschikRS,460,реквизит,12,https://github.com/KescoDev/_V3_Kesco.Lib.Web.DataObjectModel/blob/7eea23da74bf34b7e7beece5dff3e902105fb551/Business/V2/Docs/DomainObjects/Payments/SWIFT.cs#L12
+2259,SWIFT,PoluchatelRS,461,реквизит,13,https://github.com/KescoDev/_V3_Kesco.Lib.Web.DataObjectModel/blob/7eea23da74bf34b7e7beece5dff3e902105fb551/Business/V2/Docs/DomainObjects/Payments/SWIFT.cs#L13
+2259,SWIFT,PlatelschikRSText,1453,реквизит,15,https://github.com/KescoDev/_V3_Kesco.Lib.Web.DataObjectModel/blob/7eea23da74bf34b7e7beece5dff3e902105fb551/Business/V2/Docs/DomainObjects/Payments/SWIFT.cs#L15
+2259,SWIFT,PoluchatelRSText,1454,реквизит,16,https://github.com/KescoDev/_V3_Kesco.Lib.Web.DataObjectModel/blob/7eea23da74bf34b7e7beece5dff3e902105fb551/Business/V2/Docs/DomainObjects/Payments/SWIFT.cs#L16
+2259,SWIFT,PoluchatelText,1452,реквизит,18,https://github.com/KescoDev/_V3_Kesco.Lib.Web.DataObjectModel/blob/7eea23da74bf34b7e7beece5dff3e902105fb551/Business/V2/Docs/DomainObjects/Payments/SWIFT.cs#L18
+2259,SWIFT,PlatelschikText,1451,реквизит,19,https://github.com/KescoDev/_V3_Kesco.Lib.Web.DataObjectModel/blob/7eea23da74bf34b7e7beece5dff3e902105fb551/Business/V2/Docs/DomainObjects/Payments/SWIFT.cs#L19
+2259,SWIFT,PlatelschikBankName,NULL,нет Field в V3,21,https://github.com/KescoDev/_V3_Kesco.Lib.Web.DataObjectModel/blob/7eea23da74bf34b7e7beece5dff3e902105fb551/Business/V2/Docs/DomainObjects/Payments/SWIFT.cs#L21
+2259,SWIFT,PlatelschikBankOtdelenie,NULL,нет Field в V3,22,https://github.com/KescoDev/_V3_Kesco.Lib.Web.DataObjectModel/blob/7eea23da74bf34b7e7beece5dff3e902105fb551/Business/V2/Docs/DomainObjects/Payments/SWIFT.cs#L22
+2259,SWIFT,PoluchatelBankName,NULL,нет Field в V3,24,https://github.com/KescoDev/_V3_Kesco.Lib.Web.DataObjectModel/blob/7eea23da74bf34b7e7beece5dff3e902105fb551/Business/V2/Docs/DomainObjects/Payments/SWIFT.cs#L24
+2259,SWIFT,PoluchatelBankOtdelenie,NULL,нет Field в V3,25,https://github.com/KescoDev/_V3_Kesco.Lib.Web.DataObjectModel/blob/7eea23da74bf34b7e7beece5dff3e902105fb551/Business/V2/Docs/DomainObjects/Payments/SWIFT.cs#L25
+2259,SWIFT,KursPay,1482,реквизит,27,https://github.com/KescoDev/_V3_Kesco.Lib.Web.DataObjectModel/blob/7eea23da74bf34b7e7beece5dff3e902105fb551/Business/V2/Docs/DomainObjects/Payments/SWIFT.cs#L27
+2259,SWIFT,DatePay,675,реквизит,29,https://github.com/KescoDev/_V3_Kesco.Lib.Web.DataObjectModel/blob/7eea23da74bf34b7e7beece5dff3e902105fb551/Business/V2/Docs/DomainObjects/Payments/SWIFT.cs#L29
+2259,SWIFT,DateGet,908,реквизит,30,https://github.com/KescoDev/_V3_Kesco.Lib.Web.DataObjectModel/blob/7eea23da74bf34b7e7beece5dff3e902105fb551/Business/V2/Docs/DomainObjects/Payments/SWIFT.cs#L30
+2259,SWIFT,Summa,462,реквизит,32,https://github.com/KescoDev/_V3_Kesco.Lib.Web.DataObjectModel/blob/7eea23da74bf34b7e7beece5dff3e902105fb551/Business/V2/Docs/DomainObjects/Payments/SWIFT.cs#L32
+2259,SWIFT,SummaGet,909,реквизит,33,https://github.com/KescoDev/_V3_Kesco.Lib.Web.DataObjectModel/blob/7eea23da74bf34b7e7beece5dff3e902105fb551/Business/V2/Docs/DomainObjects/Payments/SWIFT.cs#L33
+2259,SWIFT,TransactionPayer,1480,реквизит,34,https://github.com/KescoDev/_V3_Kesco.Lib.Web.DataObjectModel/blob/7eea23da74bf34b7e7beece5dff3e902105fb551/Business/V2/Docs/DomainObjects/Payments/SWIFT.cs#L34
+2259,SWIFT,Valyuta,491,реквизит,35,https://github.com/KescoDev/_V3_Kesco.Lib.Web.DataObjectModel/blob/7eea23da74bf34b7e7beece5dff3e902105fb551/Business/V2/Docs/DomainObjects/Payments/SWIFT.cs#L35
+2259,SWIFT,StavkaNDS,670,реквизит,36,https://github.com/KescoDev/_V3_Kesco.Lib.Web.DataObjectModel/blob/7eea23da74bf34b7e7beece5dff3e902105fb551/Business/V2/Docs/DomainObjects/Payments/SWIFT.cs#L36
+2259,SWIFT,SummaNDS,671,реквизит,37,https://github.com/KescoDev/_V3_Kesco.Lib.Web.DataObjectModel/blob/7eea23da74bf34b7e7beece5dff3e902105fb551/Business/V2/Docs/DomainObjects/Payments/SWIFT.cs#L37
+2259,SWIFT,Naznachenie,493,реквизит,39,https://github.com/KescoDev/_V3_Kesco.Lib.Web.DataObjectModel/blob/7eea23da74bf34b7e7beece5dff3e902105fb551/Business/V2/Docs/DomainObjects/Payments/SWIFT.cs#L39
+2259,SWIFT,Dogovor,463,основание,41,https://github.com/KescoDev/_V3_Kesco.Lib.Web.DataObjectModel/blob/7eea23da74bf34b7e7beece5dff3e902105fb551/Business/V2/Docs/DomainObjects/Payments/SWIFT.cs#L41
+2259,SWIFT,Prilozhenie,490,основание,42,https://github.com/KescoDev/_V3_Kesco.Lib.Web.DataObjectModel/blob/7eea23da74bf34b7e7beece5dff3e902105fb551/Business/V2/Docs/DomainObjects/Payments/SWIFT.cs#L42
+2259,SWIFT,Schet,673,основание,43,https://github.com/KescoDev/_V3_Kesco.Lib.Web.DataObjectModel/blob/7eea23da74bf34b7e7beece5dff3e902105fb551/Business/V2/Docs/DomainObjects/Payments/SWIFT.cs#L43
+2259,SWIFT,SZ,492,основание,44,https://github.com/KescoDev/_V3_Kesco.Lib.Web.DataObjectModel/blob/7eea23da74bf34b7e7beece5dff3e902105fb551/Business/V2/Docs/DomainObjects/Payments/SWIFT.cs#L44
+2259,SWIFT,Trade,1628,основание,45,https://github.com/KescoDev/_V3_Kesco.Lib.Web.DataObjectModel/blob/7eea23da74bf34b7e7beece5dff3e902105fb551/Business/V2/Docs/DomainObjects/Payments/SWIFT.cs#L45
+2259,SWIFT,Faktura,1630,основание,46,https://github.com/KescoDev/_V3_Kesco.Lib.Web.DataObjectModel/blob/7eea23da74bf34b7e7beece5dff3e902105fb551/Business/V2/Docs/DomainObjects/Payments/SWIFT.cs#L46
+2259,SWIFT,Invoice,1629,основание,47,https://github.com/KescoDev/_V3_Kesco.Lib.Web.DataObjectModel/blob/7eea23da74bf34b7e7beece5dff3e902105fb551/Business/V2/Docs/DomainObjects/Payments/SWIFT.cs#L47
+2259,SWIFT,Akkred,1513,основание,48,https://github.com/KescoDev/_V3_Kesco.Lib.Web.DataObjectModel/blob/7eea23da74bf34b7e7beece5dff3e902105fb551/Business/V2/Docs/DomainObjects/Payments/SWIFT.cs#L48
+2259,SWIFT,PlatelschikINN,1792,реквизит,54,https://github.com/KescoDev/_V3_Kesco.Lib.Web.DataObjectModel/blob/7eea23da74bf34b7e7beece5dff3e902105fb551/Business/V2/Docs/DomainObjects/Payments/SWIFT.cs#L54
+2259,SWIFT,PoluchatelINN,1793,реквизит,55,https://github.com/KescoDev/_V3_Kesco.Lib.Web.DataObjectModel/blob/7eea23da74bf34b7e7beece5dff3e902105fb551/Business/V2/Docs/DomainObjects/Payments/SWIFT.cs#L55
+2339,MOrder,PlatelschikBankId,NULL,нет Field в V3,9,https://github.com/KescoDev/_V3_Kesco.Lib.Web.DataObjectModel/blob/7eea23da74bf34b7e7beece5dff3e902105fb551/Business/V2/Docs/DomainObjects/Payments/MOrder.cs#L9
+2339,MOrder,Platelschik,774,реквизит,12,https://github.com/KescoDev/_V3_Kesco.Lib.Web.DataObjectModel/blob/7eea23da74bf34b7e7beece5dff3e902105fb551/Business/V2/Docs/DomainObjects/Payments/MOrder.cs#L12
+2339,MOrder,PlatelschikBy,789,реквизит,13,https://github.com/KescoDev/_V3_Kesco.Lib.Web.DataObjectModel/blob/7eea23da74bf34b7e7beece5dff3e902105fb551/Business/V2/Docs/DomainObjects/Payments/MOrder.cs#L13
+2339,MOrder,Poluchatel,775,реквизит,14,https://github.com/KescoDev/_V3_Kesco.Lib.Web.DataObjectModel/blob/7eea23da74bf34b7e7beece5dff3e902105fb551/Business/V2/Docs/DomainObjects/Payments/MOrder.cs#L14
+2339,MOrder,PlatelschikRS,776,реквизит,15,https://github.com/KescoDev/_V3_Kesco.Lib.Web.DataObjectModel/blob/7eea23da74bf34b7e7beece5dff3e902105fb551/Business/V2/Docs/DomainObjects/Payments/MOrder.cs#L15
+2339,MOrder,PoluchatelRS,782,реквизит,16,https://github.com/KescoDev/_V3_Kesco.Lib.Web.DataObjectModel/blob/7eea23da74bf34b7e7beece5dff3e902105fb551/Business/V2/Docs/DomainObjects/Payments/MOrder.cs#L16
+2339,MOrder,PoluchatelBy,1445,реквизит,18,https://github.com/KescoDev/_V3_Kesco.Lib.Web.DataObjectModel/blob/7eea23da74bf34b7e7beece5dff3e902105fb551/Business/V2/Docs/DomainObjects/Payments/MOrder.cs#L18
+2339,MOrder,PlatelschikRSText,1457,реквизит,20,https://github.com/KescoDev/_V3_Kesco.Lib.Web.DataObjectModel/blob/7eea23da74bf34b7e7beece5dff3e902105fb551/Business/V2/Docs/DomainObjects/Payments/MOrder.cs#L20
+2339,MOrder,PoluchatelRSText,1458,реквизит,21,https://github.com/KescoDev/_V3_Kesco.Lib.Web.DataObjectModel/blob/7eea23da74bf34b7e7beece5dff3e902105fb551/Business/V2/Docs/DomainObjects/Payments/MOrder.cs#L21
+2339,MOrder,PoluchatelText,1456,реквизит,23,https://github.com/KescoDev/_V3_Kesco.Lib.Web.DataObjectModel/blob/7eea23da74bf34b7e7beece5dff3e902105fb551/Business/V2/Docs/DomainObjects/Payments/MOrder.cs#L23
+2339,MOrder,PlatelschikText,1455,реквизит,24,https://github.com/KescoDev/_V3_Kesco.Lib.Web.DataObjectModel/blob/7eea23da74bf34b7e7beece5dff3e902105fb551/Business/V2/Docs/DomainObjects/Payments/MOrder.cs#L24
+2339,MOrder,PlatelschikBankName,NULL,нет Field в V3,26,https://github.com/KescoDev/_V3_Kesco.Lib.Web.DataObjectModel/blob/7eea23da74bf34b7e7beece5dff3e902105fb551/Business/V2/Docs/DomainObjects/Payments/MOrder.cs#L26
+2339,MOrder,PlatelschikBankOtdelenie,NULL,нет Field в V3,27,https://github.com/KescoDev/_V3_Kesco.Lib.Web.DataObjectModel/blob/7eea23da74bf34b7e7beece5dff3e902105fb551/Business/V2/Docs/DomainObjects/Payments/MOrder.cs#L27
+2339,MOrder,PoluchatelBankName,NULL,нет Field в V3,28,https://github.com/KescoDev/_V3_Kesco.Lib.Web.DataObjectModel/blob/7eea23da74bf34b7e7beece5dff3e902105fb551/Business/V2/Docs/DomainObjects/Payments/MOrder.cs#L28
+2339,MOrder,PoluchatelBankOtdelenie,NULL,нет Field в V3,29,https://github.com/KescoDev/_V3_Kesco.Lib.Web.DataObjectModel/blob/7eea23da74bf34b7e7beece5dff3e902105fb551/Business/V2/Docs/DomainObjects/Payments/MOrder.cs#L29
+2339,MOrder,KursPay,1804,реквизит,32,https://github.com/KescoDev/_V3_Kesco.Lib.Web.DataObjectModel/blob/7eea23da74bf34b7e7beece5dff3e902105fb551/Business/V2/Docs/DomainObjects/Payments/MOrder.cs#L32
+2339,MOrder,DatePay,NULL,нет Field в V3,34,https://github.com/KescoDev/_V3_Kesco.Lib.Web.DataObjectModel/blob/7eea23da74bf34b7e7beece5dff3e902105fb551/Business/V2/Docs/DomainObjects/Payments/MOrder.cs#L34
+2339,MOrder,DateGet,NULL,нет Field в V3,35,https://github.com/KescoDev/_V3_Kesco.Lib.Web.DataObjectModel/blob/7eea23da74bf34b7e7beece5dff3e902105fb551/Business/V2/Docs/DomainObjects/Payments/MOrder.cs#L35
+2339,MOrder,Summa,777,реквизит,37,https://github.com/KescoDev/_V3_Kesco.Lib.Web.DataObjectModel/blob/7eea23da74bf34b7e7beece5dff3e902105fb551/Business/V2/Docs/DomainObjects/Payments/MOrder.cs#L37
+2339,MOrder,Valyuta,787,реквизит,38,https://github.com/KescoDev/_V3_Kesco.Lib.Web.DataObjectModel/blob/7eea23da74bf34b7e7beece5dff3e902105fb551/Business/V2/Docs/DomainObjects/Payments/MOrder.cs#L38
+2339,MOrder,StavkaNDS,784,реквизит,39,https://github.com/KescoDev/_V3_Kesco.Lib.Web.DataObjectModel/blob/7eea23da74bf34b7e7beece5dff3e902105fb551/Business/V2/Docs/DomainObjects/Payments/MOrder.cs#L39
+2339,MOrder,SummaNDS,785,реквизит,40,https://github.com/KescoDev/_V3_Kesco.Lib.Web.DataObjectModel/blob/7eea23da74bf34b7e7beece5dff3e902105fb551/Business/V2/Docs/DomainObjects/Payments/MOrder.cs#L40
+2339,MOrder,Naznachenie,778,реквизит,42,https://github.com/KescoDev/_V3_Kesco.Lib.Web.DataObjectModel/blob/7eea23da74bf34b7e7beece5dff3e902105fb551/Business/V2/Docs/DomainObjects/Payments/MOrder.cs#L42
+2339,MOrder,Dogovor,783,основание,44,https://github.com/KescoDev/_V3_Kesco.Lib.Web.DataObjectModel/blob/7eea23da74bf34b7e7beece5dff3e902105fb551/Business/V2/Docs/DomainObjects/Payments/MOrder.cs#L44
+2339,MOrder,Prilozhenie,786,основание,45,https://github.com/KescoDev/_V3_Kesco.Lib.Web.DataObjectModel/blob/7eea23da74bf34b7e7beece5dff3e902105fb551/Business/V2/Docs/DomainObjects/Payments/MOrder.cs#L45
+2339,MOrder,Schet,NULL,нет Field в V3,46,https://github.com/KescoDev/_V3_Kesco.Lib.Web.DataObjectModel/blob/7eea23da74bf34b7e7beece5dff3e902105fb551/Business/V2/Docs/DomainObjects/Payments/MOrder.cs#L46
+2339,MOrder,SZ,NULL,нет Field в V3,47,https://github.com/KescoDev/_V3_Kesco.Lib.Web.DataObjectModel/blob/7eea23da74bf34b7e7beece5dff3e902105fb551/Business/V2/Docs/DomainObjects/Payments/MOrder.cs#L47
+2339,MOrder,Trade,NULL,нет Field в V3,48,https://github.com/KescoDev/_V3_Kesco.Lib.Web.DataObjectModel/blob/7eea23da74bf34b7e7beece5dff3e902105fb551/Business/V2/Docs/DomainObjects/Payments/MOrder.cs#L48
+2339,MOrder,Faktura,NULL,нет Field в V3,49,https://github.com/KescoDev/_V3_Kesco.Lib.Web.DataObjectModel/blob/7eea23da74bf34b7e7beece5dff3e902105fb551/Business/V2/Docs/DomainObjects/Payments/MOrder.cs#L49
+2339,MOrder,Invoice,NULL,нет Field в V3,50,https://github.com/KescoDev/_V3_Kesco.Lib.Web.DataObjectModel/blob/7eea23da74bf34b7e7beece5dff3e902105fb551/Business/V2/Docs/DomainObjects/Payments/MOrder.cs#L50
+2339,MOrder,Akkred,1514,основание,51,https://github.com/KescoDev/_V3_Kesco.Lib.Web.DataObjectModel/blob/7eea23da74bf34b7e7beece5dff3e902105fb551/Business/V2/Docs/DomainObjects/Payments/MOrder.cs#L51
+2339,MOrder,PlatelschikINN,1794,реквизит,53,https://github.com/KescoDev/_V3_Kesco.Lib.Web.DataObjectModel/blob/7eea23da74bf34b7e7beece5dff3e902105fb551/Business/V2/Docs/DomainObjects/Payments/MOrder.cs#L53
+2339,MOrder,PoluchatelINN,1795,реквизит,54,https://github.com/KescoDev/_V3_Kesco.Lib.Web.DataObjectModel/blob/7eea23da74bf34b7e7beece5dff3e902105fb551/Business/V2/Docs/DomainObjects/Payments/MOrder.cs#L54
