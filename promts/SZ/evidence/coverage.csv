@@ -1,0 +1,371 @@
+form,line,kind,name,consumer,scope
+master,26,cc1:Person,Platelschik,Master.razor,мастер
+master,40,input,typeC,Master.razor,мастер
+master,47,input,typeN,Master.razor,мастер
+master,65,cc1:Person,Poluchatel,Master.razor,мастер
+master,77,cc1:List,Valyuta,Master.razor,мастер
+master,89,cc1:List,PoluchatelBank,Master.razor,мастер
+master,105,cc1:List,PoluchatelRS,Master.razor,мастер
+master,126,input,nalogOther,Sz5.razor,"прямой вход, недостижимый шаг V3"
+master,133,input,nalogESN,Sz5.razor,"прямой вход, недостижимый шаг V3"
+master,149,input,btCancel,Master.razor,мастер
+master,153,input,btPrev,Master.razor,мастер
+master,154,input,btNext,Master.razor,мастер
+master,155,input,btDone,Master.razor,мастер
+master,163,render,RenderClientCode,Blazor + ClayAssetScripts,замена транспорта
+sz1,7,render,RenderTitle,ClayDocumentEditor,общие команды
+sz1,26,render,RenderSriptBlock,Blazor + ClayAssetScripts,замена транспорта
+sz1,27,render,RenderSigns,ClayDocumentEditor,общие команды
+sz1,28,render,RenderHeader,ClayDocumentEditor,общие команды
+sz1,30,render,RenderNtfKurator,Agreements.Warnings + Fields.razor,"подпись куратора, commercial.cjs"
+sz1,31,render,RenderNtfDocumentDate,Fields.razor + SzDefinitions,"часть формы, проверка по review.csv"
+sz1,34,render,RenderLabelText,Fields.razor + PartyFields.razor,"русская подпись, у валютной оплаты дублирующие английские обозначения, перевод справки проверен отдельно"
+sz1,35,v3:Date,DataPlatezha,Fields.razor + SzDefinitions,"часть формы, проверка по review.csv"
+sz1,38,render,RenderLabelText,Fields.razor + PartyFields.razor,"русская подпись, у валютной оплаты дублирующие английские обозначения, перевод справки проверен отдельно"
+sz1,42,v3:Number,Summa,Fields.razor + SzDefinitions,"часть формы, проверка по review.csv"
+sz1,43,v3:List,Valyuta,Fields.razor + SzDefinitions,"часть формы, проверка по review.csv"
+sz1,49,render,RenderOsnovaniyaSumCheckRes,BasisBalance.CompareAsync + Fields.CheckPayment,"сверка платежа, остатка и аванса, AutoTests.Reconcile"
+sz1,52,render,RenderUnpayedSumm,RelatedMemo.Refresh + Settlement.Balance,"проверка знака, порога и курса, TransferDirection"
+sz1,56,render,RenderLabelText,Fields.razor + PartyFields.razor,"русская подпись, у валютной оплаты дублирующие английские обозначения, перевод справки проверен отдельно"
+sz1,60,v3:List,ConvertType,Fields.razor + SzRules.ConvertAsync,"три режима, точность, надбавка и запоздалый курс в rates.cjs"
+sz1,62,v3:Number,ConvertKurs,Fields.razor + SzRules.ConvertAsync,"три режима, точность, надбавка и запоздалый курс в rates.cjs"
+sz1,64,v3:ShortDate,KursFromDate,Fields.razor + SzRules.ConvertAsync,"три режима, точность, надбавка и запоздалый курс в rates.cjs"
+sz1,67,render,RenderSummaRUR,Fields.razor + SzRules.ConvertAsync,"три режима, точность, надбавка и запоздалый курс в rates.cjs"
+sz1,75,render,RenderKurs2Data,Fields.razor + SzRules.ConvertAsync,"три режима, точность, надбавка и запоздалый курс в rates.cjs"
+sz1,83,render,RenderLabelText,Fields.razor + PartyFields.razor,"русская подпись, у валютной оплаты дублирующие английские обозначения, перевод справки проверен отдельно"
+sz1,85,v3:Person,Platelschik,PartyFields.razor + Lookup.razor,"подбор, смена стороны, проверка цепочки в bank.cjs и edges.cjs"
+sz1,96,v3:flag,PlatelschikForFlag,PartyFields.razor + Lookup.razor,"подбор, смена стороны, проверка цепочки в bank.cjs и edges.cjs"
+sz1,99,v3:Person,PlatelschikFor,PartyFields.razor + Lookup.razor,"подбор, смена стороны, проверка цепочки в bank.cjs и edges.cjs"
+sz1,107,render,RenderLabelText,Fields.razor + PartyFields.razor,"русская подпись, у валютной оплаты дублирующие английские обозначения, перевод справки проверен отдельно"
+sz1,108,render,RenderLabelText,Fields.razor + PartyFields.razor,"русская подпись, у валютной оплаты дублирующие английские обозначения, перевод справки проверен отдельно"
+sz1,111,render,RenderPoluchatelRS,PartyFields.razor + Lookup.razor,"подбор, смена стороны, проверка цепочки в bank.cjs и edges.cjs"
+sz1,116,render,RenderLabelText,Fields.razor + PartyFields.razor,"русская подпись, у валютной оплаты дублирующие английские обозначения, перевод справки проверен отдельно"
+sz1,118,cc2:PersonInn,PoluchatelINN,PartyFields.razor + Lookup.razor,"подбор, смена стороны, проверка цепочки в bank.cjs и edges.cjs"
+sz1,129,v3:flag,PoluchatelForFlag,PartyFields.razor + Lookup.razor,"подбор, смена стороны, проверка цепочки в bank.cjs и edges.cjs"
+sz1,132,v3:Person,PoluchatelFor,PartyFields.razor + Lookup.razor,"подбор, смена стороны, проверка цепочки в bank.cjs и edges.cjs"
+sz1,140,render,RenderLabelText,Fields.razor + PartyFields.razor,"русская подпись, у валютной оплаты дублирующие английские обозначения, перевод справки проверен отдельно"
+sz1,141,render,RenderLabelText,Fields.razor + PartyFields.razor,"русская подпись, у валютной оплаты дублирующие английские обозначения, перевод справки проверен отдельно"
+sz1,143,v3:Sklad,PoluchatelRS,PartyFields.razor + Lookup.razor,"подбор, смена стороны, проверка цепочки в bank.cjs и edges.cjs"
+sz1,147,render,RenderLabelText,Fields.razor + PartyFields.razor,"русская подпись, у валютной оплаты дублирующие английские обозначения, перевод справки проверен отдельно"
+sz1,149,v3:Label,PoluchatelBankFilial,PartyFields.razor + Lookup.razor,"подбор, смена стороны, проверка цепочки в bank.cjs и edges.cjs"
+sz1,150,v3:Person,PoluchatelBankName,PartyFields.razor + Lookup.razor,"подбор, смена стороны, проверка цепочки в bank.cjs и edges.cjs"
+sz1,154,render,RenderLabelText,Fields.razor + PartyFields.razor,"русская подпись, у валютной оплаты дублирующие английские обозначения, перевод справки проверен отдельно"
+sz1,156,cc2:PersonKs,PoluchatelBankKS,PartyFields.razor + Lookup.razor,"подбор, смена стороны, проверка цепочки в bank.cjs и edges.cjs"
+sz1,160,render,RenderLabelText,Fields.razor + PartyFields.razor,"русская подпись, у валютной оплаты дублирующие английские обозначения, перевод справки проверен отдельно"
+sz1,162,cc2:PersonBik,PoluchatelBankBIK,PartyFields.razor + Lookup.razor,"подбор, смена стороны, проверка цепочки в bank.cjs и edges.cjs"
+sz1,166,render,RenderLabelText,Fields.razor + PartyFields.razor,"русская подпись, у валютной оплаты дублирующие английские обозначения, перевод справки проверен отдельно"
+sz1,168,v3:Doc,Dogovor,Fields.Link + BasisImport + Agreements,"основания, паспорт и смена договора, commercial.cjs и basis.cjs"
+sz1,169,render,RenderNotByDogovorWarning,Fields.razor,"режим оплаты по договору, layout.cjs"
+sz1,173,render,RenderLabelText,Fields.razor + PartyFields.razor,"русская подпись, у валютной оплаты дублирующие английские обозначения, перевод справки проверен отдельно"
+sz1,175,render,RenderDokumentyOsnovaniya,Fields.Link + BasisImport + Agreements,"основания, паспорт и смена договора, commercial.cjs и basis.cjs"
+sz1,176,v3:DocWithEmptySF,NewDokumentOsnovanie,Fields.Link + BasisImport + Agreements,"основания, паспорт и смена договора, commercial.cjs и basis.cjs"
+sz1,181,render,RenderLabelText,Fields.razor + PartyFields.razor,"русская подпись, у валютной оплаты дублирующие английские обозначения, перевод справки проверен отдельно"
+sz1,184,render,RenderOrder,Fields.razor + SzDirectory,"роль и тестовая заявка в menu.cjs, реальный DS_errors не подтверждён"
+sz1,188,v3:Errors,OrderCode,Fields.razor + SzDirectory,"роль и тестовая заявка в menu.cjs, реальный DS_errors не подтверждён"
+sz1,195,render,RenderLabelText,Fields.razor + PartyFields.razor,"русская подпись, у валютной оплаты дублирующие английские обозначения, перевод справки проверен отдельно"
+sz1,197,v3:Doc,PasportSdelki,Fields.Link + BasisImport + Agreements,"основания, паспорт и смена договора, commercial.cjs и basis.cjs"
+sz1,210,v3:Select,NDS,Positions.razor,состав и итоги
+sz1,217,render,RenderLabelText,Fields.razor + PartyFields.razor,"русская подпись, у валютной оплаты дублирующие английские обозначения, перевод справки проверен отдельно"
+sz1,228,render,RenderNdsTotalCheck,Positions.razor,состав и итоги
+sz1,234,render,RenderLabelText,Fields.razor + PartyFields.razor,"русская подпись, у валютной оплаты дублирующие английские обозначения, перевод справки проверен отдельно"
+sz1,236,render,RenderNDSSumm,Positions.razor,состав и итоги
+sz1,246,render,RenderLabelText,Fields.razor + PartyFields.razor,"русская подпись, у валютной оплаты дублирующие английские обозначения, перевод справки проверен отдельно"
+sz1,246,render,RenderCalculateNaznacheniePlatezhaButton,Fields.razor + SzDefinitions,"часть формы, проверка по review.csv"
+sz1,249,v3:String,NaznacheniePlatezha,Fields.razor + SzDefinitions,"часть формы, проверка по review.csv"
+sz1,252,render,RenderNaznacheniePlatezha,Fields.razor + SzDefinitions,"часть формы, проверка по review.csv"
+sz1,265,v3:BudgetLine,Budget,Positions.razor,состав и итоги
+sz1,272,render,RenderLabelText,Fields.razor + PartyFields.razor,"русская подпись, у валютной оплаты дублирующие английские обозначения, перевод справки проверен отдельно"
+sz1,278,render,RenderBudgetPositions,Positions.razor,состав и итоги
+sz1,285,render,RenderBudgetTotalCheck,Positions.razor,состав и итоги
+sz1,299,render,RenderStatus,нет отдельной команды,пустой рендерер V3
+sz1,300,render,RenderMenu,ClayDocumentEditor + RelatedMemo.razor,"переходы по разрешённому меню, menu.cjs"
+sz1,301,render,RenderMessages,PrintMemo.razor + ClayDocumentPrint,base.cjs с msg=yes и без него
+sz1,302,render,RenderClientCode,Blazor + ClayAssetScripts,замена транспорта
+sz1,303,render,RenderButtons,ClayDocumentEditor + RelatedMemo.razor,"переходы по разрешённому меню, menu.cjs"
+sz1,304,render,RenderMTR,RelatedMemo.razor,"связи и переходы, неполное покрытие"
+sz1,305,render,RenderPP,RelatedMemo.razor,"переход к получателю, branches.cjs, tax.cjs и menu.cjs"
+sz2,8,render,RenderTitle,ClayDocumentEditor,общие команды
+sz2,26,render,RenderSriptBlock,Blazor + ClayAssetScripts,замена транспорта
+sz2,27,render,RenderSigns,ClayDocumentEditor,общие команды
+sz2,28,render,RenderHeader,ClayDocumentEditor,общие команды
+sz2,30,render,RenderNtfKurator,Agreements.Warnings + Fields.razor,"подпись куратора, commercial.cjs"
+sz2,31,render,RenderNtfDocumentDate,Fields.razor + SzDefinitions,"часть формы, проверка по review.csv"
+sz2,34,render,RenderLabelText,Fields.razor + PartyFields.razor,"русская подпись, у валютной оплаты дублирующие английские обозначения, перевод справки проверен отдельно"
+sz2,36,cc1:Date,DataPlatezha,Fields.razor + SzDefinitions,"часть формы, проверка по review.csv"
+sz2,40,render,RenderLabelText,Fields.razor + PartyFields.razor,"русская подпись, у валютной оплаты дублирующие английские обозначения, перевод справки проверен отдельно"
+sz2,45,cc1:Number,Summa,Fields.razor + SzDefinitions,"часть формы, проверка по review.csv"
+sz2,46,cc1:List,Valyuta,Fields.razor + SzDefinitions,"часть формы, проверка по review.csv"
+sz2,51,render,RenderOsnovaniyaSumCheckRes,BasisBalance.CompareAsync + Fields.CheckPayment,"сверка платежа, остатка и аванса, AutoTests.Reconcile"
+sz2,54,render,RenderUnpayedSumm,RelatedMemo.Refresh + Settlement.Balance,"проверка знака, порога и курса, TransferDirection"
+sz2,58,render,RenderLabelText,Fields.razor + PartyFields.razor,"русская подпись, у валютной оплаты дублирующие английские обозначения, перевод справки проверен отдельно"
+sz2,63,cc1:List,ConvertType,Fields.razor + SzRules.ConvertAsync,"три режима, точность, надбавка и запоздалый курс в rates.cjs"
+sz2,65,cc1:Number,ConvertKurs,Fields.razor + SzRules.ConvertAsync,"три режима, точность, надбавка и запоздалый курс в rates.cjs"
+sz2,67,cc1:ShortDate,KursFromDate,Fields.razor + SzRules.ConvertAsync,"три режима, точность, надбавка и запоздалый курс в rates.cjs"
+sz2,68,cc1:Label,SummaRUR,Fields.razor + SzRules.ConvertAsync,"три режима, точность, надбавка и запоздалый курс в rates.cjs"
+sz2,75,render,RenderKurs2Data,Fields.razor + SzRules.ConvertAsync,"три режима, точность, надбавка и запоздалый курс в rates.cjs"
+sz2,84,render,RenderLabelText,Fields.razor + PartyFields.razor,"русская подпись, у валютной оплаты дублирующие английские обозначения, перевод справки проверен отдельно"
+sz2,86,cc1:Person,Platelschik,PartyFields.razor + Lookup.razor,"подбор, смена стороны, проверка цепочки в bank.cjs и edges.cjs"
+sz2,97,cc1:flag,PlatelschikForFlag,PartyFields.razor + Lookup.razor,"подбор, смена стороны, проверка цепочки в bank.cjs и edges.cjs"
+sz2,100,cc1:Person,PlatelschikFor,PartyFields.razor + Lookup.razor,"подбор, смена стороны, проверка цепочки в bank.cjs и edges.cjs"
+sz2,108,render,RenderLabelText,Fields.razor + PartyFields.razor,"русская подпись, у валютной оплаты дублирующие английские обозначения, перевод справки проверен отдельно"
+sz2,109,render,RenderLabelText,Fields.razor + PartyFields.razor,"русская подпись, у валютной оплаты дублирующие английские обозначения, перевод справки проверен отдельно"
+sz2,112,render,RenderPoluchatelRS,PartyFields.razor + Lookup.razor,"подбор, смена стороны, проверка цепочки в bank.cjs и edges.cjs"
+sz2,118,render,RenderLabelText,Fields.razor + PartyFields.razor,"русская подпись, у валютной оплаты дублирующие английские обозначения, перевод справки проверен отдельно"
+sz2,120,cc2:PersonInn,PoluchatelINN,PartyFields.razor + Lookup.razor,"подбор, смена стороны, проверка цепочки в bank.cjs и edges.cjs"
+sz2,125,render,RenderLabelText,Fields.razor + PartyFields.razor,"русская подпись, у валютной оплаты дублирующие английские обозначения, перевод справки проверен отдельно"
+sz2,127,cc1:Sklad,PoluchatelRS,PartyFields.razor + Lookup.razor,"подбор, смена стороны, проверка цепочки в bank.cjs и edges.cjs"
+sz2,132,render,RenderLabelText,Fields.razor + PartyFields.razor,"русская подпись, у валютной оплаты дублирующие английские обозначения, перевод справки проверен отдельно"
+sz2,134,cc1:Label,PoluchatelBankFilial,PartyFields.razor + Lookup.razor,"подбор, смена стороны, проверка цепочки в bank.cjs и edges.cjs"
+sz2,135,cc1:Person,PoluchatelBankName,PartyFields.razor + Lookup.razor,"подбор, смена стороны, проверка цепочки в bank.cjs и edges.cjs"
+sz2,146,cc1:flag,PoluchatelForFlag,PartyFields.razor + Lookup.razor,"подбор, смена стороны, проверка цепочки в bank.cjs и edges.cjs"
+sz2,149,cc1:Person,PoluchatelFor,PartyFields.razor + Lookup.razor,"подбор, смена стороны, проверка цепочки в bank.cjs и edges.cjs"
+sz2,157,render,RenderLabelText,Fields.razor + PartyFields.razor,"русская подпись, у валютной оплаты дублирующие английские обозначения, перевод справки проверен отдельно"
+sz2,158,render,RenderLabelText,Fields.razor + PartyFields.razor,"русская подпись, у валютной оплаты дублирующие английские обозначения, перевод справки проверен отдельно"
+sz2,160,cc1:Sklad,PoluchatelBankRS,PartyFields.razor + Lookup.razor,"подбор, смена стороны, проверка цепочки в bank.cjs и edges.cjs"
+sz2,165,render,RenderLabelText,Fields.razor + PartyFields.razor,"русская подпись, у валютной оплаты дублирующие английские обозначения, перевод справки проверен отдельно"
+sz2,167,cc1:Label,KorBankFilial,PartyFields.razor + Lookup.razor,"подбор, смена стороны, проверка цепочки в bank.cjs и edges.cjs"
+sz2,168,cc1:Person,KorBankName,PartyFields.razor + Lookup.razor,"подбор, смена стороны, проверка цепочки в bank.cjs и edges.cjs"
+sz2,173,render,RenderLabelText,Fields.razor + PartyFields.razor,"русская подпись, у валютной оплаты дублирующие английские обозначения, перевод справки проверен отдельно"
+sz2,175,cc2:PersonInn,KorBankINN,PartyFields.razor + Lookup.razor,"подбор, смена стороны, проверка цепочки в bank.cjs и edges.cjs"
+sz2,180,render,RenderLabelText,Fields.razor + PartyFields.razor,"русская подпись, у валютной оплаты дублирующие английские обозначения, перевод справки проверен отдельно"
+sz2,182,cc2:PersonKs,KorBankKS,PartyFields.razor + Lookup.razor,"подбор, смена стороны, проверка цепочки в bank.cjs и edges.cjs"
+sz2,187,render,RenderLabelText,Fields.razor + PartyFields.razor,"русская подпись, у валютной оплаты дублирующие английские обозначения, перевод справки проверен отдельно"
+sz2,189,cc2:PersonBik,KorBankBIK,PartyFields.razor + Lookup.razor,"подбор, смена стороны, проверка цепочки в bank.cjs и edges.cjs"
+sz2,193,render,RenderLabelText,Fields.razor + PartyFields.razor,"русская подпись, у валютной оплаты дублирующие английские обозначения, перевод справки проверен отдельно"
+sz2,195,cc1:Doc,Dogovor,Fields.Link + BasisImport + Agreements,"основания, паспорт и смена договора, commercial.cjs и basis.cjs"
+sz2,200,render,RenderLabelText,Fields.razor + PartyFields.razor,"русская подпись, у валютной оплаты дублирующие английские обозначения, перевод справки проверен отдельно"
+sz2,202,render,RenderDokumentyOsnovaniya,Fields.Link + BasisImport + Agreements,"основания, паспорт и смена договора, commercial.cjs и basis.cjs"
+sz2,203,cc1:DocWithEmptySF,NewDokumentOsnovanie,Fields.Link + BasisImport + Agreements,"основания, паспорт и смена договора, commercial.cjs и basis.cjs"
+sz2,208,render,RenderLabelText,Fields.razor + PartyFields.razor,"русская подпись, у валютной оплаты дублирующие английские обозначения, перевод справки проверен отдельно"
+sz2,211,render,RenderOrder,Fields.razor + SzDirectory,"роль и тестовая заявка в menu.cjs, реальный DS_errors не подтверждён"
+sz2,215,cc1:Errors,OrderCode,Fields.razor + SzDirectory,"роль и тестовая заявка в menu.cjs, реальный DS_errors не подтверждён"
+sz2,222,render,RenderLabelText,Fields.razor + PartyFields.razor,"русская подпись, у валютной оплаты дублирующие английские обозначения, перевод справки проверен отдельно"
+sz2,224,cc1:Doc,PasportSdelki,Fields.Link + BasisImport + Agreements,"основания, паспорт и смена договора, commercial.cjs и basis.cjs"
+sz2,237,cc1:Select,NDS,Positions.razor,состав и итоги
+sz2,244,render,RenderLabelText,Fields.razor + PartyFields.razor,"русская подпись, у валютной оплаты дублирующие английские обозначения, перевод справки проверен отдельно"
+sz2,250,render,RenderNDSPositions,Positions.razor,состав и итоги
+sz2,257,render,RenderNdsTotalCheck,Positions.razor,состав и итоги
+sz2,263,render,RenderLabelText,Fields.razor + PartyFields.razor,"русская подпись, у валютной оплаты дублирующие английские обозначения, перевод справки проверен отдельно"
+sz2,265,render,RenderNDSSumm,Positions.razor,состав и итоги
+sz2,274,render,RenderLabelText,Fields.razor + PartyFields.razor,"русская подпись, у валютной оплаты дублирующие английские обозначения, перевод справки проверен отдельно"
+sz2,274,render,RenderCalculateNaznacheniePlatezhaButton,Fields.razor + SzDefinitions,"часть формы, проверка по review.csv"
+sz2,277,cc1:String,NaznacheniePlatezha,Fields.razor + SzDefinitions,"часть формы, проверка по review.csv"
+sz2,280,render,RenderNaznacheniePlatezha,Fields.razor + SzDefinitions,"часть формы, проверка по review.csv"
+sz2,292,cc1:BudgetLine,Budget,Positions.razor,состав и итоги
+sz2,300,render,RenderLabelText,Fields.razor + PartyFields.razor,"русская подпись, у валютной оплаты дублирующие английские обозначения, перевод справки проверен отдельно"
+sz2,306,render,RenderBudgetPositions,Positions.razor,состав и итоги
+sz2,313,render,RenderBudgetTotalCheck,Positions.razor,состав и итоги
+sz2,326,render,RenderMenu,ClayDocumentEditor + RelatedMemo.razor,"переходы по разрешённому меню, menu.cjs"
+sz2,327,render,RenderMessages,PrintMemo.razor + ClayDocumentPrint,base.cjs с msg=yes и без него
+sz2,328,render,RenderClientCode,Blazor + ClayAssetScripts,замена транспорта
+sz2,329,render,RenderButtons,ClayDocumentEditor + RelatedMemo.razor,"переходы по разрешённому меню, menu.cjs"
+sz2,330,render,RenderPP,RelatedMemo.razor,"переход к получателю, branches.cjs, tax.cjs и menu.cjs"
+sz3,8,render,RenderTitle,ClayDocumentEditor,общие команды
+sz3,26,render,RenderSriptBlock,Blazor + ClayAssetScripts,замена транспорта
+sz3,27,render,RenderSigns,ClayDocumentEditor,общие команды
+sz3,28,render,RenderHeader,ClayDocumentEditor,общие команды
+sz3,30,render,RenderNtfKurator,Agreements.Warnings + Fields.razor,"подпись куратора, commercial.cjs"
+sz3,31,render,RenderNtfDocumentDate,Fields.razor + SzDefinitions,"часть формы, проверка по review.csv"
+sz3,34,render,RenderLabelText,Fields.razor + PartyFields.razor,"русская подпись, у валютной оплаты дублирующие английские обозначения, перевод справки проверен отдельно"
+sz3,36,cc1:date,DataPlatezha,Fields.razor + SzDefinitions,"часть формы, проверка по review.csv"
+sz3,41,render,RenderLabelText,Fields.razor + PartyFields.razor,"русская подпись, у валютной оплаты дублирующие английские обозначения, перевод справки проверен отдельно"
+sz3,45,cc1:number,Summa,Fields.razor + SzDefinitions,"часть формы, проверка по review.csv"
+sz3,46,cc1:list,Valyuta,Fields.razor + SzDefinitions,"часть формы, проверка по review.csv"
+sz3,51,render,RenderOsnovaniyaSumCheckRes,BasisBalance.CompareAsync + Fields.CheckPayment,"сверка платежа, остатка и аванса, AutoTests.Reconcile"
+sz3,54,render,RenderUnpayedSumm,RelatedMemo.Refresh + Settlement.Balance,"проверка знака, порога и курса, TransferDirection"
+sz3,59,render,RenderLabelText,Fields.razor + PartyFields.razor,"русская подпись, у валютной оплаты дублирующие английские обозначения, перевод справки проверен отдельно"
+sz3,61,cc1:list,ValyutaPlatezha,Fields.razor + SzDefinitions,"часть формы, проверка по review.csv"
+sz3,66,render,RenderLabelText,Fields.razor + PartyFields.razor,"русская подпись, у валютной оплаты дублирующие английские обозначения, перевод справки проверен отдельно"
+sz3,68,cc1:Person,Platelschik,PartyFields.razor + Lookup.razor,"подбор, смена стороны, проверка цепочки в bank.cjs и edges.cjs"
+sz3,79,cc1:flag,PlatelschikForFlag,PartyFields.razor + Lookup.razor,"подбор, смена стороны, проверка цепочки в bank.cjs и edges.cjs"
+sz3,82,cc1:Person,PlatelschikFor,PartyFields.razor + Lookup.razor,"подбор, смена стороны, проверка цепочки в bank.cjs и edges.cjs"
+sz3,91,render,RenderLabelText,Fields.razor + PartyFields.razor,"русская подпись, у валютной оплаты дублирующие английские обозначения, перевод справки проверен отдельно"
+sz3,93,render,RenderLabelText,Fields.razor + PartyFields.razor,"русская подпись, у валютной оплаты дублирующие английские обозначения, перевод справки проверен отдельно"
+sz3,96,render,RenderPoluchatelRS,PartyFields.razor + Lookup.razor,"подбор, смена стороны, проверка цепочки в bank.cjs и edges.cjs"
+sz3,102,render,RenderLabelText,Fields.razor + PartyFields.razor,"русская подпись, у валютной оплаты дублирующие английские обозначения, перевод справки проверен отдельно"
+sz3,103,cc1:label,PoluchatelAddress,PartyFields.razor + Lookup.razor,"подбор, смена стороны, проверка цепочки в bank.cjs и edges.cjs"
+sz3,107,render,RenderLabelText,Fields.razor + PartyFields.razor,"русская подпись, у валютной оплаты дублирующие английские обозначения, перевод справки проверен отдельно"
+sz3,108,cc1:sklad,PoluchatelRS,PartyFields.razor + Lookup.razor,"подбор, смена стороны, проверка цепочки в bank.cjs и edges.cjs"
+sz3,118,cc1:flag,PoluchatelForFlag,PartyFields.razor + Lookup.razor,"подбор, смена стороны, проверка цепочки в bank.cjs и edges.cjs"
+sz3,121,cc1:Person,PoluchatelFor,PartyFields.razor + Lookup.razor,"подбор, смена стороны, проверка цепочки в bank.cjs и edges.cjs"
+sz3,129,render,RenderLabelText,Fields.razor + PartyFields.razor,"русская подпись, у валютной оплаты дублирующие английские обозначения, перевод справки проверен отдельно"
+sz3,130,render,RenderLabelText,Fields.razor + PartyFields.razor,"русская подпись, у валютной оплаты дублирующие английские обозначения, перевод справки проверен отдельно"
+sz3,132,cc1:Label,PoluchatelBankFilial,PartyFields.razor + Lookup.razor,"подбор, смена стороны, проверка цепочки в bank.cjs и edges.cjs"
+sz3,133,cc1:Person,PoluchatelBankName,PartyFields.razor + Lookup.razor,"подбор, смена стороны, проверка цепочки в bank.cjs и edges.cjs"
+sz3,138,render,RenderLabelText,Fields.razor + PartyFields.razor,"русская подпись, у валютной оплаты дублирующие английские обозначения, перевод справки проверен отдельно"
+sz3,139,cc1:label,PoluchatelBankAddress,PartyFields.razor + Lookup.razor,"подбор, смена стороны, проверка цепочки в bank.cjs и edges.cjs"
+sz3,143,render,RenderLabelText,Fields.razor + PartyFields.razor,"русская подпись, у валютной оплаты дублирующие английские обозначения, перевод справки проверен отдельно"
+sz3,145,cc2:PersonSwift,PoluchatelBankSWIFT,PartyFields.razor + Lookup.razor,"подбор, смена стороны, проверка цепочки в bank.cjs и edges.cjs"
+sz3,150,render,RenderLabelText,Fields.razor + PartyFields.razor,"русская подпись, у валютной оплаты дублирующие английские обозначения, перевод справки проверен отдельно"
+sz3,151,render,RenderLabelText,Fields.razor + PartyFields.razor,"русская подпись, у валютной оплаты дублирующие английские обозначения, перевод справки проверен отдельно"
+sz3,153,cc1:sklad,PoluchatelBankRS,PartyFields.razor + Lookup.razor,"подбор, смена стороны, проверка цепочки в bank.cjs и edges.cjs"
+sz3,158,render,RenderLabelText,Fields.razor + PartyFields.razor,"русская подпись, у валютной оплаты дублирующие английские обозначения, перевод справки проверен отдельно"
+sz3,160,cc1:Label,KorBankFilial,PartyFields.razor + Lookup.razor,"подбор, смена стороны, проверка цепочки в bank.cjs и edges.cjs"
+sz3,161,cc1:Person,KorBankName,PartyFields.razor + Lookup.razor,"подбор, смена стороны, проверка цепочки в bank.cjs и edges.cjs"
+sz3,166,render,RenderLabelText,Fields.razor + PartyFields.razor,"русская подпись, у валютной оплаты дублирующие английские обозначения, перевод справки проверен отдельно"
+sz3,168,cc1:label,KorBankAddress,PartyFields.razor + Lookup.razor,"подбор, смена стороны, проверка цепочки в bank.cjs и edges.cjs"
+sz3,173,render,RenderLabelText,Fields.razor + PartyFields.razor,"русская подпись, у валютной оплаты дублирующие английские обозначения, перевод справки проверен отдельно"
+sz3,175,cc2:PersonSwift,KorBankSWIFT,PartyFields.razor + Lookup.razor,"подбор, смена стороны, проверка цепочки в bank.cjs и edges.cjs"
+sz3,180,render,RenderLabelText,Fields.razor + PartyFields.razor,"русская подпись, у валютной оплаты дублирующие английские обозначения, перевод справки проверен отдельно"
+sz3,182,cc1:doc,Dogovor,Fields.Link + BasisImport + Agreements,"основания, паспорт и смена договора, commercial.cjs и basis.cjs"
+sz3,187,render,RenderLabelText,Fields.razor + PartyFields.razor,"русская подпись, у валютной оплаты дублирующие английские обозначения, перевод справки проверен отдельно"
+sz3,189,render,RenderDokumentyOsnovaniya,Fields.Link + BasisImport + Agreements,"основания, паспорт и смена договора, commercial.cjs и basis.cjs"
+sz3,190,cc1:DocWithEmptySF,NewDokumentOsnovanie,Fields.Link + BasisImport + Agreements,"основания, паспорт и смена договора, commercial.cjs и basis.cjs"
+sz3,195,render,RenderLabelText,Fields.razor + PartyFields.razor,"русская подпись, у валютной оплаты дублирующие английские обозначения, перевод справки проверен отдельно"
+sz3,198,render,RenderOrder,Fields.razor + SzDirectory,"роль и тестовая заявка в menu.cjs, реальный DS_errors не подтверждён"
+sz3,202,cc1:Errors,OrderCode,Fields.razor + SzDirectory,"роль и тестовая заявка в menu.cjs, реальный DS_errors не подтверждён"
+sz3,209,render,RenderLabelText,Fields.razor + PartyFields.razor,"русская подпись, у валютной оплаты дублирующие английские обозначения, перевод справки проверен отдельно"
+sz3,211,cc1:doc,PasportSdelki,Fields.Link + BasisImport + Agreements,"основания, паспорт и смена договора, commercial.cjs и basis.cjs"
+sz3,223,cc1:BudgetLine,Budget,Positions.razor,состав и итоги
+sz3,230,render,RenderLabelText,Fields.razor + PartyFields.razor,"русская подпись, у валютной оплаты дублирующие английские обозначения, перевод справки проверен отдельно"
+sz3,236,render,RenderBudgetPositions,Positions.razor,состав и итоги
+sz3,243,render,RenderBudgetTotalCheck,Positions.razor,состав и итоги
+sz3,254,render,RenderLabelText,Fields.razor + PartyFields.razor,"русская подпись, у валютной оплаты дублирующие английские обозначения, перевод справки проверен отдельно"
+sz3,254,render,RenderCalculateNaznacheniePlatezhaButton,Fields.razor + SzDefinitions,"часть формы, проверка по review.csv"
+sz3,257,cc1:string,NaznacheniePlatezha,Fields.razor + SzDefinitions,"часть формы, проверка по review.csv"
+sz3,260,render,RenderNaznacheniePlatezha,Fields.razor + SzDefinitions,"часть формы, проверка по review.csv"
+sz3,266,render,RenderMenu,ClayDocumentEditor + RelatedMemo.razor,"переходы по разрешённому меню, menu.cjs"
+sz3,267,render,RenderMessages,PrintMemo.razor + ClayDocumentPrint,base.cjs с msg=yes и без него
+sz3,268,render,RenderClientCode,Blazor + ClayAssetScripts,замена транспорта
+sz3,269,render,RenderButtons,ClayDocumentEditor + RelatedMemo.razor,"переходы по разрешённому меню, menu.cjs"
+sz3,270,render,RenderSwifts,RelatedMemo.razor,"переход к получателю, branches.cjs, tax.cjs и menu.cjs"
+sz4,8,render,RenderTitle,ClayDocumentEditor,общие команды
+sz4,25,render,RenderSriptBlock,Blazor + ClayAssetScripts,замена транспорта
+sz4,26,render,RenderSigns,ClayDocumentEditor,общие команды
+sz4,27,render,RenderHeader,ClayDocumentEditor,общие команды
+sz4,32,render,RenderLabelText,Fields.razor + PartyFields.razor,"русская подпись, у валютной оплаты дублирующие английские обозначения, перевод справки проверен отдельно"
+sz4,34,cc1:Date,DataPlatezha,Fields.razor + SzDefinitions,"часть формы, проверка по review.csv"
+sz4,39,render,RenderLabelText,Fields.razor + PartyFields.razor,"русская подпись, у валютной оплаты дублирующие английские обозначения, перевод справки проверен отдельно"
+sz4,41,cc1:List,VidNaloga,Fields.razor + SzDefinitions,"часть формы, проверка по review.csv"
+sz4,46,render,RenderLabelText,Fields.razor + PartyFields.razor,"русская подпись, у валютной оплаты дублирующие английские обозначения, перевод справки проверен отдельно"
+sz4,51,cc1:Number,Summa,Fields.razor + SzDefinitions,"часть формы, проверка по review.csv"
+sz4,54,render,RenderUnpayedSumm,RelatedMemo.Refresh + Settlement.Balance,"проверка знака, порога и курса, TransferDirection"
+sz4,59,render,RenderLabelText,Fields.razor + PartyFields.razor,"русская подпись, у валютной оплаты дублирующие английские обозначения, перевод справки проверен отдельно"
+sz4,61,cc1:Person,Platelschik,PartyFields.razor + Lookup.razor,"подбор, смена стороны, проверка цепочки в bank.cjs и edges.cjs"
+sz4,79,render,RenderLabelText,Fields.razor + PartyFields.razor,"русская подпись, у валютной оплаты дублирующие английские обозначения, перевод справки проверен отдельно"
+sz4,80,render,RenderLabelText,Fields.razor + PartyFields.razor,"русская подпись, у валютной оплаты дублирующие английские обозначения, перевод справки проверен отдельно"
+sz4,83,render,RenderPoluchatelRS,PartyFields.razor + Lookup.razor,"подбор, смена стороны, проверка цепочки в bank.cjs и edges.cjs"
+sz4,88,render,RenderLabelText,Fields.razor + PartyFields.razor,"русская подпись, у валютной оплаты дублирующие английские обозначения, перевод справки проверен отдельно"
+sz4,90,cc2:PersonInn,PoluchatelINN,PartyFields.razor + Lookup.razor,"подбор, смена стороны, проверка цепочки в bank.cjs и edges.cjs"
+sz4,94,render,RenderLabelText,Fields.razor + PartyFields.razor,"русская подпись, у валютной оплаты дублирующие английские обозначения, перевод справки проверен отдельно"
+sz4,96,cc1:Label,PoluchatelKPP,PartyFields.razor + Lookup.razor,"подбор, смена стороны, проверка цепочки в bank.cjs и edges.cjs"
+sz4,102,render,RenderLabelText,Fields.razor + PartyFields.razor,"русская подпись, у валютной оплаты дублирующие английские обозначения, перевод справки проверен отдельно"
+sz4,104,cc1:String,PoluchatelOKATO,PartyFields.razor + Lookup.razor,"подбор, смена стороны, проверка цепочки в bank.cjs и edges.cjs"
+sz4,112,render,RenderLabelText,Fields.razor + PartyFields.razor,"русская подпись, у валютной оплаты дублирующие английские обозначения, перевод справки проверен отдельно"
+sz4,114,cc1:String,PoluchatelOKTMO,PartyFields.razor + Lookup.razor,"подбор, смена стороны, проверка цепочки в bank.cjs и edges.cjs"
+sz4,120,render,RenderLabelText,Fields.razor + PartyFields.razor,"русская подпись, у валютной оплаты дублирующие английские обозначения, перевод справки проверен отдельно"
+sz4,121,render,RenderLabelText,Fields.razor + PartyFields.razor,"русская подпись, у валютной оплаты дублирующие английские обозначения, перевод справки проверен отдельно"
+sz4,123,cc1:Sklad,PoluchatelRS,PartyFields.razor + Lookup.razor,"подбор, смена стороны, проверка цепочки в bank.cjs и edges.cjs"
+sz4,127,render,RenderLabelText,Fields.razor + PartyFields.razor,"русская подпись, у валютной оплаты дублирующие английские обозначения, перевод справки проверен отдельно"
+sz4,129,cc1:Label,PoluchatelBankFilial,PartyFields.razor + Lookup.razor,"подбор, смена стороны, проверка цепочки в bank.cjs и edges.cjs"
+sz4,130,cc1:Person,PoluchatelBankName,PartyFields.razor + Lookup.razor,"подбор, смена стороны, проверка цепочки в bank.cjs и edges.cjs"
+sz4,134,render,RenderLabelText,Fields.razor + PartyFields.razor,"русская подпись, у валютной оплаты дублирующие английские обозначения, перевод справки проверен отдельно"
+sz4,136,cc2:PersonKs,PoluchatelBankKS,PartyFields.razor + Lookup.razor,"подбор, смена стороны, проверка цепочки в bank.cjs и edges.cjs"
+sz4,140,render,RenderLabelText,Fields.razor + PartyFields.razor,"русская подпись, у валютной оплаты дублирующие английские обозначения, перевод справки проверен отдельно"
+sz4,142,cc2:PersonBik,PoluchatelBankBIK,PartyFields.razor + Lookup.razor,"подбор, смена стороны, проверка цепочки в bank.cjs и edges.cjs"
+sz4,148,render,RenderLabelText,Fields.razor + PartyFields.razor,"русская подпись, у валютной оплаты дублирующие английские обозначения, перевод справки проверен отдельно"
+sz4,150,cc1:String,KBK,Fields.razor + SzDefinitions,"часть формы, проверка по review.csv"
+sz4,154,render,RenderLabelText,Fields.razor + PartyFields.razor,"русская подпись, у валютной оплаты дублирующие английские обозначения, перевод справки проверен отдельно"
+sz4,156,cc1:List,PayerStatus,Fields.razor + SzDefinitions,"часть формы, проверка по review.csv"
+sz4,165,render,RenderLabelText,Fields.razor + PartyFields.razor,"русская подпись, у валютной оплаты дублирующие английские обозначения, перевод справки проверен отдельно"
+sz4,178,cc1:NalogPeriod,Period,Fields.Period + SzRules.Period,"обе локали и пять режимов, base.cjs и tax.cjs"
+sz4,185,render,RenderLabelText,Fields.razor + PartyFields.razor,"русская подпись, у валютной оплаты дублирующие английские обозначения, перевод справки проверен отдельно"
+sz4,190,cc1:String,NaznacheniePlatezha,Fields.razor + SzDefinitions,"часть формы, проверка по review.csv"
+sz4,193,render,RenderNaznacheniePlatezha,Fields.razor + SzDefinitions,"часть формы, проверка по review.csv"
+sz4,200,render,RenderMenu,ClayDocumentEditor + RelatedMemo.razor,"переходы по разрешённому меню, menu.cjs"
+sz4,201,render,RenderMessages,PrintMemo.razor + ClayDocumentPrint,base.cjs с msg=yes и без него
+sz4,202,render,RenderClientCode,Blazor + ClayAssetScripts,замена транспорта
+sz4,204,render,RenderButtons,ClayDocumentEditor + RelatedMemo.razor,"переходы по разрешённому меню, menu.cjs"
+sz4,205,render,RenderPP,RelatedMemo.razor,"переход к получателю, branches.cjs, tax.cjs и menu.cjs"
+sz5,7,render,RenderTitle,ClayDocumentEditor,общие команды
+sz5,26,render,RenderSriptBlock,Blazor + ClayAssetScripts,замена транспорта
+sz5,27,render,RenderSigns,ClayDocumentEditor,общие команды
+sz5,28,render,RenderHeader,ClayDocumentEditor,общие команды
+sz5,34,render,RenderLabelText,Fields.razor + PartyFields.razor,"русская подпись, у валютной оплаты дублирующие английские обозначения, перевод справки проверен отдельно"
+sz5,36,cc1:Date,DataPlatezha,Fields.razor + SzDefinitions,"часть формы, проверка по review.csv"
+sz5,41,render,RenderLabelText,Fields.razor + PartyFields.razor,"русская подпись, у валютной оплаты дублирующие английские обозначения, перевод справки проверен отдельно"
+sz5,43,cc1:Person,Platelschik,PartyFields.razor + Lookup.razor,"подбор, смена стороны, проверка цепочки в bank.cjs и edges.cjs"
+sz5,56,render,RenderLabelText,Fields.razor + PartyFields.razor,"русская подпись, у валютной оплаты дублирующие английские обозначения, перевод справки проверен отдельно"
+sz5,57,render,RenderLabelText,Fields.razor + PartyFields.razor,"русская подпись, у валютной оплаты дублирующие английские обозначения, перевод справки проверен отдельно"
+sz5,60,render,RenderPoluchatelRS,PartyFields.razor + Lookup.razor,"подбор, смена стороны, проверка цепочки в bank.cjs и edges.cjs"
+sz5,65,render,RenderLabelText,Fields.razor + PartyFields.razor,"русская подпись, у валютной оплаты дублирующие английские обозначения, перевод справки проверен отдельно"
+sz5,67,cc2:PersonInn,PoluchatelINN,PartyFields.razor + Lookup.razor,"подбор, смена стороны, проверка цепочки в bank.cjs и edges.cjs"
+sz5,71,render,RenderLabelText,Fields.razor + PartyFields.razor,"русская подпись, у валютной оплаты дублирующие английские обозначения, перевод справки проверен отдельно"
+sz5,73,cc1:Label,PoluchatelKPP,PartyFields.razor + Lookup.razor,"подбор, смена стороны, проверка цепочки в bank.cjs и edges.cjs"
+sz5,80,render,RenderLabelText,Fields.razor + PartyFields.razor,"русская подпись, у валютной оплаты дублирующие английские обозначения, перевод справки проверен отдельно"
+sz5,82,cc1:String,PoluchatelOKATO,PartyFields.razor + Lookup.razor,"подбор, смена стороны, проверка цепочки в bank.cjs и edges.cjs"
+sz5,90,render,RenderLabelText,Fields.razor + PartyFields.razor,"русская подпись, у валютной оплаты дублирующие английские обозначения, перевод справки проверен отдельно"
+sz5,92,cc1:String,PoluchatelOKTMO,PartyFields.razor + Lookup.razor,"подбор, смена стороны, проверка цепочки в bank.cjs и edges.cjs"
+sz5,99,render,RenderLabelText,Fields.razor + PartyFields.razor,"русская подпись, у валютной оплаты дублирующие английские обозначения, перевод справки проверен отдельно"
+sz5,100,render,RenderLabelText,Fields.razor + PartyFields.razor,"русская подпись, у валютной оплаты дублирующие английские обозначения, перевод справки проверен отдельно"
+sz5,102,cc1:Sklad,PoluchatelRS,PartyFields.razor + Lookup.razor,"подбор, смена стороны, проверка цепочки в bank.cjs и edges.cjs"
+sz5,106,render,RenderLabelText,Fields.razor + PartyFields.razor,"русская подпись, у валютной оплаты дублирующие английские обозначения, перевод справки проверен отдельно"
+sz5,108,cc1:Label,PoluchatelBankFilial,PartyFields.razor + Lookup.razor,"подбор, смена стороны, проверка цепочки в bank.cjs и edges.cjs"
+sz5,109,cc1:Person,PoluchatelBankName,PartyFields.razor + Lookup.razor,"подбор, смена стороны, проверка цепочки в bank.cjs и edges.cjs"
+sz5,113,render,RenderLabelText,Fields.razor + PartyFields.razor,"русская подпись, у валютной оплаты дублирующие английские обозначения, перевод справки проверен отдельно"
+sz5,115,cc2:PersonKs,PoluchatelBankKS,PartyFields.razor + Lookup.razor,"подбор, смена стороны, проверка цепочки в bank.cjs и edges.cjs"
+sz5,119,render,RenderLabelText,Fields.razor + PartyFields.razor,"русская подпись, у валютной оплаты дублирующие английские обозначения, перевод справки проверен отдельно"
+sz5,121,cc2:PersonBik,PoluchatelBankBIK,PartyFields.razor + Lookup.razor,"подбор, смена стороны, проверка цепочки в bank.cjs и edges.cjs"
+sz5,127,render,RenderLabelText,Fields.razor + PartyFields.razor,"русская подпись, у валютной оплаты дублирующие английские обозначения, перевод справки проверен отдельно"
+sz5,137,cc1:NalogPeriod,Period,Fields.Period + SzRules.Period,"обе локали и пять режимов, base.cjs и tax.cjs"
+sz5,140,render,RenderLabelText,Fields.razor + PartyFields.razor,"русская подпись, у валютной оплаты дублирующие английские обозначения, перевод справки проверен отдельно"
+sz5,141,render,RenderLabelText,Fields.razor + PartyFields.razor,"русская подпись, у валютной оплаты дублирующие английские обозначения, перевод справки проверен отдельно"
+sz5,142,render,RenderLabelText,Fields.razor + PartyFields.razor,"русская подпись, у валютной оплаты дублирующие английские обозначения, перевод справки проверен отдельно"
+sz5,143,render,RenderLabelText,Fields.razor + PartyFields.razor,"русская подпись, у валютной оплаты дублирующие английские обозначения, перевод справки проверен отдельно"
+sz5,147,cc1:Number,Summa2,Fields.razor + SzRules.Lines + SzDefinitions,"фиксированная матрица взносов, tax.cjs"
+sz5,148,cc1:Label,KBK2,Fields.razor + SzRules.Lines + SzDefinitions,"фиксированная матрица взносов, tax.cjs"
+sz5,149,cc1:String,RegNum2,Fields.razor + SzRules.Lines + SzDefinitions,"фиксированная матрица взносов, tax.cjs"
+sz5,153,cc1:Number,Summa1,Fields.razor + SzRules.Lines + SzDefinitions,"фиксированная матрица взносов, tax.cjs"
+sz5,154,cc1:Label,KBK1,Fields.razor + SzRules.Lines + SzDefinitions,"фиксированная матрица взносов, tax.cjs"
+sz5,155,cc1:String,RegNum1,Fields.razor + SzRules.Lines + SzDefinitions,"фиксированная матрица взносов, tax.cjs"
+sz5,159,cc1:Number,Summa7,Fields.razor + SzRules.Lines + SzDefinitions,"фиксированная матрица взносов, tax.cjs"
+sz5,160,cc1:Label,KBK7,Fields.razor + SzRules.Lines + SzDefinitions,"фиксированная матрица взносов, tax.cjs"
+sz5,161,cc1:String,RegNum7,Fields.razor + SzRules.Lines + SzDefinitions,"фиксированная матрица взносов, tax.cjs"
+sz5,165,render,RenderLabelText,Fields.razor + PartyFields.razor,"русская подпись, у валютной оплаты дублирующие английские обозначения, перевод справки проверен отдельно"
+sz5,166,cc1:Number,Summa3,Fields.razor + SzRules.Lines + SzDefinitions,"фиксированная матрица взносов, tax.cjs"
+sz5,167,cc1:Label,KBK3,Fields.razor + SzRules.Lines + SzDefinitions,"фиксированная матрица взносов, tax.cjs"
+sz5,168,cc1:String,RegNum3,Fields.razor + SzRules.Lines + SzDefinitions,"фиксированная матрица взносов, tax.cjs"
+sz5,172,render,RenderLabelText,Fields.razor + PartyFields.razor,"русская подпись, у валютной оплаты дублирующие английские обозначения, перевод справки проверен отдельно"
+sz5,173,cc1:Number,Summa5,Fields.razor + SzRules.Lines + SzDefinitions,"фиксированная матрица взносов, tax.cjs"
+sz5,174,cc1:Label,KBK5,Fields.razor + SzRules.Lines + SzDefinitions,"фиксированная матрица взносов, tax.cjs"
+sz5,175,cc1:String,RegNum5,Fields.razor + SzRules.Lines + SzDefinitions,"фиксированная матрица взносов, tax.cjs"
+sz5,179,cc1:Number,Summa6,Fields.razor + SzRules.Lines + SzDefinitions,"фиксированная матрица взносов, tax.cjs"
+sz5,180,cc1:Label,KBK6,Fields.razor + SzRules.Lines + SzDefinitions,"фиксированная матрица взносов, tax.cjs"
+sz5,181,cc1:String,RegNum6,Fields.razor + SzRules.Lines + SzDefinitions,"фиксированная матрица взносов, tax.cjs"
+sz5,189,cc1:Number,Summa4,Fields.razor + SzRules.Lines + SzDefinitions,"фиксированная матрица взносов, tax.cjs"
+sz5,190,cc1:Label,KBK4,Fields.razor + SzRules.Lines + SzDefinitions,"фиксированная матрица взносов, tax.cjs"
+sz5,191,cc1:String,RegNum4,Fields.razor + SzRules.Lines + SzDefinitions,"фиксированная матрица взносов, tax.cjs"
+sz5,196,render,RenderDistribSummStyle,Fields.razor + SzDefinitions,"часть формы, проверка по review.csv"
+sz5,197,render,RenderLabelText,Fields.razor + PartyFields.razor,"русская подпись, у валютной оплаты дублирующие английские обозначения, перевод справки проверен отдельно"
+sz5,199,cc1:Number,Summa8,Fields.razor + SzRules.Lines + SzDefinitions,"фиксированная матрица взносов, tax.cjs"
+sz5,204,render,RenderLabelText,Fields.razor + PartyFields.razor,"русская подпись, у валютной оплаты дублирующие английские обозначения, перевод справки проверен отдельно"
+sz5,206,cc1:Number,Summa,Fields.razor + SzRules.Lines + SzDefinitions,"фиксированная матрица взносов, tax.cjs"
+sz5,207,render,RenderUnpayedSumm,RelatedMemo.Refresh + Settlement.Balance,"проверка знака, порога и курса, TransferDirection"
+sz5,211,render,RenderLabelText,Fields.razor + PartyFields.razor,"русская подпись, у валютной оплаты дублирующие английские обозначения, перевод справки проверен отдельно"
+sz5,213,cc1:List,PayerStatus,Fields.razor + SzDefinitions,"часть формы, проверка по review.csv"
+sz5,219,render,RenderLabelText,Fields.razor + PartyFields.razor,"русская подпись, у валютной оплаты дублирующие английские обозначения, перевод справки проверен отдельно"
+sz5,222,cc1:String,NaznacheniePlatezha,Fields.razor + SzDefinitions,"часть формы, проверка по review.csv"
+sz5,225,render,RenderNaznacheniePlatezha,Fields.razor + SzDefinitions,"часть формы, проверка по review.csv"
+sz5,231,cc1:Number,oldTaxDate,Fields.Period + SzRules.Period,"обе локали и пять режимов, base.cjs и tax.cjs"
+sz5,232,render,RenderMenu,ClayDocumentEditor + RelatedMemo.razor,"переходы по разрешённому меню, menu.cjs"
+sz5,233,render,RenderMessages,PrintMemo.razor + ClayDocumentPrint,base.cjs с msg=yes и без него
+sz5,234,render,RenderClientCode,Blazor + ClayAssetScripts,замена транспорта
+sz5,235,render,RenderButtons,ClayDocumentEditor + RelatedMemo.razor,"переходы по разрешённому меню, menu.cjs"
+sz5,236,render,RenderPP,RelatedMemo.razor,"переход к получателю, branches.cjs, tax.cjs и menu.cjs"
+SzPosition,6,render,RenderLabelText,Fields.razor + PartyFields.razor,"русская подпись, у валютной оплаты дублирующие английские обозначения, перевод справки проверен отдельно"
+SzPosition,11,render,RenderLabelText,Fields.razor + PartyFields.razor,"русская подпись, у валютной оплаты дублирующие английские обозначения, перевод справки проверен отдельно"
+SzPosition,16,cc1:Number,Sum,Positions.razor + PositionDialog.razor,дочерний ввод
+SzPosition,19,render,RenderLabelText,Fields.razor + PartyFields.razor,"русская подпись, у валютной оплаты дублирующие английские обозначения, перевод справки проверен отдельно"
+SzPosition,21,cc1:Select,NDS,Positions.razor + PositionDialog.razor,дочерний ввод
+SzPosition,33,render,RenderLabelText,Fields.razor + PartyFields.razor,"русская подпись, у валютной оплаты дублирующие английские обозначения, перевод справки проверен отдельно"
+SzPosition,35,render,RenderNDSSum,Positions.razor + PositionDialog.razor,дочерний ввод
+SzPosition,43,input,btAccept,Positions.razor + PositionDialog.razor,дочерний ввод
+SzPosition,44,input,btDelete,Positions.razor + PositionDialog.razor,дочерний ввод
+SzPosition,45,input,btCancel,Positions.razor + PositionDialog.razor,дочерний ввод
+SzPosition,47,render,RenderClientCode,Blazor + ClayAssetScripts,замена транспорта
+SZBudgetPosition,16,cc1:number,Sum,Positions.razor + PositionDialog.razor,дочерний ввод
+SZBudgetPosition,21,cc1:budgetline,BLine,Positions.razor + PositionDialog.razor,дочерний ввод
+SZBudgetPosition,34,input,btAccept,Positions.razor + PositionDialog.razor,дочерний ввод
+SZBudgetPosition,35,input,btDelete,Positions.razor + PositionDialog.razor,дочерний ввод
+SZBudgetPosition,36,input,btCancel,Positions.razor + PositionDialog.razor,дочерний ввод
+SZBudgetPosition,38,render,RenderClientCode,Blazor + ClayAssetScripts,замена транспорта
