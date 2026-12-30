@@ -1121,3 +1121,28 @@ R8-05a: внешний профиль и строгий scenarioFile до чте
 Проверки: Chrome **10/10, 255 шагов**, verifier `profile=r10 10/28`, sanitizer CLEAN; isolation 21/21; UI 114/114 + Node 119/119 + .NET 14/14; runner Node 32/32; verify_tests 39/39; Release 0 ошибок/106 предупреждений. Общая регрессия **5035/13/1**: прежние 11 Link/Natural с теми же причинами; новый CanceledReadKeepsTwoAcceptedSortColumns изолированно PASS, ResourcePageTests.ExtraUnitRoundTrip повторно FAIL. Первичные сбои и итог разделены в `browser04-r10-primary-failures/` и `browser04-r10/`.
 
 Три независимых read-only ревью субагента завершены; все найденные контрпримеры устранены и перепроверены, VERIFIED не присваивается. Vacation сохранён на `9add70ff499d32c74f70921e84e1854bd713dfd4`, Launcher на `6e1894d9b4b82a0fc42e02d58e69f07e2879c137`; их gitlink и файлы не индексировались. Собственные хосты/Chrome остановлены, события 4625/4740=0. IIS, физическая печать, merge и следующий этап Persons не выполнялись. Следующее действие — зафиксировать gitlink и материалы R10 в Clayzor, проверить чистую копию и опубликовать итог #157/#168.
+
+
+### Persons #168 R10 · чистая копия и окончательная отправка
+
+Удалённая `kimi` после базы R10 ушла на `212cbec` (#173/#174). Первый push суперпроекта отклонён; merge/rebase/reset/stash не выполнялись. Коммит R10 перенесён в чистую worktree как `c6c6da5a6e03ae07543c67c7983b2fe67b193ea7`, все 19 gitlink совпадают. Controls.Tests удалённый `kimi` — `33807717e7fa34ae60a6b3ffc9d485b66399e97d`.
+
+Чистая Release: 0 ошибок/372 предупреждения после обязательного restore. Общая регрессия **5036/12/1**: прежние 11 Link/Natural; новый `ColdConflict` 1 FAIL в общем наборе и 7/7 PASS изолированно, два предыдущих дополнительных сбоя прошли. Verifier `profile=r10 10/30`, sanitizer CLEAN, Python 39/39. Первичные 26 файлов. Итоговый SHA фиксируется после commit доказательств чистой копии и обычного push `HEAD:kimi`. Независимый VERIFIED и merge не выполняются.
+
+
+### Persons #168 R11 · автономный verifier печати · 29.12.2026 МСК
+
+Адресный Goal R11 выполнен на базе Clayzor `d8887a566fe982b5c8426db1d2eba595f9036a90`, Controls.Tests `33807717e7fa34ae60a6b3ffc9d485b66399e97d`. Изменены только `verify-browser04-evidence.py`, `verify_tests.py`, `Browser-04.md`, эта запись и новые `browser04-r11/`. Runner, сценарии, продуктовый код, подмодули и исторические пакеты не менялись. R8-05a/R8-04 не переоткрывались.
+
+Исходные 37 подмен дали **25 ложных PASS**, после исправления — **0**. Сценарий теперь задаёт ожидаемые PDF-операции, ровно один результат и связанный `pdfEvidence`, обязательный файл и manifest. Для active B обязателен ровно один последующий `printCompletion` с шагом afterprint, baseline, окном B, событием, очисткой и `completed`. Отмена B остаётся `uncertain`.
+
+Проверки: Python **44/44**; неизменённые R10 `10/30` и R9 `10/28`; архивный R8 Git-байты отклонён по enter/contact, CRLF-диагностика `10/33`; sanitizer CLEAN; `verify.py` 63/219/1003, прежний REVIEW P30. Chrome, .NET и общая регрессия по заданию не запускались. Независимый read-only субагент сначала нашёл fallback для R9: удалённые pdfName/step принимались как ожидаемые значения. После разделения строгого R10 и legacy R9, добавления проверок active B и cancelled step повторное ревью не выявило обходов; VERIFIED не присваивается. Merge, IIS, БД и следующий этап Persons не выполнялись. Следующее действие — адресный commit/push в `kimi`, чистая копия и итог #157/#168.
+
+
+### Persons #168 R12 · порядок доказательств печати · 29.12.2026 МСК
+
+Адресный Goal R12 выполнен на базе Clayzor `f1117dbaf81b27114acdcc61f159bc0b99916ecb`, Controls.Tests `33807717e7fa34ae60a6b3ffc9d485b66399e97d`. Изменены только `verify-browser04-evidence.py`, `verify_tests.py`, `Browser-04.md`, эта запись и новые `browser04-r12/`. Runner, сценарии, продуктовый код, подмодули и исторические пакеты не менялись. R8-05a/R8-04 не переоткрывались.
+
+Независимый probe из #157 сначала дал `Cases 15, unexpected verdicts 5`, после исправления `Cases 15, unexpected verdicts 0`: **1 ACCEPT и 14 REJECT**. Результаты PDF связаны непосредственно со своим `action`, `printCompletion` — с первым `afterprint`. Полные `pdfStyle/printStyle` и `pdfEvidence/printEvidence` совпадают. Active B требует ровно один согласованный completion; cancelled остаётся `uncertain`. R9 сохраняет fallback, R10 требует поля явно. `PureWindowsPath` принимает оба разделителя.
+
+Python **50/50** с конкретными причинами отказов и корректной отложенной моделью. Active B требует `completed=False`, отсутствие уже наступивших afterprint/cleanup и completion независимо от hold; отклоняются также отсутствующий/`null` `completed`. Неизменённые R9 `10/28`, R10 `10/30`; R8 Git-байты отклонён по enter/contact, CRLF-диагностика `10/33`. Sanitizer CLEAN, `verify.py` 63/219/1003, прежний REVIEW P30. Chrome, .NET и общая регрессия не запускались. Независимый read-only субагент после двух серий контрпримеров вернул финальный **PASS**; VERIFIED не присваивается. Merge, IIS, БД и следующий этап Persons не выполнялись. Следующее действие — адресный commit/push в `kimi`, чистая копия и итог #157/#168.

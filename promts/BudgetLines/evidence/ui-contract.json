@@ -1,0 +1,99 @@
+{
+  "name": "BudgetLines/search and card",
+  "source": "V3 62dbdf37, Residences c308d4f, Tree 9294d66. Owner directive: same tree and compact dialog pattern as Residences.",
+  "files": [
+    {
+      "path": "src/Kesco.App.Web.BudgetLines/Components/Pages/Home.razor",
+      "ordered": [
+        "@page \"/\"",
+        "@page \"/Search\"",
+        "@page \"/search.aspx\"",
+        "@page \"/budgetline.aspx\"",
+        "<ClaySearchPage",
+        "<section class=\"clay-tree-panel-pane",
+        "<ClayTreeQuickSearch",
+        "<ClayTreeView",
+        "ReparentNodeAsync",
+        "ReorderRelativeAsync"
+      ],
+      "once": [
+        "<ClaySearchPage ",
+        "<section class=\"clay-tree-panel-pane",
+        "<ClayTreeQuickSearch ",
+        "<ClayTreeView "
+      ],
+      "contains": [
+        "SelectionMode = entry.Mode > 1 ? ClayTreeSelectionMode.Multiple : ClayTreeSelectionMode.Single",
+        "BranchChoice.ToggleSnapshot",
+        "entry.Mode == 3",
+        "BudgetLineResult.Legacy",
+        "budgetLineWindow.returnItems",
+        "ClayDialogActions"
+      ],
+      "forbid": [
+        "<MudTable",
+        "<ClayTreePanel",
+        "Embedded=\"true\"",
+        "window.open(",
+        "RoleAdminBLines"
+      ]
+    },
+    {
+      "path": "src/Kesco.App.Web.BudgetLines/Components/Pages/BudgetLineDialog.razor",
+      "ordered": [
+        "<MudDialog",
+        "<ClayText",
+        "<ClayDialogActions",
+        "MaxLength = 50"
+      ],
+      "once": [
+        "<MudDialog ",
+        "<ClayDialogActions "
+      ],
+      "forbid": [
+        "<ClaySelect",
+        "<ClayEditorToolbar"
+      ]
+    },
+    {
+      "path": "src/Kesco.App.Web.BudgetLines/Components/Pages/BudgetLineCard.razor",
+      "ordered": [
+        "<ClayEntityForm",
+        "<ClayEditorToolbar",
+        "<ClayEditorFocusScope",
+        "MaxLength = 50",
+        "ClayEditorCancelDialog"
+      ],
+      "once": [
+        "<ClayEntityForm ",
+        "<ClayEditorToolbar ",
+        "<ClayEditorFocusScope "
+      ],
+      "contains": [
+        "<ClaySelect",
+        "SaveBlocked",
+        "OnCommit=\"Save\"",
+        "OnReload=\"Reset\"",
+        "OnRefreshNotifications=\"Validate\"",
+        "OnEditorCancel=\"Cancel\""
+      ]
+    },
+    {
+      "path": "src/Kesco.App.Web.BudgetLines/Components/App.razor",
+      "ordered": [
+        "<ClayAssetHead",
+        "<Routes",
+        "budgetLineWindow.js?v=1",
+        "<ClayAssetScripts"
+      ]
+    },
+    {
+      "path": "src/Kesco.App.Web.BudgetLines/Components/Layout/MainLayout.razor",
+      "contains": [
+        "Name=\"EntityFormActions\"",
+        "<ClayErrorBar",
+        "<ClayFormActions"
+      ]
+    }
+  ]
+}
