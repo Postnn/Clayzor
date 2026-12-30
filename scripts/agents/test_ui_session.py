@@ -109,6 +109,7 @@ class UiSession(unittest.TestCase):
             self.assertEqual(message.count("ReconcileAsync"), 1)
             self.assertIn("повтор при потере фокуса", message)
             self.assertIn("основания своего типа и поля", message)
+            self.assertIn("затем результат у владельца", message)
             self.assertNotIn("# Как подключать семейство", message)
             self.assertTrue(message.split()[-1].startswith("CZ135-"+client.upper()+"-"))
             self.assertLess(len(message.encode()), 24000)
@@ -133,11 +134,14 @@ class UiSession(unittest.TestCase):
         self.copy({**session.UI_PIN, **session.DOCUMENT_PIN})
         self.assertNotIn("CZ135-", self.fire("codex"))
 
+    def test_ninth_profile_is_atomic(self):
+        self.check_document_profile("SZ_NINTH_DOCUMENT_PIN", {"SKILL.md", "implementation.md", "families.md", "sections.md"})
+
     def test_archive_profile_is_atomic(self):
-        self.check_document_profile("SZ_ARCHIVE_DOCUMENT_PIN", {"SKILL.md", "sections.md"})
+        self.check_document_profile("SZ_ARCHIVE_DOCUMENT_PIN", {"SKILL.md", "implementation.md", "families.md", "sections.md"})
 
     def test_print_profile_is_atomic(self):
-        self.check_document_profile("SZ_PRINT_DOCUMENT_PIN", {"SKILL.md", "implementation.md", "signatures.md", "sections.md"})
+        self.check_document_profile("SZ_PRINT_DOCUMENT_PIN", {"SKILL.md", "implementation.md", "families.md", "signatures.md", "sections.md"})
 
     def check_document_profile(self, attribute, filenames):
         self.copy({**session.UI_PIN, **session.EDITOR_PIN, **session.DOCUMENT_PIN})

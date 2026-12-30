@@ -138,10 +138,17 @@ SZ_ARCHIVE_DOCUMENT_PIN = {
     ".agents/skills/clayzor-document-forms/references/implementation.md": "a66640540bd1d70c1bc2df4a1490abf632a111af8cf031354054c36970292a64",
     ".agents/skills/clayzor-document-forms/references/signatures.md": "865e440bd873ad1d4051d04797ac741aa32f66054617f74e5cd90bfe25d54100",
 }
-DOCUMENT_PIN = {
+SZ_NINTH_DOCUMENT_PIN = {
     **SZ_ARCHIVE_DOCUMENT_PIN,
     ".agents/skills/clayzor-document-forms/SKILL.md": "d1ce98a430dc4544c77636b6eb0066bc0629ce720912ac83f85e2821484177bc",
     ".agents/skills/clayzor-document-forms/references/sections.md": "95b5426d5d5062dc967be24d1f0644101ff03447930a4b5630e6229229bd180d",
+}
+DOCUMENT_PIN = {
+    **SZ_NINTH_DOCUMENT_PIN,
+    ".agents/skills/clayzor-document-forms/SKILL.md": "d6999d39c12a112dde83328e401c6fffb842c7fe859988b87c21872c6115da91",
+    ".agents/skills/clayzor-document-forms/references/sections.md": "3209ea2aa084ff3438b9c1d8094a2e574159ab22e12a763e26c1cce3ee457479",
+    ".agents/skills/clayzor-document-forms/references/implementation.md": "3993a6ef05eb5cab3193234cd3d396bb49826ee8957f4da422326fdd67f31e02",
+    ".agents/skills/clayzor-document-forms/references/families.md": "c1c58790cb805005034f99d2d1b9389f8488e3148db4e28a4745b12e34e90c76",
 }
 # Before SessionStart supported documents, Vacation shipped six files for manual reading.
 VACATION_PIN = {rel: sha for rel, sha in PREVIOUS_DOCUMENT_PIN.items()
@@ -216,11 +223,12 @@ def verified(root, *, version=CURRENT, legacy=False, previous_editor=False, prev
     document = DOCUMENT_DIR + "/SKILL.md" in pins
     require(rules.stat().st_size <= 256 * 1024, "AGENTS.md")
     if sz_profile is not None:
-        require(document and sz_profile in ("initial", "editor", "family", "signature", "print", "archive") and
+        require(document and sz_profile in ("initial", "editor", "family", "signature", "print", "archive", "ninth") and
                 not (eighth_documents or vacation or previous_documents), DOCUMENT_DIR)
         specific = {"initial": SZ_FIRST_DOCUMENT_PIN, "editor": SZ_EDITOR_DOCUMENT_PIN,
                     "family": SZ_FAMILY_DOCUMENT_PIN, "signature": SZ_SIGNATURE_DOCUMENT_PIN,
-                    "print": SZ_PRINT_DOCUMENT_PIN, "archive": SZ_ARCHIVE_DOCUMENT_PIN}[sz_profile]
+                    "print": SZ_PRINT_DOCUMENT_PIN, "archive": SZ_ARCHIVE_DOCUMENT_PIN,
+                    "ninth": SZ_NINTH_DOCUMENT_PIN}[sz_profile]
         pins = {**PIN, **UI_PIN, **EDITOR_PIN, **specific}
     if eighth_documents:
         require(document and not vacation and not previous_documents, DOCUMENT_DIR)
@@ -325,7 +333,7 @@ def session_context(root, code):
         if os.path.lexists(root / DOCUMENT_DIR):
             # Only SessionStart falls back. Installation and CLI checks still
             # require all current pins, including the seven references.
-            for profile in ("archive", "print", "signature", "family", "editor", "initial"):
+            for profile in ("ninth", "archive", "print", "signature", "family", "editor", "initial"):
                 try:
                     return context(verified(root, sz_profile=profile), code)
                 except (OSError, ValueError, RuntimeError):
