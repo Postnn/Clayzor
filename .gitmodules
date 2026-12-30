@@ -62,3 +62,6 @@
 	path = src/Kesco.App.Web.BudgetLines
 	url = https://github.com/Postnn/Kesco.App.Web.BudgetLines.git
 	branch = kimi
+[submodule "src/Kesco.App.Web.Docs.Payments"]
+	path = src/Kesco.App.Web.Docs.Payments
+	url = https://github.com/Postnn/Kesco.App.Web.Docs.Payments.git
