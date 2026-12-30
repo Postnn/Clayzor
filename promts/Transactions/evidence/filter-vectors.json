@@ -1,0 +1,1052 @@
+{
+  "rows": [
+    {
+      "id": 101,
+      "date": "2028-02-29T00:00:00",
+      "changed": "2028-02-29T18:00:00",
+      "amount": "10.0000",
+      "currency": 1,
+      "type": 1,
+      "group": 1,
+      "personB": 1,
+      "personA": 2,
+      "managerB": 1,
+      "managerA": 2,
+      "projectB": 10,
+      "projectA": 20,
+      "basis": 71,
+      "proof": 81,
+      "contract": 91,
+      "annex": null,
+      "note": "счёт 103"
+    },
+    {
+      "id": 102,
+      "date": "2028-02-29T23:59:59.997",
+      "changed": "2028-03-01T00:00:00",
+      "amount": "20.0000",
+      "currency": 2,
+      "type": 3,
+      "group": 1,
+      "personB": 3,
+      "personA": 2,
+      "managerB": 1,
+      "managerA": 2,
+      "projectB": 11,
+      "projectA": 11,
+      "basis": 72,
+      "proof": 82,
+      "contract": 71,
+      "annex": null,
+      "note": "аванс"
+    },
+    {
+      "id": 103,
+      "date": "2028-03-01T00:00:00",
+      "changed": null,
+      "amount": "10.0001",
+      "currency": 1,
+      "type": 12,
+      "group": 2,
+      "personB": 2,
+      "personA": 3,
+      "managerB": 2,
+      "managerA": 1,
+      "projectB": 20,
+      "projectA": 10,
+      "basis": null,
+      "proof": null,
+      "contract": null,
+      "annex": 71,
+      "note": "аренда"
+    },
+    {
+      "id": 104,
+      "date": "2028-02-28T12:30:00",
+      "changed": "2028-02-29T23:59:59.997",
+      "amount": "0.0000",
+      "currency": 0,
+      "type": 0,
+      "group": 1,
+      "personB": 1,
+      "personA": 1,
+      "managerB": 1,
+      "managerA": 1,
+      "projectB": 10,
+      "projectA": 10,
+      "basis": null,
+      "proof": 71,
+      "contract": null,
+      "annex": null,
+      "note": "перевод"
+    },
+    {
+      "id": 105,
+      "date": "2028-02-29T12:00:00",
+      "changed": "2028-02-28T12:00:00",
+      "amount": "-5.2500",
+      "currency": 1,
+      "type": 1,
+      "group": 1,
+      "personB": 4,
+      "personA": 3,
+      "managerB": 4,
+      "managerA": 3,
+      "projectB": null,
+      "projectA": 11,
+      "basis": 74,
+      "proof": 84,
+      "contract": 92,
+      "annex": null,
+      "note": "аванс"
+    },
+    {
+      "id": 106,
+      "date": "2028-02-29T12:00:00",
+      "changed": null,
+      "amount": null,
+      "currency": null,
+      "type": 12,
+      "group": 2,
+      "personB": null,
+      "personA": 4,
+      "managerB": null,
+      "managerA": 4,
+      "projectB": 20,
+      "projectA": null,
+      "basis": null,
+      "proof": null,
+      "contract": null,
+      "annex": null,
+      "note": "счёт"
+    },
+    {
+      "id": 107,
+      "date": "2028-03-01T12:00:00",
+      "changed": "2028-03-01T10:00:00",
+      "amount": "20.0000",
+      "currency": 1,
+      "type": 1,
+      "group": 1,
+      "personB": 2,
+      "personA": 1,
+      "managerB": 1,
+      "managerA": 1,
+      "projectB": 11,
+      "projectA": 20,
+      "basis": 75,
+      "proof": 85,
+      "contract": null,
+      "annex": null,
+      "note": "прочее"
+    },
+    {
+      "id": 108,
+      "date": "2028-02-29T18:00:00",
+      "changed": "2028-03-01T10:00:00",
+      "amount": "10.0000",
+      "currency": 2,
+      "type": 1,
+      "group": 1,
+      "personB": 3,
+      "personA": 1,
+      "managerB": 3,
+      "managerA": 1,
+      "projectB": 20,
+      "projectA": 11,
+      "basis": 76,
+      "proof": 86,
+      "contract": null,
+      "annex": null,
+      "note": "оплата"
+    }
+  ],
+  "people": [
+    {
+      "id": 1,
+      "territory": 188,
+      "inn": "77",
+      "bik": "",
+      "swift": "",
+      "physicalOpf": [
+        null,
+        2
+      ]
+    },
+    {
+      "id": 2,
+      "territory": 188,
+      "inn": "99",
+      "bik": "",
+      "swift": "",
+      "physicalOpf": []
+    },
+    {
+      "id": 3,
+      "territory": 12,
+      "inn": "45",
+      "bik": "",
+      "swift": "TEST",
+      "physicalOpf": [
+        0
+      ]
+    },
+    {
+      "id": 4,
+      "territory": 188,
+      "inn": null,
+      "bik": "TEST",
+      "swift": "",
+      "physicalOpf": [
+        3
+      ]
+    }
+  ],
+  "visibleDocTypes": {
+    "81": 2066,
+    "82": 2259,
+    "71": 2339,
+    "85": 2066,
+    "86": 2259
+  },
+  "signedByOrFor": [
+    [
+      71,
+      7,
+      null
+    ],
+    [
+      72,
+      8,
+      7
+    ],
+    [
+      71,
+      7,
+      9
+    ],
+    [
+      74,
+      8,
+      null
+    ]
+  ],
+  "subtrees": {
+    "10": [
+      10,
+      11
+    ],
+    "11": [
+      11
+    ],
+    "20": [
+      20
+    ]
+  },
+  "cases": [
+    {
+      "case": "Q01",
+      "input": {
+        "text": "103"
+      },
+      "expected": {
+        "ids": [
+          103
+        ],
+        "count": 1,
+        "sums": {
+          "1": "10.0001"
+        }
+      }
+    },
+    {
+      "case": "Q02",
+      "input": {
+        "text": "счёт"
+      },
+      "expected": {
+        "ids": [
+          106,
+          101
+        ],
+        "count": 2,
+        "sums": {
+          "1": "10.0000"
+        }
+      }
+    },
+    {
+      "case": "Q03",
+      "input": {
+        "date": "29.02.2028;29.02.2028"
+      },
+      "expected": {
+        "ids": [
+          108,
+          106,
+          105,
+          102,
+          101
+        ],
+        "count": 5,
+        "sums": {
+          "1": "4.7500",
+          "2": "30.0000"
+        }
+      }
+    },
+    {
+      "case": "Q04",
+      "input": {
+        "ChangeDate": "29.02.2028;29.02.2028"
+      },
+      "expected": {
+        "ids": [
+          104,
+          101
+        ],
+        "count": 2,
+        "sums": {
+          "1": "10.0000",
+          "0": "0.0000"
+        }
+      }
+    },
+    {
+      "case": "Q05",
+      "input": {
+        "ChangeDate": ""
+      },
+      "expected": {
+        "ids": [
+          106,
+          103
+        ],
+        "count": 2,
+        "sums": {
+          "1": "10.0001"
+        }
+      }
+    },
+    {
+      "case": "Q06",
+      "input": {
+        "TransactionType": "-1"
+      },
+      "expected": {
+        "ids": [
+          108,
+          107,
+          105,
+          104,
+          102,
+          101
+        ],
+        "count": 6,
+        "sums": {
+          "1": "24.7500",
+          "2": "30.0000",
+          "0": "0.0000"
+        }
+      }
+    },
+    {
+      "case": "Q07",
+      "input": {
+        "TransactionType": "1"
+      },
+      "expected": {
+        "ids": [
+          108,
+          107,
+          105,
+          101
+        ],
+        "count": 4,
+        "sums": {
+          "1": "24.7500",
+          "2": "10.0000"
+        }
+      }
+    },
+    {
+      "case": "Q08",
+      "input": {
+        "TransactionType": "0"
+      },
+      "expected": {
+        "ids": [
+          104
+        ],
+        "count": 1,
+        "sums": {
+          "0": "0.0000"
+        }
+      }
+    },
+    {
+      "case": "Q09",
+      "input": {
+        "summ": "10;10"
+      },
+      "expected": {
+        "ids": [
+          108,
+          101
+        ],
+        "count": 2,
+        "sums": {
+          "1": "10.0000",
+          "2": "10.0000"
+        }
+      }
+    },
+    {
+      "case": "Q10",
+      "input": {
+        "summ": "10.0001;20"
+      },
+      "expected": {
+        "ids": [
+          107,
+          103,
+          102
+        ],
+        "count": 3,
+        "sums": {
+          "2": "20.0000",
+          "1": "30.0001"
+        }
+      }
+    },
+    {
+      "case": "Q11",
+      "input": {
+        "summ": ""
+      },
+      "expected": {
+        "ids": [
+          106
+        ],
+        "count": 1,
+        "sums": {}
+      }
+    },
+    {
+      "case": "Q12",
+      "input": {
+        "TransactionValuta": "0"
+      },
+      "expected": {
+        "ids": [
+          104
+        ],
+        "count": 1,
+        "sums": {
+          "0": "0.0000"
+        }
+      }
+    },
+    {
+      "case": "Q13",
+      "input": {
+        "TransactionValuta": ""
+      },
+      "expected": {
+        "ids": [
+          106
+        ],
+        "count": 1,
+        "sums": {}
+      }
+    },
+    {
+      "case": "Q14",
+      "input": {
+        "TransactionPersonB": "1"
+      },
+      "expected": {
+        "ids": [
+          104,
+          101
+        ],
+        "count": 2,
+        "sums": {
+          "1": "10.0000",
+          "0": "0.0000"
+        }
+      }
+    },
+    {
+      "case": "Q15",
+      "input": {
+        "TransactionPersonB": "1",
+        "TranBInDoc": "0"
+      },
+      "expected": {
+        "ids": [
+          107,
+          104,
+          102,
+          101
+        ],
+        "count": 4,
+        "sums": {
+          "1": "30.0000",
+          "2": "20.0000",
+          "0": "0.0000"
+        }
+      }
+    },
+    {
+      "case": "Q16",
+      "input": {
+        "TransactionPersonB": "1",
+        "TranBInDoc": "1",
+        "TranBBank": "1"
+      },
+      "expected": {
+        "ids": [
+          102
+        ],
+        "count": 1,
+        "sums": {
+          "2": "20.0000"
+        }
+      }
+    },
+    {
+      "case": "Q17",
+      "input": {
+        "TransactionPersonB": "",
+        "TranBBank": "1"
+      },
+      "expected": {
+        "ids": [
+          108,
+          105,
+          102
+        ],
+        "count": 3,
+        "sums": {
+          "2": "30.0000",
+          "1": "-5.2500"
+        }
+      }
+    },
+    {
+      "case": "Q18",
+      "input": {
+        "TransactionPersonB": ""
+      },
+      "expected": {
+        "ids": [
+          106
+        ],
+        "count": 1,
+        "sums": {}
+      }
+    },
+    {
+      "case": "Q19",
+      "input": {
+        "TransactionPersonA": "1",
+        "TranAInDoc": "1",
+        "TranABank": "1"
+      },
+      "expected": {
+        "ids": [
+          103
+        ],
+        "count": 1,
+        "sums": {
+          "1": "10.0001"
+        }
+      }
+    },
+    {
+      "case": "Q20",
+      "input": {
+        "TranKindBResident": "0"
+      },
+      "expected": {
+        "ids": [
+          104,
+          101
+        ],
+        "count": 2,
+        "sums": {
+          "1": "10.0000",
+          "0": "0.0000"
+        }
+      }
+    },
+    {
+      "case": "Q21",
+      "input": {
+        "TranKindBResident": "1"
+      },
+      "expected": {
+        "ids": [
+          108,
+          107,
+          103,
+          102
+        ],
+        "count": 4,
+        "sums": {
+          "2": "30.0000",
+          "1": "30.0001"
+        }
+      }
+    },
+    {
+      "case": "Q22",
+      "input": {
+        "TranKindAResident": "1"
+      },
+      "expected": {
+        "ids": [
+          105,
+          103,
+          102,
+          101
+        ],
+        "count": 4,
+        "sums": {
+          "1": "14.7501",
+          "2": "20.0000"
+        }
+      }
+    },
+    {
+      "case": "Q23",
+      "input": {
+        "TransactionSubDoc": "2066,2339"
+      },
+      "expected": {
+        "ids": [
+          107,
+          104,
+          101
+        ],
+        "count": 3,
+        "sums": {
+          "1": "30.0000",
+          "0": "0.0000"
+        }
+      }
+    },
+    {
+      "case": "Q24",
+      "input": {
+        "TransactionSubDoc": "2066,2339:N"
+      },
+      "expected": {
+        "ids": [
+          108,
+          102
+        ],
+        "count": 2,
+        "sums": {
+          "2": "30.0000"
+        }
+      }
+    },
+    {
+      "case": "Q25",
+      "input": {
+        "TransactionDocument": "71"
+      },
+      "expected": {
+        "ids": [
+          104,
+          103,
+          102,
+          101
+        ],
+        "count": 4,
+        "sums": {
+          "1": "20.0001",
+          "2": "20.0000",
+          "0": "0.0000"
+        }
+      }
+    },
+    {
+      "case": "Q26",
+      "input": {
+        "TransactionDocument": ""
+      },
+      "expected": {
+        "ids": [
+          106,
+          104,
+          103
+        ],
+        "count": 3,
+        "sums": {
+          "1": "10.0001",
+          "0": "0.0000"
+        }
+      }
+    },
+    {
+      "case": "Q27",
+      "input": {
+        "sign1": "1"
+      },
+      "expected": {
+        "ids": [
+          102,
+          101
+        ],
+        "count": 2,
+        "sums": {
+          "1": "10.0000",
+          "2": "20.0000"
+        }
+      }
+    },
+    {
+      "case": "Q28",
+      "input": {
+        "doc1": "1"
+      },
+      "expected": {
+        "ids": [
+          106,
+          103
+        ],
+        "count": 2,
+        "sums": {
+          "1": "10.0001"
+        }
+      }
+    },
+    {
+      "case": "Q29",
+      "input": {
+        "nosz": "0"
+      },
+      "expected": {
+        "ids": [
+          106,
+          104,
+          103
+        ],
+        "count": 3,
+        "sums": {
+          "1": "10.0001",
+          "0": "0.0000"
+        }
+      }
+    },
+    {
+      "case": "Q30",
+      "input": {
+        "l1": "1"
+      },
+      "expected": {
+        "ids": [
+          108,
+          104,
+          102,
+          101
+        ],
+        "count": 4,
+        "sums": {
+          "1": "10.0000",
+          "2": "30.0000",
+          "0": "0.0000"
+        }
+      }
+    },
+    {
+      "case": "Q31",
+      "input": {
+        "l2": "1"
+      },
+      "expected": {
+        "ids": [
+          108,
+          107,
+          105,
+          104,
+          103
+        ],
+        "count": 5,
+        "sums": {
+          "1": "24.7501",
+          "0": "0.0000",
+          "2": "10.0000"
+        }
+      }
+    },
+    {
+      "case": "Q32",
+      "input": {
+        "TransactionProjectB": "10C"
+      },
+      "expected": {
+        "ids": [
+          107,
+          104,
+          102,
+          101
+        ],
+        "count": 4,
+        "sums": {
+          "1": "30.0000",
+          "2": "20.0000",
+          "0": "0.0000"
+        }
+      }
+    },
+    {
+      "case": "Q33",
+      "input": {
+        "TransactionProjectA": "10NC"
+      },
+      "expected": {
+        "ids": [
+          107,
+          101
+        ],
+        "count": 2,
+        "sums": {
+          "1": "30.0000"
+        }
+      }
+    },
+    {
+      "case": "Q34",
+      "input": {
+        "TransactionProjectB": ""
+      },
+      "expected": {
+        "ids": [
+          105
+        ],
+        "count": 1,
+        "sums": {
+          "1": "-5.2500"
+        }
+      }
+    },
+    {
+      "case": "Q35",
+      "input": {
+        "TransactionCPMode": "1"
+      },
+      "expected": {
+        "ids": [
+          108,
+          107,
+          103,
+          101
+        ],
+        "count": 4,
+        "sums": {
+          "1": "40.0001",
+          "2": "10.0000"
+        }
+      }
+    },
+    {
+      "case": "Q36",
+      "input": {
+        "TransactionCPMode": "1",
+        "TransactionProjectA": "10",
+        "TransactionProjectB": "20"
+      },
+      "expected": {
+        "ids": [
+          108,
+          103,
+          102
+        ],
+        "count": 3,
+        "sums": {
+          "2": "30.0000",
+          "1": "10.0001"
+        }
+      }
+    },
+    {
+      "case": "Q37",
+      "input": {
+        "TransactionCPMode": "1",
+        "TransactionProjectA": "",
+        "TransactionProjectB": ""
+      },
+      "expected": {
+        "ids": [
+          108,
+          107,
+          104,
+          103,
+          102,
+          101
+        ],
+        "count": 6,
+        "sums": {
+          "1": "40.0001",
+          "2": "30.0000",
+          "0": "0.0000"
+        }
+      }
+    },
+    {
+      "case": "Q38",
+      "input": {
+        "date": "29.02.2028;29.02.2028",
+        "TransactionSubDoc": "2066:N",
+        "TransactionProjectA": "10C",
+        "TransactionPersonB": "1",
+        "TranBInDoc": "1"
+      },
+      "expected": {
+        "ids": [
+          102
+        ],
+        "count": 1,
+        "sums": {
+          "2": "20.0000"
+        }
+      }
+    },
+    {
+      "case": "Q39",
+      "input": {
+        "date": ";28.02.2028"
+      },
+      "expected": {
+        "ids": [
+          104
+        ],
+        "count": 1,
+        "sums": {
+          "0": "0.0000"
+        }
+      }
+    },
+    {
+      "case": "Q40",
+      "input": {
+        "date": "01.03.2028"
+      },
+      "expected": {
+        "ids": [
+          107,
+          103
+        ],
+        "count": 2,
+        "sums": {
+          "1": "30.0001"
+        }
+      }
+    },
+    {
+      "case": "Q41",
+      "input": {
+        "summ": ";-1"
+      },
+      "expected": {
+        "ids": [
+          105
+        ],
+        "count": 1,
+        "sums": {
+          "1": "-5.2500"
+        }
+      }
+    },
+    {
+      "case": "Q42",
+      "input": {
+        "TransactionType": "-2",
+        "TransactionValuta": "0"
+      },
+      "expected": {
+        "ids": [],
+        "count": 0,
+        "sums": {}
+      }
+    },
+    {
+      "case": "Q43",
+      "input": {
+        "TransactionProjectB": "10CN"
+      },
+      "expected": {
+        "ids": [
+          108,
+          106,
+          103
+        ],
+        "count": 3,
+        "sums": {
+          "1": "10.0001",
+          "2": "10.0000"
+        }
+      }
+    },
+    {
+      "case": "Q44",
+      "input": {
+        "TransactionProjectB": "10N"
+      },
+      "expected": {
+        "ids": [
+          108,
+          107,
+          106,
+          103,
+          102
+        ],
+        "count": 5,
+        "sums": {
+          "2": "30.0000",
+          "1": "30.0001"
+        }
+      }
+    },
+    {
+      "case": "Q45",
+      "input": {
+        "TransactionCPMode": "1",
+        "TransactionProjectA": "10NC",
+        "TransactionProjectB": "20N"
+      },
+      "expected": {
+        "ids": [
+          107,
+          101
+        ],
+        "count": 2,
+        "sums": {
+          "1": "30.0000"
+        }
+      }
+    },
+    {
+      "case": "Q46",
+      "input": {
+        "TransactionValuta": "1",
+        "summ": "10;"
+      },
+      "expected": {
+        "ids": [
+          107,
+          103,
+          101
+        ],
+        "count": 3,
+        "sums": {
+          "1": "40.0001"
+        }
+      }
+    }
+  ]
+}
