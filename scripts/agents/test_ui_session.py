@@ -107,6 +107,7 @@ class UiSession(unittest.TestCase):
             self.assertEqual(message.count(body), 1)
             self.assertIn("## Проверка следующего типа", message)
             self.assertEqual(message.count("ReconcileAsync"), 1)
+            self.assertIn("повтор при потере фокуса", message)
             self.assertNotIn("# Как подключать семейство", message)
             self.assertTrue(message.split()[-1].startswith("CZ135-"+client.upper()+"-"))
             self.assertLess(len(message.encode()), 24000)
@@ -130,6 +131,33 @@ class UiSession(unittest.TestCase):
     def test_document_profile_requires_complete_editor_profile(self):
         self.copy({**session.UI_PIN, **session.DOCUMENT_PIN})
         self.assertNotIn("CZ135-", self.fire("codex"))
+
+    def test_print_profile_is_atomic(self):
+        self.copy({**session.UI_PIN, **session.EDITOR_PIN, **session.DOCUMENT_PIN})
+        (self.root/"AGENTS.md").write_bytes((REPO/"AGENTS.md").read_bytes())
+        changed = [p for p, sha in session.SZ_PRINT_DOCUMENT_PIN.items() if session.DOCUMENT_PIN[p] != sha]
+        self.assertEqual({Path(p).name for p in changed}, {"SKILL.md", "implementation.md", "signatures.md"})
+        old = {key: ("old " + key).encode() for key in changed}
+        old[session.DOCUMENT_DIR + "/SKILL.md"] = (
+            b"---\nname: clayzor-document-forms\ndescription: prior release\n---\nPRINT PROFILE\n"
+        )
+        pins = dict(session.SZ_PRINT_DOCUMENT_PIN)
+        pins.update({k: hashlib.sha256(v).hexdigest() for k,v in old.items()})
+        with patch.object(session, "SZ_PRINT_DOCUMENT_PIN", pins):
+            for path, data in old.items():
+                (self.root/path).write_bytes(data)
+                with self.assertRaises(ValueError):
+                    session.session_context(self.root,"MIXED")
+                self.copy([path])
+            for path, data in old.items():
+                (self.root/path).write_bytes(data)
+            with self.assertRaises(ValueError):
+                session.verified(self.root)
+            for client in session.CLIENTS:
+                marker="CZ135-" + client.upper() + "-00000000"
+                result=session.session_context(self.root,marker)
+                self.assertIn("PRINT PROFILE",result)
+                self.assertTrue(result.endswith(marker))
 
     def test_eighth_profile_is_atomic(self):
         self.copy({**session.UI_PIN, **session.EDITOR_PIN, **session.DOCUMENT_PIN})
