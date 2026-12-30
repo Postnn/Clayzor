@@ -1,0 +1,17 @@
+[
+  { "wait": "document.querySelectorAll('.persons-section .persons-row').length === 3 && document.querySelector('[title=\"Лицо\"]')" },
+  { "assert": "window.__nativePrintCalls===0" },
+  { "click": "[title=\"Лицо\"]" },
+  { "wait": "Array.from(document.querySelectorAll('.clay-navigation-menu__panel')).some(x=>x.innerText.includes('Печать')&&x.getBoundingClientRect().height>0)" },
+  { "clickText": "Печать" },
+  { "wait": "window.__nativePrintCalls===1 && window.__dossierPrintRoot()?.textContent.includes('SECTION-PRINT')" },
+  { "assert": "window.__nativePrintCalls===1 && window.__nativePrintArguments.length===0 && document.body.classList.contains('persons-printing')" },
+  { "media": "print" },
+  { "assert": "window.__nativePrintCalls===1 && window.__dossierPrintRoot()?.textContent.includes('SECTION-PRINT')" },
+  { "pdf": "short-a4", "holdAfterprintCleanup": true, "expect": { "pages": 1, "a4": true, "allRows": { "prefix": "ROW-", "from": 1, "to": 3 }, "contains": ["SECTION-PRINT", "ROW-001", "ROW-003"], "first": "ROW-001", "last": "ROW-003", "forbidden": ["Печать"] } },
+  { "afterprint": true },
+  { "media": "screen" },
+  { "wait": "!window.__dossierPrintRoot() && !document.body.classList.contains('persons-printing')" },
+  { "assert": "getComputedStyle(document.querySelector('.clay-entity-form-layout')).display!=='none' && !!document.querySelector('[title=\"Лицо\"]')" },
+  { "shot": "short-screen" }
+]

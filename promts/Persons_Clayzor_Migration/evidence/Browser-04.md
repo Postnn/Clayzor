@@ -338,3 +338,77 @@ Targeted .NET **103/103 PASS**. Persons UI: contract **114/114**, Node **101/101
 Vacation: фактический `9add70ff499d32c74f70921e84e1854bd713dfd4`, ожидаемый gitlink `9d5cc188955237e5b1c419c4c9814445ba5e080a`; рабочее дерево чистое, GitHub compare — behind 2, пять файлов в двух удалённых коммитах. Launcher: фактический `6e1894d9b4b82a0fc42e02d58e69f07e2879c137`, целевой `cfe6456298a2abb5a952797176cee9d440e774f7`, remote compare — ahead 3, один `launcher.json`, +485/−4. Локальный `git hash-object --path=launcher.json -- launcher.json` равен целевому blob `4d93311fe5e131a10cbda9a97a4d4b010e8d3624`; blob подтверждён через GitHub API. Содержимое реестра не публиковалось. Оба модуля и их gitlink в основной VM сохранены без checkout/pull/stash/restore и без индексации.
 
 Физическая печать, реальные БД/записи, внешние вызовы, Launcher-процессы, IIS, merge и следующий этап Persons не выполнялись. VERIFIED и закрытие задач остаются за независимой приёмкой.
+
+
+# Browser 04 R10 · исправление независимой приёмки R9 · #168
+
+Дата: 29.12.2026. Общая база: Clayzor `021b74f7cb05bdb2ece753b94d11184bdf47d83e`, Persons `b2ad00d6cba6a1ba8bd1ebab79c188277e0a1fd8`, Controls `9294d66b87ef485796c64804da050faa3f540287`, Controls.Tests `a24acb2525812c8398358e27624a4701324bd5bf`. Опубликован Controls.Tests `33807717e7fa34ae60a6b3ffc9d485b66399e97d`. Продуктовый код Persons, общие CSS/JS, ClayGrid и ClayTree не менялись. Материалы R2–R9 сохранены без правок.
+
+## Результаты по ID
+
+- **R8-05a · FIXED.** Верifier требует внешний `--profile r8/r9/r10` и точный `execution.scenarioFile` для каждого метода до чтения сценария. Отсутствие, пустое имя, другой выпуск/метод, путь и неизвестный профиль отклоняются; `python -O` запрещён. Явный R8 сохраняет legacy fallback только при выборе профиля R8. Исходные 12 проб на Git-байтах R9: **10 ложных PASS → 0**, включая 8/8 удалений имени, `minPages=9` и явный R8 без `printEvidence`. R8/R9 проходят `10/33` и `10/28`; R9 также прошёл две новые копии с `core.autocrlf=true/false`. Проверки R9/R10 и все прежние стадии/хэши/LF сохранены.
+- **R8-03a · FIXED.** `completed` требует `afterprint` активного B после начала PDF и рост счётчика именно его `windowId`. Очистка без события — `uncertain` и FAIL; поздний A не завершает B. Нативный callback сохраняется и исполняется после PDF, `printCompletion` для активного B проверяется отдельно по позиции, baseline и raw DOM. Отмена B отклоняется, штатный B завершается, PDF A4 содержит все `ROW-001..040` без A. `check.py proof` подтвердил Failed→Passed по `B0401PersonChangeCancelsActivePrintBeforeNextPrint`.
+- **R8-04 · FIXED.** Внедрённый источник использует `String.raw`; `rgba(0,0,0,0)` пропускается при поиске реального фона. На всех четырёх переходах рамка цвета панели без иного индикатора отклоняется, различимая рамка и прежние отрицательные пробы сохранены. Runner возвращает объекты проб, автономный verifier проверяет их. `check.py proof` подтвердил Failed→Passed по `B0404MobileFiltersDoNotOverlapResults`.
+
+## Финальные проверки
+
+- Browser 04: **10/10 PASS, 255 action-шагов**, 4 PDF, 9 PNG. Изоляция: real SQL/recipient calls=0, preference saves=0, unknown/blocked/pending/open=0, graceful stops=10, forced terminations=0. События 4625/4740 — 0. `EVIDENCE OK profile=r10 methods=10 json=10 manifest=28`, sanitizer CLEAN.
+- Targeted .NET изоляция **21/21**. Persons UI: contract **114/114**, Node **119/119**, .NET **14/14**, scan `errors=0, review=0`. Отдельный runner Node **32/32**, `verify_tests.py` **39/39**, `verify.py` 63/219/1003. Формальный audit сохраняет один известный REVIEW P30 `КонтактыАктуальность`.
+- Release `Clayzor.sln -c Release --no-restore -m:1`: **0 ошибок**, 106 существующих/NuGet-предупреждений. Первая адресная сборка остановилась на блокировке DLL работающим testhost; после завершения тестов полная сборка прошла.
+- Общая регрессия без Browser: **5035 passed / 13 failed / 1 skipped**. Все прежние 11 Link/Natural имеют те же имена и первые строки причин. Новые: `CanceledReadKeepsTwoAcceptedSortColumns` — один FAIL в общем наборе, изолированно PASS; `ResourcePageTests.ExtraUnitRoundTrip` — FAIL в общем и изолированном запуске (`UnknownEventHandlerIdException`). Они отделены от изменений R10, посторонние фикстуры не менялись.
+- Первичные пробы сохранены в `browser04-r10-primary-failures/` (24 файла): исходные ложные PASS, Failed→Passed, три полных прогона 9/10 и отладочные отказы до исправления print class/process stop/null window. Они не заменяют финальный `browser04-r10-delivery.trx` 10/10.
+- Независимый read-only субагент выполнил три прохода по исходным ID. Найденные им структура `Array.push`, преждевременный `afterprint`, потерянные R9 DOM-проверки, дубли/порядок `printCompletion` и отложенный нативный callback исправлены; последняя сверка подтвердила закрытие всех четырёх остаточных пунктов печати. VERIFIED не присваивается.
+
+Физическая печать, реальные БД/записи, внешние вызовы, Launcher-процессы, IIS, merge и следующий этап миграции Persons не выполнялись. Vacation и Launcher в основной копии только диагностировались и не индексировались.
+
+
+## Чистая копия на актуальной `origin/kimi`
+
+После первого push обнаружена новая удалённая работа `212cbec` (#173/#174). Без merge/rebase/reset/stash коммит R10 перенесён в отдельную чистую worktree как `c6c6da5a6e03ae07543c67c7983b2fe67b193ea7`. Все 19 gitlink совпадают с закреплёнными версиями, Vacation `b395e0dd98` и Launcher `cfe6456298` взяты только в этой копии.
+
+- `dotnet restore Clayzor.sln`, затем Release `Clayzor.sln -c Release --no-restore -m:1`: **0 ошибок**, 372 существующих/NuGet-предупреждения. Первая попытка `--no-restore` до восстановления закончилась NETSDK1004 по отсутствию assets.
+- Чистая общая регрессия без Browser: **5036 passed / 12 failed / 1 skipped**. Прежние 11 Link/Natural совпадают по именам и первым строкам причин. `CanceledReadKeepsTwoAcceptedSortColumns` и `ResourcePageTests.ExtraUnitRoundTrip` прошли; новый `Store152MixedTests.ColdConflict` дал один FAIL в общем наборе и **7/7 PASS** изолированно. Повторный общий прогон не выполнялся.
+- На этой же копии: `EVIDENCE OK profile=r10 methods=10 json=10 manifest=30`, sanitizer CLEAN, `verify_tests.py` **39/39**. Основной манифест содержит 30 файлов, первичные результаты — 26.
+
+
+# Browser 04 R11 · автономная проверка печати R8-03a · #168
+
+Дата: 29.12.2026. База: Clayzor `d8887a566fe982b5c8426db1d2eba595f9036a90`, Controls.Tests `33807717e7fa34ae60a6b3ffc9d485b66399e97d`. Изменены только `verify-browser04-evidence.py`, `verify_tests.py` и материалы R11. Runner, входные сценарии, продуктовый код, подмодули и исторические пакеты R6–R10 не менялись. R8-05a и R8-04 не переоткрывались.
+
+## Воспроизведение и исправление
+
+- Исходная серия `browser04-r11/baseline.json`: **25 ложных PASS из 37 случаев**. Это удаление положительных записей во всех четырёх PDF, `pdf` key, дублирование, подмена дублируемых фактов, активный B с `cancelled-b`, `completionStatus=uncertain`/отсутствие статуса, неверный шаг, дубль `printCompletion` и удаление каждого PDF с записью манифеста.
+- Исправленная серия `browser04-r11/after.json`: **0 ложных PASS**. Положительные отклонения по-прежнему отклоняются: отсутствие `printEvidence`, чужое окно/счётчик, active без завершения, неправильный ID, порядок, событие и очистка.
+- Доверенный сценарий теперь определяет операции. Для каждой обязательны ровно одна деталь по шагу/имени/виду, связанный `pdfEvidence`, файл PDF и запись манифеста. `cancelledPdf` обрабатывается отдельно и не требует сохранённого PDF. Для active B требуется ровно один последующий `printCompletion` с ожидаемым шагом `afterprint`, baseline, окном B, ростом счётчика, событием, очисткой и `completionStatus=completed`.
+
+## Проверки
+
+- `python -X utf8 verify_tests.py`: **44/44 PASS**, включая все 37 исходных случаев и R8-диагностику.
+- Неизменённые пакеты: R10 `EVIDENCE OK profile=r10 methods=10 json=10 manifest=30`, R9 `10/28`.
+- Архивный R8 на исходных Git-байтах отклоняется по `b0402-enter.json`/`b0403-contact-empty.json`; диагностический вариант с историческими CRLF только этих двух входов проходит `10/33`. Пакет R8 не изменялся.
+- `verify.py`: 63 задания, 219 критериев, 1003 ссылки. Формальный audit сохраняет один прежний REVIEW P30 `КонтактыАктуальность`.
+- `browser04-r11/SHA256SUMS`: 3 файла, sanitizer CLEAN. Независимый read-only субагент нашёл обход через удаление `pdfName`/`step`; после обязательных полей R10 и сохранения fallback только R9 повторное ревью не выявило контрпримеров.
+
+Chrome, .NET и общая регрессия по условиям R11 не запускались. Физическая печать, БД, IIS, merge и следующий этап миграции Persons не выполнялись. VERIFIED остаётся за независимой приёмкой.
+
+
+# Browser 04 R12 · порядок доказательств печати R8-03a · #168
+
+Дата: 29.12.2026. База: Clayzor `f1117dbaf81b27114acdcc61f159bc0b99916ecb`, Controls.Tests `33807717e7fa34ae60a6b3ffc9d485b66399e97d`. Изменены только `verify-browser04-evidence.py`, `verify_tests.py` и материалы R12. Runner, сценарии, продуктовый код, подмодули и исторические пакеты R6–R11 не менялись. R8-05a и R8-04 не переоткрывались.
+
+## Результат
+
+- Неизменный `Persons_R11_Probe.py` из #157: до исправления `Cases 15, unexpected verdicts 5`, после — `Cases 15, unexpected verdicts 0`, ровно **1 ACCEPT и 14 REJECT**. Оригинал и контрольная копия проходят.
+- Детали PDF теперь обязаны находиться непосредственно перед своим `action`, `printCompletion` — непосредственно перед первым ожидаемым `afterprint`. Дополнительные `printEvidence` отклоняются. Полные `pdfStyle/printStyle` и `pdfEvidence/printEvidence` совпадают.
+- Для active B обязательны `completed=False`, отсутствие уже наступивших `afterprint`/cleanup, исходный счётчик и пустой список окон. Один согласованный `printCompletion` требуется независимо от hold и содержит baseline, окно B, рост счётчика, событие, очистку и `completionStatus=completed`. Мгновенное завершение, отложенное и отмена `uncertain` различаются. PDF обязан существовать и быть в manifest.
+- R9 сохраняет legacy fallback отсутствующих `pdfName`/`step`; R10 требует их явно. Разбор имени PDF использует `PureWindowsPath` и принимает оба разделителя. Linux в этом запуске недоступен, проверка выполнена на Windows с POSIX-формой путей.
+
+## Проверки
+
+- `python -X utf8 verify_tests.py`: **50/50 PASS**. Отрицательные проверки R8-03a используют адресные причины отказов; добавлены корректная отложенная модель, active B вне hold, уже наступившие afterprint/cleanup, отсутствующий/`null` `completed`, manifest-only и R9 fallback.
+- Неизменённые R9 `10/28` и R10 `10/30`. Архивный R8 на Git-байтах отклоняется по enter/contact, CRLF-диагностика `10/33`.
+- `browser04-r12/probe-before.txt` и `probe-after.txt` сохраняют исходные пять ложных PASS и устранение. `source-hashes.json` связывает проверенные исходники; манифест 3 файла, sanitizer CLEAN.
+- `verify.py`: 63/219/1003, прежний REVIEW P30 `КонтактыАктуальность`.
+- Независимый read-only субагент дважды находил контрпримеры; после их устранения финальная проверка вернула **PASS**, ложных PASS/REJECT в границах R12 не найдено.
+
+Chrome, .NET и общая регрессия по заданию не запускались. БД, физическая печать, IIS, merge и следующая миграция Persons не выполнялись. VERIFIED остаётся за независимой приёмкой.

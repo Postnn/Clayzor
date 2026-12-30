@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="859b9724-b3d1-4ceb-802a-d0ccfceff58d" name="[account]@[machine] 2026-12-29 17:14:21" runUser="[machine]\[account]" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-29T17:14:21.9125020+03:00" queuing="2026-12-29T17:14:21.9125024+03:00" start="2026-12-29T17:14:19.6541696+03:00" finish="2026-12-29T17:14:21.9171907+03:00" />
+  <TestSettings name="default" id="3b5a117d-021c-49b3-9fec-7a56ab568bb1">
+    <Deployment runDeploymentRoot="[account]_[machine]_2026-12-29_17_14_21" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="248fd44f-6173-4f66-a17d-112c3f16de6c" testId="dfdafa2d-662d-ad3e-2f44-eed015cb09ef" testName="Clayzor.Lib.Web.Controls.Tests.ResourcePageTests.ExtraUnitRoundTrip" computerName="[machine]" duration="00:00:01.0120221" startTime="2026-12-29T17:14:20.8240490+03:00" endTime="2026-12-29T17:14:21.8476928+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="248fd44f-6173-4f66-a17d-112c3f16de6c">
+      <Output>
+        <ErrorInfo>
+          <Message>Bunit.Rendering.UnknownEventHandlerIdException : There is no event handler with ID '441' associated with the 'onclick' event in the current render tree.&#xD;
+&#xD;
+This can happen, for example, when using `cut.FindAll()`, and calling event trigger methods on the found elements after a re-render of the render tree. The workaround is to use re-issue the `cut.FindAll()` call after each render of a component, this ensures you have the latest version of the render tree and DOM tree available in your test code.&#xD;
+&#xD;
+This can happen with code like this, `cut.Find("button").Click()`, where the buttons event handler can be removed between the time button is found with the Find method and the Click method is triggered. The workaround is to use wrap the Find and Click method calls in InvokeAsync, i.e. `cut.InvokeAsync(() =&gt; cut.Find("button").Click());`. This ensures that there are no changes to the DOM between Find method and the Click method calls.&#xD;
+---- System.ArgumentException : There is no event handler associated with this event. EventId: '441'. (Parameter 'eventHandlerId')</Message>
+          <StackTrace>   at Bunit.Rendering.BunitRenderer.AssertNoUnhandledExceptions() in /_/src/bunit/Rendering/BunitRenderer.cs:line 752&#xD;
+   at Bunit.Rendering.BunitRenderer.DispatchEventAsync(UInt64 eventHandlerId, EventFieldInfo fieldInfo, EventArgs eventArgs, Boolean ignoreUnknownEventHandlers) in /_/src/bunit/Rendering/BunitRenderer.cs:line 267&#xD;
+   at Bunit.TriggerEventDispatchExtensions.GetDispatchEventTasks(BunitRenderer renderer, IElement element, String eventName, EventArgs eventArgs) in /_/src/bunit/EventDispatchExtensions/TriggerEventDispatchExtensions.cs:line 135&#xD;
+   at Bunit.TriggerEventDispatchExtensions.TriggerBubblingEventAsync(BunitRenderer renderer, IElement element, String eventName, EventArgs eventArgs) in /_/src/bunit/EventDispatchExtensions/TriggerEventDispatchExtensions.cs:line 110&#xD;
+   at Bunit.TriggerEventDispatchExtensions.TriggerEventsAsync(BunitRenderer renderer, IElement element, String eventName, EventArgs eventArgs) in /_/src/bunit/EventDispatchExtensions/TriggerEventDispatchExtensions.cs:line 86&#xD;
+   at Bunit.TriggerEventDispatchExtensions.&lt;&gt;c__DisplayClass3_0.&lt;TriggerEventAsync&gt;b__0() in /_/src/bunit/EventDispatchExtensions/TriggerEventDispatchExtensions.cs:line 73&#xD;
+   at Microsoft.AspNetCore.Components.Rendering.RendererSynchronizationContext.&lt;&gt;c.&lt;&lt;InvokeAsync&gt;b__10_0&gt;d.MoveNext()&#xD;
+--- End of stack trace from previous location ---&#xD;
+   at Clayzor.Lib.Web.Controls.Tests.ResourcePageTests.ExtraUnitRoundTrip() in [workspace]\tests\Clayzor.Lib.Web.Controls.Tests\ResourcePageTests.cs:line 642&#xD;
+   at Clayzor.Lib.Web.Controls.Tests.ResourcePageTests.ExtraUnitRoundTrip() in [workspace]\tests\Clayzor.Lib.Web.Controls.Tests\ResourcePageTests.cs:line 652&#xD;
+--- End of stack trace from previous location ---&#xD;
+----- Inner Stack Trace -----&#xD;
+   at Microsoft.AspNetCore.Components.RenderTree.Renderer.GetRequiredEventBindingEntry(UInt64 eventHandlerId)&#xD;
+   at Microsoft.AspNetCore.Components.RenderTree.Renderer.DispatchEventAsync(UInt64 eventHandlerId, EventFieldInfo fieldInfo, EventArgs eventArgs, Boolean waitForQuiescence)&#xD;
+   at Microsoft.AspNetCore.Components.RenderTree.Renderer.DispatchEventAsync(UInt64 eventHandlerId, EventFieldInfo fieldInfo, EventArgs eventArgs)&#xD;
+   at Bunit.Rendering.BunitRenderer.&lt;&gt;n__0(UInt64 eventHandlerId, EventFieldInfo fieldInfo, EventArgs eventArgs)&#xD;
+   at Bunit.Rendering.BunitRenderer.&lt;&gt;c__DisplayClass38_0.&lt;DispatchEventAsync&gt;b__0() in /_/src/bunit/Rendering/BunitRenderer.cs:line 248</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="ab181de3-2e9b-4c0a-b422-9a2c5a5cc9fb" testId="1fb44b5c-0237-2afe-a2af-145a8fb21e27" testName="Clayzor.Lib.Web.Controls.Tests.PersonSearchR3Tests.CanceledReadKeepsTwoAcceptedSortColumns" computerName="[machine]" duration="00:00:00.9315639" startTime="2026-12-29T17:14:20.8224980+03:00" endTime="2026-12-29T17:14:21.7648439+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ab181de3-2e9b-4c0a-b422-9a2c5a5cc9fb" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="Clayzor.Lib.Web.Controls.Tests.PersonSearchR3Tests.CanceledReadKeepsTwoAcceptedSortColumns" storage="[workspace]\tests\clayzor.lib.web.controls.tests\bin\release\net10.0\clayzor.lib.web.controls.tests.dll" id="1fb44b5c-0237-2afe-a2af-145a8fb21e27">
+      <Execution id="ab181de3-2e9b-4c0a-b422-9a2c5a5cc9fb" />
+      <TestMethod codeBase="[workspace]\tests\Clayzor.Lib.Web.Controls.Tests\bin\Release\net10.0\Clayzor.Lib.Web.Controls.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Clayzor.Lib.Web.Controls.Tests.PersonSearchR3Tests" name="CanceledReadKeepsTwoAcceptedSortColumns" />
+    </UnitTest>
+    <UnitTest name="Clayzor.Lib.Web.Controls.Tests.ResourcePageTests.ExtraUnitRoundTrip" storage="[workspace]\tests\clayzor.lib.web.controls.tests\bin\release\net10.0\clayzor.lib.web.controls.tests.dll" id="dfdafa2d-662d-ad3e-2f44-eed015cb09ef">
+      <Execution id="248fd44f-6173-4f66-a17d-112c3f16de6c" />
+      <TestMethod codeBase="[workspace]\tests\Clayzor.Lib.Web.Controls.Tests\bin\Release\net10.0\Clayzor.Lib.Web.Controls.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Clayzor.Lib.Web.Controls.Tests.ResourcePageTests" name="ExtraUnitRoundTrip" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="dfdafa2d-662d-ad3e-2f44-eed015cb09ef" executionId="248fd44f-6173-4f66-a17d-112c3f16de6c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1fb44b5c-0237-2afe-a2af-145a8fb21e27" executionId="ab181de3-2e9b-4c0a-b422-9a2c5a5cc9fb" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Список результатов" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="Все загруженные результаты" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Failed">
+    <Counters total="2" executed="2" passed="1" failed="1" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.0.2+dd36e86129 (64-bit .NET 10.0.16)&#xD;
+[xUnit.net 00:00:00.23]   Discovering: Clayzor.Lib.Web.Controls.Tests&#xD;
+[xUnit.net 00:00:00.74]   Discovered:  Clayzor.Lib.Web.Controls.Tests&#xD;
+[xUnit.net 00:00:00.77]   Starting:    Clayzor.Lib.Web.Controls.Tests&#xD;
+[xUnit.net 00:00:01.82]       Bunit.Rendering.UnknownEventHandlerIdException : There is no event handler with ID '441' associated with the 'onclick' event in the current render tree.&#xD;
+[xUnit.net 00:00:01.82]       &#xD;
+[xUnit.net 00:00:01.82]       This can happen, for example, when using `cut.FindAll()`, and calling event trigger methods on the found elements after a re-render of the render tree. The workaround is to use re-issue the `cut.FindAll()` call after each render of a component, this ensures you have the latest version of the render tree and DOM tree available in your test code.&#xD;
+[xUnit.net 00:00:01.82]       &#xD;
+[xUnit.net 00:00:01.82]       This can happen with code like this, `cut.Find("button").Click()`, where the buttons event handler can be removed between the time button is found with the Find method and the Click method is triggered. The workaround is to use wrap the Find and Click method calls in InvokeAsync, i.e. `cut.InvokeAsync(() =&gt; cut.Find("button").Click());`. This ensures that there are no changes to the DOM between Find method and the Click method calls.&#xD;
+[xUnit.net 00:00:01.82]       ---- System.ArgumentException : There is no event handler associated with this event. EventId: '441'. (Parameter 'eventHandlerId')&#xD;
+[xUnit.net 00:00:01.82]       Stack Trace:&#xD;
+[xUnit.net 00:00:01.82]         /_/src/bunit/Rendering/BunitRenderer.cs(752,0): at Bunit.Rendering.BunitRenderer.AssertNoUnhandledExceptions()&#xD;
+[xUnit.net 00:00:01.82]         /_/src/bunit/Rendering/BunitRenderer.cs(267,0): at Bunit.Rendering.BunitRenderer.DispatchEventAsync(UInt64 eventHandlerId, EventFieldInfo fieldInfo, EventArgs eventArgs, Boolean ignoreUnknownEventHandlers)&#xD;
+[xUnit.net 00:00:01.82]         /_/src/bunit/EventDispatchExtensions/TriggerEventDispatchExtensions.cs(135,0): at Bunit.TriggerEventDispatchExtensions.GetDispatchEventTasks(BunitRenderer renderer, IElement element, String eventName, EventArgs eventArgs)&#xD;
+[xUnit.net 00:00:01.82]         /_/src/bunit/EventDispatchExtensions/TriggerEventDispatchExtensions.cs(110,0): at Bunit.TriggerEventDispatchExtensions.TriggerBubblingEventAsync(BunitRenderer renderer, IElement element, String eventName, EventArgs eventArgs)&#xD;
+[xUnit.net 00:00:01.82]         /_/src/bunit/EventDispatchExtensions/TriggerEventDispatchExtensions.cs(86,0): at Bunit.TriggerEventDispatchExtensions.TriggerEventsAsync(BunitRenderer renderer, IElement element, String eventName, EventArgs eventArgs)&#xD;
+[xUnit.net 00:00:01.82]         /_/src/bunit/EventDispatchExtensions/TriggerEventDispatchExtensions.cs(73,0): at Bunit.TriggerEventDispatchExtensions.&lt;&gt;c__DisplayClass3_0.&lt;TriggerEventAsync&gt;b__0()&#xD;
+[xUnit.net 00:00:01.82]            at Microsoft.AspNetCore.Components.Rendering.RendererSynchronizationContext.&lt;&gt;c.&lt;&lt;InvokeAsync&gt;b__10_0&gt;d.MoveNext()&#xD;
+[xUnit.net 00:00:01.82]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:01.82]         [workspace]\tests\Clayzor.Lib.Web.Controls.Tests\ResourcePageTests.cs(642,0): at Clayzor.Lib.Web.Controls.Tests.ResourcePageTests.ExtraUnitRoundTrip()&#xD;
+[xUnit.net 00:00:01.82]         [workspace]\tests\Clayzor.Lib.Web.Controls.Tests\ResourcePageTests.cs(652,0): at Clayzor.Lib.Web.Controls.Tests.ResourcePageTests.ExtraUnitRoundTrip()&#xD;
+[xUnit.net 00:00:01.82]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:01.82]         ----- Inner Stack Trace -----&#xD;
+[xUnit.net 00:00:01.82]            at Microsoft.AspNetCore.Components.RenderTree.Renderer.GetRequiredEventBindingEntry(UInt64 eventHandlerId)&#xD;
+[xUnit.net 00:00:01.82]            at Microsoft.AspNetCore.Components.RenderTree.Renderer.DispatchEventAsync(UInt64 eventHandlerId, EventFieldInfo fieldInfo, EventArgs eventArgs, Boolean waitForQuiescence)&#xD;
+[xUnit.net 00:00:01.82]            at Microsoft.AspNetCore.Components.RenderTree.Renderer.DispatchEventAsync(UInt64 eventHandlerId, EventFieldInfo fieldInfo, EventArgs eventArgs)&#xD;
+[xUnit.net 00:00:01.82]            at Bunit.Rendering.BunitRenderer.&lt;&gt;n__0(UInt64 eventHandlerId, EventFieldInfo fieldInfo, EventArgs eventArgs)&#xD;
+[xUnit.net 00:00:01.82]         /_/src/bunit/Rendering/BunitRenderer.cs(248,0): at Bunit.Rendering.BunitRenderer.&lt;&gt;c__DisplayClass38_0.&lt;DispatchEventAsync&gt;b__0()&#xD;
+[xUnit.net 00:00:01.82]   Finished:    Clayzor.Lib.Web.Controls.Tests&#xD;
+</StdOut>
+    </Output>
+    <RunInfos>
+      <RunInfo computerName="[machine]" outcome="Error" timestamp="2026-12-29T17:14:21.8506921+03:00">
+        <Text>[xUnit.net 00:00:01.82]     Clayzor.Lib.Web.Controls.Tests.ResourcePageTests.ExtraUnitRoundTrip [FAIL]</Text>
+      </RunInfo>
+    </RunInfos>
+  </ResultSummary>
+</TestRun>

@@ -1,0 +1,18 @@
+Original: ACCEPT EVIDENCE OK profile=r10 methods=10 json=10 manifest=30
+Control: ACCEPT EVIDENCE OK profile=r10 methods=10 json=10 manifest=30
+OK swap-cancel-and-success REJECT AssertionError: Результат PDF не принадлежит действию: b0401-print-lifecycle.json/19
+OK inconsistent-style REJECT AssertionError: Измерения pdfStyle расходятся: b0401-print-lifecycle.json
+OK extra-conflicting-proof REJECT AssertionError: Число printEvidence не совпадает: b0401-print-lifecycle.json
+OK valid-deferred ACCEPT EVIDENCE OK profile=r10 methods=10 json=10 manifest=30
+OK missing-completion REJECT AssertionError: Нужен один printCompletion после PDF: b0401-print-lifecycle.json
+OK before-pdf-action REJECT AssertionError: Результат PDF не принадлежит действию: b0401-print-lifecycle.json/28
+OK after-final-action REJECT AssertionError: printCompletion не предшествует afterprint: b0401-print-lifecycle.json
+OK before-pdf-detail REJECT AssertionError: printCompletion не предшествует afterprint: b0401-print-lifecycle.json
+OK completion-uncertain REJECT AssertionError: printCompletion completionStatus не совпадает: b0401-print-lifecycle.json
+OK completion-status-missing REJECT AssertionError: printCompletion completionStatus не совпадает: b0401-print-lifecycle.json
+OK completion-step REJECT AssertionError: Нужен один printCompletion после PDF: b0401-print-lifecycle.json
+OK completion-duplicate REJECT AssertionError: Нужен один printCompletion после PDF: b0401-print-lifecycle.json
+OK completion-window REJECT AssertionError: printCompletion afterprint принадлежит другому окну: b0401-print-lifecycle.json
+OK completion-event REJECT AssertionError: printCompletion afterprint не подтверждён: b0401-print-lifecycle.json
+OK completion-cleanup REJECT AssertionError: printCompletion cleanup не подтверждён: b0401-print-lifecycle.json
+Cases 15, unexpected verdicts 0
