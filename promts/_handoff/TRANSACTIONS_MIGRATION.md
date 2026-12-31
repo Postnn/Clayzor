@@ -39,17 +39,15 @@ URL: `http://localhost:5033/search.aspx`, `http://localhost:5033/finop.aspx`, `h
 
 ## Версии и поставка
 
-- Исходный суперпроект и `origin/kimi`: `57633ecb8e622e95801672e0b01f1ce326ebd3e7`.
+- База суперпроекта: `57633ecb8e622e95801672e0b01f1ce326ebd3e7`; первая поставка `kimi`: `ceb46502725a768050bda034e1b7aa679cff643d`.
 - PUBLIC `https://github.com/Postnn/Kesco.App.Web.Transactions`; базовый опубликованный `kimi`: `b60b1104336b4a2f647dcabc2f7239cc0240feb0`.
 - База Entities: `a4a0ffd5f6dfae114d25383d78fd6662978cfaaf`; DBSelect: `ffc1767dd5c5abb621b1358ad46fd4554078fe9e`; Tests: `afd62766706086f71d063e8edbc2caf7ac6173bf`; Launcher: `e0fc36e940b752047db1511a9f226719fea671b3`.
 - Опубликованные `kimi`: Transactions `687caf88df42ebe854e48285a029b9c068963176`; Entities `fbfe048e0e4aeff05c530528b787b1707df6239a`; DBSelect `b40d2508e73676891042ebbd95dd0d22e4a59205`; Tests `ddfd9e1c61adcc3770a4bcd55cfeb3a45c399665`; Launcher `5c5a9019449ba310ba57e85fa56e1860eba33b4f`.
-- Gitlinks пяти модулей обновляются на эти опубликованные SHA. В суперпроект входят только `.gitmodules`, один блок `Clayzor.sln`, gitlinks и материалы #175.
-- Адресные коммиты: только Transactions, `Entities/Transactions`, связанные Employee/SQLQueries/enum/mapper, `DBSelect/Transactions`, профильные тесты и только блок Transactions в Launcher. Не включать TestResults, build, чужие Launcher-записи и другие модули.
+- Gitlinks пяти модулей имеют mode 160000 и указывают на опубликованные SHA. В суперпроект вошли только `.gitmodules`, один блок `Clayzor.sln`, gitlinks и материалы #175.
+- Чистая копия `build/goal-175/clean-clayzor` получена из GitHub после `git submodule update --init --recursive`: HEAD `ceb46502725a768050bda034e1b7aa679cff643d`, ветка `kimi`, status чистый; `ls-tree` и `rev-parse` совпали для всех пяти модулей. Доказательство `build/goal-175/clean-gitlinks.json`.
+- Адресные коммиты исключили TestResults, build, чужие Launcher-записи, Vacation, Payments, SZ и BudgetLines artifacts.
 
 ## Следующие действия
 
-1. Получить повторное read-only заключение по R01–R14 и устранить новые подтверждённые контрпримеры.
-2. Завершить общий Debug, обновить `review.csv`, `review-final.md` и этот handoff фактическими числами.
-3. Адресно закоммитить и обычным push опубликовать только `kimi` изменённых модулей; сверить remote SHA.
-4. Обновить gitlinks и материалы суперпроекта, опубликовать `kimi`, создать чистую копию и выполнить `git submodule update --init --recursive`; доказать равенство HEAD модуля и gitlink.
-5. Опубликовать один итоговый комментарий в #175 с public URL, base/head/compare всех модулей, портом, URL, проверками, доказательствами и всеми открытыми ID. Issue оставить открытой для независимой приёмки.
+1. Опубликовать один итоговый комментарий в #175 с public URL, base/head/compare всех модулей, портом, URL, проверками, доказательствами и всеми открытыми ID.
+2. Оставить issue открытой для независимой приёмки; открытые роли/DML, профиль 67, lookup и D10 не считать подтверждёнными.
