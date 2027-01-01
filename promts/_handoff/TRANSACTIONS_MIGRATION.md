@@ -1,52 +1,47 @@
-# Transactions #175 — итоговый handoff
+# Transactions #175 — corrective R2, опубликованы модули, проверяется чистая копия
 
 ## Цель и границы
 
-Один GOAL TX01–TX14: перенос только `search.aspx`, `finop.aspx`, `extraction.aspx` и достижимых из них сценариев. Рабочая копия `C:\CLAYZOR-KIMI\Clayzor`, ветка `kimi`. `/Search.aspx` и `/search.aspx` — один маршрут. Запрещённые merge, push в `main`, изменения общих ClayGrid/ClayTree, схемы и триггеров БД, рабочих данных, внешних отправок и IIS не выполнялись. Чужие Vacation, Payments, SZ, BudgetLines и несвязанные Launcher-изменения сохраняются.
+Один GOAL по независимому Review Codex `8283722599`: устранить TX175-R01–R22 и дополнительные замечания по архитектуре, legacy и правилам Clayzor. Рабочая копия `C:\CLAYZOR-KIMI\Clayzor`, ветка `kimi`. Изменения схемы/триггеров/рабочих данных, общих ClayGrid/ClayTree, IIS, merge и push в `main` не выполнялись. D09/D10 остаются безопасно заблокированными без самостоятельного финансового решения.
 
-## Реализованный объём
+Сохранены чужие Vacation, Payments, SZ, BudgetLines, артефакты и остальные изменения Launcher. Полный Review, исходное #175, пакет `promts/Transactions`, TX01–TX14, правила и обязательные навыки прочитаны.
 
-Search использует `ClaySearchPage`, один статический `ClayGrid`, штатный настраиваемый фильтр, серверную сортировку, пагинацию, группы, итоги, печать и Excel. Ограничения URL, CLID и прав применяются вне редактируемого дерева. Дополнительный редактор содержит только живую иерархию проектов, разные проекты и CPMode; обоснования и фактическое распределение — `promts/Transactions/evidence/filter-map.md`. Именованные дубли банковских колонок удалены. Динамические label/CLID lookup для лиц, складов и сотрудника остаются открытым R13: текущий штатный `ClayFilterValueEditor` не предоставляет нужного async lookup API, отдельные дубли критериев не создавались.
+## Исходная и опубликованная версии
 
-FinOp содержит 20 полей, профильные источники, общий `ClayEditorToolbar`, Save/Delete, RAM DR-01, Dirty/Reset/Cancel. `TransactionWriteCoordinator` повторно определяет Employee/права, разделяет роли 74/72/76 по группам 1/2/3, использует Serializable, полный snapshot, частичный UPDATE, readback и различает Conflict/NotFound/ReadFailed/Unknown. CreateSet/ReplaceSet выполняются атомарно; тесты доказывают rollback на управляемых сбоях.
+| Модуль | База | HEAD origin/kimi |
+|---|---|---|
+| Clayzor | `2c65929cb6eeac4e68ed1fc190e7125f765d3bd4` | gitlinks готовятся |
+| Transactions | `687caf88df42ebe854e48285a029b9c068963176` | `9fa62505fbee1be082fce87950e4641ba3e87ed0` |
+| Entities | `fbfe048e0e4aeff05c530528b787b1707df6239a` | `96b566b84520be4332c523048a116bcbb0d18a46` |
+| DBSelect | `b40d2508e73676891042ebbd95dd0d22e4a59205` | `d8f61aeeebe4705d08b57fa8c8e187ccc87a4495` |
+| Tests | `ddfd9e1c61adcc3770a4bcd55cfeb3a45c399665` | `9335a63b38235216bddc696c6bd515df58b50e17` |
+| BProjects | `bfb884e5740b4c58f671a77cc46c20ea2e8f019c` | `1d13955741d050963634f488aa10b88cd2c59462` |
+| Launcher | `5c5a9019449ba310ba57e85fa56e1860eba33b4f` | `9ce13c0b9ae3c1f81892cd17d7404f117a837b09` |
 
-Заполнение по документу использует ЭФ/`ПоляДокументов`/`vwДокументыДанные`/`DocumentValues`: СЗ1, договор/приложение, PP/SWIFT/MOrder, акт/ТТН, 2297/2338/2237/2176. Несколько СЗ — Deferred. `AktSliva` 2349 и MultiPrc не перенесены, потому что `CreateConcrete` их не регистрирует. D10: повторы, исчезнувшие/новые позиции и zero-delta блокируются до решения владельца.
+R01 воспроизведён в чистой базовой копии: Release после restore дала 22 ошибки из-за отсутствующего `DBSelect/BProjects/ProjectSelectDataSource.cs`. Файл теперь включён в опубликованный DBSelect.
 
-Extraction разделяет финансовые и отчётные роли, не выполняет внешние команды при ошибке проверки прав. `NavigationLock` подтверждает потерю выбранных компаний/проектов: реальный `NotifyLocationChangingAsync` возвращает false для «Остаться» и true для «Перейти». Восстановление legacy-профиля 67 не реализовано: контракт `ConfigBasedEntity` и полное хранилище состояния не найдены; DS_user не принимает новые ключи, `ClayGridUserParams` отсутствует с SQL 208. Схема и метаданные не изменялись.
+## Исправления
 
-## Навыки и независимое ревью
+- Entities: раздельная глобальная/локальная область роли для исходной и новой версии; свежий Employee перед DML; реальный Actor; Dapper-порядок шапки; сохранение документных AmountRub/Resource/Quantity; whitelist системных складов и УЕ; точное согласие на состав дублей внутри Serializable; полный обход графа корректировок; проверка состава замены до DELETE; `TransactionUpdateSet` без DELETE существующего основного ID; исправление Contract/Annex; предметный SQL в SQLQueries.
+- Search: свежие права перед любым экспортом; корневые URL-ограничения legacy вне пользовательского дерева; пустые группы отбрасываются; один двухграничный Date-лист; сброс синхронизирован с периодом; полный каталог колонок отделён от видимости; ошибка чтения очищает строки/итоги; последняя пустая страница перечитывается один раз; Excel decimal и отдельная валюта; CPMode caption соответствует формуле.
+- FinOp: источники после чтения модели; неудачный/Deferred/несогласованный Fill блокирует запись; меню и dirty-навигация; точный переключатель 3/6; скрытие проектов; #ID и присутствие; внешние выборы и fail-closed документы. Непринятый ввод проверяется в момент перехода; возврат к исходному значению чист; чистый уход снимает draft registration; ошибка cleanup блокирует уход; недоставленный результат требует явного выбора; pending ACK сохраняется при отмене второго диалога, ошибке cleanup и ошибке JS-закрытия; повторного DML нет.
+- Extraction: независимые ключи компаний/проектов; свежие права; единый SQL error path.
+- Launcher: порт 5033 сохранён, добавлены только URI bindings Persons/Stores/BProjects. BProjects принимает origin 5033. Чужой staged blob Launcher `fc6ae0eb7ba44a3907a2e80f61663e006b936764` восстановлен после адресного коммита; рабочий JSON с 16 приложениями не изменён.
 
-`ClayzorStart.py check`: OK, AGENTS live, 12 skills, 40 pinned files. `ClayzorAuto.py status`: `Runtime: missing or different`; рабочий профиль не изменялся. Применены goal, architecture, legacy-audit, delegation, acceptance, implementation, UI migration/layout/editor conventions, document-forms с references, ui-validation и review. Read-only субагенты использовались для аудита и проверок; итоговый проход R01–R14 сохранён в `promts/Transactions/evidence/review-final.md`.
+## Проверки рабочего дерева
 
-Исправлены project rights/fresh Employee, fail-closed subtree, Store ResourceId/иерархия, money/quantity scale 4, GroupId 1/2/3, календарные операторы дат и ru-RU, сохранение query/column profile, выбор PaymentType, parent refresh/result, read-only тип, ссылки и раздельные валюты, Launcher docview=yes и навигация Extraction. Остаются ограничения реальных ролей/DML/окон, профиль 67 и lookup R13.
+- Release: 0 ошибок; последний полный журнал `build/goal-175/r2-release-final-working.log`.
+- Полный профиль Transactions до последнего добавленного Close-теста: **225/225 PASS**, `transactions-r2-final-working.trx`; дополнительный `FinOpClose_PageCloseFailureKeepsDeliveryRetry`: **1/1 PASS**, `transactions-r2-close-delivery.trx`; все BeforeNavigation: **7/7 PASS**, `transactions-r2-before-navigation-03.trx`.
+- Node TransactionsEditor: **2/2 PASS**, `r2-navigation-node.log`.
+- UI scan изменённых модулей: **48 files, 0 errors, 0 review**, static-only, `r2-ui-scan-final.log`; общие UI + .NET: **8/8 PASS**, `r2-ui-shared-final.log`.
+- Общая Release без Browser/SqlIntegration до последнего Close-теста: **5299 PASS, 11 FAIL, 1 SKIP из 5311**, `transactions-r2-general-final-02.trx`. Все 11 совпадают с baseline `consumer-regression.md`: PersonLinkFormTests 8, NaturalPersonFormTests 2, PersonLinkedSectionsTests 1. Новых падений нет; эти чужие сбои не исправлялись.
+- Launcher validate: 16 приложений, warnings=[], `r2-launcher-validate-final.json`.
+- Несколько отдельных read-only проходов `agent-7` нашли контрпримеры в UpdateSet, навигации, draft cleanup и ACK; они исправлены и повторены. Последний проход подтвердил отсутствие преждевременной очистки pending ACK.
 
-## Проверки
+## Процессы и открытые ограничения
 
-- Полный профиль Transactions после последних исправлений: **150/150 PASS**, `tests/Clayzor.Lib.Web.Controls.Tests/TestResults/transactions-delivery.trx`, `build/goal-175/transactions-delivery.log`.
-- `node --test tests/Clayzor.Lib.Web.Controls.Tests/TransactionsEditor.test.mjs`: **2/2 PASS**, `build/goal-175/transactions-editor-final.log`.
-- Release решения после исправлений: **0 ошибок, 361 warning при финальном инкрементальном прогоне; полный предыдущий — 405 warnings**, `build/goal-175/release-final.log`.
-- Явный UI-scan изменённых модулей: **files=72, errors=0, review=0**, `build/goal-175/ui-scan-final.log`; это static-only.
-- Финальный общий Debug: **5293 = 5267 PASS, 11 FAIL, 15 SKIP**. Список 11 FAIL совпал с предыдущими прогонами. Причины и классы — `promts/Transactions/evidence/consumer-regression.md`; clean baseline не запускался.
-- `python promts/Transactions/checks/check.py --review promts/Transactions/evidence/review.csv --actual promts/Transactions/evidence/filter-actual.json --final`: исходные 114 ID и 46 векторов согласованы; фактические ID/count/sums совпадают. Код 2 означает открытые критерии, а не расхождение векторов.
+Собственный Transactions PID 23504 на порту 5033 запущен в Release, но требует перезапуска после последней Close-правки. Текущая Windows-роль показывает «Только просмотр»: реальные DML, роль записи, два окна, внешние отчёты, SQL Server 2008 R2 и настоящие триггерные записи не подтверждены. D09/D10 остаются закрытыми. `URI_doc_form`, `URI_doc_search`, `Transactions:DocumentCreateReturn` и `URI_wiki_help` не заданы в поставляемой конфигурации, соответствующие внешние функции fail-closed/не подтверждены.
 
-Реестр `promts/Transactions/evidence/review.csv` сохраняет фактические статусы. Реальные успешные INSERT/UPDATE/DELETE, commit ACK, роль финансиста и внешние действия не подтверждены; попытки записи отклонены SQL 50000 о недостаточных правах, `ExistingTests=0`. Доступных строк выдачи и полных документов для DB-приёмки нет. Такие критерии остаются PARTIAL/IMPLEMENTED/BLOCKED.
+## Следующее действие
 
-## Launcher, процессы и URL
-
-Transactions зарегистрирован до первого запуска через `config register --auto-port`, порт **5033**. Самостоятельные формы: search, finop, extraction; алиасы и параметры зарегистрированы. `docview` — enum `[yes]`. Launcher validate ранее дал 16 приложений без warnings; scan не содержит findings Transactions.
-
-URL: `http://localhost:5033/search.aspx`, `http://localhost:5033/finop.aspx`, `http://localhost:5033/extraction.aspx`. Перед пересборкой останавливать только собственный Transactions через Launcher. Чужие процессы не останавливать. Изолированный Chrome CDP 9333 и помощники находятся в `build/goal-175/`.
-
-## Версии и поставка
-
-- База суперпроекта: `57633ecb8e622e95801672e0b01f1ce326ebd3e7`; первая поставка `kimi`: `ceb46502725a768050bda034e1b7aa679cff643d`.
-- PUBLIC `https://github.com/Postnn/Kesco.App.Web.Transactions`; базовый опубликованный `kimi`: `b60b1104336b4a2f647dcabc2f7239cc0240feb0`.
-- База Entities: `a4a0ffd5f6dfae114d25383d78fd6662978cfaaf`; DBSelect: `ffc1767dd5c5abb621b1358ad46fd4554078fe9e`; Tests: `afd62766706086f71d063e8edbc2caf7ac6173bf`; Launcher: `e0fc36e940b752047db1511a9f226719fea671b3`.
-- Опубликованные `kimi`: Transactions `687caf88df42ebe854e48285a029b9c068963176`; Entities `fbfe048e0e4aeff05c530528b787b1707df6239a`; DBSelect `b40d2508e73676891042ebbd95dd0d22e4a59205`; Tests `ddfd9e1c61adcc3770a4bcd55cfeb3a45c399665`; Launcher `5c5a9019449ba310ba57e85fa56e1860eba33b4f`.
-- Gitlinks пяти модулей имеют mode 160000 и указывают на опубликованные SHA. В суперпроект вошли только `.gitmodules`, один блок `Clayzor.sln`, gitlinks и материалы #175.
-- Чистая копия `build/goal-175/clean-clayzor` получена из GitHub после `git submodule update --init --recursive`: HEAD `ceb46502725a768050bda034e1b7aa679cff643d`, ветка `kimi`, status чистый; `ls-tree` и `rev-parse` совпали для всех пяти модулей. Доказательство `build/goal-175/clean-gitlinks.json`.
-- Адресные коммиты исключили TestResults, build, чужие Launcher-записи, Vacation, Payments, SZ и BudgetLines artifacts.
-
-## Следующие действия
-
-Итоговый отчёт опубликован одним комментарием: https://github.com/Postnn/Clayzor/issues/175#issuecomment-8244080253. Issue остаётся открытой для независимой приёмки. Открытые роли/DML, профиль 67, lookup и D10 не считаются подтверждёнными; точный остаток находится в `promts/Transactions/evidence/review.csv`.
+Закоммитировать шесть gitlinks суперпроекта в `kimi`, создать новую чистую копию из GitHub с `git submodule update --init --recursive`, сверить SHA и повторить Release, профиль 226, общую регрессию, Node/UI и применимый браузерный сценарий. Затем обновить `evidence/review-r2.md` и `evidence/review.csv`, опубликовать один итоговый комментарий в #175 без VERIFIED, issue оставить открытой для Codex.
